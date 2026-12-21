@@ -80,7 +80,16 @@ class Context:
         if response.get('status','completed')!='completed':
             raise ValueError(f'{stage}: 模型未完整返回')
         text = ''.join(p['text'] for item in response.get('output',[]) for p in item.get('content',[]) if p.get('type')=='output_text')
-        obj = json.loads(re.sub(r'^```(?:json)?\s*|\s*```$','',text.strip()))
+        text = re.sub(r'^```(?:json)?\s*|\s*```$','',text.strip())
+        try:
+            obj = json.loads(text)
+        except json.JSONDecodeError as error:
+            # Only a missing outer object delimiter after a complete value. Never
+            # synthesize missing strings, members, tool arguments or array items.
+            if error.pos != len(text) or not text.startswith('{') or not text.endswith(('}',']')):
+                raise
+            obj = json.loads(text + '}')
+            self.save('format_' + digest(stage)[:16],dict(stage=stage,append='}',raw_preserved=True))
         if not isinstance(obj,dict):
             raise ValueError(f'{stage}: 需要JSON对象')
         return obj
@@ -141,7 +150,9 @@ class Context:
             from .generative import run
         else:
             from .discovery import run
-        cards = run(self)
+        return self.publish(run(self))
+
+    def publish(self, cards):
         self.validate(cards,self.units)
         self.check()
         owners = {}

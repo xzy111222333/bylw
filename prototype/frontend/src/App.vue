@@ -39,6 +39,7 @@ const collapsed = ref(false)
 const mobileOpen = ref(false)
 const apiOnline = ref(true)
 const refreshKey = ref(0)
+const lastSync = ref('')
 const user = ref(null)
 const authLoading = ref(true)
 const authError = ref('')
@@ -74,6 +75,7 @@ const prepCaliber = ref('predicted')
 
 function clearSession() {
   user.value = null
+  lastSync.value = ''
   sessionStorage.removeItem('jiaoyantai_token')
   courses.value = []
   taskStatus.value = { pending: 0, failed: 0 }
@@ -117,6 +119,9 @@ async function api(path, opts = {}) {
       throw new Error(typeof data === 'object' && data ? (data.error || data.message || `请求失败 (${res.status})`) : `请求失败 (${res.status})`)
     }
     if (data?.token) sessionStorage.setItem('jiaoyantai_token', data.token)
+    if (path !== '/health' && !path.startsWith('/auth/')) {
+      lastSync.value = new Date().toLocaleString('zh-CN', { hour12: false })
+    }
     return data
   } finally {
     activeRequests.value -= 1
@@ -403,7 +408,7 @@ async function forceRefresh() {
                   <RefreshCw :size="12" /> 刷新数据
                 </button>
                 <button type="button" class="btn btn-soft btn-sm" @click="goPage('classes')">
-                  查看任务中心
+                  查看班级与评语
                 </button>
               </div>
             </div>
@@ -469,6 +474,7 @@ async function forceRefresh() {
             @courses-updated="handleCoursesUpdated"
             @user-updated="u => user = u"
             @logout="logout"
+            @open-prep="openPrepSheet()"
             @back="goPage(lastMainPage)"
           />
           <WorkbenchHome
@@ -486,6 +492,7 @@ async function forceRefresh() {
             :key="`diag-${refreshKey}`"
             :api="api"
             :initial-params="diagParams"
+            @manage="goPage('classes')"
             @open-student="id => activeStudentId = id"
             @open-review="openReview"
             @open-prep="openPrepSheet"
@@ -505,6 +512,7 @@ async function forceRefresh() {
             :key="`rev-${refreshKey}`"
             :api="api"
             :initial-record-id="reviewRecordId"
+            @manage="goPage('classes')"
             @open-student="id => activeStudentId = id"
           />
           <TaxonomyLibrary
@@ -519,6 +527,10 @@ async function forceRefresh() {
             :api="api"
           />
         </template>
+        <footer class="workspace-foot">
+          <span v-if="['home', 'diagnostics', 'classes', 'review'].includes(page)">仅统计已导入的评语，预测结果以人工核验为准。</span>
+          <span v-if="lastSync" class="num">最近同步 {{ lastSync }}</span>
+        </footer>
       </main>
     </div>
 
@@ -536,6 +548,7 @@ async function forceRefresh() {
       :caliber="prepCaliber"
       :course-id="courseId"
       :api="api"
+      @browse-cases="prepOpen = false; goPage('review')"
       @close="prepOpen = false"
     />
   </div>

@@ -1,4 +1,5 @@
 <script setup>
+import InfoTip from '../components/InfoTip.vue'
 import { computed, onMounted, ref, watch } from 'vue'
 import {
   FolderOpen, FolderPlus, FilePlus2, Upload, Download, Search, Trash2,
@@ -259,7 +260,7 @@ async function onRosterCsvUpload(e) {
   if (!file) return
   try {
     rosterText.value = await file.text()
-    notice.value = `已读取表格文件「${file.name}」，请核对下方内容后点击「批量导入名单」。`
+    notice.value = `已读取「${file.name}」`
   } catch {
     error.value = '读取名单文件失败，请确认文件为 UTF-8 编码的 CSV / TXT。'
   } finally {
@@ -651,7 +652,7 @@ function reviewPill(st) {
     </div>
     <div v-if="notice" class="alert-box alert-success">
       <span>{{ notice }}</span>
-      <button class="btn btn-sm" @click="notice = ''">知道了</button>
+      <button class="btn btn-sm" @click="notice = ''">关闭</button>
     </div>
 
     <div class="cc-layout">
@@ -779,23 +780,23 @@ function reviewPill(st) {
         <!-- CLASS VIEW: STUDENTS ROSTER -->
         <div v-if="selectedClass && !selectedAssignment && classTab === 'students'" class="detail-panel">
           <div class="card-head">
-            <div>
+            <div class="cc-title-block">
               <h3 class="card-title">学生名单</h3>
-              <div class="card-sub">采用教师隔离的脱敏学号稳定匹配学生身份，绝不按姓名模糊合并。</div>
+              <InfoTip label="学生匹配规则">按脱敏学号匹配，不按姓名合并。</InfoTip>
             </div>
             <span class="pill pill-blue num"><Users :size="12" /> 已登记 {{ roster.length }} 人</span>
           </div>
 
           <!-- Quick Single Student Add -->
           <div class="quick-add-box">
-            <div class="qa-title">快速登记单名学生</div>
+            <div class="qa-title">登记学生</div>
             <div class="qa-row">
               <input v-model="singleStudent.student_id" class="input input-sm" placeholder="学号（用于稳定脱敏）" />
               <input v-model="singleStudent.anon_code" class="input input-sm" placeholder="匿名编号（如 S088，可留空）" />
               <input v-model="singleStudent.display_alias" class="input input-sm" placeholder="展示别名（可选）" />
               <input v-model="singleStudent.name" class="input input-sm" placeholder="姓名（仅作脱敏参考）" />
               <button type="button" class="btn btn-soft btn-sm" :disabled="rosterBusy" @click="addSingleStudent">
-                <Plus :size="13" /> 添加
+                <Plus :size="13" /> 添加学生
               </button>
             </div>
           </div>
@@ -827,7 +828,7 @@ function reviewPill(st) {
                   </td>
                 </tr>
                 <tr v-if="!roster.length">
-                  <td colspan="6" class="empty-box">当前班级尚未导入学生名单；也可直接导入评语表格自动建立匿名编号。</td>
+                  <td colspan="6" class="empty-box">暂无学生<button type="button"  class="link-btn" @click="$refs.rosterInput.focus()">粘贴名单</button></td>
                 </tr>
               </tbody>
             </table>
@@ -836,17 +837,17 @@ function reviewPill(st) {
           <!-- Batch Chinese Paste / CSV Import -->
           <div class="detail-form" style="margin-top:14px">
             <div class="roster-batch-head">
-              <label class="f-lbl" style="margin:0">批量粘贴或上传学生名单（每行：学号, 匿名编号, 姓名，支持逗号或 Tab 分隔）</label>
+              <div>批量导入<InfoTip label="名单格式">每行依次填写学号、匿名编号、姓名，用逗号或制表符分隔。</InfoTip></div>
               <label class="btn btn-sm" style="cursor:pointer">
                 <Upload :size="13" /> 读取 CSV 文件
                 <input type="file" accept=".csv,.txt" @change="onRosterCsvUpload" hidden />
               </label>
             </div>
             <textarea
-              v-model="rosterText"
+              ref="rosterInput" aria-label="学生名单" v-model="rosterText"
               class="textarea"
               rows="4"
-              placeholder="示例（直接从教务系统 Excel 复制两三列粘贴即可）：&#10;20260001, S001, 张三&#10;20260002, S002, 李四"
+              placeholder="学号, 匿名编号, 姓名&#10;20260001, S001, 张三"
             ></textarea>
             <div>
               <button type="button" class="btn btn-primary btn-sm" :disabled="rosterBusy" @click="saveRosterBatch">
@@ -861,7 +862,6 @@ function reviewPill(st) {
           <div class="card-head">
             <div>
               <h3 class="card-title">班级设置</h3>
-              <div class="card-sub">维护教学班归属课程、学期与上课节次时间，供工作台与诊断筛选联动。</div>
             </div>
           </div>
           <div class="form-grid-2">
@@ -907,9 +907,9 @@ function reviewPill(st) {
           <div class="card-head">
             <div>
               <h3 class="card-title">分析任务</h3>
-              <div class="card-sub">{{ selectedAssignmentRecord?.name }} · {{ selectedAssignmentRecord?.module }} · 批量抽取与失败重试</div>
+              <div class="card-sub">{{ selectedAssignmentRecord?.name }} · {{ selectedAssignmentRecord?.module }}</div>
             </div>
-            <button type="button" class="btn btn-sm" @click="loadJobs"><RefreshCw :size="13" /> 刷新</button>
+            <button type="button" class="btn btn-sm" @click="loadJobs"><RefreshCw :size="13" /> 刷新任务</button>
           </div>
           <div class="form-grid-2">
             <div>
@@ -979,7 +979,7 @@ function reviewPill(st) {
           <div class="card-head" style="margin-bottom:0">
             <div>
               <h3 class="card-title">教学概览</h3>
-              <div class="card-sub">{{ selectedClassRecord?.name }} · {{ selectedAssignmentRecord?.name }}</div>
+              <div class="card-sub">{{ selectedClassRecord?.name }} · {{ selectedAssignmentRecord?.name }}<InfoTip label="教学概览口径">只统计已分析的评语，不推断缺交人数或全班掌握率。</InfoTip></div>
             </div>
             <span class="pill" :class="modPill(selectedAssignmentRecord?.module)">{{ selectedAssignmentRecord?.module }}</span>
           </div>
@@ -988,7 +988,6 @@ function reviewPill(st) {
             <div><b class="num">{{ selectedAssignmentRecord?.analyzed ?? 0 }}</b><span>已完成分析</span></div>
             <div><b class="num">{{ selectedAssignmentRecord?.verified ?? 0 }}</b><span>已完成人工核验</span></div>
           </div>
-          <p class="card-sub" style="margin:0">统计口径严格以当前已导入且已分析的评语为分母，页面不推断未交作业情况或班级整体掌握率。</p>
           <div class="form-grid-2" style="margin-top:6px">
             <div>
               <label class="f-lbl"><Calendar :size="12" /> 作业截止日期（可选）</label>
@@ -1015,7 +1014,7 @@ function reviewPill(st) {
             </div>
             <div class="cc-actions">
               <button type="button" class="btn btn-sm" @click="showManualDrawer = true">
-                <Plus :size="14" /> 手动录入
+                <Plus :size="14" /> 录入评语
               </button>
               <button type="button" class="btn btn-sm" @click="exportCurrentCsv">
                 <Download :size="14" /> 导出 CSV
@@ -1079,7 +1078,10 @@ function reviewPill(st) {
                   <td colspan="9" class="empty-box">正在加载评语数据…</td>
                 </tr>
                 <tr v-else-if="!comments.length">
-                  <td colspan="9" class="empty-box">当前筛选条件下暂无评语记录</td>
+                  <td colspan="9" class="empty-box">
+                    <template v-if="searchQuery || moduleFilter || statusFilter || reviewFilter">没有匹配的评语<button type="button"  class="link-btn" @click="searchQuery = ''; moduleFilter = ''; statusFilter = ''; reviewFilter = ''; onFilterChange()">清除筛选</button></template>
+                    <template v-else>暂无评语<button type="button"  class="link-btn" @click="openImportWizard">导入评语</button></template>
+                  </td>
                 </tr>
                 <template v-else>
                   <tr v-for="r in comments" :key="r.id">
@@ -1169,7 +1171,6 @@ function reviewPill(st) {
             <span class="wiz-icon"><FileSpreadsheet :size="18" /></span>
             <div>
               <h2>导入批改评语表格（Excel / CSV）</h2>
-              <div class="card-sub">支持 .xlsx / .xls / .csv · 入库前自动完成学号与姓名脱敏预览</div>
             </div>
           </div>
           <button class="btn btn-icon" @click="showImport = false"><X :size="16" /></button>
@@ -1190,8 +1191,7 @@ function reviewPill(st) {
           <div v-if="importStep === 1" class="wiz-form">
             <label class="upload-drop">
               <Upload :size="24" color="#2563eb" />
-              <strong>{{ importFile ? importFile.name : '点击选择批改表格文件（.xlsx / .xls / .csv）' }}</strong>
-              <span>原始文件仅在本地解析，学号与姓名将在下一步自动替换为匿名编号</span>
+              <strong>{{ importFile ? importFile.name : '选择评语表格（XLSX / XLS / CSV）' }}</strong>
               <input type="file" accept=".xlsx,.xls,.csv" @change="onFileSelected" hidden />
             </label>
 
@@ -1221,7 +1221,7 @@ function reviewPill(st) {
           <div v-else-if="importStep === 2 && previewData" class="wiz-step2">
             <div class="privacy-banner">
               <ShieldCheck :size="16" />
-              <span>共检测到 <b>{{ previewData.total_rows }}</b> 行记录。请核对列映射并检查右侧实时脱敏效果，确认无姓名/学号泄露后再入库。</span>
+              <span>共 {{ previewData.total_rows }} 行 · 请核对姓名和学号是否已脱敏</span>
             </div>
 
             <div class="map-grid">
@@ -1283,7 +1283,7 @@ function reviewPill(st) {
 
             <label class="auto-check">
               <input v-model="importAutoExtract" type="checkbox" />
-              <span>导入后立即执行本地规则预抽取（自动切分问题事项与扣分线索，方便即刻查看诊断）</span>
+              <span>导入后用本地规则预抽取问题和扣分</span>
             </label>
           </div>
 
@@ -1291,7 +1291,7 @@ function reviewPill(st) {
           <div v-else-if="importStep === 3 && importResult" class="done-box">
             <CheckCircle2 :size="44" color="#059669" />
             <h3>评语表格导入完成</h3>
-            <p>已安全脱敏并入库 <b>{{ importResult.imported }}</b> 条评语至「{{ importResult.assignment }}」，自动预抽取 <b>{{ importResult.extracted_issues }}</b> 项结构化问题。</p>
+            <p>「{{ importResult.assignment }}」已导入 {{ importResult.imported }} 条评语，预抽取 {{ importResult.extracted_issues }} 项问题。</p>
           </div>
         </div>
 
@@ -1372,7 +1372,7 @@ function reviewPill(st) {
         <div class="drawer-head">
           <div>
             <h2>编辑评语 · {{ editingComment.id }}</h2>
-            <div class="card-sub">修订后将保留修改留痕，并将旧抽取结果标记为「待重分析」</div>
+            <div class="card-sub">保存后需重新分析</div>
           </div>
           <button class="btn btn-icon" @click="editingComment = null"><X :size="16" /></button>
         </div>
@@ -1382,7 +1382,7 @@ function reviewPill(st) {
             <textarea v-model="editCommentForm.comment" class="textarea" rows="6" style="width:100%"></textarea>
           </div>
           <div>
-            <label class="f-lbl">修订原因说明</label>
+            <label class="f-lbl">修订原因</label>
             <input v-model="editCommentForm.reason" class="input" style="width:100%" placeholder="如：修正错别字或补充扣分说明" />
           </div>
         </div>

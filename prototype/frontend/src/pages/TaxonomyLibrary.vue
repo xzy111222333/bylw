@@ -1,4 +1,5 @@
 <script setup>
+import InfoTip from '../components/InfoTip.vue'
 import { computed, onMounted, ref } from 'vue'
 import {
   BookOpen, Upload, Search, CheckCircle2, AlertTriangle, Edit3, Save, X,
@@ -179,6 +180,7 @@ function modPill(m) {
     <section class="card tax-bar">
       <div class="tb-left">
         <span class="tb-title"><BookOpen :size="16" color="#2563eb" /> 当前分类标准版本</span>
+        <InfoTip label="分类体系来源">从作业评语归纳知识点与错误表现，再与课程目标对照。参考 Hua 等（2026）。</InfoTip>
         <select v-model="selectedVersion" class="select select-sm" @change="load(selectedVersion)">
           <option v-for="v in data?.versions || []" :key="v.version" :value="v.version">{{ v.label }}</option>
         </select>
@@ -195,21 +197,13 @@ function modPill(m) {
       </label>
     </section>
 
-    <!-- Data-Driven Taxonomy Provenance Strip (Hua et al., 2026) -->
-    <section class="card prov-strip">
-      <div class="prov-badge">数据驱动归纳体系</div>
-      <p class="prov-text">
-        本知识点库采用<b>数据驱动 × 课程目标对齐</b>的归纳范式（参考 Hua 等, 2026, <i>Curriculum-aligned analysis of assessment feedback</i>），从真实作业评语中自底向上提炼细粒度知识点与 7 类错误表现，并作为版本化 JSON 规范独立演进与冻结，确保多方法实验与教学统计基于同一套可审计口径。
-      </p>
-    </section>
-
     <div v-if="error" class="alert-box alert-error">
       <span>{{ error }}</span>
       <button class="btn btn-sm" @click="error = ''">关闭</button>
     </div>
     <div v-if="notice" class="alert-box alert-success">
       <span>{{ notice }}</span>
-      <button class="btn btn-sm" @click="notice = ''">好的</button>
+      <button class="btn btn-sm" @click="notice = ''">关闭</button>
     </div>
 
     <div v-if="loading && !data" class="card card-pad empty-box">正在加载课程知识点库…</div>
@@ -258,7 +252,7 @@ function modPill(m) {
               </button>
             </div>
           </div>
-          <div v-if="!groupedTree.length" class="empty-box">没有匹配的知识点</div>
+          <div v-if="!groupedTree.length" class="empty-box">没有匹配的知识点<button type="button"  class="link-btn" @click="searchQ = ''; moduleTab = 'ALL'">清除筛选</button></div>
         </div>
       </aside>
 
@@ -327,7 +321,7 @@ function modPill(m) {
           <template v-else>
             <div class="def-box">
               <div class="box-lbl">知识点核心定义</div>
-              <p>{{ activeCat.definition || '暂无定义说明' }}</p>
+              <p>{{ activeCat.definition || '暂无定义' }}</p>
             </div>
 
             <div class="boundary-grid">
@@ -336,7 +330,7 @@ function modPill(m) {
                 <p>{{ activeCat.include || '同核心定义' }}</p>
               </div>
               <div class="b-card b-exclude">
-                <div class="b-head"><AlertTriangle :size="15" color="#d97706" /> 排除与易混边界（点击编号跳转对照）</div>
+                <div class="b-head"><AlertTriangle :size="15" color="#d97706" /> 排除与易混边界</div>
                 <p>
                   <template v-if="excludeTokens.length">
                     <template v-for="(tk, idx) in excludeTokens" :key="idx">
@@ -346,23 +340,22 @@ function modPill(m) {
                       <span v-else>{{ tk.text }}</span>
                     </template>
                   </template>
-                  <span v-else>暂无特殊排除边界说明</span>
+                  <span v-else>无特殊排除项</span>
                 </p>
               </div>
             </div>
 
             <div v-if="activeCat.researcher_note" class="note-strip">
-              <b>边界与研究提示：</b>{{ activeCat.researcher_note }}
+              <b>备注：</b>{{ activeCat.researcher_note }}
             </div>
 
             <!-- Real Examples -->
-            <div class="ex-sec">
+            <div v-if="activeCat.examples?.length" class="ex-sec">
               <div class="ex-head">
                 <Layers :size="14" color="#2563eb" />
                 <b>评语原文样例（{{ activeCat.examples?.length || 0 }}）</b>
               </div>
-              <div v-if="!activeCat.examples?.length" class="card-sub">该知识点目前为课程扩展预留项，本批评语中尚无挂接样例。</div>
-              <div v-else class="ex-list">
+              <div class="ex-list">
                 <article v-for="(ex, i) in activeCat.examples" :key="i" class="ex-card">
                   <div class="ex-top">
                     <span class="pill pill-blue num">{{ ex.record_id }}</span>
@@ -414,17 +407,6 @@ function modPill(m) {
 .tb-title { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13.5px; }
 
 .tax-grid { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 14px; align-items: start; }
-.prov-strip {
-  padding: 10px 14px; display: flex; align-items: flex-start; gap: 10px;
-  background: linear-gradient(90deg, #f8fbff 0%, #ffffff 100%);
-  border-left: 3.5px solid var(--primary);
-}
-.prov-badge {
-  flex: none; font-size: 11.5px; font-weight: 700; color: var(--primary);
-  background: var(--primary-soft); border: 1px solid #bfdbfe;
-  padding: 2px 8px; border-radius: 6px; margin-top: 1px;
-}
-.prov-text { margin: 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
 .tax-tree { display: flex; flex-direction: column; max-height: calc(100vh - 144px); position: sticky; top: 70px; overflow: hidden; }
 .tt-top { padding: 12px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
 .tt-tabs { width: 100%; }

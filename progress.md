@@ -1,5 +1,15 @@
 # 进度记录
 
+## 真实文件建类入口
+
+在 prototype/backend 下使用项目 Python：`python -m induction.file 文件.xlsx --routes C1 --axis both --group 预览组名`（组名仅英文数字、下划线或短横；例如 preview01）。默认不外发，生成预览工作簿，需模型的任务标 partial 并非零退出。选表用 --sheet，可重复，指定表头 --column；可给 --module Word 作为后备。确认脱敏及权限后用新组名、--allow-upload 和 --max-calls 正整数启动。默认C1双轴，可多选九路线；--limit N 限制候选数。--window 48 控制生成路线分块，跨块归并和单次直接归纳分开标明。工作簿保留本地全量脱敏资料；复核请另存副本，重跑会重新导出。
+
+已从项目真实CSV取前6条转Excel，仅17个候选外发，9路线×2轴，35次尝试含一次HTTP 502。real-demo01发生502和预算中止，real-demo02沿用成功项及调用账本，C4响应末尾缺右花括号；新增仅补外层右花括号且保留原答和日志的处理，real-reviewed沿用17个已成功结果、恢复C4并完成。已达本次授权上限，不继续调用。输出 prototype/data/induction/files/real-reviewed/候选分类手册.xlsx 及同名JSON。41项测试通过；实际读取6张表、144张候选卡、306条归属。全量650条本地导入按新规则识别任务标题和更多标点，5688段逐字定位通过，不等于旧口径或人工确认数。未改Web。
+
+双人独立试标_v0.5：A、B各一份离线页及单人ZIP。按角色分别发送，收回两个JSON后运行同目录比对答卷.py。无需重复117项。旧24组修正文件和任务边界后共33段，不计入200条。
+
+分类应用线 v0.5：两份模拟答卷逐项比对完成，96/117去向同、7/10边界同。117项中87项归入78个试用知识点，另30项分开记录。详见 task_plan.md 分类线权威停点。未取得独立人工结果；旧包不再发放。
+
 ## 九路线后端实测与交接
 
 - 从 prototype/backend 使用项目 Python 运行 `python -m induction --help`，`--prepare` 输出快照；默认只用12条内置合成数据。`--group 新组名 --routes A1 B1 --max-calls 0` 只做本地发现并返回 partial，非零退出表示未生成完整手册。正数为该组付费调用上限；真实快照外发还必须显式授权。`--snapshot 路径 --candidates` 只取开发候选；正式输入逐项确认 status=confirmed、split=build，留出设 evaluation。`--module all --axis behavior` 用于跨软件表现。`--batch` 默认6，`--k` 默认4，`--features word` 切换中文词，`--ablation` 支持 D1 三项消融。组目录或路线目录放 cancel 文件可停止，解除后相同配置同组恢复。已完成请求可重放，未知计费不自动重发。组为单轴单范围，本地 CLI 不包含 Web 权限或后台任务 API。

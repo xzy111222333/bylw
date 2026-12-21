@@ -1,4 +1,5 @@
 <script setup>
+import InfoTip from './InfoTip.vue'
 import { computed, ref, watch } from 'vue'
 import { X, Download, Printer, FileSpreadsheet, Sparkles, CheckSquare, Square, Clock } from 'lucide-vue-next'
 import { formatDateTime } from '../utils/format'
@@ -11,7 +12,7 @@ const props = defineProps({
   courseId: { type: String, default: '' },
   api: { type: Function, required: true },
 })
-const emit = defineEmits(['close'])
+const emit = defineEmits(['close', 'browse-cases'])
 
 const title = ref('《大学计算机基础》作业共性错题讲评备课单')
 const teacherNote = ref('课堂建议：先用 5 分钟集中演示高频易错操作，再展示 2–3 条脱敏典型案例，引导学生对照自查。')
@@ -92,7 +93,7 @@ const markdownText = computed(() => {
       lines.push(`> ${c.text.replace(/\n/g, '\n> ')}`, '')
     })
   } else {
-    lines.push('（尚未勾选收藏案例，可在「教学诊断看板」或「抽取核验台」点击星标收藏典型评语。）', '')
+    lines.push('未选案例', '')
   }
   return lines.join('\n')
 })
@@ -175,7 +176,7 @@ function printSheet() {
           <div>
             <h2>生成下节课讲评备课单</h2>
             <div class="card-sub">当前范围：{{ scopeLabel }}</div>
-            <div class="card-sub">统计口径：{{ caliberLabel }}。收藏案例单独选取，可能包含未核验评语。</div>
+            <div class="card-sub">{{ caliberLabel }}</div>
           </div>
         </div>
         <button class="btn btn-icon" @click="emit('close')" aria-label="关闭"><X :size="16" /></button>
@@ -186,13 +187,13 @@ function printSheet() {
           <input v-model="title" class="input" style="width:100%" />
         </div>
         <div class="field-row">
-          <label class="field-label">课堂讲评提示（可编辑）</label>
+          <label class="field-label">课堂讲评提示</label>
           <textarea v-model="teacherNote" class="textarea" rows="2" style="width:100%"></textarea>
         </div>
 
         <div class="prep-sec">
           <div class="prep-sec-head">
-            <strong>1. 勾选需重点补讲的薄弱知识点（已选 {{ selectedKps.length }} 项）</strong>
+            <strong>1. 补讲知识点（已选 {{ selectedKps.length }} 项）</strong>
           </div>
           <div class="check-list">
             <button v-for="w in weakPoints.slice(0, 10)" :key="w.knowledge" type="button"
@@ -202,17 +203,18 @@ function printSheet() {
               <span class="ci-name">{{ w.knowledge }}</span>
               <span class="pill pill-blue num">{{ w.students }}人 · {{ w.rate }}%</span>
             </button>
-            <div v-if="!weakPoints.length" class="card-sub">当前筛选范围内暂无薄弱知识点数据</div>
+            <div v-if="!weakPoints.length" class="card-sub">暂无薄弱知识点</div>
           </div>
         </div>
 
         <div class="prep-sec">
           <div class="prep-sec-head">
-            <strong>2. 勾选已收藏的脱敏典型案例（共 {{ bookmarks.length }} 条收藏）</strong>
+            <strong>2. 收藏案例（{{ bookmarks.length }}）</strong>
+            <InfoTip label="收藏案例范围">收藏案例单独选取，可能包含未核验评语。</InfoTip>
           </div>
           <div v-if="loading" class="card-sub">读取收藏案例中…</div>
-          <div v-else-if="!bookmarks.length" class="alert-box alert-info" style="margin-bottom:0">
-            尚未收藏案例：在「教学诊断看板」或「抽取核验台」点击任意评语的星标即可加入这里。
+          <div v-else-if="!bookmarks.length" class="empty-box">
+            暂无收藏案例<button type="button"  class="link-btn" @click="emit('browse-cases')">去核验台选案例</button>
           </div>
           <div v-else class="case-list">
             <button v-for="b in bookmarks" :key="b.record_id" type="button"
@@ -234,7 +236,7 @@ function printSheet() {
         <div class="prep-sec">
           <div class="prep-sec-head"><strong>4. 已保存讲评快照（{{ snapshots.length }} 份）</strong></div>
           <p v-if="snapshotError" class="alert-box alert-error">{{ snapshotError }}</p>
-          <p v-else-if="!snapshots.length" class="card-sub">尚未保存讲评快照，点击下方「保存快照」即可固定当前备课版本。</p>
+          <p v-else-if="!snapshots.length" class="card-sub">暂无快照</p>
           <div v-else class="snap-list">
             <details v-for="snapshot in snapshots" :key="snapshot.id" class="snap-card">
               <summary class="snap-sum">

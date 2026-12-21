@@ -3,7 +3,7 @@ import { computed, onMounted, ref } from 'vue'
 import {
   FileText, Table2, Presentation, ClipboardCheck, Upload, Sparkles,
   BarChart3, GitCompare, BookOpen, FlaskConical, ArrowRight, ChevronRight,
-  Layers, Users, CheckCircle2, AlertTriangle, Calendar, Info
+  Layers, Users, CheckCircle2, AlertTriangle, Calendar
 } from 'lucide-vue-next'
 import EChartBox from '../components/EChartBox.vue'
 import { aggregateNatureDonut, getCourseMeta } from '../utils/format'
@@ -145,6 +145,12 @@ function modBarColor(m) {
     </div>
     <div v-else-if="loading && !data" class="card card-pad empty-box">正在加载课程教学态势数据…</div>
 
+    <section v-else-if="data && emptyWorkspace" class="card card-pad workspace-empty">
+      <h2>{{ !course ? '尚未创建课程' : !data.class_count ? '课程暂无教学班' : '课程暂无评语' }}</h2>
+      <button v-if="!course" class="btn btn-primary" @click="emit('navigate', { page: 'personal' })">管理课程</button>
+      <button v-else-if="!data.class_count" class="btn btn-primary" @click="emit('navigate', { page: 'classes' })">管理教学班</button>
+      <button v-else class="btn btn-primary" @click="emit('open-import')">导入评语表格</button>
+    </section>
     <div v-else-if="data" class="home-grid">
       <!-- Left Main Column -->
       <div class="home-main">
@@ -166,12 +172,6 @@ function modBarColor(m) {
               </button>
             </div>
             <h1 class="banner-title">作业评语智能诊断与讲评备课工作台</h1>
-            <p class="banner-desc">
-              已聚合 <b class="num">{{ kpis.comments ?? 0 }}</b> 条脱敏评语与 <b class="num">{{ kpis.issues ?? 0 }}</b> 项预测问题，支持按知识点下钻细项、跨班同题对比、追踪反复出错学生并一键生成下节课讲评单。
-              <span class="scope-hint" title="预测结果仅覆盖当前课程已导入评语，用于辅助教学分析，需结合人工核验，不推断未提交作业或全体掌握情况。">
-                <Info :size="12" /> 口径说明
-              </span>
-            </p>
           </div>
           <div class="banner-actions">
             <button class="btn btn-primary" @click="emit('open-import')">
@@ -186,12 +186,6 @@ function modBarColor(m) {
           </div>
         </section>
 
-        <section v-if="emptyWorkspace" class="card card-pad workspace-empty">
-          <Upload :size="26" />
-          <h2>从第一批教学评语开始</h2>
-          <p>当前课程尚无已导入的评语。先到「班级与评语管理」建立教学班，再上传 Excel / CSV 评语表格自动脱敏入库。</p>
-          <button class="btn btn-primary" @click="emit('open-import')">管理班级并导入评语 <ArrowRight :size="15" /></button>
-        </section>
 
         <section v-if="pendingTasks.length || failedTasks.length" class="home-dual" aria-label="任务队列">
           <div v-if="pendingTasks.length" class="card card-pad">
@@ -236,12 +230,11 @@ function modBarColor(m) {
               <span class="mod-icon"><ClipboardCheck :size="19" /></span>
               <span class="mod-arrow"><ChevronRight :size="16" /></span>
             </div>
-            <div class="mod-name">待核验审阅队列</div>
+            <div class="mod-name">待核验评语</div>
             <div class="mod-meta num">{{ reviewCardMeta }}</div>
             <div class="mod-top-kp">
               <span>已核验：</span>
               <b class="num" style="flex:none">{{ kpis.verified_rate ?? 0 }}%</b>
-              <em style="margin-left:auto">点击审阅</em>
             </div>
           </button>
         </section>
@@ -250,7 +243,6 @@ function modBarColor(m) {
         <section class="card card-pad">
           <div class="card-head">
             <h2 class="card-title"><span class="title-dot"></span> 课程批改数据统计</h2>
-            <span class="card-sub">统计范围：当前课程已导入脱敏评语 · 预测与人工核验口径独立展示</span>
           </div>
           <div class="kpi-tier-1">
             <div class="kpi-box">
@@ -319,7 +311,6 @@ function modBarColor(m) {
           <div class="card card-pad">
             <div class="card-head">
               <h2 class="card-title"><span class="title-dot cyan"></span> 错误表现构成总览</h2>
-              <span class="card-sub">按可观察偏差类型归类（共 {{ compactDonut.length }} 类）</span>
             </div>
             <div v-if="compactDonut.length" class="donut-layout">
               <div class="donut-chart">
@@ -334,13 +325,12 @@ function modBarColor(m) {
                 </div>
               </div>
             </div>
-            <div v-else class="empty-box">暂无预测问题分布</div>
+            <div v-else class="empty-box">暂无预测问题<button type="button"  class="link-btn" @click="emit('navigate', { page: 'classes' })">查看作业</button></div>
           </div>
 
           <div class="card card-pad">
             <div class="card-head">
               <h2 class="card-title"><span class="title-dot teal"></span> 各作业批次问题密度</h2>
-              <span class="card-sub">点击批次直达诊断看板</span>
             </div>
             <div class="batch-bars">
               <button
@@ -364,7 +354,7 @@ function modBarColor(m) {
                   ></div>
                 </div>
               </button>
-              <div v-if="!data.batch_density?.length" class="empty-box">导入评语后可查看批次问题密度</div>
+              <div v-if="!data.batch_density?.length" class="empty-box">暂无批次数据<button type="button"  class="link-btn" @click="emit('open-import')">导入评语</button></div>
             </div>
           </div>
         </section>
@@ -425,7 +415,7 @@ function modBarColor(m) {
                 <span>{{ item.rate }}%</span>
               </div>
             </button>
-            <div v-if="!activeRanking.length" class="empty-box">该模块暂无统计记录</div>
+            <div v-if="!activeRanking.length" class="empty-box">暂无统计记录<button type="button" v-if="rankTab !== 'ALL'" class="link-btn" @click="rankTab = 'ALL'">查看全部模块</button><button type="button" v-else class="link-btn" @click="emit('navigate', { page: 'classes' })">查看作业</button></div>
           </div>
         </section>
       </aside>
@@ -435,9 +425,7 @@ function modBarColor(m) {
 
 <style scoped>
 .workspace-empty { background: var(--primary-soft); border-color: #bfdbfe; }
-.workspace-empty > svg { color: var(--primary); }
 .workspace-empty h2 { margin: 8px 0; font-size: 17px; }
-.workspace-empty p { max-width: 640px; color: var(--ink-2); }
 .task-list { padding-left: 18px; font-size: 12px; }
 .task-list li { margin: 8px 0; overflow-wrap: anywhere; }
 .task-list strong, .task-list span { display: block; }
@@ -460,11 +448,6 @@ function modBarColor(m) {
 .bk-week-btn { border: none; cursor: pointer; }
 .bk-week-btn:hover { background: #e2e8f0; color: var(--ink); }
 .banner-title { margin: 0 0 6px; font-size: 20px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
-.banner-desc { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.65; max-width: 680px; }
-.scope-hint {
-  display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; font-size: 11.5px;
-  color: var(--primary); background: rgba(37, 99, 235, 0.08); padding: 1px 7px; border-radius: 999px; cursor: help;
-}
 .banner-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
 /* 4 Module Cards */
@@ -584,6 +567,6 @@ function modBarColor(m) {
   .kpi-tier-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .donut-layout { grid-template-columns: minmax(0, 1fr); }
   .banner-left { min-width: 0; }
-  .banner-kicker, .banner-title, .banner-desc { overflow-wrap: anywhere; }
+  .banner-kicker, .banner-title { overflow-wrap: anywhere; }
 }
 </style>

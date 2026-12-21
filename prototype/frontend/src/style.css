@@ -309,7 +309,10 @@ button { cursor: pointer; }
 .empty-box {
   text-align: center; padding: 36px 20px; color: var(--muted); font-size: 13px;
 }
-
+.workspace-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin-top: 20px; color: var(--muted); font-size: 12px; }
+.empty-box .link-btn { display: block; margin: 8px auto 0; }
+.empty-box .link-btn { border: 0; background: transparent; color: var(--primary); cursor: pointer; font: inherit; padding: 4px; }
+.empty-box .link-btn:hover { text-decoration: underline; }
 .mobile-backdrop {
   display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.35); z-index: 25;
 }
@@ -322,12 +325,8 @@ button { cursor: pointer; }
 .auth-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
 .auth-logo { width: 44px; height: 44px; border-radius: 11px; display: block; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2); }
 .auth-brand-text strong { display: block; font-size: 24px; letter-spacing: 0.06em; color: var(--ink); line-height: 1.2; }
-.auth-brand-text span { display: block; font-size: 12px; color: var(--muted); }
 .auth-intro h1 { font-size: clamp(26px, 3vw, 38px); line-height: 1.4; margin: 18px 0; }
-.auth-intro p { color: var(--ink-2); line-height: 1.85; }
-.auth-privacy { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; margin-top: 26px; }
 .auth-card { width: min(100%, 400px); padding: 30px; flex: none; box-shadow: var(--shadow-md); }
-.auth-card h2 { font-size: 21px; margin: 22px 0 8px; }
 .auth-tabs { display: flex; }
 .auth-tabs .seg-tab { flex: 1; padding: 7px 10px; }
 .account-form { display: flex; flex-direction: column; gap: 16px; margin-top: 20px; }
@@ -357,8 +356,6 @@ button { cursor: pointer; }
   .auth-intro { width: min(100%, 400px); }
   .auth-brand { margin-bottom: 16px; }
   .auth-intro h1 { font-size: 26px; margin: 12px 0; }
-  .auth-intro h1 br { display: none; }
-  .auth-privacy { margin-top: 12px; }
   .auth-card { padding: 24px; }
   .hide-xs { display: none !important; }
   .account-name { max-width: 68px; }

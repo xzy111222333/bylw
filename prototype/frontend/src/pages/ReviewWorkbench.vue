@@ -1,8 +1,9 @@
 <script setup>
+import InfoTip from '../components/InfoTip.vue'
 import { computed, onMounted, ref, watch } from 'vue'
 import {
   Search, Star, Check, Ban, Edit3, PlusCircle, Trash2, History,
-  UserCheck, AlertTriangle, CheckCircle2, Sparkles
+  UserCheck, AlertTriangle, CheckCircle2
 } from 'lucide-vue-next'
 import { formatDateTime } from '../utils/format'
 
@@ -10,7 +11,7 @@ const props = defineProps({
   api: { type: Function, required: true },
   initialRecordId: { type: String, default: '' },
 })
-const emit = defineEmits(['open-student', 'data-changed'])
+const emit = defineEmits(['open-student', 'data-changed', 'manage'])
 
 const sortBy = ref('disagreement')
 const moduleFilter = ref('')
@@ -385,12 +386,17 @@ function sourceSummary(row) {
 
       <!-- Column 2: Full Comment Reading & Highlighter Pane -->
       <section class="card rev-reader">
-        <div v-if="detailLoading && !detail" class="empty-box">正在加载原文与抽取证据…</div>
-        <div v-else-if="!detail" class="empty-box">请从左侧选择一条评语开始核验</div>
+        <div v-if="(detailLoading || queueLoading) && !detail" class="empty-box">正在加载原文与抽取证据…</div>
+        <div v-else-if="!detail && !queueLoading" class="empty-box">
+          <template v-if="queue.length">未选择评语<button type="button"  class="link-btn" @click="openRecord(queue[0].id)">核验第一条</button></template>
+          <template v-else-if="searchQ || moduleFilter || stateFilter">没有匹配的评语<button type="button"  class="link-btn" @click="searchQ = ''; moduleFilter = ''; stateFilter = ''; page = 1; loadQueue(true)">清除筛选</button></template>
+          <template v-else>暂无待审评语<button type="button"  class="link-btn" @click="emit('manage')">管理评语</button></template>
+        </div>
         <template v-else>
           <div class="rr-head">
             <div class="rr-meta">
               <h2 class="card-title num">{{ detail.id }}</h2>
+              <InfoTip label="原文核验操作">选择高亮文字定位问题；划选原文可补录漏抽的问题。</InfoTip>
               <span class="pill" :class="modPill(detail.module)">{{ detail.module }}</span>
               <span class="pill pill-slate">{{ detail.assignment }}</span>
               <span class="pill" :class="detail.analysis_status === 'stale' ? 'pill-red' : 'pill-blue'">{{ detail.adopted_source_label || (detail.adopted_source ? sourceShort(detail.adopted_source) : '尚未采用结果') }}</span>
@@ -406,7 +412,7 @@ function sourceSummary(row) {
                 {{ detail.bookmarked ? '已收藏讲评案例' : '收藏为典型案例' }}
               </button>
               <button type="button" class="btn btn-sm" @click="showHistory = !showHistory">
-                <History :size="14" /> 留痕({{ detail.history?.length || 0 }})
+                <History :size="14" /> 核验记录({{ detail.history?.length || 0 }})
               </button>
               <button v-if="detail.adopted_source !== activeModel" type="button" class="btn btn-soft btn-sm" @click="adoptSource(activeModel)">
                 采用 {{ detail.sources_meta?.[activeModel]?.label || sourceShort(activeModel) }}
@@ -421,11 +427,6 @@ function sourceSummary(row) {
                 <CheckCircle2 :size="14" /> 完成整条核验
               </button>
             </div>
-          </div>
-
-          <div class="rr-tip">
-            <Sparkles :size="13" />
-            <span>点击荧光高亮证据可同步定位右侧卡片；<b>用鼠标划选任意评语原文</b>可直接补充模型漏抽的问题事项。</span>
           </div>
 
           <div class="reading-canvas" @mouseup="onTextMouseUp">
@@ -446,7 +447,7 @@ function sourceSummary(row) {
               <span>已划选原文证据：</span>
               <mark class="ev-mark">{{ selectedQuote }}</mark>
               <button v-if="!showAddManual" type="button" class="btn btn-primary btn-sm" @click="showAddManual = true">
-                <PlusCircle :size="13" /> 补充为漏抽问题
+                <PlusCircle :size="13" /> 补录问题
               </button>
               <button type="button" class="btn btn-sm" @click="selectedQuote = ''; showAddManual = false">取消</button>
             </div>
@@ -471,7 +472,7 @@ function sourceSummary(row) {
 
           <!-- Audit History Drawer/Panel -->
           <div v-if="showHistory" class="hist-panel">
-            <div class="hist-head"><b>该评语人工核验留痕记录（追加式审计，不覆盖历史）</b></div>
+            <div class="hist-head"><b>核验记录</b></div>
             <div v-if="!detail.history?.length" class="card-sub" style="padding:8px 0">尚无人工核验记录</div>
             <div v-for="(h, i) in detail.history" :key="i" class="hist-row">
               <span class="pill" :class="h.status === 'confirmed' ? 'pill-green' : 'pill-red'">{{ h.status === 'confirmed' ? '确认' : '排除' }}</span>
@@ -504,7 +505,7 @@ function sourceSummary(row) {
 
         <div v-if="detail" class="rc-body">
           <div v-if="!activeItems.length" class="empty-box" style="padding:24px">
-            {{ detail.sources_meta?.[activeModel]?.label || sourceShort(activeModel) }} 在本条评语下未抽取错误项（可能为表扬或无错）
+            {{ detail.sources_meta?.[activeModel]?.label || sourceShort(activeModel) }} 未抽取到问题
           </div>
 
           <article
@@ -625,7 +626,6 @@ function sourceSummary(row) {
 .rr-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
 .rr-meta, .rr-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .stu-link-btn { display: inline-flex; align-items: center; gap: 4px; border: 1px solid #dbeafe; background: var(--primary-soft); color: var(--primary); border-radius: 6px; padding: 3px 8px; font-size: 12px; font-weight: 600; }
-.rr-tip { display: flex; align-items: center; gap: 6px; padding: 8px 11px; border-radius: 7px; background: #f8fafd; border: 1px solid var(--border); font-size: 12px; color: var(--muted); }
 .reading-canvas {
   padding: 18px 20px; border-radius: 9px; border: 1px solid var(--border); background: #fff;
   font-size: 15.5px; line-height: 1.95; color: var(--ink); white-space: pre-wrap;

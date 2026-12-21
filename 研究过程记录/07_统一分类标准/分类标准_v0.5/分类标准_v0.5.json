@@ -1,0 +1,5065 @@
+{
+  "version": "0.5",
+  "status": "development_only",
+  "approved": false,
+  "source_hash": "9af730d86a67c8d6a1bc219265858c796273692edfa7236ac6393e2171e94658",
+  "simulation_inputs": {
+    "审查包_审查者A__已填写.md": "998c7be413fe2e0a5dc808557bd1dcd39ba170acffcc69a4451ad3ac0bc96121",
+    "审查包_审查者B__已填写.md": "603a806fc8cc8f82f7eb3be26a7447488ee78f443ee7065d6e1ca043d3cb0aaf"
+  },
+  "instructions": {
+    "当前版本": "v0.5 开发试用版｜两份模拟答卷均建议修改后试标。未做真人独立验证、教师审定或评分冻结。",
+    "去哪看": "先看「教学知识点」与「10项边界」。原编号只用于追溯；「117项去向」可筛选不同。",
+    "为什么是78": "117项中30项转到内容、结果、任务、领域或待核等位置。其余87项按教学动作归组：70个单项、7组双项和1组三项，共78个试用知识点。不是最优数量证明。",
+    "层级": "软件 → 操作领域 → 知识点 → 可选细节。细节保留原文对象、范围和参数；一条例句只支持其中明说的属性。",
+    "如何记录": "先按文件或任务分开，再按独立偏差拆分。状态逐事项记录，同一文件可同时出现建议、明确问题和表扬。未提交单列。",
+    "如何停级": "能确定领域但无法判断操作时知识点留空；连领域也不明则两者留空并记原因。内容缺失等可以是明确问题，不一定是知识操作错误。",
+    "如何计数": "同一偏差不重复记原因和后果。父层学生数取并集。仅建议、课程补充不入明确错误统计；不能确认的细项不作为确定细项答案。",
+    "如何记分": "按文件保留扣分组并关联事项；合计扣1分只记一次，不复制、不均摊。明确不扣分记0，未写留空；范围不明记待裁决。",
+    "模拟比对": "统一六类去向后96/117同、21异；边界7/10同，B02、04、06不同。只比较选项，非理由一致、非人工信度。",
+    "来源限制": "650条已参与开发。PPT 54条只有一个批次。定位基于规范评语，起点从0计，终点不含。例句不是全量频次，也不证明可跨任务迁移。",
+    "冻结前": "真实双人独立审查、练习与试标，保留首次原答；比较拆分、知识点、表现和扣分。修订后换未讨论样本复验，经教师审定再冻结。原24题页是旧版，不能直接收v0.5答案。",
+    "冻结后": "形成至少200条完整原始评语的教师审核参考答案，含单错、多错、共享扣分及无明确错误；隔离测试，校验评分器。不得作为九路线建类输入。"
+  },
+  "issue_dimensions": {
+    "issue_status": [
+      {
+        "id": "IS01",
+        "name": "明确指出的问题",
+        "include": "教师明确指出某项内容或操作不符合要求。"
+      },
+      {
+        "id": "IS02",
+        "name": "建议或提醒",
+        "include": "只有建议、检查提醒或可以改进的意见，未明确说已有错误。"
+      },
+      {
+        "id": "IS03",
+        "name": "正面或没有指出错误",
+        "include": "只有表扬、符合要求或没有明确指出偏差。"
+      },
+      {
+        "id": "IS04",
+        "name": "文件或任务状态",
+        "include": "未提交、错误文件、任务缺失等，不等同于软件内部操作错误。"
+      },
+      {
+        "id": "IS05",
+        "name": "证据不足或相互矛盾",
+        "include": "无法判断是否有错或对应对象，或原文互相冲突。明确有错但表现不明仍选IS01。"
+      },
+      {
+        "id": "IS06",
+        "name": "没有相关信息",
+        "include": "本评语未谈到该主题，不等同于学生没有错误。"
+      }
+    ],
+    "observable_manifestation": [
+      {
+        "id": "IM01",
+        "name": "少了或没有完成",
+        "definition": "明确指出要求内容、对象或设置缺失。"
+      },
+      {
+        "id": "IM02",
+        "name": "多了或重复",
+        "definition": "明确指出多余内容、对象、记录或重复项。"
+      },
+      {
+        "id": "IM03",
+        "name": "内容、数值或参数不符",
+        "definition": "原文明确指出实际文字、数值、设置参数或显示格式与要求不一致。"
+      },
+      {
+        "id": "IM04",
+        "name": "位置或顺序不符",
+        "definition": "对象已存在但放置位置、先后次序不符。部分对象缺少选IM01并记录缺少范围，多出对象选IM02。"
+      },
+      {
+        "id": "IM05",
+        "name": "实现方法不符",
+        "definition": "原文明说使用了不符合要求的方法。只看结果不能推断方法。"
+      }
+    ],
+    "evidence_precision": [
+      {
+        "id": "EP01",
+        "name": "具体偏差明确"
+      },
+      {
+        "id": "EP02",
+        "name": "复合要求整体不符，不能逐项确认"
+      },
+      {
+        "id": "EP03",
+        "name": "问题明确，具体表现不明"
+      }
+    ],
+    "important_rule": "表现仅保留五种。EP02/EP03独立记录，表现不能确定时为null并说明理由。偶数页缺页码选IM01，范围为偶数页。旧B06/B07分别迁移至EP02/EP03，不直接映射为新的错误表现。五种表现为研究者修订建议，待独立试标验证。"
+  },
+  "knowledge_nodes": [
+    {
+      "id": "KW003",
+      "software": "Word",
+      "domain": "文字与段落",
+      "name": "文字外观",
+      "rule": "对照字号和字形逐项设置；明确是样式参数时改归样式定义。",
+      "sources": [
+        "W003",
+        "W004"
+      ],
+      "optional_details": [
+        "字号",
+        "字形效果"
+      ]
+    },
+    {
+      "id": "KW006",
+      "software": "Word",
+      "domain": "文字与段落",
+      "name": "段落缩进",
+      "rule": "区分首行和左右缩进；行间距离不属于缩进。",
+      "sources": [
+        "W006"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW008",
+      "software": "Word",
+      "domain": "文字与段落",
+      "name": "行距",
+      "rule": "调整段内行间距离；段前段后留白不是行距。",
+      "sources": [
+        "W008"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW050",
+      "software": "Word",
+      "domain": "文字与段落",
+      "name": "首字下沉",
+      "rule": "演示段首字符下沉；单纯字号偏大不证明下沉设置错误。",
+      "sources": [
+        "W050"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW010",
+      "software": "Word",
+      "domain": "页面与分节",
+      "name": "页边距与装订预留",
+      "rule": "演示四边留白与额外装订空间，分别记参数；页眉距边缘另记。",
+      "sources": [
+        "W010",
+        "W011"
+      ],
+      "optional_details": [
+        "四边留白",
+        "装订预留"
+      ]
+    },
+    {
+      "id": "KW012",
+      "software": "Word",
+      "domain": "页面与分节",
+      "name": "分栏",
+      "rule": "设置栏数与栏间布局；不把表格列数算作分栏。",
+      "sources": [
+        "W012"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW013",
+      "software": "Word",
+      "domain": "页面与分节",
+      "name": "分页与分节",
+      "rule": "对照分页和独立节；章首页不是奇数页不证明用了错误分节符。",
+      "sources": [
+        "W013"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW014",
+      "software": "Word",
+      "domain": "页面与分节",
+      "name": "图片水印",
+      "rule": "演示水印插入；明确要求通过页脚放图时不推断水印。",
+      "sources": [
+        "W014"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW052",
+      "software": "Word",
+      "domain": "页面与分节",
+      "name": "纸张设置",
+      "rule": "选择纸张尺寸；不从尺寸不符推断方向错误。",
+      "sources": [
+        "W052"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW057",
+      "software": "Word",
+      "domain": "页面与分节",
+      "name": "页面边框",
+      "rule": "设置整页边线；排除表格和文本框边框。",
+      "sources": [
+        "W057"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW015",
+      "software": "Word",
+      "domain": "页眉、页脚与页码",
+      "name": "首页与奇偶页设置",
+      "rule": "切换首页及奇偶页选项；一页缺页码不证明开关设置错。",
+      "sources": [
+        "W015"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW016",
+      "software": "Word",
+      "domain": "页眉、页脚与页码",
+      "name": "页眉日期显示",
+      "rule": "调整日期显示格式；静态文字错误不推断更新机制。",
+      "sources": [
+        "W016"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW018",
+      "software": "Word",
+      "domain": "页眉、页脚与页码",
+      "name": "页眉页脚节间链接",
+      "rule": "检查是否沿用上一节；不能由内容相同推断有链接。",
+      "sources": [
+        "W018"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW020",
+      "software": "Word",
+      "domain": "页眉、页脚与页码",
+      "name": "页码设置",
+      "rule": "分别演示显示、起算与数字样式；目录页码未更新归目录维护。",
+      "sources": [
+        "W020",
+        "W021",
+        "W022"
+      ],
+      "optional_details": [
+        "显示或位置",
+        "起算或连续性",
+        "数字样式"
+      ]
+    },
+    {
+      "id": "KW049",
+      "software": "Word",
+      "domain": "页眉、页脚与页码",
+      "name": "日期自动更新",
+      "rule": "插入可更新日期域；只说日期长相不归此项。",
+      "sources": [
+        "W049"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW058",
+      "software": "Word",
+      "domain": "页眉、页脚与页码",
+      "name": "页眉自动引用章节",
+      "rule": "引用当前章或节；不据错字推断引用机制。",
+      "sources": [
+        "W058"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW059",
+      "software": "Word",
+      "domain": "页眉、页脚与页码",
+      "name": "页眉页脚位置",
+      "rule": "调节距纸边距离；不同于正文页边距和页码左右对齐。",
+      "sources": [
+        "W059"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW023",
+      "software": "Word",
+      "domain": "图片与文字对象",
+      "name": "插入图片",
+      "rule": "检查要求的图片是否存在；已有图片的位置问题另记。",
+      "sources": [
+        "W023"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW024",
+      "software": "Word",
+      "domain": "图片与文字对象",
+      "name": "图文环绕",
+      "rule": "改变图片和文字的环绕关系；不根据遮挡推断具体环绕方式。",
+      "sources": [
+        "W024"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW025",
+      "software": "Word",
+      "domain": "图片与文字对象",
+      "name": "图片尺寸与定位",
+      "rule": "演示缩放与定位；仅说覆盖不全时不猜宽高或偏移量。",
+      "sources": [
+        "W025"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW026",
+      "software": "Word",
+      "domain": "图片与文字对象",
+      "name": "文本框与内容",
+      "rule": "演示用文本框承载文字；只说文字缺失不推断没建文本框。",
+      "sources": [
+        "W026"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW027",
+      "software": "Word",
+      "domain": "图片与文字对象",
+      "name": "文本框定位",
+      "rule": "移动文本框；框内文字朝向须另有证据。",
+      "sources": [
+        "W027"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW028",
+      "software": "Word",
+      "domain": "图片与文字对象",
+      "name": "文本框外观",
+      "rule": "调整底纹；不由底纹问题推出边线错误。",
+      "sources": [
+        "W028"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW030",
+      "software": "Word",
+      "domain": "图片与文字对象",
+      "name": "艺术字效果",
+      "rule": "设置艺术字阴影等外观；文字拼写另作内容核对。",
+      "sources": [
+        "W030"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW033",
+      "software": "Word",
+      "domain": "表格",
+      "name": "表格边框",
+      "rule": "设置单元格和表格边线；不由边线推断底纹。",
+      "sources": [
+        "W033"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW034",
+      "software": "Word",
+      "domain": "表格",
+      "name": "表格计算公式",
+      "rule": "插入表格求和公式；只说小数位不对不能推断公式错误。",
+      "sources": [
+        "W034"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW035",
+      "software": "Word",
+      "domain": "邮件合并",
+      "name": "筛选收件人",
+      "rule": "按条件选择记录；未生成结果不等同于选错对象。",
+      "sources": [
+        "W035"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW037",
+      "software": "Word",
+      "domain": "邮件合并",
+      "name": "条件输出",
+      "rule": "按条件显示不同文字；区别于筛选收件人。",
+      "sources": [
+        "W037"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW038",
+      "software": "Word",
+      "domain": "邮件合并",
+      "name": "生成合并结果",
+      "rule": "检查完成合并后的文档；仅保留合并域不足以判错。",
+      "sources": [
+        "W038"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW039",
+      "software": "Word",
+      "domain": "样式与编号",
+      "name": "套用标题样式",
+      "rule": "为标题选择已有样式；修改样式参数另记。",
+      "sources": [
+        "W039"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW040",
+      "software": "Word",
+      "domain": "样式与编号",
+      "name": "修改样式定义",
+      "rule": "在样式内统一设置属性；未明说样式不能由字号倒推。",
+      "sources": [
+        "W040"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW041",
+      "software": "Word",
+      "domain": "样式与编号",
+      "name": "创建段落样式",
+      "rule": "新建指定样式；未套用不等于未创建。",
+      "sources": [
+        "W041"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW042",
+      "software": "Word",
+      "domain": "样式与编号",
+      "name": "多级自动编号",
+      "rule": "将标题层级与编号关联；仅编号文字错不推断自动化方式。",
+      "sources": [
+        "W042"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW055",
+      "software": "Word",
+      "domain": "样式与编号",
+      "name": "文献列表编号",
+      "rule": "演示条目编号格式；没有方法要求时不判手工编号错误。",
+      "sources": [
+        "W055"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW043",
+      "software": "Word",
+      "domain": "目录、题注与引用",
+      "name": "正文目录生成",
+      "rule": "从标题生成目录；区别于按题注生成的清单。",
+      "sources": [
+        "W043"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW044",
+      "software": "Word",
+      "domain": "目录、题注与引用",
+      "name": "图表目录生成",
+      "rule": "按题注生成清单，图和表记作对象；生成动作相同，不合并两项明确缺失。",
+      "sources": [
+        "W044",
+        "W045"
+      ],
+      "optional_details": [
+        "图目录",
+        "表目录"
+      ]
+    },
+    {
+      "id": "KW046",
+      "software": "Word",
+      "domain": "目录、题注与引用",
+      "name": "题注编号",
+      "rule": "插入含编号的题注；区分题注文字排版与正文引用。",
+      "sources": [
+        "W046"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW048",
+      "software": "Word",
+      "domain": "目录、题注与引用",
+      "name": "交叉引用",
+      "rule": "在正文引用已有编号；不重复登记源题注导致的同一后果。",
+      "sources": [
+        "W048"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW051",
+      "software": "Word",
+      "domain": "目录、题注与引用",
+      "name": "脚注",
+      "rule": "插入页底注释；不同于每页重复的页脚内容。",
+      "sources": [
+        "W051"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KW054",
+      "software": "Word",
+      "domain": "目录、题注与引用",
+      "name": "目录更新",
+      "rule": "刷新已有目录和页码；尚未生成目录时只记生成问题。",
+      "sources": [
+        "W054"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KE002",
+      "software": "Excel",
+      "domain": "数据与单元格",
+      "name": "单元格外观",
+      "rule": "分别设置文字与边框；颜色不符不证明条件格式用错。",
+      "sources": [
+        "E002",
+        "E003"
+      ],
+      "optional_details": [
+        "文字外观",
+        "边框"
+      ]
+    },
+    {
+      "id": "KE004",
+      "software": "Excel",
+      "domain": "数据与单元格",
+      "name": "表格样式",
+      "rule": "套用整体表样式；单一边框问题不推断样式错误。",
+      "sources": [
+        "E004"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KE005",
+      "software": "Excel",
+      "domain": "数据与单元格",
+      "name": "序列填充",
+      "rule": "演示自定义序列与日期递增；只有日期序列结果时不推断填充方法。",
+      "sources": [
+        "E005",
+        "E022"
+      ],
+      "optional_details": [
+        "自定义序列",
+        "日期序列"
+      ]
+    },
+    {
+      "id": "KE006",
+      "software": "Excel",
+      "domain": "数据与单元格",
+      "name": "数据验证",
+      "rule": "限制允许输入的值；无提示证据不判警告设置错误。",
+      "sources": [
+        "E006"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KE013",
+      "software": "Excel",
+      "domain": "数据与单元格",
+      "name": "条件格式",
+      "rule": "设置触发条件与作用区；区别于返回数值的条件公式。",
+      "sources": [
+        "E013"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KE017",
+      "software": "Excel",
+      "domain": "数据与单元格",
+      "name": "行列增删",
+      "rule": "增删指定行列；筛选后隐藏记录不等于删除。",
+      "sources": [
+        "E017"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KE023",
+      "software": "Excel",
+      "domain": "数据与单元格",
+      "name": "数字与日期显示",
+      "rule": "设置显示格式；不能由小数位或序列号推断存储值错。",
+      "sources": [
+        "E023"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KE025",
+      "software": "Excel",
+      "domain": "数据与单元格",
+      "name": "行高设置",
+      "rule": "调节行高；不能由行高推出列宽或合并单元格问题。",
+      "sources": [
+        "E025"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KE007",
+      "software": "Excel",
+      "domain": "公式与计算",
+      "name": "公式使用",
+      "rule": "明确要求公式但未指明更具体操作时用；已有具体操作不重复计。",
+      "sources": [
+        "E007"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KE008",
+      "software": "Excel",
+      "domain": "公式与计算",
+      "name": "基础统计",
+      "rule": "演示求和、计数或平均；明确限定条件的统计另记。",
+      "sources": [
+        "E008"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KE009",
+      "software": "Excel",
+      "domain": "公式与计算",
+      "name": "条件判断",
+      "rule": "演示 IF 分支；补贴金额错误不等于 IF 使用错误。",
+      "sources": [
+        "E009"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KE010",
+      "software": "Excel",
+      "domain": "公式与计算",
+      "name": "数值取整",
+      "rule": "改变计算值；区别于显示小数位，不猜具体函数。",
+      "sources": [
+        "E010"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KE026",
+      "software": "Excel",
+      "domain": "公式与计算",
+      "name": "单元格引用",
+      "rule": "检查引用行列与区域；不能从结果推断引用有误。",
+      "sources": [
+        "E026"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KE027",
+      "software": "Excel",
+      "domain": "公式与计算",
+      "name": "条件统计",
+      "rule": "按条件计数或求和；不凭任务名称指定函数。",
+      "sources": [
+        "E027"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KE030",
+      "software": "Excel",
+      "domain": "公式与计算",
+      "name": "名次计算",
+      "rule": "求每条记录名次；不等于重排数据行。",
+      "sources": [
+        "E030"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KE031",
+      "software": "Excel",
+      "domain": "公式与计算",
+      "name": "时长计算",
+      "rule": "演示计算时间间隔；不从停车费数值倒推时间算法。",
+      "sources": [
+        "E031"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KE015",
+      "software": "Excel",
+      "domain": "筛选与结果整理",
+      "name": "数据筛选",
+      "rule": "按条件保留记录；结果放在哪一行另记输出属性。",
+      "sources": [
+        "E015"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KE019",
+      "software": "Excel",
+      "domain": "图表",
+      "name": "创建图表",
+      "rule": "检查指定图表存在性；缺图时不再判类型错。",
+      "sources": [
+        "E019"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KE020",
+      "software": "Excel",
+      "domain": "图表",
+      "name": "图表数据来源",
+      "rule": "检查选区与系列；单个数值错不推断选区错误。",
+      "sources": [
+        "E020"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KE021",
+      "software": "Excel",
+      "domain": "图表",
+      "name": "坐标轴设置",
+      "rule": "调整上下限和步长；区别于数据点旁的数字。",
+      "sources": [
+        "E021"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KE028",
+      "software": "Excel",
+      "domain": "图表",
+      "name": "数据标签",
+      "rule": "显示数据点数值；图例说明不是数据标签。",
+      "sources": [
+        "E028"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KP007",
+      "software": "PPT",
+      "domain": "文字与段落",
+      "name": "文字外观",
+      "rule": "分别设置字体与字号；不据异常折行推断字号错误。",
+      "sources": [
+        "P007",
+        "P008"
+      ],
+      "optional_details": [
+        "字体",
+        "字号"
+      ]
+    },
+    {
+      "id": "KP024",
+      "software": "PPT",
+      "domain": "文字与段落",
+      "name": "段落对齐",
+      "rule": "检查段首空格和居中；移动整块对象归布局。",
+      "sources": [
+        "P024"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KP005",
+      "software": "PPT",
+      "domain": "页面与版式",
+      "name": "母版编辑",
+      "rule": "把共用元素存到母版；仅外观不一致不推断母版错误。",
+      "sources": [
+        "P005"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KP017",
+      "software": "PPT",
+      "domain": "页面与版式",
+      "name": "页面顺序",
+      "rule": "重排已有页面；缺页不等于顺序错误。",
+      "sources": [
+        "P017"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KP031",
+      "software": "PPT",
+      "domain": "页面与版式",
+      "name": "页面版式选择",
+      "rule": "选用指定版式；缺标题不等于占位符使用错误。",
+      "sources": [
+        "P031"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KP006",
+      "software": "PPT",
+      "domain": "对象与布局",
+      "name": "对象尺寸与定位",
+      "rule": "调整大小和对齐，分别记尺寸与位置；遮挡不能证明具体宽度错误。",
+      "sources": [
+        "P006",
+        "P009"
+      ],
+      "optional_details": [
+        "位置与对齐",
+        "尺寸"
+      ]
+    },
+    {
+      "id": "KP010",
+      "software": "PPT",
+      "domain": "对象与布局",
+      "name": "形状与图片效果",
+      "rule": "演示发光等效果；图表系列颜色不在此类。",
+      "sources": [
+        "P010"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KP011",
+      "software": "PPT",
+      "domain": "对象与布局",
+      "name": "图片素材选择",
+      "rule": "核对指定图片；图片位置和尺寸另记。",
+      "sources": [
+        "P011"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KP016",
+      "software": "PPT",
+      "domain": "媒体、交互与切换",
+      "name": "音频插入",
+      "rule": "检查指定音频是否存在；未提播放方式不推断播放设置。",
+      "sources": [
+        "P016"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KP019",
+      "software": "PPT",
+      "domain": "媒体、交互与切换",
+      "name": "页面切换",
+      "rule": "设置切换效果和应用范围；不与背景或对象动画混算。",
+      "sources": [
+        "P019"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KP025",
+      "software": "PPT",
+      "domain": "媒体、交互与切换",
+      "name": "超链接设置",
+      "rule": "创建链接并核对目标；目录文字错误不是链接错误。",
+      "sources": [
+        "P025"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KP028",
+      "software": "PPT",
+      "domain": "表格",
+      "name": "创建表格",
+      "rule": "插入要求的表格；不从建议推断禁止使用图片。",
+      "sources": [
+        "P028"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KP012",
+      "software": "PPT",
+      "domain": "图表",
+      "name": "系列与类别",
+      "rule": "调整系列和横轴类别；不从数值错推断系列错。",
+      "sources": [
+        "P012"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KP013",
+      "software": "PPT",
+      "domain": "图表",
+      "name": "标题与图例",
+      "rule": "设置图表标题和图例位置；不含页面标题。",
+      "sources": [
+        "P013"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KP020",
+      "software": "PPT",
+      "domain": "图表",
+      "name": "坐标轴设置",
+      "rule": "调整轴范围和刻度；不混入数据标签。",
+      "sources": [
+        "P020"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KP026",
+      "software": "PPT",
+      "domain": "图表",
+      "name": "创建图表",
+      "rule": "检查图表是否存在；同页表格缺失另记。",
+      "sources": [
+        "P026"
+      ],
+      "optional_details": []
+    },
+    {
+      "id": "KP030",
+      "software": "PPT",
+      "domain": "图表",
+      "name": "数据标签",
+      "rule": "显示数值和位数；标签缺失不同时判小数位错误。",
+      "sources": [
+        "P030"
+      ],
+      "optional_details": []
+    }
+  ],
+  "mappings": [
+    {
+      "old_id": "W001",
+      "software": "Word",
+      "old_name": "文字与标点核对",
+      "domain": "文字与段落",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "内容核对",
+      "reason": "标题字词可核对，不反推编辑功能。",
+      "evidence": [
+        {
+          "record_id": "R0092",
+          "software": "Word",
+          "batch": "Word3",
+          "quote": "封面标题文字未按要求写为“唐宋诗词欣赏”",
+          "start": 200,
+          "end": 220
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W002",
+      "software": "Word",
+      "old_name": "字体设置",
+      "domain": "文字与段落",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "课程补充",
+      "reason": "普通字体缺代表例，不能借用样式证据。",
+      "evidence": [],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W003",
+      "software": "Word",
+      "old_name": "字号设置",
+      "domain": "文字与段落",
+      "knowledge_id": "KW003",
+      "knowledge": "文字外观",
+      "decision": "并入知识点",
+      "reason": "对照字号和字形逐项设置；明确是样式参数时改归样式定义。",
+      "evidence": [
+        {
+          "record_id": "R0008",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "新闻正文未统一设置为小四号字",
+          "start": 122,
+          "end": 136
+        }
+      ],
+      "optional_detail": "字号"
+    },
+    {
+      "old_id": "W004",
+      "software": "Word",
+      "old_name": "文字加粗、颜色等效果",
+      "domain": "文字与段落",
+      "knowledge_id": "KW003",
+      "knowledge": "文字外观",
+      "decision": "并入知识点",
+      "reason": "对照字号和字形逐项设置；明确是样式参数时改归样式定义。",
+      "evidence": [
+        {
+          "record_id": "R0229",
+          "software": "Word",
+          "batch": "Word长文档排版",
+          "quote": "正文被大面积加粗，未与标题字形区分",
+          "start": 290,
+          "end": 307
+        }
+      ],
+      "optional_detail": "字形效果"
+    },
+    {
+      "old_id": "W005",
+      "software": "Word",
+      "old_name": "段落对齐",
+      "domain": "文字与段落",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "课程补充",
+      "reason": "不以样式或表格居中证明普通段落对齐。",
+      "evidence": [],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W006",
+      "software": "Word",
+      "old_name": "段落缩进",
+      "domain": "文字与段落",
+      "knowledge_id": "KW006",
+      "knowledge": "段落缩进",
+      "decision": "知识点",
+      "reason": "区分首行和左右缩进；行间距离不属于缩进。",
+      "evidence": [
+        {
+          "record_id": "R0008",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "新闻正文未统一设置首行缩进2字符",
+          "start": 137,
+          "end": 153
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W007",
+      "software": "Word",
+      "old_name": "段前与段后间距",
+      "domain": "文字与段落",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "课程补充",
+      "reason": "样式段距不证明普通段落直接设置。",
+      "evidence": [],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W008",
+      "software": "Word",
+      "old_name": "行距设置",
+      "domain": "文字与段落",
+      "knowledge_id": "KW008",
+      "knowledge": "行距",
+      "decision": "知识点",
+      "reason": "调整段内行间距离；段前段后留白不是行距。",
+      "evidence": [
+        {
+          "record_id": "R0008",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "新闻正文未统一设置1.5倍行距",
+          "start": 154,
+          "end": 169
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W010",
+      "software": "Word",
+      "old_name": "页边距设置",
+      "domain": "页面与分节",
+      "knowledge_id": "KW010",
+      "knowledge": "页边距与装订预留",
+      "decision": "并入知识点",
+      "reason": "演示四边留白与额外装订空间，分别记参数；页眉距边缘另记。",
+      "evidence": [
+        {
+          "record_id": "R0176",
+          "software": "Word",
+          "batch": "Word长文档排版",
+          "quote": "页边距未全部设为2.54厘米",
+          "start": 49,
+          "end": 63
+        }
+      ],
+      "optional_detail": "四边留白"
+    },
+    {
+      "old_id": "W011",
+      "software": "Word",
+      "old_name": "装订线设置",
+      "domain": "页面与分节",
+      "knowledge_id": "KW010",
+      "knowledge": "页边距与装订预留",
+      "decision": "并入知识点",
+      "reason": "演示四边留白与额外装订空间，分别记参数；页眉距边缘另记。",
+      "evidence": [
+        {
+          "record_id": "R0176",
+          "software": "Word",
+          "batch": "Word长文档排版",
+          "quote": "装订线未设为1厘米",
+          "start": 64,
+          "end": 73
+        }
+      ],
+      "optional_detail": "装订预留"
+    },
+    {
+      "old_id": "W012",
+      "software": "Word",
+      "old_name": "页面分栏",
+      "domain": "页面与分节",
+      "knowledge_id": "KW012",
+      "knowledge": "分栏",
+      "decision": "知识点",
+      "reason": "设置栏数与栏间布局；不把表格列数算作分栏。",
+      "evidence": [
+        {
+          "record_id": "R0014",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "正文未分为3栏",
+          "start": 179,
+          "end": 186
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W013",
+      "software": "Word",
+      "old_name": "分节符与分页符",
+      "domain": "页面与分节",
+      "knowledge_id": "KW013",
+      "knowledge": "分页与分节",
+      "decision": "知识点",
+      "reason": "对照分页和独立节；章首页不是奇数页不证明用了错误分节符。",
+      "evidence": [
+        {
+          "record_id": "R0175",
+          "software": "Word",
+          "batch": "Word长文档排版",
+          "quote": "目录、图目录、表目录未分别独立分节",
+          "start": 99,
+          "end": 116
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W014",
+      "software": "Word",
+      "old_name": "水印与页面背景",
+      "domain": "页面与分节",
+      "knowledge_id": "KW014",
+      "knowledge": "图片水印",
+      "decision": "知识点",
+      "reason": "演示水印插入；明确要求通过页脚放图时不推断水印。",
+      "evidence": [
+        {
+          "record_id": "R0007",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "未插入背景图片水印",
+          "start": 100,
+          "end": 109
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W015",
+      "software": "Word",
+      "old_name": "首页不同与奇偶页不同",
+      "domain": "页眉、页脚与页码",
+      "knowledge_id": "KW015",
+      "knowledge": "首页与奇偶页设置",
+      "decision": "知识点",
+      "reason": "切换首页及奇偶页选项；一页缺页码不证明开关设置错。",
+      "evidence": [
+        {
+          "record_id": "R0001",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "未启用“首页不同”",
+          "start": 54,
+          "end": 63
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W016",
+      "software": "Word",
+      "old_name": "页眉文字与日期格式",
+      "domain": "页眉、页脚与页码",
+      "knowledge_id": "KW016",
+      "knowledge": "页眉日期显示",
+      "decision": "知识点",
+      "reason": "调整日期显示格式；静态文字错误不推断更新机制。",
+      "evidence": [
+        {
+          "record_id": "R0045",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "页眉日期格式未按“年、月、日、星期”设置",
+          "start": 97,
+          "end": 117
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W017",
+      "software": "Word",
+      "old_name": "页脚文字",
+      "domain": "页眉、页脚与页码",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "课程补充",
+      "reason": "页码或背景图不能替代页脚文字证据。",
+      "evidence": [],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W018",
+      "software": "Word",
+      "old_name": "页眉页脚取消“同前节”",
+      "domain": "页眉、页脚与页码",
+      "knowledge_id": "KW018",
+      "knowledge": "页眉页脚节间链接",
+      "decision": "知识点",
+      "reason": "检查是否沿用上一节；不能由内容相同推断有链接。",
+      "evidence": [
+        {
+          "record_id": "R0528",
+          "software": "Word",
+          "batch": "实验05文字4长文档排版",
+          "quote": "第4节的偶数页页眉仍链接到第3节，未取消“同前节”",
+          "start": 37,
+          "end": 62
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W019",
+      "software": "Word",
+      "old_name": "用页眉或页脚放置背景图片",
+      "domain": "页眉、页脚与页码",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "任务细节",
+      "reason": "指定页脚放图属具体实现要求，不推出通用水印错误。",
+      "evidence": [
+        {
+          "record_id": "R0442",
+          "software": "Word",
+          "batch": "实验04文字3样式和目录",
+          "quote": "正文蝴蝶背景未按要求通过页脚设置",
+          "start": 333,
+          "end": 349
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W020",
+      "software": "Word",
+      "old_name": "页码显示与位置",
+      "domain": "页眉、页脚与页码",
+      "knowledge_id": "KW020",
+      "knowledge": "页码设置",
+      "decision": "并入知识点",
+      "reason": "分别演示显示、起算与数字样式；目录页码未更新归目录维护。",
+      "evidence": [
+        {
+          "record_id": "R0070",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "偶数页未插入页码",
+          "start": 153,
+          "end": 161
+        }
+      ],
+      "optional_detail": "显示或位置"
+    },
+    {
+      "old_id": "W021",
+      "software": "Word",
+      "old_name": "页码起始值与连续编号",
+      "domain": "页眉、页脚与页码",
+      "knowledge_id": "KW020",
+      "knowledge": "页码设置",
+      "decision": "并入知识点",
+      "reason": "分别演示显示、起算与数字样式；目录页码未更新归目录维护。",
+      "evidence": [
+        {
+          "record_id": "R0201",
+          "software": "Word",
+          "batch": "Word长文档排版",
+          "quote": "未用页码域设置连续页码",
+          "start": 227,
+          "end": 238
+        }
+      ],
+      "optional_detail": "起算或连续性"
+    },
+    {
+      "old_id": "W022",
+      "software": "Word",
+      "old_name": "页码数字样式",
+      "domain": "页眉、页脚与页码",
+      "knowledge_id": "KW020",
+      "knowledge": "页码设置",
+      "decision": "并入知识点",
+      "reason": "分别演示显示、起算与数字样式；目录页码未更新归目录维护。",
+      "evidence": [
+        {
+          "record_id": "R0098",
+          "software": "Word",
+          "batch": "Word3",
+          "quote": "目录页码未设置为大写罗马数字",
+          "start": 78,
+          "end": 92
+        }
+      ],
+      "optional_detail": "数字样式"
+    },
+    {
+      "old_id": "W023",
+      "software": "Word",
+      "old_name": "图片插入与素材选择",
+      "domain": "图片与文字对象",
+      "knowledge_id": "KW023",
+      "knowledge": "插入图片",
+      "decision": "知识点",
+      "reason": "检查要求的图片是否存在；已有图片的位置问题另记。",
+      "evidence": [
+        {
+          "record_id": "R0003",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "未在新闻正文中插入新闻图片",
+          "start": 208,
+          "end": 221
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W024",
+      "software": "Word",
+      "old_name": "图片与文字的环绕方式",
+      "domain": "图片与文字对象",
+      "knowledge_id": "KW024",
+      "knowledge": "图文环绕",
+      "decision": "知识点",
+      "reason": "改变图片和文字的环绕关系；不根据遮挡推断具体环绕方式。",
+      "evidence": [
+        {
+          "record_id": "R0031",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "新闻图片未设置紧密型环绕",
+          "start": 29,
+          "end": 41
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W025",
+      "software": "Word",
+      "old_name": "图片大小与位置",
+      "domain": "图片与文字对象",
+      "knowledge_id": "KW025",
+      "knowledge": "图片尺寸与定位",
+      "decision": "知识点",
+      "reason": "演示缩放与定位；仅说覆盖不全时不猜宽高或偏移量。",
+      "evidence": [
+        {
+          "record_id": "R0110",
+          "software": "Word",
+          "batch": "Word3",
+          "quote": "蝴蝶背景图片未覆盖整个页面",
+          "start": 318,
+          "end": 331
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W026",
+      "software": "Word",
+      "old_name": "把指定文字放进文本框",
+      "domain": "图片与文字对象",
+      "knowledge_id": "KW026",
+      "knowledge": "文本框与内容",
+      "decision": "知识点",
+      "reason": "演示用文本框承载文字；只说文字缺失不推断没建文本框。",
+      "evidence": [
+        {
+          "record_id": "R0014",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "两条新闻摘要未全部放入文本框",
+          "start": 97,
+          "end": 111
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W027",
+      "software": "Word",
+      "old_name": "文本框位置与文字方向",
+      "domain": "图片与文字对象",
+      "knowledge_id": "KW027",
+      "knowledge": "文本框定位",
+      "decision": "知识点",
+      "reason": "移动文本框；框内文字朝向须另有证据。",
+      "evidence": [
+        {
+          "record_id": "R0088",
+          "software": "Word",
+          "batch": "Word3",
+          "quote": "封面竖排文本框未置于页面顶端居中",
+          "start": 152,
+          "end": 168
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W028",
+      "software": "Word",
+      "old_name": "文本框底色与边框",
+      "domain": "图片与文字对象",
+      "knowledge_id": "KW028",
+      "knowledge": "文本框外观",
+      "decision": "知识点",
+      "reason": "调整底纹；不由底纹问题推出边线错误。",
+      "evidence": [
+        {
+          "record_id": "R0001",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "摘要文本框未全部设置要求的灰色底纹",
+          "start": 122,
+          "end": 139
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W029",
+      "software": "Word",
+      "old_name": "艺术字内容与数量",
+      "domain": "图片与文字对象",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "内容核对",
+      "reason": "艺术字文字错不能推出数量或创建方式错。",
+      "evidence": [
+        {
+          "record_id": "R0088",
+          "software": "Word",
+          "batch": "Word3",
+          "quote": "封面艺术字文字未全部按要求写为“唐宋诗词欣赏”",
+          "start": 266,
+          "end": 289
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W030",
+      "software": "Word",
+      "old_name": "艺术字形状与视觉效果",
+      "domain": "图片与文字对象",
+      "knowledge_id": "KW030",
+      "knowledge": "艺术字效果",
+      "decision": "知识点",
+      "reason": "设置艺术字阴影等外观；文字拼写另作内容核对。",
+      "evidence": [
+        {
+          "record_id": "R0008",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "刊名艺术字未设置阴影效果",
+          "start": 109,
+          "end": 121
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W031",
+      "software": "Word",
+      "old_name": "Word表格结构与内容",
+      "domain": "表格",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "课程补充",
+      "reason": "缺直接例，结构与内容需分别补证。",
+      "evidence": [],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W032",
+      "software": "Word",
+      "old_name": "Word表格整体对齐",
+      "domain": "表格",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "仅领域",
+      "reason": "表格未居中未排除单元格对齐，明确整表才记属性。",
+      "evidence": [
+        {
+          "record_id": "R0091",
+          "software": "Word",
+          "batch": "Word3",
+          "quote": "表格未居中",
+          "start": 70,
+          "end": 75
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W033",
+      "software": "Word",
+      "old_name": "Word表格边框与底纹",
+      "domain": "表格",
+      "knowledge_id": "KW033",
+      "knowledge": "表格边框",
+      "decision": "知识点",
+      "reason": "设置单元格和表格边线；不由边线推断底纹。",
+      "evidence": [
+        {
+          "record_id": "R0088",
+          "software": "Word",
+          "batch": "Word3",
+          "quote": "表格外边框未统一设置红色双线1.5磅",
+          "start": 16,
+          "end": 34
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W034",
+      "software": "Word",
+      "old_name": "Word表格公式",
+      "domain": "表格",
+      "knowledge_id": "KW034",
+      "knowledge": "表格计算公式",
+      "decision": "知识点",
+      "reason": "插入表格求和公式；只说小数位不对不能推断公式错误。",
+      "evidence": [
+        {
+          "record_id": "R0105",
+          "software": "Word",
+          "batch": "Word3",
+          "quote": "合计栏未在两列均插入求和公式",
+          "start": 16,
+          "end": 30
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W035",
+      "software": "Word",
+      "old_name": "邮件合并收件人筛选",
+      "domain": "邮件合并",
+      "knowledge_id": "KW035",
+      "knowledge": "筛选收件人",
+      "decision": "知识点",
+      "reason": "按条件选择记录；未生成结果不等同于选错对象。",
+      "evidence": [
+        {
+          "record_id": "R0001",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "未按要求仅筛选女士，多出15位男士",
+          "start": 16,
+          "end": 33
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W036",
+      "software": "Word",
+      "old_name": "邮件合并字段与数据对应",
+      "domain": "邮件合并",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "仅领域",
+      "reason": "地址占位文字未替换不能证明字段映射错。",
+      "evidence": [
+        {
+          "record_id": "R0064",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "收件人地址仍为占位文字，未填入通讯录中的地址",
+          "start": 16,
+          "end": 38
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W037",
+      "software": "Word",
+      "old_name": "邮件合并条件规则",
+      "domain": "邮件合并",
+      "knowledge_id": "KW037",
+      "knowledge": "条件输出",
+      "decision": "知识点",
+      "reason": "按条件显示不同文字；区别于筛选收件人。",
+      "evidence": [
+        {
+          "record_id": "R0136",
+          "software": "Word",
+          "batch": "Word3",
+          "quote": "未按综合评定仅对不合格同学显示补考提示。",
+          "start": 17,
+          "end": 37
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W038",
+      "software": "Word",
+      "old_name": "完成邮件合并与输出范围",
+      "domain": "邮件合并",
+      "knowledge_id": "KW038",
+      "knowledge": "生成合并结果",
+      "decision": "知识点",
+      "reason": "检查完成合并后的文档；仅保留合并域不足以判错。",
+      "evidence": [
+        {
+          "record_id": "R0003",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "文档仍保留邮件合并域，未输出完整的合并结果",
+          "start": 11,
+          "end": 32
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W039",
+      "software": "Word",
+      "old_name": "标题样式的应用",
+      "domain": "样式与编号",
+      "knowledge_id": "KW039",
+      "knowledge": "套用标题样式",
+      "decision": "知识点",
+      "reason": "为标题选择已有样式；修改样式参数另记。",
+      "evidence": [
+        {
+          "record_id": "R0177",
+          "software": "Word",
+          "batch": "Word长文档排版",
+          "quote": "部分2级标题未使用标题2样式（如“系统实现”）",
+          "start": 120,
+          "end": 143
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W040",
+      "software": "Word",
+      "old_name": "样式中的字体与段落参数",
+      "domain": "样式与编号",
+      "knowledge_id": "KW040",
+      "knowledge": "修改样式定义",
+      "decision": "知识点",
+      "reason": "在样式内统一设置属性；未明说样式不能由字号倒推。",
+      "evidence": [
+        {
+          "record_id": "R0204",
+          "software": "Word",
+          "batch": "Word长文档排版",
+          "quote": "标题3样式字号未设为四号",
+          "start": 116,
+          "end": 128
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W041",
+      "software": "Word",
+      "old_name": "正文样式创建与大纲级别",
+      "domain": "样式与编号",
+      "knowledge_id": "KW041",
+      "knowledge": "创建段落样式",
+      "decision": "知识点",
+      "reason": "新建指定样式；未套用不等于未创建。",
+      "evidence": [
+        {
+          "record_id": "R0554",
+          "software": "Word",
+          "batch": "实验05文字4长文档排版",
+          "quote": "未创建“正文 毕业论文”段落样式",
+          "start": 167,
+          "end": 183
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W042",
+      "software": "Word",
+      "old_name": "标题多级自动编号",
+      "domain": "样式与编号",
+      "knowledge_id": "KW042",
+      "knowledge": "多级自动编号",
+      "decision": "知识点",
+      "reason": "将标题层级与编号关联；仅编号文字错不推断自动化方式。",
+      "evidence": [
+        {
+          "record_id": "R0184",
+          "software": "Word",
+          "batch": "Word长文档排版",
+          "quote": "二、三级小节未关联自动多级编号",
+          "start": 230,
+          "end": 245
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W043",
+      "software": "Word",
+      "old_name": "正文自动目录",
+      "domain": "目录、题注与引用",
+      "knowledge_id": "KW043",
+      "knowledge": "正文目录生成",
+      "decision": "知识点",
+      "reason": "从标题生成目录；区别于按题注生成的清单。",
+      "evidence": [
+        {
+          "record_id": "R0092",
+          "software": "Word",
+          "batch": "Word3",
+          "quote": "未插入自动目录",
+          "start": 102,
+          "end": 109
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W044",
+      "software": "Word",
+      "old_name": "图目录",
+      "domain": "目录、题注与引用",
+      "knowledge_id": "KW044",
+      "knowledge": "图表目录生成",
+      "decision": "并入知识点",
+      "reason": "按题注生成清单，图和表记作对象；生成动作相同，不合并两项明确缺失。",
+      "evidence": [
+        {
+          "record_id": "R0189",
+          "software": "Word",
+          "batch": "Word长文档排版",
+          "quote": "未生成自动图目录",
+          "start": 20,
+          "end": 28
+        }
+      ],
+      "optional_detail": "图目录"
+    },
+    {
+      "old_id": "W045",
+      "software": "Word",
+      "old_name": "表目录",
+      "domain": "目录、题注与引用",
+      "knowledge_id": "KW044",
+      "knowledge": "图表目录生成",
+      "decision": "并入知识点",
+      "reason": "按题注生成清单，图和表记作对象；生成动作相同，不合并两项明确缺失。",
+      "evidence": [
+        {
+          "record_id": "R0192",
+          "software": "Word",
+          "batch": "Word长文档排版",
+          "quote": "未生成自动表目录",
+          "start": 20,
+          "end": 28
+        }
+      ],
+      "optional_detail": "表目录"
+    },
+    {
+      "old_id": "W046",
+      "software": "Word",
+      "old_name": "图表题注的自动编号",
+      "domain": "目录、题注与引用",
+      "knowledge_id": "KW046",
+      "knowledge": "题注编号",
+      "decision": "知识点",
+      "reason": "插入含编号的题注；区分题注文字排版与正文引用。",
+      "evidence": [
+        {
+          "record_id": "R0228",
+          "software": "Word",
+          "batch": "Word长文档排版",
+          "quote": "图题注未使用自动题注编号",
+          "start": 61,
+          "end": 73
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W047",
+      "software": "Word",
+      "old_name": "题注文字与段落格式",
+      "domain": "目录、题注与引用",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "任务细节",
+      "reason": "题注文字居中是排版属性，不是编号错。",
+      "evidence": [
+        {
+          "record_id": "R0200",
+          "software": "Word",
+          "batch": "Word长文档排版",
+          "quote": "表题注未全部居中",
+          "start": 171,
+          "end": 179
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W048",
+      "software": "Word",
+      "old_name": "交叉引用",
+      "domain": "目录、题注与引用",
+      "knowledge_id": "KW048",
+      "knowledge": "交叉引用",
+      "decision": "知识点",
+      "reason": "在正文引用已有编号；不重复登记源题注导致的同一后果。",
+      "evidence": [
+        {
+          "record_id": "R0228",
+          "software": "Word",
+          "batch": "Word长文档排版",
+          "quote": "正文图表引用未使用交叉引用域",
+          "start": 87,
+          "end": 101
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W049",
+      "software": "Word",
+      "old_name": "自动更新的日期域",
+      "domain": "页眉、页脚与页码",
+      "knowledge_id": "KW049",
+      "knowledge": "日期自动更新",
+      "decision": "知识点",
+      "reason": "插入可更新日期域；只说日期长相不归此项。",
+      "evidence": [
+        {
+          "record_id": "R0051",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "页眉日期未设置为自动更新的日期域",
+          "start": 255,
+          "end": 271
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W050",
+      "software": "Word",
+      "old_name": "首字下沉",
+      "domain": "文字与段落",
+      "knowledge_id": "KW050",
+      "knowledge": "首字下沉",
+      "decision": "知识点",
+      "reason": "演示段首字符下沉；单纯字号偏大不证明下沉设置错误。",
+      "evidence": [
+        {
+          "record_id": "R0435",
+          "software": "Word",
+          "batch": "实验04文字3样式和目录",
+          "quote": "第1段未设置首字下沉",
+          "start": 10,
+          "end": 20
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W051",
+      "software": "Word",
+      "old_name": "脚注",
+      "domain": "目录、题注与引用",
+      "knowledge_id": "KW051",
+      "knowledge": "脚注",
+      "decision": "知识点",
+      "reason": "插入页底注释；不同于每页重复的页脚内容。",
+      "evidence": [
+        {
+          "record_id": "R0012",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "作者简介未全部加入脚注（缺少1位作者的简介脚注）",
+          "start": 44,
+          "end": 68
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W052",
+      "software": "Word",
+      "old_name": "纸张大小与方向",
+      "domain": "页面与分节",
+      "knowledge_id": "KW052",
+      "knowledge": "纸张设置",
+      "decision": "知识点",
+      "reason": "选择纸张尺寸；不从尺寸不符推断方向错误。",
+      "evidence": [
+        {
+          "record_id": "R0007",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "纸张未全部设置为A3",
+          "start": 51,
+          "end": 61
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W053",
+      "software": "Word",
+      "old_name": "章节从新页或奇数页开始",
+      "domain": "页面与分节",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "任务细节",
+      "reason": "章首页奇偶是要求，不足以指认分节符。",
+      "evidence": [
+        {
+          "record_id": "R0220",
+          "software": "Word",
+          "batch": "Word长文档排版",
+          "quote": "第4章章首页页码为偶数，未从奇数页开始",
+          "start": 74,
+          "end": 93
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W054",
+      "software": "Word",
+      "old_name": "目录更新与页码对应",
+      "domain": "目录、题注与引用",
+      "knowledge_id": "KW054",
+      "knowledge": "目录更新",
+      "decision": "知识点",
+      "reason": "刷新已有目录和页码；尚未生成目录时只记生成问题。",
+      "evidence": [
+        {
+          "record_id": "R0525",
+          "software": "Word",
+          "batch": "实验05文字4长文档排版",
+          "quote": "目录中的部分章页码与正文不一致，未更新目录",
+          "start": 401,
+          "end": 422
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W055",
+      "software": "Word",
+      "old_name": "参考文献列表编号",
+      "domain": "样式与编号",
+      "knowledge_id": "KW055",
+      "knowledge": "文献列表编号",
+      "decision": "知识点",
+      "reason": "演示条目编号格式；没有方法要求时不判手工编号错误。",
+      "evidence": [
+        {
+          "record_id": "R0218",
+          "software": "Word",
+          "batch": "Word长文档排版",
+          "quote": "参考文献未全部设置[1]、[2]、[3]等编号",
+          "start": 218,
+          "end": 241
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W056",
+      "software": "Word",
+      "old_name": "Word表格数值与数字显示",
+      "domain": "表格",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "任务细节",
+      "reason": "小数位是显示要求，不是计算错误。",
+      "evidence": [
+        {
+          "record_id": "R0092",
+          "software": "Word",
+          "batch": "Word3",
+          "quote": "合计未统一保留2位小数",
+          "start": 32,
+          "end": 43
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W057",
+      "software": "Word",
+      "old_name": "页面边框",
+      "domain": "页面与分节",
+      "knowledge_id": "KW057",
+      "knowledge": "页面边框",
+      "decision": "知识点",
+      "reason": "设置整页边线；排除表格和文本框边框。",
+      "evidence": [
+        {
+          "record_id": "R0014",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "未设置蓝色双线、1.5磅页面边框",
+          "start": 187,
+          "end": 203
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W058",
+      "software": "Word",
+      "old_name": "页眉自动引用章名与节名",
+      "domain": "页眉、页脚与页码",
+      "knowledge_id": "KW058",
+      "knowledge": "页眉自动引用章节",
+      "decision": "知识点",
+      "reason": "引用当前章或节；不据错字推断引用机制。",
+      "evidence": [
+        {
+          "record_id": "R0187",
+          "software": "Word",
+          "batch": "Word长文档排版",
+          "quote": "未设置随章节变化的页眉域",
+          "start": 33,
+          "end": 45
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "W059",
+      "software": "Word",
+      "old_name": "页眉页脚距页面边缘的距离",
+      "domain": "页眉、页脚与页码",
+      "knowledge_id": "KW059",
+      "knowledge": "页眉页脚位置",
+      "decision": "知识点",
+      "reason": "调节距纸边距离；不同于正文页边距和页码左右对齐。",
+      "evidence": [
+        {
+          "record_id": "R0045",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "页眉、页脚位置未按1.75厘米和1.5厘米设置",
+          "start": 73,
+          "end": 96
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "E001",
+      "software": "Excel",
+      "old_name": "数据录入与填写完整性",
+      "domain": "数据与单元格",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "内容核对",
+      "reason": "漏填库存不能识别输入技术。",
+      "evidence": [
+        {
+          "record_id": "R0261",
+          "software": "Excel",
+          "batch": "Excel1基本输入与公式",
+          "quote": "库存情况未完整填写",
+          "start": 54,
+          "end": 63
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "E002",
+      "software": "Excel",
+      "old_name": "单元格字体、字号与颜色",
+      "domain": "数据与单元格",
+      "knowledge_id": "KE002",
+      "knowledge": "单元格外观",
+      "decision": "并入知识点",
+      "reason": "分别设置文字与边框；颜色不符不证明条件格式用错。",
+      "evidence": [
+        {
+          "record_id": "R0261",
+          "software": "Excel",
+          "batch": "Excel1基本输入与公式",
+          "quote": "优秀项未设置红色字体",
+          "start": 256,
+          "end": 266
+        }
+      ],
+      "optional_detail": "文字外观"
+    },
+    {
+      "old_id": "E003",
+      "software": "Excel",
+      "old_name": "单元格边框",
+      "domain": "数据与单元格",
+      "knowledge_id": "KE002",
+      "knowledge": "单元格外观",
+      "decision": "并入知识点",
+      "reason": "分别设置文字与边框；颜色不符不证明条件格式用错。",
+      "evidence": [
+        {
+          "record_id": "R0262",
+          "software": "Excel",
+          "batch": "Excel1基本输入与公式",
+          "quote": "表格未设置黑色粗外边框",
+          "start": 45,
+          "end": 56
+        }
+      ],
+      "optional_detail": "边框"
+    },
+    {
+      "old_id": "E004",
+      "software": "Excel",
+      "old_name": "套用表格样式",
+      "domain": "数据与单元格",
+      "knowledge_id": "KE004",
+      "knowledge": "表格样式",
+      "decision": "知识点",
+      "reason": "套用整体表样式；单一边框问题不推断样式错误。",
+      "evidence": [
+        {
+          "record_id": "R0261",
+          "software": "Excel",
+          "batch": "Excel1基本输入与公式",
+          "quote": "采购表未使用蓝色表样式浅色9",
+          "start": 657,
+          "end": 671
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "E005",
+      "software": "Excel",
+      "old_name": "自定义序列填充",
+      "domain": "数据与单元格",
+      "knowledge_id": "KE005",
+      "knowledge": "序列填充",
+      "decision": "并入知识点",
+      "reason": "演示自定义序列与日期递增；只有日期序列结果时不推断填充方法。",
+      "evidence": [
+        {
+          "record_id": "R0262",
+          "software": "Excel",
+          "batch": "Excel1基本输入与公式",
+          "quote": "商品类别自定义序列未正确填充",
+          "start": 30,
+          "end": 44
+        }
+      ],
+      "optional_detail": "自定义序列"
+    },
+    {
+      "old_id": "E006",
+      "software": "Excel",
+      "old_name": "数据验证与出错提示",
+      "domain": "数据与单元格",
+      "knowledge_id": "KE006",
+      "knowledge": "数据验证",
+      "decision": "知识点",
+      "reason": "限制允许输入的值；无提示证据不判警告设置错误。",
+      "evidence": [
+        {
+          "record_id": "R0268",
+          "software": "Excel",
+          "batch": "Excel1基本输入与公式",
+          "quote": "类别数据验证缺失或范围错误",
+          "start": 41,
+          "end": 54
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "E007",
+      "software": "Excel",
+      "old_name": "公式的使用与书写",
+      "domain": "公式与计算",
+      "knowledge_id": "KE007",
+      "knowledge": "公式使用",
+      "decision": "知识点",
+      "reason": "明确要求公式但未指明更具体操作时用；已有具体操作不重复计。",
+      "evidence": [
+        {
+          "record_id": "R0407",
+          "software": "Excel",
+          "batch": "Excel3查找排序筛选",
+          "quote": "C3等31格的单价未使用题目要求的公式。",
+          "start": 169,
+          "end": 189
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "E008",
+      "software": "Excel",
+      "old_name": "求和、计数、平均值等统计函数",
+      "domain": "公式与计算",
+      "knowledge_id": "KE008",
+      "knowledge": "基础统计",
+      "decision": "知识点",
+      "reason": "演示求和、计数或平均；明确限定条件的统计另记。",
+      "evidence": [
+        {
+          "record_id": "R0261",
+          "software": "Excel",
+          "batch": "Excel1基本输入与公式",
+          "quote": "平均值公式缺失或错误",
+          "start": 452,
+          "end": 462
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "E009",
+      "software": "Excel",
+      "old_name": "IF条件判断与嵌套",
+      "domain": "公式与计算",
+      "knowledge_id": "KE009",
+      "knowledge": "条件判断",
+      "decision": "知识点",
+      "reason": "演示 IF 分支；补贴金额错误不等于 IF 使用错误。",
+      "evidence": [
+        {
+          "record_id": "R0261",
+          "software": "Excel",
+          "batch": "Excel1基本输入与公式",
+          "quote": "IF等级公式缺失或结果错误",
+          "start": 88,
+          "end": 101
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "E010",
+      "software": "Excel",
+      "old_name": "数值取整与舍入",
+      "domain": "公式与计算",
+      "knowledge_id": "KE010",
+      "knowledge": "数值取整",
+      "decision": "知识点",
+      "reason": "改变计算值；区别于显示小数位，不猜具体函数。",
+      "evidence": [
+        {
+          "record_id": "R0375",
+          "software": "Excel",
+          "batch": "Excel3查找排序筛选",
+          "quote": "G4等8格缺少题目要求的取整后工资公式。",
+          "start": 68,
+          "end": 88
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "E011",
+      "software": "Excel",
+      "old_name": "按条件计算与分类结果",
+      "domain": "公式与计算",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "仅领域",
+      "reason": "缺补贴公式可按通用公式记，只有明确IF才归条件判断，不能整类并入IF。",
+      "evidence": [
+        {
+          "record_id": "R0382",
+          "software": "Excel",
+          "batch": "Excel3查找排序筛选",
+          "quote": "H5等9格缺少题目要求的职务补贴公式",
+          "start": 85,
+          "end": 103
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "E012",
+      "software": "Excel",
+      "old_name": "金额、合计等计算结果",
+      "domain": "公式与计算",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "结果偏差",
+      "reason": "金额错保留实际值与要求值，不猜函数。",
+      "evidence": [
+        {
+          "record_id": "R0348",
+          "software": "Excel",
+          "batch": "Excel3查找排序筛选",
+          "quote": "工资总额有7处错误，如H2填了718，应为668",
+          "start": 58,
+          "end": 82
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "E013",
+      "software": "Excel",
+      "old_name": "条件格式的规则与范围",
+      "domain": "数据与单元格",
+      "knowledge_id": "KE013",
+      "knowledge": "条件格式",
+      "decision": "知识点",
+      "reason": "设置触发条件与作用区；区别于返回数值的条件公式。",
+      "evidence": [
+        {
+          "record_id": "R0261",
+          "software": "Excel",
+          "batch": "Excel1基本输入与公式",
+          "quote": "贷款额>1500条件格式未正确设置",
+          "start": 360,
+          "end": 377
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "E015",
+      "software": "Excel",
+      "old_name": "数据筛选与结果清单",
+      "domain": "筛选与结果整理",
+      "knowledge_id": "KE015",
+      "knowledge": "数据筛选",
+      "decision": "知识点",
+      "reason": "按条件保留记录；结果放在哪一行另记输出属性。",
+      "evidence": [
+        {
+          "record_id": "R0348",
+          "software": "Excel",
+          "batch": "Excel3查找排序筛选",
+          "quote": "Sheet2不及格清单多保留15条",
+          "start": 118,
+          "end": 135
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "E016",
+      "software": "Excel",
+      "old_name": "筛选结果的位置与字段标题",
+      "domain": "筛选与结果整理",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "任务细节",
+      "reason": "结果区域位置是输出属性，不证明筛选条件错。",
+      "evidence": [
+        {
+          "record_id": "R0348",
+          "software": "Excel",
+          "batch": "Excel3查找排序筛选",
+          "quote": "Sheet2字段标题在第3行，应在第1行",
+          "start": 97,
+          "end": 117
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "E017",
+      "software": "Excel",
+      "old_name": "插入或删除行列",
+      "domain": "数据与单元格",
+      "knowledge_id": "KE017",
+      "knowledge": "行列增删",
+      "decision": "知识点",
+      "reason": "增删指定行列；筛选后隐藏记录不等于删除。",
+      "evidence": [
+        {
+          "record_id": "R0261",
+          "software": "Excel",
+          "batch": "Excel1基本输入与公式",
+          "quote": "采购表未正确删除指定行",
+          "start": 632,
+          "end": 643
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "E018",
+      "software": "Excel",
+      "old_name": "原有数据与字段保护",
+      "domain": "数据与单元格",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "任务细节",
+      "reason": "原数据被改不证明保护功能未启用。",
+      "evidence": [
+        {
+          "record_id": "R0270",
+          "software": "Excel",
+          "batch": "Excel1基本输入与公式",
+          "quote": "原S900进货日期被修改",
+          "start": 18,
+          "end": 30
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "E019",
+      "software": "Excel",
+      "old_name": "图表创建与类型选择",
+      "domain": "图表",
+      "knowledge_id": "KE019",
+      "knowledge": "创建图表",
+      "decision": "知识点",
+      "reason": "检查指定图表存在性；缺图时不再判类型错。",
+      "evidence": [
+        {
+          "record_id": "R0261",
+          "software": "Excel",
+          "batch": "Excel1基本输入与公式",
+          "quote": "未创建平均值饼图",
+          "start": 501,
+          "end": 509
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "E020",
+      "software": "Excel",
+      "old_name": "图表数据区域与数据系列",
+      "domain": "图表",
+      "knowledge_id": "KE020",
+      "knowledge": "图表数据来源",
+      "decision": "知识点",
+      "reason": "检查选区与系列；单个数值错不推断选区错误。",
+      "evidence": [
+        {
+          "record_id": "R0269",
+          "software": "Excel",
+          "batch": "Excel1基本输入与公式",
+          "quote": "柱形图数据源错误",
+          "start": 105,
+          "end": 113
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "E021",
+      "software": "Excel",
+      "old_name": "图表坐标轴范围与刻度",
+      "domain": "图表",
+      "knowledge_id": "KE021",
+      "knowledge": "坐标轴设置",
+      "decision": "知识点",
+      "reason": "调整上下限和步长；区别于数据点旁的数字。",
+      "evidence": [
+        {
+          "record_id": "R0286",
+          "software": "Excel",
+          "batch": "Excel1基本输入与公式",
+          "quote": "纵轴最大刻度未设置为1400",
+          "start": 118,
+          "end": 132
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "E022",
+      "software": "Excel",
+      "old_name": "日期序列内容与填充",
+      "domain": "数据与单元格",
+      "knowledge_id": "KE005",
+      "knowledge": "序列填充",
+      "decision": "并入知识点",
+      "reason": "演示自定义序列与日期递增；只有日期序列结果时不推断填充方法。",
+      "evidence": [
+        {
+          "record_id": "R0296",
+          "software": "Excel",
+          "batch": "Excel1基本输入与公式",
+          "quote": "进货日期序列错误或未填完",
+          "start": 29,
+          "end": 41
+        }
+      ],
+      "optional_detail": "日期序列"
+    },
+    {
+      "old_id": "E023",
+      "software": "Excel",
+      "old_name": "数字、货币与日期显示格式",
+      "domain": "数据与单元格",
+      "knowledge_id": "KE023",
+      "knowledge": "数字与日期显示",
+      "decision": "知识点",
+      "reason": "设置显示格式；不能由小数位或序列号推断存储值错。",
+      "evidence": [
+        {
+          "record_id": "R0263",
+          "software": "Excel",
+          "batch": "Excel1基本输入与公式",
+          "quote": "进货日期显示为序列号",
+          "start": 30,
+          "end": 40
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "E024",
+      "software": "Excel",
+      "old_name": "选择性粘贴数值",
+      "domain": "数据与单元格",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "仅领域",
+      "reason": "未完整粘贴数值不能证明指定选择性粘贴。",
+      "evidence": [
+        {
+          "record_id": "R0281",
+          "software": "Excel",
+          "batch": "Excel1基本输入与公式",
+          "quote": "H列未完整粘贴进货价数值",
+          "start": 37,
+          "end": 49
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "E025",
+      "software": "Excel",
+      "old_name": "合并单元格、行高与列宽",
+      "domain": "数据与单元格",
+      "knowledge_id": "KE025",
+      "knowledge": "行高设置",
+      "decision": "知识点",
+      "reason": "调节行高；不能由行高推出列宽或合并单元格问题。",
+      "evidence": [
+        {
+          "record_id": "R0296",
+          "software": "Excel",
+          "batch": "Excel1基本输入与公式",
+          "quote": "标题行高未设为20磅",
+          "start": 18,
+          "end": 28
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "E026",
+      "software": "Excel",
+      "old_name": "公式中的单元格引用",
+      "domain": "公式与计算",
+      "knowledge_id": "KE026",
+      "knowledge": "单元格引用",
+      "decision": "知识点",
+      "reason": "检查引用行列与区域；不能从结果推断引用有误。",
+      "evidence": [
+        {
+          "record_id": "R0278",
+          "software": "Excel",
+          "batch": "Excel1基本输入与公式",
+          "quote": "库存判断公式引用错行",
+          "start": 54,
+          "end": 64
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "E027",
+      "software": "Excel",
+      "old_name": "按条件计数与求和",
+      "domain": "公式与计算",
+      "knowledge_id": "KE027",
+      "knowledge": "条件统计",
+      "decision": "知识点",
+      "reason": "按条件计数或求和；不凭任务名称指定函数。",
+      "evidence": [
+        {
+          "record_id": "R0261",
+          "software": "Excel",
+          "batch": "Excel1基本输入与公式",
+          "quote": "不及格门数公式缺失或错误",
+          "start": 555,
+          "end": 567
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "E028",
+      "software": "Excel",
+      "old_name": "图表数据标签",
+      "domain": "图表",
+      "knowledge_id": "KE028",
+      "knowledge": "数据标签",
+      "decision": "知识点",
+      "reason": "显示数据点数值；图例说明不是数据标签。",
+      "evidence": [
+        {
+          "record_id": "R0317",
+          "software": "Excel",
+          "batch": "Excel1基本输入与公式",
+          "quote": "饼图未显示数据标签",
+          "start": 83,
+          "end": 92
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "E029",
+      "software": "Excel",
+      "old_name": "图表标题与图例",
+      "domain": "图表",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "课程补充",
+      "reason": "缺Excel直接例，不借PPT例。",
+      "evidence": [],
+      "optional_detail": null
+    },
+    {
+      "old_id": "E030",
+      "software": "Excel",
+      "old_name": "名次计算",
+      "domain": "公式与计算",
+      "knowledge_id": "KE030",
+      "knowledge": "名次计算",
+      "decision": "知识点",
+      "reason": "求每条记录名次；不等于重排数据行。",
+      "evidence": [
+        {
+          "record_id": "R0261",
+          "software": "Excel",
+          "batch": "Excel1基本输入与公式",
+          "quote": "排名公式缺失或错误",
+          "start": 102,
+          "end": 111
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "E031",
+      "software": "Excel",
+      "old_name": "时间与时长计算",
+      "domain": "公式与计算",
+      "knowledge_id": "KE031",
+      "knowledge": "时长计算",
+      "decision": "知识点",
+      "reason": "演示计算时间间隔；不从停车费数值倒推时间算法。",
+      "evidence": [
+        {
+          "record_id": "R0407",
+          "software": "Excel",
+          "batch": "Excel3查找排序筛选",
+          "quote": "F4等30格的停放时间未使用题目要求的公式。",
+          "start": 189,
+          "end": 211
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "P001",
+      "software": "PPT",
+      "old_name": "文字内容与标点核对",
+      "domain": "文字与段落",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "内容核对",
+      "reason": "页面标题、标点记对象和内容，不反推占位符。",
+      "evidence": [
+        {
+          "record_id": "R0643",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "第4页末尾多右引号",
+          "start": 99,
+          "end": 108
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "P004",
+      "software": "PPT",
+      "old_name": "幻灯片页面完整性",
+      "domain": "页面与版式",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "任务完整性",
+      "reason": "缺结束页是已交文件内部缺项，不等于未提交。",
+      "evidence": [
+        {
+          "record_id": "R0630",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "缺要求中的第11页“感谢观看”结束页",
+          "start": 54,
+          "end": 72
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "P005",
+      "software": "PPT",
+      "old_name": "母版编辑与统一应用",
+      "domain": "页面与版式",
+      "knowledge_id": "KP005",
+      "knowledge": "母版编辑",
+      "decision": "知识点",
+      "reason": "把共用元素存到母版；仅外观不一致不推断母版错误。",
+      "evidence": [
+        {
+          "record_id": "R0665",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "章节和正文的图片、蓝色标题区、角标直接放在页面中，未保存到对应母版",
+          "start": 121,
+          "end": 154
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "P006",
+      "software": "PPT",
+      "old_name": "页面对象布局与对齐",
+      "domain": "对象与布局",
+      "knowledge_id": "KP006",
+      "knowledge": "对象尺寸与定位",
+      "decision": "并入知识点",
+      "reason": "调整大小和对齐，分别记尺寸与位置；遮挡不能证明具体宽度错误。",
+      "evidence": [
+        {
+          "record_id": "R0630",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "第4页说明文字压在两张图片上",
+          "start": 13,
+          "end": 27
+        }
+      ],
+      "optional_detail": "位置与对齐"
+    },
+    {
+      "old_id": "P007",
+      "software": "PPT",
+      "old_name": "文字字体",
+      "domain": "文字与段落",
+      "knowledge_id": "KP007",
+      "knowledge": "文字外观",
+      "decision": "并入知识点",
+      "reason": "分别设置字体与字号；不据异常折行推断字号错误。",
+      "evidence": [
+        {
+          "record_id": "R0675",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "封面英文用了微软雅黑，\n应改为Calibri Light",
+          "start": 83,
+          "end": 111
+        }
+      ],
+      "optional_detail": "字体"
+    },
+    {
+      "old_id": "P008",
+      "software": "PPT",
+      "old_name": "文字字号",
+      "domain": "文字与段落",
+      "knowledge_id": "KP007",
+      "knowledge": "文字外观",
+      "decision": "并入知识点",
+      "reason": "分别设置字体与字号；不据异常折行推断字号错误。",
+      "evidence": [
+        {
+          "record_id": "R0703",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "字号24磅，应为28磅。",
+          "start": 83,
+          "end": 95
+        }
+      ],
+      "optional_detail": "字号"
+    },
+    {
+      "old_id": "P009",
+      "software": "PPT",
+      "old_name": "图片、形状与文本框大小",
+      "domain": "对象与布局",
+      "knowledge_id": "KP006",
+      "knowledge": "对象尺寸与定位",
+      "decision": "并入知识点",
+      "reason": "调整大小和对齐，分别记尺寸与位置；遮挡不能证明具体宽度错误。",
+      "evidence": [
+        {
+          "record_id": "R0637",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "第8页图片宽约12.58厘米、左边距约2.92厘米，应为13.5厘米、2厘米",
+          "start": 107,
+          "end": 145
+        }
+      ],
+      "optional_detail": "尺寸"
+    },
+    {
+      "old_id": "P010",
+      "software": "PPT",
+      "old_name": "对象填充、轮廓与视觉效果",
+      "domain": "对象与布局",
+      "knowledge_id": "KP010",
+      "knowledge": "形状与图片效果",
+      "decision": "知识点",
+      "reason": "演示发光等效果；图表系列颜色不在此类。",
+      "evidence": [
+        {
+          "record_id": "R0637",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "第8页图片宽约12.58厘米、左边距约2.92厘米，应为13.5厘米、2厘米，且未设置18磅黄色发光。",
+          "start": 107,
+          "end": 158
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "P011",
+      "software": "PPT",
+      "old_name": "图片素材与插入",
+      "domain": "对象与布局",
+      "knowledge_id": "KP011",
+      "knowledge": "图片素材选择",
+      "decision": "知识点",
+      "reason": "核对指定图片；图片位置和尺寸另记。",
+      "evidence": [
+        {
+          "record_id": "R0700",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "封面误用章节配图2.png，应使用建筑照片1.png",
+          "start": 4,
+          "end": 30
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "P012",
+      "software": "PPT",
+      "old_name": "图表数据系列与类别",
+      "domain": "图表",
+      "knowledge_id": "KP012",
+      "knowledge": "系列与类别",
+      "decision": "知识点",
+      "reason": "调整系列和横轴类别；不从数值错推断系列错。",
+      "evidence": [
+        {
+          "record_id": "R0645",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "应改为三个文物类别和一个票数系列。",
+          "start": 37,
+          "end": 54
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "P013",
+      "software": "PPT",
+      "old_name": "图表标题与图例",
+      "domain": "图表",
+      "knowledge_id": "KP013",
+      "knowledge": "标题与图例",
+      "decision": "知识点",
+      "reason": "设置图表标题和图例位置；不含页面标题。",
+      "evidence": [
+        {
+          "record_id": "R0652",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "第5页组合图图例在底部，应置顶",
+          "start": 119,
+          "end": 134
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "P014",
+      "software": "PPT",
+      "old_name": "时间轴与年代顺序图",
+      "domain": "对象与布局",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "任务细节",
+      "reason": "年代图仅是对象；缺图、图中文字断行、页面放错分别判断。",
+      "evidence": [
+        {
+          "record_id": "R0629",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "未包含年代顺序图",
+          "start": 30,
+          "end": 38
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "P015",
+      "software": "PPT",
+      "old_name": "表格的可编辑形式",
+      "domain": "表格",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "仅建议",
+      "reason": "以图片保存是事实，建议可编辑不证明违规。",
+      "evidence": [
+        {
+          "record_id": "R0686",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "评选表以图片保存，建议保留可编辑表格",
+          "start": 18,
+          "end": 36
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "P016",
+      "software": "PPT",
+      "old_name": "音频插入",
+      "domain": "媒体、交互与切换",
+      "knowledge_id": "KP016",
+      "knowledge": "音频插入",
+      "decision": "知识点",
+      "reason": "检查指定音频是否存在；未提播放方式不推断播放设置。",
+      "evidence": [
+        {
+          "record_id": "R0642",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "第2页未附音频",
+          "start": 4,
+          "end": 11
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "P017",
+      "software": "PPT",
+      "old_name": "幻灯片前后顺序",
+      "domain": "页面与版式",
+      "knowledge_id": "KP017",
+      "knowledge": "页面顺序",
+      "decision": "知识点",
+      "reason": "重排已有页面；缺页不等于顺序错误。",
+      "evidence": [
+        {
+          "record_id": "R0665",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "第5、6页顺序颠倒",
+          "start": 169,
+          "end": 178
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "P018",
+      "software": "PPT",
+      "old_name": "统一背景与模板",
+      "domain": "页面与版式",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "复合待核",
+      "reason": "背景和切换整体否定不支持单独背景判错。",
+      "evidence": [
+        {
+          "record_id": "R0665",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "未统一应用模板背景和淡出切换",
+          "start": 273,
+          "end": 287
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "P019",
+      "software": "PPT",
+      "old_name": "幻灯片切换效果",
+      "domain": "媒体、交互与切换",
+      "knowledge_id": "KP019",
+      "knowledge": "页面切换",
+      "decision": "知识点",
+      "reason": "设置切换效果和应用范围；不与背景或对象动画混算。",
+      "evidence": [
+        {
+          "record_id": "R0630",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "也未统一设置淡出切换。",
+          "start": 179,
+          "end": 190
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "P020",
+      "software": "PPT",
+      "old_name": "图表坐标轴范围与刻度",
+      "domain": "图表",
+      "knowledge_id": "KP020",
+      "knowledge": "坐标轴设置",
+      "decision": "知识点",
+      "reason": "调整轴范围和刻度；不混入数据标签。",
+      "evidence": [
+        {
+          "record_id": "R0652",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "次纵坐标未固定0～30%及5%主要单位",
+          "start": 135,
+          "end": 154
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "P021",
+      "software": "PPT",
+      "old_name": "图表中的空白与零值",
+      "domain": "图表",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "任务细节",
+      "reason": "空白与零值有区别，保留数据属性，是否独立教学待核。",
+      "evidence": [
+        {
+          "record_id": "R0665",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "交易规模表把2019年增长率填为“空白”，折线图又将其设为0，应真正留空",
+          "start": 179,
+          "end": 215
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "P022",
+      "software": "PPT",
+      "old_name": "文字换行与可读性",
+      "domain": "文字与段落",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "任务细节",
+      "reason": "仅断行不一定违规；明确需调整时记可读性，不猜尺寸。",
+      "evidence": [
+        {
+          "record_id": "R0639",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "封面英文断行。",
+          "start": 119,
+          "end": 126
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "P023",
+      "software": "PPT",
+      "old_name": "形状拆分与数量",
+      "domain": "对象与布局",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "任务细节",
+      "reason": "要求分成两个对象不证明必须使用拆分命令。",
+      "evidence": [
+        {
+          "record_id": "R0667",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "封面主讲人和部门写在同一圆角矩形中，应按要求分成两个",
+          "start": 89,
+          "end": 115
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "P024",
+      "software": "PPT",
+      "old_name": "段落对齐与多余空格",
+      "domain": "文字与段落",
+      "knowledge_id": "KP024",
+      "knowledge": "段落对齐",
+      "decision": "知识点",
+      "reason": "检查段首空格和居中；移动整块对象归布局。",
+      "evidence": [
+        {
+          "record_id": "R0657",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "章节页和结束页标题前保留多个空格，影响居中位置",
+          "start": 17,
+          "end": 40
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "P025",
+      "software": "PPT",
+      "old_name": "超链接与返回目录",
+      "domain": "媒体、交互与切换",
+      "knowledge_id": "KP025",
+      "knowledge": "超链接设置",
+      "decision": "知识点",
+      "reason": "创建链接并核对目标；目录文字错误不是链接错误。",
+      "evidence": [
+        {
+          "record_id": "R0630",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "第3～9页缺返回目录链接",
+          "start": 166,
+          "end": 178
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "P026",
+      "software": "PPT",
+      "old_name": "图表插入与类型选择",
+      "domain": "图表",
+      "knowledge_id": "KP026",
+      "knowledge": "创建图表",
+      "decision": "知识点",
+      "reason": "检查图表是否存在；同页表格缺失另记。",
+      "evidence": [
+        {
+          "record_id": "R0629",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "第5页只有评选标题，缺表格和图表",
+          "start": 13,
+          "end": 29
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "P027",
+      "software": "PPT",
+      "old_name": "图表数据系列的颜色与填充",
+      "domain": "图表",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "任务细节",
+      "reason": "系列填充属于图表外观属性，与标签独立。",
+      "evidence": [
+        {
+          "record_id": "R0652",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "第9页预测柱形为黄色且无数值标签，应为RGB(0,112,96)并显示两位小数标签",
+          "start": 156,
+          "end": 197
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "P028",
+      "software": "PPT",
+      "old_name": "表格创建与内容填写",
+      "domain": "表格",
+      "knowledge_id": "KP028",
+      "knowledge": "创建表格",
+      "decision": "知识点",
+      "reason": "插入要求的表格；不从建议推断禁止使用图片。",
+      "evidence": [
+        {
+          "record_id": "R0662",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "评选页缺表格和标题",
+          "start": 44,
+          "end": 53
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "P029",
+      "software": "PPT",
+      "old_name": "图表数值的准确与对应",
+      "domain": "图表",
+      "knowledge_id": null,
+      "knowledge": "",
+      "decision": "结果偏差",
+      "reason": "年份错位和漏值按原话记，不反推数据源操作。",
+      "evidence": [
+        {
+          "record_id": "R0665",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "预测图数据为0、17.82、19.60、21.56，和年份错位，漏23.72",
+          "start": 217,
+          "end": 255
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "P030",
+      "software": "PPT",
+      "old_name": "图表数据标签",
+      "domain": "图表",
+      "knowledge_id": "KP030",
+      "knowledge": "数据标签",
+      "decision": "知识点",
+      "reason": "显示数值和位数；标签缺失不同时判小数位错误。",
+      "evidence": [
+        {
+          "record_id": "R0652",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "第9页预测柱形为黄色且无数值标签，应为RGB(0,112,96)并显示两位小数标签",
+          "start": 156,
+          "end": 197
+        }
+      ],
+      "optional_detail": null
+    },
+    {
+      "old_id": "P031",
+      "software": "PPT",
+      "old_name": "幻灯片版式与占位符",
+      "domain": "页面与版式",
+      "knowledge_id": "KP031",
+      "knowledge": "页面版式选择",
+      "decision": "知识点",
+      "reason": "选用指定版式；缺标题不等于占位符使用错误。",
+      "evidence": [
+        {
+          "record_id": "R0655",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "结束页用了正文版式",
+          "start": 46,
+          "end": 55
+        }
+      ],
+      "optional_detail": null
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "B01",
+      "title": "页码显示、起算与数字样式",
+      "rule": "缺少页码、起算、数字样式分细项；只说页码错停在页码设置，缺页不等于缺页码。",
+      "A": "保留分开",
+      "B": "保留分开",
+      "notesA": "理由：原文R0041缺偶数页页码、R0187正文首页页码为4未从1开始、R0098目录页码未设大写罗马数字，三类错误在原文中界限清楚且对应不同教学操作  \n修改建议（如有）：无需修改，仅补充说明当评语只笼统写“页码错误”时停留在页眉页脚与页码父级",
+      "notesB": "理由\n\n缺少页码、起始数字不符、罗马数字形式不符，对应不同设置。现有材料分别提供了明确例子。\n\n修改建议\n\n- W020记录缺少页码或明确的位置偏差。\n- W021记录起始值和连续编号要求。\n- W022记录数字形式。\n- “缺页”应改写为“缺少页码”，避免与缺少文档页面混淆。\n- “页码有误”无法细分时停在页眉、页脚与页码领域。",
+      "evidence": [
+        {
+          "record_id": "R0041",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "偶数页未插入页码",
+          "start": 34,
+          "end": 42
+        },
+        {
+          "record_id": "R0187",
+          "software": "Word",
+          "batch": "Word长文档排版",
+          "quote": "正文首页页码为4，未从1开始",
+          "start": 79,
+          "end": 93
+        },
+        {
+          "record_id": "R0098",
+          "software": "Word",
+          "batch": "Word3",
+          "quote": "目录页码未设置为大写罗马数字",
+          "start": 78,
+          "end": 92
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "title": "日期显示格式与自动更新",
+      "rule": "日期格式和自动更新分开。补回原句后可判断更新要求；仅见日期域不推断更新方式。",
+      "A": "保留分开",
+      "B": "证据不足",
+      "notesA": "理由：R0045明确指页眉日期显示格式不符，W049针对是否使用自动更新的日期域，二者一个是格式一个是域机制，不能互推  \n修改建议（如有）：保留分开但将W049移入页眉页脚或域领域以撤销单一项领域，并补全R0051被截断的评语原文",
+      "notesB": "理由\n\n两类教学操作可以区分，但本题展示的R0051在“页眉日期未”处截断，无法据此确认日期域或自动更新错误。\n\n修改建议\n\n保留显示格式与更新机制的区分原则，补齐W049的完整原文及定位。在此之前，W049暂不计入已核验的明确错误。\n\n还需区分自动更新日期域与其他日期域类型，不能仅凭“日期域”推断其具体更新行为。",
+      "evidence": [
+        {
+          "record_id": "R0045",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "页眉日期格式未按“年、月、日、星期”设置",
+          "start": 97,
+          "end": 117
+        },
+        {
+          "record_id": "R0051",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "页眉日期未设置为自动更新的日期域",
+          "start": 255,
+          "end": 271
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "title": "邮件合并筛选与输出",
+      "rule": "筛人和输出分别记录。主文档有合并域本身不是错误，须有未完成输出的证据。",
+      "A": "保留分开",
+      "B": "保留分开",
+      "notesA": "理由：R0045明确是收件人筛选出错多出15位男士，R0051明确是文档仍保留合并域未完成最后输出步骤，分属邮件合并不同环节  \n修改建议（如有）：无需修改，在标注说明中提示同一评语含多个合并文档时按文件分别记录，不合并成一条",
+      "notesB": "理由\n\nR0045明确指出收件人筛选范围错误，R0051明确指出未生成完整合并结果，两者发生在不同操作环节。\n\n修改建议\n\n将规则中的“明确仍保留域或未输出结果”收紧。单独存在合并域可以是正常主文档状态，应结合任务要求或明确的未完成结果判断。当前R0051已经明确说“未输出完整的合并结果”，可以支持W038。",
+      "evidence": [
+        {
+          "record_id": "R0001",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "未按要求仅筛选女士，多出15位男士",
+          "start": 16,
+          "end": 33
+        },
+        {
+          "record_id": "R0051",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "文档仍保留邮件合并域，未输出完整的合并结果",
+          "start": 16,
+          "end": 37
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "title": "普通格式与样式定义",
+      "rule": "普通字号不推断实现方法；明确套用与修改样式分别记。多个独立参数明确不符可分项。",
+      "A": "保留分开",
+      "B": "修改规则",
+      "notesA": "理由：R0008针对普通正文直接改字号，R0180与R0229明确区分了未套用标题样式与修改样式定义参数，教学纠错方式完全不同  \n修改建议（如有）：补充计数规则：同一句列出某样式字号、间距、对齐等多项参数错时，明确按1条W040计还是拆分",
+      "notesB": "理由\n\n普通文字格式、样式应用和样式定义具有教学区别，但仅凭“正文”或“标题”字样，不能判断学生实际采用了哪种格式实现方式。\n\n修改建议\n\n- “正文未统一设置为小四”可记录字号偏差，不推断学生使用了直接格式。\n- “标题3样式字号未设为四号”归W040。\n- “未使用标题2样式”归W039。\n- 原文没有明确区分样式应用和样式定义时，保留较宽归属或不确定状态。",
+      "evidence": [
+        {
+          "record_id": "R0008",
+          "software": "Word",
+          "batch": "Word2图文混排与邮件合并",
+          "quote": "新闻正文未统一设置为小四号字",
+          "start": 122,
+          "end": 136
+        },
+        {
+          "record_id": "R0177",
+          "software": "Word",
+          "batch": "Word长文档排版",
+          "quote": "部分2级标题未使用标题2样式（如“系统实现”）",
+          "start": 120,
+          "end": 143
+        },
+        {
+          "record_id": "R0204",
+          "software": "Word",
+          "batch": "Word长文档排版",
+          "quote": "标题3样式字号未设为四号",
+          "start": 116,
+          "end": 128
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "title": "Excel公式、函数与结果",
+      "rule": "结果、计算任务、方法逐层取证。缺公式不等于没用IF；有更具体操作不重复记通用公式。",
+      "A": "修改规则",
+      "B": "修改规则",
+      "notesA": "理由：不按结果反推公式的底线正确，但R0399与R0407显示E011职务补贴公式与IF高度重叠，E012金额合计结果错属问题表现而非独立知识点  \n修改建议（如有）：将E011并入E009，将E012上移至公式与计算父级并配合数值不符表现标注，其余明确指明函数或引用的条目保留分开",
+      "notesB": "理由\n\n原文可以明确计算任务，也可以明确函数或实现方法。这几个证据层次需要分别处理。结果错误不能反推公式错误，但“停放时间公式”可以支持时长计算任务，无需先知道具体函数。\n\n修改建议\n\n分别保存以下信息。\n\n| 记录内容 | 原文示例 | 可以支持的判断 |\n|---|---|---|\n| 结果偏差 | 工资总额填了830，应为780 | 数值不符，不能确定公式或函数 |\n| 计算任务 | 缺少取整后工资公式 | 取整计算任务及公式要求 |\n| 明确函数 | 未用COUNT统计 | COUNT函数要求未满足 |\n| 引用关系 | 公式引用错行 | 单元格引用问题 |\n\nE007作为较宽公式类别，已有更具体且充分的知识点时，不再重复计一次E007。E012宜退出教学知识点并列层，作为结果表现保存。",
+      "evidence": [
+        {
+          "record_id": "R0399",
+          "software": "Excel",
+          "batch": "Excel3查找排序筛选",
+          "quote": "工资总额有5处错误，如H6填了830，应为780",
+          "start": 194,
+          "end": 218
+        },
+        {
+          "record_id": "R0382",
+          "software": "Excel",
+          "batch": "Excel3查找排序筛选",
+          "quote": "H5等9格缺少题目要求的职务补贴公式",
+          "start": 85,
+          "end": 103
+        },
+        {
+          "record_id": "R0407",
+          "software": "Excel",
+          "batch": "Excel3查找排序筛选",
+          "quote": "“年会抽奖”D3等11格未用IF公式",
+          "start": 21,
+          "end": 39
+        },
+        {
+          "record_id": "R0278",
+          "software": "Excel",
+          "batch": "Excel1基本输入与公式",
+          "quote": "库存判断公式引用错行",
+          "start": 54,
+          "end": 64
+        }
+      ]
+    },
+    {
+      "id": "B06",
+      "title": "Excel图表证据软件归属",
+      "rule": "结合文件、任务和软件上下文；冲突保留未知。两例均属PPT，不给Excel补证。",
+      "A": "保留分开",
+      "B": "修改规则",
+      "notesA": "理由：R0652和R0656均属PPT作业评语，只能支撑PPT的P013，绝不能跨软件支撑Excel的E029  \n修改建议（如有）：严格按软件隔离统计，P013保留为PPT知识点，E029改为课程补充并标注缺Excel直接证据，不入本批错误分母",
+      "notesB": "理由\n\n按软件分别保存证据的原则成立，但“先按课程模块判断”在跨软件作业中仍可能出现归属错误。\n\n修改建议\n\n优先依据文件类型、明确的软件上下文和任务说明共同判断。只有模块编号时，需要研究者提供编号与软件的映射。映射缺失或信息冲突时保留软件未知。\n\n当前材料中的R0652和R0656用于支持PPT候选P013，不能用于证明Excel候选E029已经出现错误。",
+      "evidence": [
+        {
+          "record_id": "R0652",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "第5页组合图图例在底部，应置顶",
+          "start": 119,
+          "end": 134
+        },
+        {
+          "record_id": "R0656",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "第5页图表标题仍为“系列1”，应改为能说明投票内容的标题",
+          "start": 4,
+          "end": 32
+        }
+      ]
+    },
+    {
+      "id": "B07",
+      "title": "PPT图表与表格复合缺失",
+      "rule": "明确缺表格和图表拆两项；页面标题缺失记内容，标题对象不明不猜占位符。",
+      "A": "修改规则",
+      "B": "修改规则",
+      "notesA": "理由：R0629与R0662中缺表格、缺图表对应不同对象应拆为P028和P026，但“缺页面标题”归P001文字标点核对与P031占位符边界不清  \n修改建议（如有）：维持表格与图表按对象拆分为P028和P026，修订规则明确缺标题的归属，并强调拆出事项不平分共享扣分",
+      "notesB": "理由\n\n表格、图表和页面标题可以拆成不同事项，但“标题”还可能指图表标题、表格标题或幻灯片页面标题，不能统一归入文字核对。\n\n修改建议\n\n- “缺表格和图表”拆成表格缺失、图表缺失。\n- “封面没有填写标题”记录页面标题缺失。\n- “图表标题仍为系列1”归图表标题。\n- “评选页缺表格和标题”中的标题，先核对所指对象。\n- 标题归属不清时保留不确定，不补出原文没有说明的标题类型。",
+      "evidence": [
+        {
+          "record_id": "R0629",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "封面没有填写标题，第5页只有评选标题，缺表格和图表",
+          "start": 4,
+          "end": 29
+        },
+        {
+          "record_id": "R0662",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "评选页缺表格和标题",
+          "start": 44,
+          "end": 53
+        }
+      ]
+    },
+    {
+      "id": "B08",
+      "title": "PPT母版、背景与切换",
+      "rule": "母版、背景、切换不互推。整体否定记一条复合问题，不给每个候选记错；单独原句可判切换。",
+      "A": "修改规则",
+      "B": "修改规则",
+      "notesA": "理由：母版编辑、背景模板与切换效果教学动作独立，R0665可明确支持P005，但复合否定句无法证实每项皆错，且P019归在页面布局与母版有误  \n修改建议（如有）：三项保持分开但将P019移至切换动画领域，遇到背景与切换整体否定句标为信息不足或复合状态，不硬拆两条",
+      "notesB": "理由\n\n母版、背景和切换可以具有独立教学动作，但本题材料没有充分覆盖背景与切换边界。R0665能够支持母版问题，R0645没有提供背景或切换证据。\n\n修改建议\n\n- 母版问题使用R0665中已经完整显示的相关句子。\n- 切换问题可补入R0652的明确原文。\n- 为P018补入可溯源的背景或模板证据。\n- 对“未统一应用模板背景和淡出切换”保留复合事项及待核实的涉及属性，暂不把两项分别计入确定错误频次。",
+      "evidence": [
+        {
+          "record_id": "R0665",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "章节和正文的图片、蓝色标题区、角标直接放在页面中，未保存到对应母版",
+          "start": 121,
+          "end": 154
+        },
+        {
+          "record_id": "R0665",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "未统一应用模板背景和淡出切换",
+          "start": 273,
+          "end": 287
+        },
+        {
+          "record_id": "R0652",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "全稿未统一设置淡出切换",
+          "start": 198,
+          "end": 209
+        }
+      ]
+    },
+    {
+      "id": "B09",
+      "title": "PPT图表属性粒度",
+      "rule": "同一图表的颜色与标签明确各错可拆；数值错不推断系列错误。缺标签不再追加位数错。",
+      "A": "修改规则",
+      "B": "修改规则",
+      "notesA": "理由：R0652与R0665中同一图表常并列明确指出多项属性偏差，原规则“不能因一个图表例生成多条错误”与之冲突，且7个细项过碎  \n修改建议（如有）：将P021空值零值与P027单柱改色降为细节，修订规则允许对原文明确并列的多项图表属性分别记录，表述笼统时再停父级",
+      "notesB": "理由\n\n目前并列项混合了图表数据结构、缺失值处理、显示设置、外观属性和结果正确性，分类层次不完全一致。\n\n修改建议\n\n| 层次 | 建议内容 |\n|---|---|\n| 可教知识点候选 | 系列与类别、坐标轴设置、数据标签、空白数据处理 |\n| 属性或操作细节 | 系列颜色、填充、具体RGB、小数位、数值与年份对应 |\n| 问题表现 | 缺少、数值不符、位置不符等 |\n\n同一个图表明确存在颜色错误和标签缺失时，可以拆成两个事项。是否拆分取决于原文是否分别支持，不取决于是否来自同一个图表。",
+      "evidence": [
+        {
+          "record_id": "R0652",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "第9页预测柱形为黄色且无数值标签，应为RGB(0,112,96)并显示两位小数标签",
+          "start": 156,
+          "end": 197
+        },
+        {
+          "record_id": "R0665",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "预测图数据为0、17.82、19.60、21.56，和年份错位，漏23.72",
+          "start": 217,
+          "end": 255
+        },
+        {
+          "record_id": "R0665",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "交易规模表把2019年增长率填为“空白”，折线图又将其设为0，应真正留空",
+          "start": 179,
+          "end": 215
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "title": "建议与明确错误",
+      "rule": "建议与事实分开，图片表格未明令禁止不判错。缺链接明确，即使不扣分也记录。",
+      "A": "修改规则",
+      "B": "修改规则",
+      "notesA": "理由：建议不入明确错误统计的原则正确，但本题所配R0629与R0645未覆盖P015建议句和P025超链接，且混放了建议、过拟合和明确缺失三类候选  \n修改建议（如有）：坚持建议单列不入错误分母，将P015暂缓为证据不足、P014降为细节、P025保留，并补齐含“建议”措辞的原文反例",
+      "notesB": "理由\n\n本题没有展示P015可编辑表格和P025返回目录链接的对应原始材料。现有材料可以支持P014所涉任务内容缺失，但不足以完整检验本题全部边界。\n\n修改建议\n\n- “以图片保存”是事实描述。\n- “建议保留可编辑表格”是建议。\n- 在缺少明确任务要求时，不能把两者直接组合成已经违反要求的错误。\n- 补入P015和P025的完整原文。\n- 明确错误但不扣分的事项仍可进入错误统计。\n- 建议事项单列，不进入明确错误频次及相应评价分母。",
+      "evidence": [
+        {
+          "record_id": "R0686",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "评选表以图片保存，建议保留可编辑表格",
+          "start": 18,
+          "end": 36
+        },
+        {
+          "record_id": "R0630",
+          "software": "PPT",
+          "batch": "实验07演示1母版和基础操作",
+          "quote": "第3～9页缺返回目录链接",
+          "start": 166,
+          "end": 178
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "evidence": {
+        "record_id": "R0618",
+        "software": "PPT",
+        "batch": "实验07演示1母版和基础操作",
+        "quote": "第6页年代图文字跨行，可加宽节点",
+        "start": 19,
+        "end": 35
+      },
+      "rule": "换行现象与建议分开；不能直接推出节点宽度设置错。"
+    },
+    {
+      "evidence": {
+        "record_id": "R0629",
+        "software": "PPT",
+        "batch": "实验07演示1母版和基础操作",
+        "quote": "未包含年代顺序图",
+        "start": 30,
+        "end": 38
+      },
+      "rule": "明确缺少指定对象，保留任务细节；不推断不会制作时间轴。"
+    },
+    {
+      "evidence": {
+        "record_id": "R0633",
+        "software": "PPT",
+        "batch": "实验07演示1母版和基础操作",
+        "quote": "年代图放在“感谢观看”之后，应调整页面顺序",
+        "start": 21,
+        "end": 42
+      },
+      "rule": "页面顺序；年代图是对象，不另设教学类。"
+    },
+    {
+      "evidence": {
+        "record_id": "R0041",
+        "software": "Word",
+        "batch": "Word2图文混排与邮件合并",
+        "quote": "新闻标题未全部按小三、绿色、加粗设置",
+        "start": 104,
+        "end": 122
+      },
+      "rule": "一个复合事项，不能声称三个属性分别都错。"
+    },
+    {
+      "evidence": {
+        "record_id": "R0008",
+        "software": "Word",
+        "batch": "Word2图文混排与邮件合并",
+        "quote": "新闻正文未统一设置为小四号字；新闻正文未统一设置首行缩进2字符；新闻正文未统一设置1.5倍行距。错误较多，合计扣1分。",
+        "start": 122,
+        "end": 181
+      },
+      "rule": "三项偏差分别登记；合计1分保留在原新闻文件组，不能只分给这三项。"
+    }
+  ],
+  "comparison": {
+    "W001": {
+      "A": [
+        "保留为知识点",
+        "跨作业常见文本标点核对错点，与格式设置边界清晰"
+      ],
+      "B": [
+        "降为操作细节",
+        "当前证据是指定标题文字不符，宜记录为内容核对事项，尚不足以证明一个独立的Word操作知识点。"
+      ],
+      "same": false
+    },
+    "W002": {
+      "A": [
+        "课程补充",
+        "Word基础必教操作，但当前候选卡无直接评语证据"
+      ],
+      "B": [
+        "课程补充",
+        "属于可教内容，但当前没有直接候选引文，不能进入本批已观察错误统计。"
+      ],
+      "same": true
+    },
+    "W003": {
+      "A": [
+        "保留为知识点",
+        "直接字号设置属高频考点，需与W040样式字号明确区分"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "字号设置是可独立讲解的操作，现有引文明确指出字号不符。"
+      ],
+      "same": true
+    },
+    "W004": {
+      "A": [
+        "保留为知识点",
+        "加粗与字体颜色属通用直接格式操作，原文证据明确"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "加粗偏差有直接引文。当前已观察属性应限于加粗，颜色等属性另行补证。"
+      ],
+      "same": true
+    },
+    "W005": {
+      "A": [
+        "课程补充",
+        "常见段落排版教学项，但本批缺普通段落直接评语证据"
+      ],
+      "B": [
+        "课程补充",
+        "当前没有直接候选引文。其他位置的样式对齐证据不能自动证明普通段落对齐错误。"
+      ],
+      "same": true
+    },
+    "W006": {
+      "A": [
+        "保留为知识点",
+        "首行缩进是Word排版核心操作，原文直接且跨任务通用"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "首行缩进有明确参数和独立教学动作。"
+      ],
+      "same": true
+    },
+    "W007": {
+      "A": [
+        "课程补充",
+        "段落间距属常规教学点，但本批仅见样式参数缺直接引文"
+      ],
+      "B": [
+        "课程补充",
+        "当前没有普通段落设置的直接引文，样式定义中的间距证据应先归入样式参数。"
+      ],
+      "same": true
+    },
+    "W008": {
+      "A": [
+        "保留为知识点",
+        "行距设置教学动作独立且高频，原文证据明确"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "原文明确要求1.5倍行距，可与字号、缩进区分。"
+      ],
+      "same": true
+    },
+    "W010": {
+      "A": [
+        "保留为知识点",
+        "页边距是页面设置基础考点，跨长短文档均适用"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "参数明确，可独立教学和判断。"
+      ],
+      "same": true
+    },
+    "W011": {
+      "A": [
+        "降为细节",
+        "装订线位于页边距设置内且偏论文单任务，宜降为细节"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "与页边距相关，但具有独立设置项和教学动作。"
+      ],
+      "same": false
+    },
+    "W012": {
+      "A": [
+        "保留为知识点",
+        "分栏属图文混排独立教学模块，换作业对象仍成立"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "原文明确指出未分为3栏，操作边界清楚。"
+      ],
+      "same": true
+    },
+    "W013": {
+      "A": [
+        "保留为知识点",
+        "分节分页是长文档核心难点，多条原文记录直接支持"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "建议收窄为“分节符设置”。当前引文支持分节，不能同时证明分页符问题。"
+      ],
+      "same": true
+    },
+    "W014": {
+      "A": [
+        "保留为知识点",
+        "水印与页面背景属独立页面装饰操作，通用性强"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "建议收窄为“图片水印设置”。普通页面背景与水印的证据应分别记录。"
+      ],
+      "same": true
+    },
+    "W015": {
+      "A": [
+        "保留为知识点",
+        "首页与奇偶页不同是页眉页脚关键开关，教学动作独立"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "当前直接引文支持“首页不同”。奇偶页不同需要另列对应证据，避免整组属性共同计入。"
+      ],
+      "same": true
+    },
+    "W016": {
+      "A": [
+        "保留为知识点",
+        "页眉内容与日期显示格式独立可考，须与W049域更新区分"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "建议收窄为“页眉日期显示格式”。页眉文字内容核对可作为内容属性记录。"
+      ],
+      "same": true
+    },
+    "W017": {
+      "A": [
+        "课程补充",
+        "页脚编辑属常规教学内容，但本批缺少直接评语证据"
+      ],
+      "B": [
+        "课程补充",
+        "当前无直接引文，不应作为本批已观察错误类别。"
+      ],
+      "same": true
+    },
+    "W018": {
+      "A": [
+        "保留为知识点",
+        "取消同前节是长文档高频易错点，R0180与R0187均支持"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "原文明示节间链接问题，具有明确操作边界。"
+      ],
+      "same": true
+    },
+    "W019": {
+      "A": [
+        "降为细节",
+        "用页脚放背景图偏古诗词单任务技巧，不宜作核心知识点"
+      ],
+      "B": [
+        "降为操作细节",
+        "原文明示方法要求，可以记录方法不符。作为核心知识点仍需证明该组合操作具有稳定教学地位。"
+      ],
+      "same": true
+    },
+    "W020": {
+      "A": [
+        "保留为知识点",
+        "页码插入与位置是最基础页码操作，与起算和样式可区分"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "缺少页码有直接支持。位置错误应有另外的明确位置证据。"
+      ],
+      "same": true
+    },
+    "W021": {
+      "A": [
+        "保留为知识点",
+        "页码起始值与连续编号属长文档重点，多条原文支持"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "B01提供“正文首页页码为4，未从1开始”的明确证据，可与显示和数字形式区分。"
+      ],
+      "same": true
+    },
+    "W022": {
+      "A": [
+        "保留为知识点",
+        "页码数字样式切换操作独立，R0098原文证据清晰"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "大写罗马数字要求明确，与页码起算不同。"
+      ],
+      "same": true
+    },
+    "W023": {
+      "A": [
+        "保留为知识点",
+        "插入指定图片属基础图文操作，换作业对象依然适用"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "当前直接支持图片插入。素材选择是否错误应另据原文判断。"
+      ],
+      "same": true
+    },
+    "W024": {
+      "A": [
+        "保留为知识点",
+        "文字环绕是Word图文混排核心操作，与插图和尺寸独立"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "“紧密型环绕”是明确且可独立教学的设置。"
+      ],
+      "same": true
+    },
+    "W025": {
+      "A": [
+        "保留为知识点",
+        "图片尺寸与定位属通用操作，应避免仅绑蝴蝶背景例句"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "可保留图片尺寸与定位教学位置，但“未覆盖整页”只能证明覆盖结果不符，不能直接确定是尺寸还是位置导致。"
+      ],
+      "same": true
+    },
+    "W026": {
+      "A": [
+        "保留为知识点",
+        "插入文本框并置入内容操作独立，建议改称文本框插入与内容"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "文本框承载指定文字具有独立对象操作，名称可改为“文本框创建与文字承载”。"
+      ],
+      "same": true
+    },
+    "W027": {
+      "A": [
+        "保留为知识点",
+        "文本框位置与文字方向属独立设置，跨任务通用"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "建议收窄为“文本框位置设置”。例句明确位置偏差，没有说明文字方向错误。"
+      ],
+      "same": true
+    },
+    "W028": {
+      "A": [
+        "保留为知识点",
+        "文本框填充与边框属常见格式考核项，原文证据直接"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "当前直接支持底纹设置。边框属性需要另行补证。"
+      ],
+      "same": true
+    },
+    "W029": {
+      "A": [
+        "保留为知识点",
+        "艺术字插入与文本核对在多条记录中出现，边界清晰"
+      ],
+      "B": [
+        "降为操作细节",
+        "当前只有艺术字文字不符，不能据此证明艺术字数量或创建操作错误。"
+      ],
+      "same": false
+    },
+    "W030": {
+      "A": [
+        "保留为知识点",
+        "艺术字形状与阴影等视觉效果操作独立，原文例句明确"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "当前支持阴影效果，可保留视觉效果设置，形状属性另行补证。"
+      ],
+      "same": true
+    },
+    "W031": {
+      "A": [
+        "课程补充",
+        "Word建表与填内容属基础教学项，但本批无直接评语证据"
+      ],
+      "B": [
+        "课程补充",
+        "当前无直接引文，且名称同时包含结构和内容，需要后续划定边界。"
+      ],
+      "same": true
+    },
+    "W032": {
+      "A": [
+        "降为细节",
+        "表格整体居中粒度偏细，宜归为表格领域的排版操作细节"
+      ],
+      "B": [
+        "上移到操作领域",
+        "“表格未居中”未充分排除单元格内容居中的解释。先放在Word表格领域，补充上下文后细分。"
+      ],
+      "same": false
+    },
+    "W033": {
+      "A": [
+        "保留为知识点",
+        "表格边框与底纹是Word表格高频考点，操作参数明确"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "表格外边框设置有明确证据，底纹部分应另行标注证据状态。"
+      ],
+      "same": true
+    },
+    "W034": {
+      "A": [
+        "保留为知识点",
+        "Word表格公式属独立教学难点，须与Excel公式分软件统计"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "明确要求插入求和公式，支持方法层面的教学分类。"
+      ],
+      "same": true
+    },
+    "W035": {
+      "A": [
+        "保留为知识点",
+        "收件人筛选是邮件合并独立关键步骤，R0045证据明确"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "收件人筛选条件及多出记录均明确，可与输出阶段区分。"
+      ],
+      "same": true
+    },
+    "W036": {
+      "A": [
+        "保留为知识点",
+        "插入合并域与字段对应属邮件合并核心动作，通用性强"
+      ],
+      "B": [
+        "上移到操作领域",
+        "地址仍为占位文字可证明结果未完成，但不足以定位为字段插入、数据对应或合并输出中的哪一环。"
+      ],
+      "same": false
+    },
+    "W037": {
+      "A": [
+        "保留为知识点",
+        "邮件合并条件规则属独立进阶知识点，原文证据明确"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "原文明示按综合评定有条件地显示提示，支持条件输出教学内容。"
+      ],
+      "same": true
+    },
+    "W038": {
+      "A": [
+        "保留为知识点",
+        "完成合并并输出结果是独立收尾步骤，与W035边界清晰"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "明确指出未输出完整合并结果。输出范围错误需要另有范围证据。"
+      ],
+      "same": true
+    },
+    "W039": {
+      "A": [
+        "保留为知识点",
+        "套用标题样式是长文档核心动作，直接影响目录生成"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "“未使用标题2样式”直接指向样式应用。"
+      ],
+      "same": true
+    },
+    "W040": {
+      "A": [
+        "保留为知识点",
+        "修改样式定义参数与直接改格式不同，多条长文档记录支持"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "原文明示样式定义中的参数，可与普通文字格式区分。"
+      ],
+      "same": true
+    },
+    "W041": {
+      "A": [
+        "保留为知识点",
+        "新建自定义样式与大纲级别设置属长文档重要教学点"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "建议收窄为“段落样式创建”。创建样式和设置大纲级别应分别保留证据与选择规则。"
+      ],
+      "same": true
+    },
+    "W042": {
+      "A": [
+        "保留为知识点",
+        "多级列表关联标题样式是长文档核心难点，原文证据清晰"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "原文明示自动多级编号关联，不能被普通编号替代。"
+      ],
+      "same": true
+    },
+    "W043": {
+      "A": [
+        "保留为知识点",
+        "插入正文自动目录属长文档核心知识点，边界清晰"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "有明确自动目录缺失证据，教学动作独立。"
+      ],
+      "same": true
+    },
+    "W044": {
+      "A": [
+        "保留为知识点",
+        "图表目录操作独立，建议改称图表自动目录并吸纳W045"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "建议作为合并后的“图目录与表目录生成”类别，图、表作为题注标签属性保存。"
+      ],
+      "same": true
+    },
+    "W045": {
+      "A": [
+        "合并",
+        "合并至W044，表目录与图目录操作路径完全相同仅标签不同"
+      ],
+      "B": [
+        "合并到其他候选",
+        "合并到W044。两者主要采用相同的按题注生成目录机制，标签类型可作为属性。"
+      ],
+      "same": true
+    },
+    "W046": {
+      "A": [
+        "保留为知识点",
+        "插入自动题注编号是图表目录与交叉引用前提，操作独立"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "自动题注编号与手工输入说明文字具有明确教学区别。"
+      ],
+      "same": true
+    },
+    "W047": {
+      "A": [
+        "降为细节",
+        "题注居中或字号属样式与段落格式细节，不宜单列知识点"
+      ],
+      "B": [
+        "降为操作细节",
+        "当前是题注居中要求，可保存题注对象和对齐属性，暂不新增独立核心知识点。"
+      ],
+      "same": true
+    },
+    "W048": {
+      "A": [
+        "保留为知识点",
+        "插入交叉引用域属长文档独立高级操作，R0229多处支持"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "明确要求交叉引用域，区别于手工引用文字。"
+      ],
+      "same": true
+    },
+    "W049": {
+      "A": [
+        "保留为知识点",
+        "域自动更新机制独立于W016，但应移入页眉页脚或域领域"
+      ],
+      "B": [
+        "证据不足/暂缓",
+        "候选表给出完整表述，但B02对应原文在“页眉日期未”处截断，尚不能完成原始证据核验。"
+      ],
+      "same": false
+    },
+    "W050": {
+      "A": [
+        "保留为知识点",
+        "首字下沉是图文混排独立命令，换作业对象仍成立"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "明确的独立排版功能，证据指向清楚。"
+      ],
+      "same": true
+    },
+    "W051": {
+      "A": [
+        "保留为知识点",
+        "插入脚注属独立引用功能，证据明确，建议改归引用领域"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "原文明示缺少脚注，不能与正文遗漏混同。"
+      ],
+      "same": true
+    },
+    "W052": {
+      "A": [
+        "保留为知识点",
+        "纸张大小与方向属页面设置基础核心操作，跨任务通用"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "当前直接支持纸张大小设置，纸张方向需要另行补证。"
+      ],
+      "same": true
+    },
+    "W053": {
+      "A": [
+        "合并",
+        "合并至W013，章节从奇数页开始本质为插入奇数页分节符"
+      ],
+      "B": [
+        "降为操作细节",
+        "可记录章节起始位置要求，但仅凭章首页为偶数，不能确定学生采用了哪种分页或分节方法。"
+      ],
+      "same": false
+    },
+    "W054": {
+      "A": [
+        "保留为知识点",
+        "更新目录域是长文档高频易漏步骤，与首次生成W043可分"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "原文明示未更新目录，区别于未创建目录。"
+      ],
+      "same": true
+    },
+    "W055": {
+      "A": [
+        "降为细节",
+        "方括号参考文献编号偏毕业论文单任务，降为自动编号细节"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "编号要求明确，但例句没有证明必须采用自动编号，不应额外推断实现方法。"
+      ],
+      "same": false
+    },
+    "W056": {
+      "A": [
+        "降为细节",
+        "表格公式小数位数属W034附带数字格式参数，不宜独立成类"
+      ],
+      "B": [
+        "降为操作细节",
+        "当前只支持保留两位小数的显示要求，不能据此判定数值计算或公式错误。"
+      ],
+      "same": true
+    },
+    "W057": {
+      "A": [
+        "保留为知识点",
+        "页面边框属独立页面装饰操作，与表格边框W033对象不同"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "与表格边框的作用对象和设置位置不同。"
+      ],
+      "same": true
+    },
+    "W058": {
+      "A": [
+        "保留为知识点",
+        "页眉动态引用章节名属StyleRef域核心考点，多条原文支持"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "自动随章节变化的页眉域具有独立教学动作。具体域类型仍以原文为准。"
+      ],
+      "same": true
+    },
+    "W059": {
+      "A": [
+        "降为细节",
+        "页眉页脚距边缘距离属精细排版参数，降为操作细节更稳妥"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "设置对象和数值要求明确，可与页边距区分。"
+      ],
+      "same": false
+    },
+    "E001": {
+      "A": [
+        "保留为知识点",
+        "基础数据录入完整性核对跨任务通用，与公式计算边界清晰"
+      ],
+      "B": [
+        "降为操作细节",
+        "“库存情况未完整填写”支持内容缺失，尚不能定位到一种独立技术操作。"
+      ],
+      "same": false
+    },
+    "E002": {
+      "A": [
+        "保留为知识点",
+        "单元格基础字体格式操作通用，需注意与条件格式E013区分"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "当前支持文字颜色要求。不能从“优秀项未设红色”推断应使用手工格式或条件格式。"
+      ],
+      "same": true
+    },
+    "E003": {
+      "A": [
+        "保留为知识点",
+        "单元格边框设置是Excel表格美化高频考核点，独立清晰"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "边框位置、颜色和粗细明确。"
+      ],
+      "same": true
+    },
+    "E004": {
+      "A": [
+        "保留为知识点",
+        "套用表格样式会转为智能表，属Excel独立教学功能"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "原文明示表样式名称，支持独立操作。"
+      ],
+      "same": true
+    },
+    "E005": {
+      "A": [
+        "保留为知识点",
+        "自定义序列填充操作路径独立，与常规日期填充不同"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "原文明示自定义序列，方法证据明确。"
+      ],
+      "same": true
+    },
+    "E006": {
+      "A": [
+        "保留为知识点",
+        "数据验证与出错提示是Excel核心数据规范操作，证据明确"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "当前支持数据验证设置。出错提示是否错误需要另有证据。"
+      ],
+      "same": true
+    },
+    "E007": {
+      "A": [
+        "保留为知识点",
+        "用于标注明确未用公式但未指明具体函数的情形，边界清楚"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "作为明确要求使用公式、但无法确定更细计算类型时的类别。已选具体计算知识点时不重复计数。"
+      ],
+      "same": true
+    },
+    "E008": {
+      "A": [
+        "保留为知识点",
+        "SUM、COUNT、AVERAGE等基础统计函数属核心必考模块"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "R0399明确要求COUNT，足以支持统计函数教学候选。不能把所有平均值计算都推断为AVERAGE函数。"
+      ],
+      "same": true
+    },
+    "E009": {
+      "A": [
+        "保留为知识点",
+        "IF及嵌套IF是Excel核心逻辑考点，R0407等多处有直接证据"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "R0407明确说未用IF。是否涉及嵌套层数，应由原文另外支持。"
+      ],
+      "same": true
+    },
+    "E010": {
+      "A": [
+        "保留为知识点",
+        "取整与舍入函数属独立教学点，须原文明确提及时才选用"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "原文明示取整后工资公式。具体应采用INT、ROUND或其他方法不能推断。"
+      ],
+      "same": true
+    },
+    "E011": {
+      "A": [
+        "合并",
+        "合并至E009，原例句出自嵌套IF工资表，与条件判断高度重叠"
+      ],
+      "B": [
+        "上移到操作领域",
+        "“缺少职务补贴公式”没有充分揭示公式条件结构，先归公式与计算领域。"
+      ],
+      "same": false
+    },
+    "E012": {
+      "A": [
+        "上移为领域",
+        "上移至公式与计算，仅见数值错无法反推公式，属结果表现"
+      ],
+      "B": [
+        "上移到操作领域",
+        "数值结果错误应作为问题表现记录，知识点先停在公式与计算领域，避免与函数类重复并列。"
+      ],
+      "same": true
+    },
+    "E013": {
+      "A": [
+        "保留为知识点",
+        "条件格式属动态规则美化核心考点，与手动改色E002不同"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "明确出现条件格式和判断阈值，支持独立教学操作。"
+      ],
+      "same": true
+    },
+    "E015": {
+      "A": [
+        "保留为知识点",
+        "数据筛选与结果提取是Excel核心考核项，跨多任务适用"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "筛选目标和多保留记录明确，但不能推断使用了高级筛选等具体方法。"
+      ],
+      "same": true
+    },
+    "E016": {
+      "A": [
+        "降为细节",
+        "筛选结果起始行位置属筛选输出规范细节，不宜与E015并列"
+      ],
+      "B": [
+        "降为操作细节",
+        "当前是结果区域起始行要求，适合作为筛选输出的位置属性。"
+      ],
+      "same": true
+    },
+    "E017": {
+      "A": [
+        "保留为知识点",
+        "插入或删除行列是基础结构操作，R0399及例句均有支持"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "删除指定行有直接证据。其他行列操作可保留为课程覆盖范围，分别标注证据状态。"
+      ],
+      "same": true
+    },
+    "E018": {
+      "A": [
+        "降为细节",
+        "误改原有数据属作答规范与误操作细节，非独立软件功能"
+      ],
+      "B": [
+        "降为操作细节",
+        "原日期被修改支持原始数据保持要求，不能推出工作表保护功能未设置。"
+      ],
+      "same": true
+    },
+    "E019": {
+      "A": [
+        "保留为知识点",
+        "图表创建与类型选择是Excel图表基础核心考点，原文明确"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "当前直接支持缺少指定饼图。图表不存在时，不再额外记一次类型错误。"
+      ],
+      "same": true
+    },
+    "E020": {
+      "A": [
+        "保留为知识点",
+        "选定图表数据区域与系列构成属核心操作，教学边界清晰"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "数据源错误有直接支持，细分区域或系列需更多上下文。"
+      ],
+      "same": true
+    },
+    "E021": {
+      "A": [
+        "保留为知识点",
+        "坐标轴范围与刻度设置属独立图表格式考点，原文参数明确"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "纵轴最大值要求明确，可独立判断。"
+      ],
+      "same": true
+    },
+    "E022": {
+      "A": [
+        "保留为知识点",
+        "日期序列填充属基础操作，需明确与自定义序列E005边界"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "日期序列任务有直接支持，但不能仅据结果推断自动填充方法错误。"
+      ],
+      "same": true
+    },
+    "E023": {
+      "A": [
+        "保留为知识点",
+        "数字货币与日期显示格式是高频考点，日期变序列号很典型"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "日期显示为序列号直接支持显示格式问题，不应等同于日期数值错误。"
+      ],
+      "same": true
+    },
+    "E024": {
+      "A": [
+        "保留为知识点",
+        "选择性粘贴数值是独立实用技能，与普通粘贴教学动作不同"
+      ],
+      "B": [
+        "上移到操作领域",
+        "“未完整粘贴进货价数值”不能证明要求使用选择性粘贴，先归数据录入与单元格设置。"
+      ],
+      "same": false
+    },
+    "E025": {
+      "A": [
+        "保留为知识点",
+        "合并单元格与行列尺寸属基础表格布局考点，跨任务通用"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "建议收窄为“行高设置”，或在补证后设为行列尺寸类别。合并单元格应单独审查。"
+      ],
+      "same": true
+    },
+    "E026": {
+      "A": [
+        "保留为知识点",
+        "公式中单元格引用定位是Excel核心难点，独立性强"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "原文明示引用错行，支持引用关系问题。"
+      ],
+      "same": true
+    },
+    "E027": {
+      "A": [
+        "保留为知识点",
+        "按条件计数与求和属独立函数模块，与普通统计E008有别"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "当前支持不及格门数这一条件计数任务。条件求和另行补证，不推断必须使用COUNTIF。"
+      ],
+      "same": true
+    },
+    "E028": {
+      "A": [
+        "保留为知识点",
+        "添加与设置图表数据标签属常见独立元素操作，证据直接"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "标签缺失有直接证据，与图例、标题不同。"
+      ],
+      "same": true
+    },
+    "E029": {
+      "A": [
+        "课程补充",
+        "Excel常见教学点，但R0652与R0656属PPT，缺Excel直接证据"
+      ],
+      "B": [
+        "课程补充",
+        "当前没有Excel直接引文，PPT图表证据不能用于支撑本项已观察错误。"
+      ],
+      "same": true
+    },
+    "E030": {
+      "A": [
+        "保留为知识点",
+        "RANK名次计算是计算机基础课高频独立考点，原文明确"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "排名计算任务明确，具体函数或排名规则需要原文另行支持。"
+      ],
+      "same": true
+    },
+    "E031": {
+      "A": [
+        "降为细节",
+        "停放时间仅见单作业且原文未指明时间函数，宜降为细节"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "停放时间计算有明确公式要求，不能据此推断具体日期时间函数。"
+      ],
+      "same": false
+    },
+    "P001": {
+      "A": [
+        "保留为知识点",
+        "PPT文字与标点核对在多条记录高频出现，与格式边界清晰"
+      ],
+      "B": [
+        "降为操作细节",
+        "当前是文字与标点正确性，宜作为内容核对事项，保留软件和对象属性。"
+      ],
+      "same": false
+    },
+    "P004": {
+      "A": [
+        "保留为知识点",
+        "幻灯片页数与必含页面完整性是PPT基础结构核查要点"
+      ],
+      "B": [
+        "降为操作细节",
+        "缺结束页属于作业内部页面完整性，不能直接推断学生不会创建幻灯片。"
+      ],
+      "same": false
+    },
+    "P005": {
+      "A": [
+        "保留为知识点",
+        "母版编辑与统一应用是PPT核心重难点，R0665直接支持"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "原文明示对象未保存到母版，方法证据充分。"
+      ],
+      "same": true
+    },
+    "P006": {
+      "A": [
+        "保留为知识点",
+        "页面对象防遮挡布局与对齐属PPT通用排版能力，跨任务成立"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "文字压在图片上支持对象布局问题，具体对齐方式不应猜测。"
+      ],
+      "same": true
+    },
+    "P007": {
+      "A": [
+        "保留为知识点",
+        "中英文字体设置是PPT规范排版常见考点，原文参数明确"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "实际字体与要求字体明确。"
+      ],
+      "same": true
+    },
+    "P008": {
+      "A": [
+        "保留为知识点",
+        "PPT文字字号设置属基础文本格式操作，原文证据直接"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "实际字号与要求字号明确。"
+      ],
+      "same": true
+    },
+    "P009": {
+      "A": [
+        "保留为知识点",
+        "对象尺寸与位置设置属常见考核项，建议名称补上“与位置”"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "图片宽度有直接证据。同句左边距偏差可另归对象定位，两个事项共享原句但使用各自证据片段。"
+      ],
+      "same": true
+    },
+    "P010": {
+      "A": [
+        "保留为知识点",
+        "对象填充轮廓与发光等视觉效果操作独立，换对象仍成立"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "当前支持发光效果。代表句以“且”开头，应补回对象上下文。"
+      ],
+      "same": true
+    },
+    "P011": {
+      "A": [
+        "保留为知识点",
+        "插入指定图片素材属PPT基础操作，与尺寸定位P009边界清晰"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "直接证据支持素材选择错误，没有证明图片插入操作本身错误。"
+      ],
+      "same": true
+    },
+    "P012": {
+      "A": [
+        "保留为知识点",
+        "图表系列与类别结构是PPT图表高频错点，R0645与R0665支持"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "类别与系列结构有直接证据，可与数值准确性区分。"
+      ],
+      "same": true
+    },
+    "P013": {
+      "A": [
+        "保留为知识点",
+        "图表标题与图例位置属独立元素设置，R0652与R0656直接支持"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "R0652支持图例位置，R0656支持标题内容。两种属性应分别记录。"
+      ],
+      "same": true
+    },
+    "P014": {
+      "A": [
+        "降为细节",
+        "集中于单一PPT作业批次的特定图示要求，属过拟合宜降为细节"
+      ],
+      "B": [
+        "降为操作细节",
+        "当前主要是同一任务中的指定图示要求，保存为图示任务细节，等待跨任务证据或教师确认。"
+      ],
+      "same": true
+    },
+    "P015": {
+      "A": [
+        "证据不足",
+        "代表原文仅为“建议保留可编辑表格”，无明确错误证据暂缓"
+      ],
+      "B": [
+        "课程补充",
+        "当前表述为建议，支持课程改进内容，不能直接计作明确错误。"
+      ],
+      "same": false
+    },
+    "P016": {
+      "A": [
+        "保留为知识点",
+        "音频插入属PPT多媒体独立考点，建议与交互合并勿单建领域"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "原文明确指出缺少音频，对应独立对象操作。"
+      ],
+      "same": true
+    },
+    "P017": {
+      "A": [
+        "降为细节",
+        "幻灯片顺序颠倒操作单一偶发，宜降为页面布局操作细节"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "两页顺序颠倒明确，具有可迁移的页面排序操作。"
+      ],
+      "same": false
+    },
+    "P018": {
+      "A": [
+        "保留为知识点",
+        "统一背景与模板属基础操作，但原引文为复合否定需补纯例句"
+      ],
+      "B": [
+        "证据不足/暂缓",
+        "当前候选引文与切换效果共同否定，B08又没有展示对应完整背景证据，暂不能确认单独偏差。"
+      ],
+      "same": false
+    },
+    "P019": {
+      "A": [
+        "保留为知识点",
+        "幻灯片切换属独立功能区，R0652有证，但不应归入布局母版"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "R0652明确指出未统一设置淡出切换，证据可独立成立。"
+      ],
+      "same": true
+    },
+    "P020": {
+      "A": [
+        "保留为知识点",
+        "图表坐标轴范围与刻度属独立高阶考点，R0652直接支持"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "次纵轴范围和主要单位均明确。"
+      ],
+      "same": true
+    },
+    "P021": {
+      "A": [
+        "降为细节",
+        "空白与零值处理偏单次作业数据坑点，宜降为图表数据细节"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "缺失值与零值处理具有可迁移教学意义。数据单元格内容与图表显示设置应分开记录。"
+      ],
+      "same": false
+    },
+    "P022": {
+      "A": [
+        "降为细节",
+        "封面英文断行属文本框宽度或排版细节，不宜独立成知识点"
+      ],
+      "B": [
+        "证据不足/暂缓",
+        "“封面英文断行”只描述现象，尚缺不应断行或影响阅读等判断上下文。"
+      ],
+      "same": false
+    },
+    "P023": {
+      "A": [
+        "降为细节",
+        "将主讲人与部门拆成两矩形属单次作业特定要求，宜降为细节"
+      ],
+      "B": [
+        "降为操作细节",
+        "当前是要求创建两个独立对象，不能据此命名为形状拆分功能错误。"
+      ],
+      "same": true
+    },
+    "P024": {
+      "A": [
+        "保留为知识点",
+        "用空格代替对齐是高频排版坏习惯，教学针对性强且通用"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "原文明示多余空格影响居中。建议名称改为“文字对齐与空格处理”，同一偏差及其后果不重复计数。"
+      ],
+      "same": true
+    },
+    "P025": {
+      "A": [
+        "保留为知识点",
+        "超链接属PPT交互核心考点，建议名称泛化去掉“返回目录”"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "缺少返回目录链接有直接候选引文。B10仍需补入对应原始材料。"
+      ],
+      "same": true
+    },
+    "P026": {
+      "A": [
+        "保留为知识点",
+        "图表插入与选型属PPT基础项，复合缺失句需按对象拆分"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "当前支持图表缺失，不能同时认定图表类型错误。"
+      ],
+      "same": true
+    },
+    "P027": {
+      "A": [
+        "降为细节",
+        "单柱颜色填充属图表美化细粒度参数，降为图表操作细节"
+      ],
+      "B": [
+        "降为操作细节",
+        "当前属于图表系列外观属性，先保留为图表格式细节，独立核心地位待教师与试标确认。"
+      ],
+      "same": true
+    },
+    "P028": {
+      "A": [
+        "保留为知识点",
+        "在PPT中插入并填写表格属基础核心动作，与图表P026清晰区分"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "当前直接支持缺少表格，内容填写错误应有另外证据。"
+      ],
+      "same": true
+    },
+    "P029": {
+      "A": [
+        "保留为知识点",
+        "图表底层数值录入与类别错位在R0662与R0665多见，可保留"
+      ],
+      "B": [
+        "降为操作细节",
+        "保存数值、年份对应和遗漏属性，知识点可停在图表领域，不能反推系列结构或计算方法。"
+      ],
+      "same": false
+    },
+    "P030": {
+      "A": [
+        "保留为知识点",
+        "显示及格式化图表数据标签是常见独立考点，R0652直接支持"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "标签显示和小数位设置具有独立操作，证据明确。"
+      ],
+      "same": true
+    },
+    "P031": {
+      "A": [
+        "保留为知识点",
+        "幻灯片版式与占位符清理属PPT基础核心操作，R0665亦有证"
+      ],
+      "B": [
+        "保留为可教知识点",
+        "当前支持版式选择错误，占位符问题需独立补证。"
+      ],
+      "same": true
+    }
+  }
+}

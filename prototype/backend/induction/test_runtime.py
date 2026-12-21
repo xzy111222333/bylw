@@ -43,6 +43,14 @@ class RuntimeTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 Context.validate([dict(name='页码',definition='编号',include='页码',exclude='行距',members=ids)],self.units)
 
+    def test_only_outer_object_delimiter_can_be_repaired(self):
+        def invoke(request):
+            return {'output':[{'content':[{'type':'output_text','text':'{"patch":{"remove":[]}' }]}]}
+        with patch.object(Context,'execute',lambda ctx:ctx.ask('patch','说明',{})):
+            result=execute(self.root,self.config,self.units,invoke)
+        self.assertEqual(result['C1']['patch'],{'remove':[]})
+        self.assertTrue(list((self.root/'C1').glob('format_*.json')))
+
     def test_uncertain_charge_blocks_resend(self):
         calls=[]
         def invoke(req):

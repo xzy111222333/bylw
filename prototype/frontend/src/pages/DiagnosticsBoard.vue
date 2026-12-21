@@ -1,4 +1,5 @@
 <script setup>
+import InfoTip from '../components/InfoTip.vue'
 import { computed, onMounted, ref, watch } from 'vue'
 import {
   Filter, RotateCcw, Sparkles, Star, Users, FileText, AlertCircle,
@@ -15,7 +16,7 @@ const props = defineProps({
   api: { type: Function, required: true },
   initialParams: { type: Object, default: () => ({}) },
 })
-const emit = defineEmits(['open-student', 'open-review', 'open-prep'])
+const emit = defineEmits(['open-student', 'open-review', 'open-prep', 'manage'])
 
 const classId = ref(props.initialParams?.class_id || '')
 const moduleFilter = ref(props.initialParams?.module || '')
@@ -396,8 +397,8 @@ async function toggleBookmark(recordId) {
           <option v-for="a in filteredAssignments" :key="a.id" :value="a.name">{{ a.name }}</option>
         </select>
         <select v-model="caliber" class="select select-sm" @change="load()">
-          <option value="predicted">口径：当前采用结果预测</option>
-          <option value="verified_only">口径：仅已完成人工核验</option>
+          <option value="predicted">采用结果（含预测）</option>
+          <option value="verified_only">仅已核验</option>
         </select>
         <div class="seg-tabs">
           <button type="button" class="seg-tab" :class="{ active: metricMode === 'students' }" @click="metricMode = 'students'">学生数</button>
@@ -458,7 +459,6 @@ async function toggleBookmark(recordId) {
           <section class="card card-pad">
             <div class="card-head" style="margin-bottom:10px">
               <h3 class="card-title"><span class="title-dot cyan"></span> 重点薄弱与核验态势</h3>
-              <span class="card-sub">数据实时联动</span>
             </div>
             <div class="mini-kpi-3">
               <div class="mk-item">
@@ -491,10 +491,10 @@ async function toggleBookmark(recordId) {
           <section class="card card-pad">
             <div class="card-head">
               <h3 class="card-title"><span class="title-dot"></span> 高频薄弱知识点排行</h3>
-              <span class="card-sub">点击任意柱条下钻右侧细项</span>
+              <InfoTip label="查看知识点详情">选择柱条可查看对应的错误表现和原文。</InfoTip>
             </div>
             <EChartBox v-if="data.weak_points.length" :option="weakBarOption" height="245px" @chart-click="onWeakBarClick" />
-            <div v-else class="empty-box">当前筛选条件下暂无问题数据</div>
+            <div v-else class="empty-box">当前筛选条件下暂无问题数据<button type="button" v-if="classId || assignment || moduleFilter || caliber !== 'predicted'" class="link-btn" @click="resetFilters">重置筛选</button><button type="button" v-else class="link-btn" @click="emit('manage')">管理评语</button></div>
           </section>
 
           <section class="card card-pad">
@@ -528,8 +528,7 @@ async function toggleBookmark(recordId) {
         <!-- Drilldown Evidence Strip -->
         <section v-if="drilldown && drilldown.samples.length" class="card card-pad">
           <div class="card-head">
-            <h3 class="card-title"><BookOpen :size="15" color="#2563eb" /> 「{{ drilldown.knowledge }}」精选脱敏原文证据（可直接收藏进讲评单）</h3>
-            <span class="card-sub">展示前 {{ drilldown.samples.length }} 条代表性片段</span>
+            <h3 class="card-title"><BookOpen :size="15" color="#2563eb" /> 「{{ drilldown.knowledge }}」评语原文</h3>
           </div>
           <div class="sample-grid">
             <article v-for="s in drilldown.samples.slice(0, 3)" :key="`${s.record_id}-${s.evidence}`" class="sample-card">
@@ -578,10 +577,11 @@ async function toggleBookmark(recordId) {
             </div>
             <EChartBox v-if="activePair" :option="crossClassOption" height="225px" />
             <div v-else class="empty-box empty-compact">
-              <p>当前筛选范围暂无可对比的同题批次。</p>
+              <p>暂无同题批次</p>
               <button v-if="classId || assignment" type="button" class="btn btn-soft btn-sm" @click="classId = ''; assignment = ''; load()">
-                切换至「全部教学班」查看跨班同题对比
+                查看全部教学班
               </button>
+              <button type="button" v-else class="link-btn" @click="emit('manage')">管理作业</button>
             </div>
             <div v-if="activePair" class="pair-tags">
               <span v-for="it in activePair.items.slice(0, 4)" :key="it.knowledge" class="pill pill-blue">
@@ -593,7 +593,7 @@ async function toggleBookmark(recordId) {
           <section class="card card-pad">
             <div class="card-head">
               <h3 class="card-title"><span class="title-dot teal"></span> 高频知识点涉及学生比例</h3>
-              <span class="card-sub">涉及学生 / 已分析学生</span>
+              <InfoTip label="学生比例口径">涉及该知识点的学生数 ÷ 已分析学生数。</InfoTip>
             </div>
             <div class="cov-list">
               <button
@@ -622,7 +622,6 @@ async function toggleBookmark(recordId) {
           <section class="card card-pad">
             <div class="card-head">
               <h3 class="card-title"><span class="title-dot"></span> 各作业批次错误表现趋势</h3>
-              <span class="card-sub">按 6 类标准表现归类聚合</span>
             </div>
             <EChartBox :option="natureTrendOption" height="215px" />
           </section>
@@ -694,7 +693,6 @@ async function toggleBookmark(recordId) {
         <section class="card card-pad">
           <div class="card-head">
             <h3 class="card-title"><span class="title-dot orange"></span> 反复出错学生预警</h3>
-            <span class="card-sub">点击看历次轨迹</span>
           </div>
           <div class="alert-list">
             <button
@@ -713,7 +711,7 @@ async function toggleBookmark(recordId) {
                 <div class="ar-desc">反复涉及：{{ st.top_knowledge }}（{{ st.top_count }}次）<template v-if="st.modules?.length"> · {{ st.modules.join('/') }}</template></div>
               </div>
             </button>
-            <div v-if="!data.repeat_students.length" class="empty-box" style="padding:18px">当前范围内暂无跨作业反复出错记录</div>
+            <div v-if="!data.repeat_students.length" class="empty-box" style="padding:18px">暂无跨作业重复错误<button type="button"  class="link-btn" @click="emit('manage')">查看作业</button></div>
           </div>
         </section>
 
@@ -721,7 +719,6 @@ async function toggleBookmark(recordId) {
         <section class="card card-pad">
           <div class="card-head">
             <h3 class="card-title"><span class="title-dot"></span> 典型评语案例</h3>
-            <span class="card-sub">星标收藏进讲评单</span>
           </div>
           <div class="seg-tabs case-tabs">
             <button type="button" class="seg-tab" :class="{ active: caseTab === 'top_freq' }" @click="caseTab = 'top_freq'">高频多错</button>
@@ -757,7 +754,9 @@ async function toggleBookmark(recordId) {
               </button>
             </div>
             <div v-if="!activeCases.length" class="empty-box" style="padding:20px">
-              {{ caseTab === 'bookmarked' ? '尚未收藏案例，点击星标即可收藏' : '当前条件下暂无对应案例' }}
+              {{ caseTab === 'bookmarked' ? '暂无收藏' : '暂无匹配案例' }}
+              <button type="button" v-if="caseTab !== 'top_freq'" class="link-btn" @click="caseTab = 'top_freq'">查看高频案例</button>
+              <button type="button" v-else class="link-btn" @click="emit('manage')">查看评语</button>
             </div>
           </div>
         </section>

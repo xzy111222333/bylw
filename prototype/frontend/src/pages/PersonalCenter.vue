@@ -17,7 +17,7 @@ const props = defineProps({
   apiOnline: { type: Boolean, default: true },
   initialTab: { type: String, default: 'courses' },
 })
-const emit = defineEmits(['select-course', 'courses-updated', 'user-updated', 'logout', 'back'])
+const emit = defineEmits(['select-course', 'courses-updated', 'user-updated', 'logout', 'back', 'open-prep'])
 
 const activeTab = ref(props.initialTab || 'courses')
 const notice = ref('')
@@ -364,7 +364,6 @@ onMounted(() => {
           个人资料与账号安全
         </button>
       </div>
-      <span class="card-sub">所有课程、班级与核验记录均按教师账户隔离保存</span>
     </div>
 
     <div v-if="error" class="alert-box alert-error">
@@ -445,7 +444,7 @@ onMounted(() => {
           </div>
 
           <h3 class="cc-name">{{ course.name }}</h3>
-          <p class="cc-desc">{{ course.description || '用于汇集该课程各教学班作业评语与共性错题诊断。' }}</p>
+          <p v-if="course.description" class="cc-desc">{{ course.description }}</p>
 
           <div class="cc-meta-rows">
             <div class="cm-row">
@@ -469,7 +468,6 @@ onMounted(() => {
             >
               <Check :size="13" /> 切换到此课程
             </button>
-            <span v-else class="card-sub" style="color:var(--green);font-weight:600">已在工作台生效</span>
             <div class="cc-foot-ops">
               <button type="button" class="btn btn-sm" @click="openEditCourse(course)">
                 <Edit3 :size="13" /> 编辑
@@ -489,7 +487,6 @@ onMounted(() => {
         <button type="button" class="course-add-tile" @click="openCreateCourse">
           <Plus :size="24" />
           <strong>新建一门课程</strong>
-          <span>配置新学期、教学周次与专属班级评语空间</span>
         </button>
       </div>
     </div>
@@ -499,7 +496,6 @@ onMounted(() => {
         <div class="card-head">
           <div>
             <h2 class="card-title"><Sparkles :size="16" color="#2563eb" /> 已保存讲评备课单档案</h2>
-            <div class="card-sub">每次从诊断看板或工作台保存的讲评快照都会留存在这里，支持随时回看与再导出</div>
           </div>
           <div class="prep-toolbar">
             <div class="seg-tabs">
@@ -515,7 +511,8 @@ onMounted(() => {
 
         <div v-if="prepsLoading" class="empty-box">正在加载讲评备课单档案…</div>
         <div v-else-if="!filteredPreps.length" class="empty-box">
-          暂无已保存的讲评备课单。点击顶部「讲评备课单」并点击「保存快照」后即可归档到这里。
+          <template v-if="prepSearch">未找到备课单<button type="button"  class="link-btn" @click="prepSearch = ''">清除搜索</button></template>
+          <template v-else>暂无备课单<button type="button"  class="link-btn" @click="emit('open-prep')">创建备课单</button></template>
         </div>
         <div v-else class="prep-archive-list">
           <article v-for="snap in filteredPreps" :key="snap.id" class="prep-arc-card">
@@ -591,8 +588,8 @@ onMounted(() => {
             <label class="f-field">
               <span>默认诊断统计口径</span>
               <select v-model="profileForm.default_caliber" class="select">
-                <option value="predicted">当前采用结果预测（含未核验辅助参考）</option>
-                <option value="verified_only">仅已完成人工核验（严谨统计口径）</option>
+                <option value="predicted">采用结果（含预测）</option>
+                <option value="verified_only">仅已核验</option>
               </select>
             </label>
           </div>
@@ -628,7 +625,7 @@ onMounted(() => {
 
         <section class="card card-pad">
           <div class="card-head">
-            <h2 class="card-title"><ShieldCheck :size="16" color="#059669" /> 环境与隐私安全说明</h2>
+            <h2 class="card-title"><ShieldCheck :size="16" color="#059669" /> 服务与隐私</h2>
           </div>
           <div class="env-rows">
             <div class="env-row">

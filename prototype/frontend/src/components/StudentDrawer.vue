@@ -1,4 +1,5 @@
 <script setup>
+import InfoTip from './InfoTip.vue'
 import { ref, watch } from 'vue'
 import { X, UserCheck, BookOpen, ExternalLink } from 'lucide-vue-next'
 
@@ -41,7 +42,7 @@ function modClass(m) {
           <span class="stu-avatar"><UserCheck :size="18" /></span>
           <div>
             <h2>匿名学生 {{ studentId }} · 历次错误轨迹</h2>
-            <div v-if="data" class="card-sub">已跟踪 {{ data.record_count }} 次作业 · 累计识别 {{ data.total_issues }} 项问题</div>
+            <div v-if="data" class="card-sub">已跟踪 {{ data.record_count }} 次作业 · 累计识别 {{ data.total_issues }} 项问题<InfoTip label="轨迹统计口径">按当前采用的分析结果汇总，含未核验预测。</InfoTip></div>
           </div>
         </div>
         <button class="btn btn-icon" @click="emit('close')" aria-label="关闭"><X :size="16" /></button>
@@ -50,7 +51,6 @@ function modClass(m) {
         <div v-if="loading" class="empty-box">正在加载该生历次作业记录…</div>
         <div v-else-if="error" class="alert-box alert-error">{{ error }}</div>
         <template v-else-if="data">
-          <p class="card-sub">以下为当前采用的分析结果，包含未核验预测，仅反映已导入评语。</p>
           <div class="recur-box">
             <div class="recur-title">高频反复出错知识点</div>
             <div class="recur-tags">
@@ -85,7 +85,7 @@ function modClass(m) {
                   <span>{{ it.behavior }}</span>
                 </div>
               </div>
-              <div v-else class="card-sub">当前没有可展示的问题项，请结合分析与核验状态查看原文。</div>
+              <div v-else class="card-sub">暂无问题记录</div>
             </article>
           </div>
         </template>

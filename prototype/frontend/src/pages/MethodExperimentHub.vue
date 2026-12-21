@@ -1,8 +1,9 @@
 <script setup>
+import InfoTip from '../components/InfoTip.vue'
 import { computed, nextTick, onMounted, ref, shallowRef } from 'vue'
 import {
   Play, Download, History, Clock3, Search, ShieldCheck, FlaskConical,
-  BarChart3, SlidersHorizontal, FileJson, Plus, Trash2, AlertTriangle, CheckCircle2,
+  BarChart3, SlidersHorizontal, FileJson, Plus, Trash2,
   Layers, Cpu, Sparkles, ArrowRight
 } from 'lucide-vue-next'
 import EChartBox from '../components/EChartBox.vue'
@@ -507,7 +508,7 @@ const heatmapOption = computed(() => {
         const [x, y, v] = params.data
         const row = rows[y]
         if (v < 0) {
-          return `<b>${row.name}</b> · ${cols[x]}<br/>状态：尚未导入独立人工金标（不虚构指标）`
+          return `<b>${row.name}</b> · ${cols[x]}<br/>状态：缺少独立人工参考集`
         }
         return `<b>${row.name}</b> · ${cols[x]}<br/>实测得分：<b>${v}%</b>`
       },
@@ -623,7 +624,6 @@ onMounted(async () => {
         <span class="hb-ico"><FlaskConical :size="17" /></span>
         <div>
           <strong class="hb-title">多方法抽取实验台</strong>
-          <span class="card-sub">研究与答辩专用 · 覆盖规则、传统监督、语义向量、少样本与大模型 API 五大路线</span>
         </div>
       </div>
       <div class="seg-tabs">
@@ -661,7 +661,7 @@ onMounted(async () => {
           <!-- Free-text Custom Input -->
           <div v-if="inputMode === 'custom'" class="custom-area">
             <div class="preset-row">
-              <span class="card-sub">快速填入测试句：</span>
+              <span class="card-sub">示例</span>
               <button type="button" class="chip-btn" @click="fillCustomPreset('Word', '未插入自动目录，标题没有居中，正文页码未从1开始，合计扣2分。')">Word 多错共享扣分</button>
               <button type="button" class="chip-btn" @click="fillCustomPreset('Excel', 'IF函数条件写反了；未按要求对商品数据进行筛选，扣1分。')">Excel 公式+筛选</button>
               <button type="button" class="chip-btn" @click="fillCustomPreset('PPT', '没有编辑幻灯片母版，末页缺少返回目录的超链接。')">PPT 母版+链接</button>
@@ -681,7 +681,7 @@ onMounted(async () => {
               <textarea v-model="cr.text" class="textarea" rows="3" style="width:100%" placeholder="粘贴或输入任意中文作业评语，验证未见过的真实表述…"></textarea>
             </div>
             <button v-if="customRows.length < 5" type="button" class="btn btn-sm" @click="addCustomRow">
-              <Plus :size="13" /> 添加一条对比评语（最多5条）
+              <Plus :size="13" /> 添加评语（最多 5 条）
             </button>
           </div>
 
@@ -748,9 +748,9 @@ onMounted(async () => {
           <div class="run-bar">
             <label v-if="hasRemoteSelected" class="consent-check">
               <input v-model="consent" type="checkbox" />
-              <span>确认调用外部 GPT Responses 接口（仅发送合成或手动测试文本，记录完整原始响应）</span>
+              <span>同意将测试文本发送至外部 GPT 接口并保存原始响应（按量计费）</span>
             </label>
-            <div v-else class="safe-note"><ShieldCheck :size="14" color="#059669" /> 仅在本地分析运行，不调用外部付费接口</div>
+            <div v-else class="safe-note"><ShieldCheck :size="14" color="#059669" /> 本地运行</div>
             <button id="lab-run" type="button" class="btn btn-primary" :disabled="runPending" @click="runLiveCompare">
               <Play :size="14" /> {{ runPending ? '正在运行对比…' : '运行多方法对比' }}
             </button>
@@ -764,7 +764,7 @@ onMounted(async () => {
           <div>
             <h3 class="card-title"><span class="title-dot teal"></span> 逐条原文证据与分类对照</h3>
             <span class="card-sub num">
-              规范版本 {{ liveRun.spec?.version }} · 整批墙钟耗时 {{ liveRun.wall_ms }} ms · 开发对比模式（无人工参考集不输出正式准确率）
+              {{ liveRun.spec?.version }} · 整批耗时 {{ liveRun.wall_ms }} ms
             </span>
           </div>
           <div class="res-ops">
@@ -805,7 +805,7 @@ onMounted(async () => {
                   <template v-else>{{ sp.text }}</template>
                 </template>
               </div>
-              <div v-if="!output.items.length" class="card-sub" style="padding:6px 0">无错误项（达标或表扬）</div>
+              <div v-if="!output.items.length" class="card-sub" style="padding:6px 0">未抽取到问题</div>
               <div v-for="(it, idx) in output.items" :key="idx" class="cmp-item">
                 <div class="ci-head"><b>{{ idx + 1 }}. {{ it.evidence }}</b> <span class="num">[{{ it.start }}, {{ it.end }})</span></div>
                 <div class="ci-kv">
@@ -843,18 +843,18 @@ onMounted(async () => {
       <div class="batch-grid">
         <section class="card card-pad">
           <div class="card-head">
-            <h3 class="card-title"><SlidersHorizontal :size="15" color="#2563eb" /> 新建批量对比实验档案</h3>
+            <h3 class="card-title"><SlidersHorizontal :size="15" color="#2563eb" /> 新建批量实验</h3>
           </div>
           <div class="bf-stack">
             <div>
               <label class="f-lbl">实验名称 *</label>
-              <input v-model="expName" class="input" style="width:100%" placeholder="例如：任务书五路线统一测试集实验 v1" />
+              <input ref="nameInput" v-model="expName" class="input" style="width:100%" placeholder="例如：Word 作业分类对比" />
             </div>
             <div class="bf-row-2">
               <div>
                 <label class="f-lbl">已批准分类标准版本</label>
                 <select v-model="expTax" class="select" style="width:100%" aria-label="已批准分类标准">
-                  <option value="">未选择（将触发预检阻塞）</option>
+                  <option value="">请选择分类标准</option>
                   <option v-for="t in taxVersions" :key="t.version" :value="t.version">{{ t.version }}（{{ t.category_count }}类）</option>
                 </select>
               </div>
@@ -892,7 +892,7 @@ onMounted(async () => {
           <div class="card-head">
             <h3 class="card-title"><span class="title-dot cyan"></span> 已保存实验档案（{{ experiments.length }}）</h3>
           </div>
-          <div v-if="!experiments.length" class="empty-box">尚未创建实验档案</div>
+          <div v-if="!experiments.length" class="empty-box">暂无实验档案<button type="button"  class="link-btn" @click="$refs.nameInput.focus()">填写实验名称</button></div>
           <div v-else class="exp-list">
             <button
               v-for="e in experiments"
@@ -916,11 +916,11 @@ onMounted(async () => {
               阻塞条件：{{ activeExp.preflight.blockers.join('；') }}
             </div>
             <div v-if="activeExp.preflight?.score_blockers?.length" class="alert-box alert-warn" style="margin:8px 0">
-              评分边界提示：{{ activeExp.preflight.score_blockers.join('；') }}
+              暂不能评分：{{ activeExp.preflight.score_blockers.join('；') }}
             </div>
 
             <div v-if="activeExp.preflight?.configuration_valid" class="method-run-input">
-              <div class="pf-sub">上传 JSONL 样本执行本地批量分类（记录指纹与重复一致率，无人工参考不计分）</div>
+              <div class="pf-sub">本地批量分类</div>
               <div class="bf-row-2">
                 <label class="f-lbl">训练样本 JSONL<input type="file" @change="e => trainFile = e.target.files?.[0] || null" /></label>
                 <label class="f-lbl">预测样本 JSONL<input type="file" @change="e => predictFile = e.target.files?.[0] || null" /></label>
@@ -942,17 +942,6 @@ onMounted(async () => {
     <div v-else class="tab-eval">
       <div v-if="evalLoading && !evalData" class="card card-pad empty-box">正在加载评测看板数据…</div>
       <template v-else-if="evalData">
-        <!-- Honest Reference Set Gate Notice -->
-        <div class="alert-box" :class="evalData.formal_metrics_available ? 'alert-success' : 'alert-warn'">
-          <div class="gate-row">
-            <component :is="evalData.formal_metrics_available ? CheckCircle2 : AlertTriangle" :size="16" style="flex:none" />
-            <span>
-              <b>正式评测基准边界：</b>{{ evalData.reference_set?.message || '尚未导入独立人工参考集（Gold Standard）。' }}
-              在人工参考真值冻结前，正式准确率与 F1 槽位严格保持待接入状态，仅展示真实运行的耗时、弃权率与多方法一致性。
-            </span>
-          </div>
-        </div>
-
         <!-- Top 4 Eval KPI Cards -->
         <div class="eval-kpis">
           <div class="card card-pad">
@@ -978,7 +967,6 @@ onMounted(async () => {
         <section class="card card-pad">
           <div class="card-head" style="margin-bottom:10px">
             <h3 class="card-title"><Layers :size="15" color="#2563eb" /> 五大方法家族覆盖总览</h3>
-            <span class="card-sub">对齐论文方法对照架构 · 规则 / 传统机器学习 / 语义向量 / 少样本 / 大模型</span>
           </div>
           <div class="fam-overview-grid">
             <div v-for="f in familyCoverage" :key="f.key" class="fo-card">
@@ -1000,13 +988,10 @@ onMounted(async () => {
           <section class="card card-pad">
             <div class="card-head">
               <div>
-                <h3 class="card-title"><BarChart3 :size="15" color="#2563eb" /> 论文四维评测矩阵热力图</h3>
-                <span class="card-sub">
-                  {{ evalData.formal_metrics_available ? '基于独立人工参考集自动着色' : '等待独立人工参考集导入后自动激活热力梯度（零虚构分数）' }}
-                </span>
+                <h3 class="card-title"><BarChart3 :size="15" color="#2563eb" /> 分类效果对比<InfoTip label="评分条件">{{ evalData.reference_set?.message || '准确率和 F1 需要独立人工参考集。' }}</InfoTip></h3>
               </div>
               <span class="pill" :class="evalData.formal_metrics_available ? 'pill-green' : 'pill-slate'">
-                {{ evalData.formal_metrics_available ? '金标已就绪' : '待金标' }}
+                {{ evalData.formal_metrics_available ? '参考集就绪' : '待导入参考集' }}
               </span>
             </div>
             <EChartBox :option="heatmapOption" height="268px" />
@@ -1016,16 +1001,15 @@ onMounted(async () => {
             <div class="card-head">
               <div>
                 <h3 class="card-title"><Clock3 :size="15" color="#0ea5e9" /> 各方法实测耗时对比</h3>
-                <span class="card-sub">源自本次 / 历史已完成实验室运行</span>
               </div>
               <span class="pill pill-blue num">{{ evalData.method_telemetry.length }} 条实测</span>
             </div>
             <EChartBox v-if="evalData.method_telemetry.length" :option="latencyOption" height="268px" />
             <div v-else class="empty-box empty-action">
               <Cpu :size="26" color="#94a3b8" />
-              <p>当前会话尚未运行多方法实时对照，点击下方即可立即实测耗时与弃权率。</p>
+              <p>暂无耗时记录</p>
               <button type="button" class="btn btn-soft btn-sm" @click="activeTab = 'live'">
-                前往运行多方法对比 <ArrowRight :size="13" />
+                打开实时对照 <ArrowRight :size="13" />
               </button>
             </div>
           </section>
@@ -1036,7 +1020,6 @@ onMounted(async () => {
           <div class="card-head">
             <div>
               <h3 class="card-title"><span class="title-dot teal"></span> 各方法实测耗时与弃权率明细表</h3>
-              <span class="card-sub">整合论文核心 4 维准确率槽位、成本梯度与实测工程遥测 · 接入人工金标后自动填满</span>
             </div>
             <span class="pill pill-blue">统一评测协议</span>
           </div>
@@ -1182,7 +1165,6 @@ onMounted(async () => {
 
 /* Tab 3 Eval */
 .tab-eval { display: flex; flex-direction: column; gap: 14px; }
-.gate-row { display: flex; align-items: flex-start; gap: 8px; line-height: 1.55; }
 .eval-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .ek-val { font-size: 24px; font-weight: 800; color: var(--ink); margin-top: 4px; }
 .ek-val small { font-size: 12px; font-weight: 500; color: var(--muted); }
