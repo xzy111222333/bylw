@@ -1,57 +1,279 @@
 <script setup>
-import {computed,onMounted,ref,watch} from 'vue'
-import Teaching from './Teaching.vue'
-import MethodLab from './MethodLab.vue'
-import { GraduationCap } from 'lucide-vue-next'
-import {LayoutDashboard,FileText,Tags,FlaskConical,ClipboardCheck,BarChart3,RefreshCw,Workflow,ArrowRight,Upload} from 'lucide-vue-next'
-const API=import.meta.env.VITE_API_BASE||'http://127.0.0.1:5000/api'
-const nav=[['overview','研究总览',LayoutDashboard],['comments','评语数据',FileText],['taxonomy','分类标准',Tags],['experiments','实验配置',FlaskConical],['review','结果核验',ClipboardCheck],['compare','方法比较',BarChart3]]
-nav.unshift(['lab','多方法实验室',Workflow],['teaching','教学分析',GraduationCap])
-const page=ref('lab'),title=computed(()=>nav.find(x=>x[0]===page.value)?.[1]),loading=ref(true),error=ref(''),notice=ref(''),overview=ref(null),methods=ref([]),taxonomies=ref([]),references=ref({}),experiments=ref([]),comments=ref([]),total=ref(0),query=ref(''),module=ref(''),pageNo=ref(1),chosen=ref(null),history=ref([]),review=ref({evidence:'',rationale:'',status:'needs_review'}),name=ref(''),taxVersion=ref(''),split=ref('near_duplicate_group'),seed=ref(42),selectedMethods=ref(['keyword-rules','tfidf-linear-svc']),preflight=ref(null),taxFile=ref(null),trainingFile=ref(null),predictionFile=ref(null),rulesFile=ref(null),runRepeats=ref(3),runResult=ref(null),busy=ref(false)
-const modules=['Word','Excel','PPT'],statusLabel=s=>({blocked:'标准版本未满足',configured:'已配置，可运行',ready_unscored:'可运行，尚无参考答案',predictions_generated_no_reference:'已运行，未计分',needs_review:'待复核',taxonomy_unclear:'规则待澄清',confirmed:'已核验'}[s]||s||'未核验'),runPredictions=computed(()=>Object.entries(runResult.value?.result?.predictions||{}))
-async function api(path,opt={}){const r=await fetch(API+path,opt),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||`请求失败 ${r.status}`);return d}
-async function load(){const [o,m,e]=await Promise.all([api('/overview'),api('/methods'),api('/experiments')]);overview.value=o;methods.value=m.items;taxonomies.value=m.taxonomy_versions;references.value=m.reference_set;experiments.value=e.items}
-let timer;watch([query,module],()=>{pageNo.value=1;clearTimeout(timer);timer=setTimeout(fetchComments,160)});watch(pageNo,fetchComments)
-async function fetchComments(){try{const p=new URLSearchParams({page:pageNo.value,page_size:15});if(query.value.trim())p.set('q',query.value.trim());if(module.value)p.set('module',module.value);const d=await api('/comments?'+p);comments.value=d.items;total.value=d.total;if(chosen.value&&!comments.value.some(x=>x.id===chosen.value.id))chosen.value=comments.value[0]||null;if(!chosen.value&&comments.value.length)chosen.value=comments.value[0]}catch(e){error.value=e.message}}
-async function refresh(){loading.value=true;error.value='';try{await load();if(['comments','review'].includes(page.value))await fetchComments();if(page.value==='review'&&chosen.value)history.value=(await api('/reviews/'+chosen.value.id)).items}catch(e){error.value=e.message}finally{loading.value=false}}
-async function go(p){page.value=p;notice.value='';error.value='';try{await load();if(['comments','review'].includes(p))await fetchComments()}catch(e){error.value=e.message}}
-async function pick(c){chosen.value=c;review.value={evidence:'',rationale:'',status:'needs_review'};history.value=(await api('/reviews/'+c.id)).items}
-function toggle(id){selectedMethods.value=selectedMethods.value.includes(id)?selectedMethods.value.filter(x=>x!==id):[...selectedMethods.value,id]}
-async function runPreflight(){error.value='';preflight.value=null;try{const d=await api('/experiments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name.value,taxonomy_version:taxVersion.value,split_strategy:split.value,random_seed:seed.value,methods:selectedMethods.value})});preflight.value=d;notice.value=d.preflight.configuration_valid?'配置已保存，可提交训练样本和预测样本运行。':'配置已留档，阻塞原因已记录。';runResult.value=null;await load()}catch(e){error.value=e.message}}
-async function saveReview(){busy.value=true;try{const d=await api('/reviews/'+chosen.value.id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(review.value)});history.value=[d,...history.value];review.value={evidence:'',rationale:'',status:'needs_review'};notice.value='人工核验记录已保存。'}catch(e){error.value=e.message}finally{busy.value=false}}
-function onFile(e){taxFile.value=e.target.files?.[0]||null}
-function onMethodFile(e,kind){if(kind==='training')trainingFile.value=e.target.files?.[0]||null;else if(kind==='prediction')predictionFile.value=e.target.files?.[0]||null;else rulesFile.value=e.target.files?.[0]||null}
-async function readJsonl(file){if(!file)throw Error('请先选择训练文件和预测文件。');const lines=(await file.text()).split(/\r?\n/).filter(x=>x.trim());return lines.map((line,index)=>{try{return JSON.parse(line)}catch{throw Error(`${file.name}第${index+1}行不是有效JSON。`)}})}
-async function runMethods(){if(!preflight.value?.preflight.configuration_valid)return;busy.value=true;error.value='';runResult.value=null;try{const training_samples=await readJsonl(trainingFile.value),prediction_samples=await readJsonl(predictionFile.value),rules=rulesFile.value?JSON.parse(await rulesFile.value.text()):undefined;runResult.value=await api(`/experiments/${preflight.value.id}/run`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({training_samples,prediction_samples,rules,repeats:runRepeats.value})});notice.value='方法已在本机执行，预测和参数已留档。本次没有人工参考答案，因此未计算分数。';await load()}catch(e){error.value=e.message}finally{busy.value=false}}
-async function importTax(){if(!taxFile.value)return;const f=new FormData();f.append('file',taxFile.value);try{const d=await api('/taxonomies',{method:'POST',body:f});notice.value=`已导入 ${d.version}（${d.category_count} 类）`;taxFile.value=null;await load()}catch(e){error.value=e.message}}
-onMounted(refresh)
+import { computed, onMounted, ref } from 'vue'
+import {
+  LayoutDashboard, BarChart3, FolderKanban, ClipboardCheck, BookOpen,
+  FlaskConical, GraduationCap, PanelLeftClose, PanelLeftOpen, Menu,
+  Sparkles, RefreshCw
+} from 'lucide-vue-next'
+
+import WorkbenchHome from './pages/WorkbenchHome.vue'
+import DiagnosticsBoard from './pages/DiagnosticsBoard.vue'
+import ClassesComments from './pages/ClassesComments.vue'
+import ReviewWorkbench from './pages/ReviewWorkbench.vue'
+import TaxonomyLibrary from './pages/TaxonomyLibrary.vue'
+import MethodExperimentHub from './pages/MethodExperimentHub.vue'
+import StudentDrawer from './components/StudentDrawer.vue'
+import LessonPrepDrawer from './components/LessonPrepDrawer.vue'
+
+const API_BASE = import.meta.env.VITE_API_BASE || 'http://127.0.0.1:5000/api'
+
+const teacherNav = [
+  { id: 'home', label: '教学工作台', icon: LayoutDashboard, group: '教学工作台' },
+  { id: 'diagnostics', label: '教学诊断看板', icon: BarChart3, group: '教学工作台' },
+  { id: 'classes', label: '班级与评语管理', icon: FolderKanban, group: '教学工作台' },
+  { id: 'review', label: '抽取核验台', icon: ClipboardCheck, group: '教学工作台' },
+  { id: 'taxonomy', label: '课程知识点库', icon: BookOpen, group: '教学工作台' },
+]
+const researchNav = [
+  { id: 'lab', label: '多方法实验台', icon: FlaskConical, group: '研究与实验' },
+]
+const allNav = [...teacherNav, ...researchNav]
+
+const page = ref('home')
+const collapsed = ref(false)
+const mobileOpen = ref(false)
+const apiOnline = ref(true)
+const refreshKey = ref(0)
+
+// Cross-page navigation context
+const diagParams = ref({})
+const reviewRecordId = ref('')
+const importTrigger = ref(0)
+
+// Shared Drawers
+const activeStudentId = ref('')
+const prepOpen = ref(false)
+const prepScope = ref('全部教学班 · 全部模块')
+const prepWeakPoints = ref([])
+
+async function api(path, opts = {}) {
+  const headers = { ...(opts.headers || {}) }
+  if (opts.body && !(opts.body instanceof FormData) && !headers['Content-Type']) {
+    headers['Content-Type'] = 'application/json'
+  }
+  let res
+  try {
+    res = await fetch(`${API_BASE}${path}`, { ...opts, headers })
+    apiOnline.value = true
+  } catch {
+    apiOnline.value = false
+    throw new Error('无法连接本地分析服务，请确认后端已启动。')
+  }
+  const ct = res.headers.get('content-type') || ''
+  const data = ct.includes('application/json') ? await res.json() : await res.text()
+  if (!res.ok) {
+    throw new Error(typeof data === 'object' ? (data.error || `请求失败 (${res.status})`) : `请求失败 (${res.status})`)
+  }
+  return data
+}
+
+async function checkHealth() {
+  try {
+    await api('/health')
+    apiOnline.value = true
+  } catch {
+    apiOnline.value = false
+  }
+}
+
+onMounted(checkHealth)
+
+const activeMeta = computed(() => allNav.find(x => x.id === page.value) || teacherNav[0])
+
+function goPage(id) {
+  page.value = id
+  mobileOpen.value = false
+}
+
+function handleNavigate(payload) {
+  if (!payload?.page) return
+  if (payload.page === 'diagnostics') {
+    diagParams.value = { ...(payload.params || {}), _t: Date.now() }
+  } else if (payload.page === 'review' && payload.params?.record_id) {
+    reviewRecordId.value = payload.params.record_id
+  }
+  goPage(payload.page)
+}
+
+function openReview(recordId) {
+  reviewRecordId.value = recordId
+  goPage('review')
+}
+
+function openImportFromHome() {
+  goPage('classes')
+  importTrigger.value += 1
+}
+
+async function openPrepSheet(payload = null) {
+  if (payload?.weakPoints?.length) {
+    prepScope.value = payload.scopeLabel || '当前诊断范围'
+    prepWeakPoints.value = payload.weakPoints
+  } else {
+    prepScope.value = '全部教学班 · 全部模块'
+    try {
+      const home = await api('/workspace/home')
+      prepWeakPoints.value = home.rankings?.ALL || []
+    } catch {
+      prepWeakPoints.value = []
+    }
+  }
+  prepOpen.value = true
+}
+
+function forceRefresh() {
+  checkHealth()
+  refreshKey.value += 1
+}
 </script>
+
 <template>
-<div class="shell">
-  <aside class="rail">
-    <div class="brand"><span class="brand-mark"><GraduationCap /></span><span><b>评语智能分析</b><small>大学计算机基础</small></span></div>
-    <nav><template v-for="n in nav" :key="n[0]">
-      <p v-if="n[0]==='lab'||n[0]==='overview'" class="rail-label">{{n[0]==='lab'?'实验与教学':'研究管理'}}</p>
-      <button :aria-label="n[1]" :title="n[1]" :aria-current="page===n[0]?'page':undefined" :class="['nav-item',{on:page===n[0]}]" @click="go(n[0])"><i><component :is="n[2]" :size="20" :stroke-width="1.8" /></i>{{n[1]}}</button>
-    </template></nav>
-    <div class="rail-bottom"><i></i><span>本地研究环境<small>仅使用脱敏评语</small></span></div>
-  </aside>
-  <main><header class="top"><span>大学计算机基础 <em>/</em> {{title}}</span><span class="local"><i></i> 本地运行</span></header>
-  <section class="body"><div class="heading"><div>
-    <h1>{{title}}</h1><p>{{page==='lab'?'同一批评语，用不同方法拆分与分类，逐条对照原文依据。':page==='teaching'?'查看作业中反复出现的问题，回到评语原文核验。':'配置实验、查看方法输出与人工判断记录。'}}</p>
-  </div><button class="refresh" aria-label="刷新数据" @click="refresh"><RefreshCw :size="19" /></button></div>
-  <div v-if="error" class="alert danger">{{error}}<button @click="error=''">关闭</button></div><div v-if="notice" class="alert success">{{notice}}<button @click="notice=''">关闭</button></div><div v-if="loading" class="loading">正在读取本地数据…</div>
-  <MethodLab v-else-if="page==='lab'" :api="api" />
-  <Teaching v-else-if="page==='teaching'" :api="api" />
-<template v-else-if="overview&&page==='overview'"><div class="hero"><span class="hero-icon"><Workflow :size="17" /></span><div><b>每条方法路线都要在同一批可核验样本上比较。</b><p>正式性能指标将在分类标准和人工参考判断满足条件后计算，不提前填入推测分数。</p></div><button class="primary" @click="go('experiments')">配置实验</button></div><div class="stats"><article><small>脱敏评语</small><strong>{{overview.comment_count}}</strong><p><span v-for="m in modules" :key="m">{{m}} {{overview.module_counts[m]||0}}</span></p></article><article><small>批准的分类标准</small><strong>{{taxonomies.length}}</strong><p>{{taxonomies.length?'可供实验选择':'尚无批准版本'}}</p></article><article><small>人工参考判断</small><strong>{{references.rows||0}}</strong><p>决定能否进行正式评分</p></article><article><small>实验档案</small><strong>{{overview.experiment_count}}</strong><p>配置和预检阻塞均留痕</p></article></div><div class="two"><section class="card"><div class="card-head"><div><small>METHOD CANDIDATES</small><h2>候选方法路线</h2></div><button class="link" @click="go('taxonomy')">查看前置条件</button></div><div v-for="m in methods.slice(0,5)" :key="m.id" class="method-line"><span class="method-icon">{{m.id==='tfidf-linear'?'T':m.id==='setfit'?'S':m.id==='llm-rag'?'R':'M'}}</span><div><b>{{m.name}}</b><small>{{m.stage}} · {{m.family}}</small></div><span class="pending">{{m.status}}</span></div></section><section class="card integrity"><div class="card-head"><div><small>EVIDENCE FIRST</small><h2>研究完整性</h2></div><span class="shield">✓</span></div><p><b>650条脱敏评语来自项目数据</b><small>系统从现有清洗文件读取。</small></p><p><b>模型输出与人工判断分别保存</b><small>模型意见不混入参考答案。</small></p><p><b>目前不生成正式准确率或F1</b><small>还缺批准标准和人工参考集。</small></p><button class="outline" @click="go('compare')">查看可比条件</button></section></div></template>
-<template v-else-if="page==='comments'||page==='review'"><div class="toolbar card"><input v-model="query" placeholder="搜索编号或评语内容"/><select v-model="module"><option value="">全部课程模块</option><option v-for="m in modules">{{m}}</option></select><span>共 {{total}} 条</span></div><div v-if="page==='comments'" class="data-layout"><section class="card table-card"><div class="table-header"><span>原始评语</span><span>模块</span><span>作业批次</span><span>状态</span></div><button v-for="c in comments" :key="c.id" class="data-row" @click="pick(c)"><span><b>{{c.id}}</b><small>{{c.comment.replace(/\s+/g,' ').slice(0,120)}}{{c.comment.length>120?'…':''}}</small></span><span class="tag">{{c.module}}</span><span class="muted">{{c.assignment}}</span><span class="muted">{{c.status||'待分类'}}</span></button><div class="pager"><button :disabled="pageNo===1" @click="pageNo--">上一页</button>第 {{pageNo}} 页<button :disabled="pageNo*15>=total" @click="pageNo++">下一页</button></div></section><aside v-if="chosen" class="card detail"><small>COMMENT RECORD</small><h2>{{chosen.id}} <span class="tag">{{chosen.module}}</span></h2><h3>原始评语</h3><p class="comment-text">{{chosen.comment}}</p><div class="detail-meta"><span>作业批次</span><b>{{chosen.assignment}}</b></div><div class="detail-meta"><span>来源文件</span><b>{{chosen.source_batch}}</b></div><button class="primary full" @click="go('review')">进入核验工作区</button></aside></div><div v-else class="review-grid"><section class="card queue"><div class="card-head"><div><small>REVIEW QUEUE</small><h2>评语队列</h2></div><span class="counter">{{total}}</span></div><div class="queue-list"><button v-for="c in comments" :key="c.id" :class="['queue-row',{selected:chosen?.id===c.id}]" @click="pick(c)"><b>{{c.id}} · {{c.module}}</b><small>{{c.comment.replace(/\s+/g,' ').slice(0,75)}}…</small></button></div><div class="pager"><button :disabled="pageNo===1" @click="pageNo--">上一页</button><button :disabled="pageNo*15>=total" @click="pageNo++">下一页</button></div></section><section v-if="chosen" class="card original"><small>SOURCE TEXT · {{chosen.module}}</small><h2>原始评语</h2><blockquote>{{chosen.comment}}</blockquote><div class="callout">证据片段必须连续出现在原文中，保存时会校验。</div><hr><small>AUDIT HISTORY</small><h3>判断记录</h3><div v-if="history.length" v-for="r in history" class="history-row"><b>{{statusLabel(r.status)}}</b><small>{{r.rationale||r.created_at}}</small></div><p v-else class="muted">这条评语还没有人工核验记录。</p></section><section v-if="chosen" class="card form"><small>HUMAN REVIEW</small><h2>记录判断依据</h2><div class="callout">当前没有批准的分类标准。这里只保存核验状态与依据，不创建分类标签。</div><label>原文证据片段 <em>可留空</em><textarea v-model="review.evidence" rows="3" placeholder="粘贴连续原文"></textarea></label><label>判断依据 <em>必填</em><textarea v-model="review.rationale" rows="5" placeholder="解释判断依据"></textarea></label><label>核验状态<select v-model="review.status"><option value="needs_review">待复核</option><option value="taxonomy_unclear">分类规则不清</option><option value="confirmed">已核验</option></select></label><button class="primary full" :disabled="busy" @click="saveReview">{{busy?'正在保存…':'保存人工判断'}}</button></section></div></template>
-<template v-else-if="page==='taxonomy'"><div class="callout large">分类标准由另一个人工研究流程制定。本页只导入已审核批准的版本，不改写类别内容，也不混入模型答案。</div><div class="two"><section class="card"><div class="card-head"><div><small>TAXONOMY VERSIONS</small><h2>已导入版本</h2></div><span class="counter">{{taxonomies.length}}</span></div><div v-if="taxonomies.length" v-for="t in taxonomies" class="version"><b>{{t.version}}</b><small>{{t.category_count}} 个类别 · SHA-256 {{t.sha256.slice(0,16)}}…</small><span class="good">已批准</span></div><div v-else class="empty"><span>◇</span><b>还没有批准版本</b><p>导入冻结版本后，才能正式比较类别判断结果。</p></div></section><section class="card import"><small>IMPORT APPROVED VERSION</small><h2>导入外部分类标准</h2><p>UTF-8 JSON，必须有 version、categories，并明确设置 approved 为 true。已有版本不会覆盖。</p><label class="file"><input type="file" accept=".json,application/json" @change="onFile"><b><Upload :size="14" /></b><span>{{taxFile?.name||'选择JSON文件'}}<small>仅导入已批准版本</small></span></label><button class="primary" :disabled="!taxFile" @click="importTax">导入版本</button><code>{ "version": "v1.0", "approved": true, "categories": [...] }</code></section></div><section class="card registry"><div class="card-head"><div><small>COMPOSABLE METHOD POOL</small><h2>候选路线与前置条件</h2></div><span class="counter">{{methods.length}}</span></div><div class="method-grid"><article v-for="m in methods" :key="m.id"><span class="tag">{{m.family}}</span><h3>{{m.name}}</h3><p>{{m.stage}}</p><small v-for="r in m.requirements" :key="r" class="requirement">{{r}}</small><footer>{{m.status}}</footer></article></div></section></template>
-<template v-else-if="page==='experiments'"><div class="steps"><b>01　选择数据与标准</b><i></i><span>02　组合候选方法</span><i></i><span>03　预检和留档</span></div><div class="experiment-layout"><div><section class="card config"><div class="card-head"><div><small>DATA & TAXONOMY</small><h2>实验范围</h2></div><span class="counter">01</span></div><label>实验名称 <em>必填</em><input v-model="name" placeholder="例如：规则与分类器对照 v1"></label><div class="fields"><label>评语数据集<div class="readonly">✓　清洗后脱敏评语 <span>650 条</span></div></label><label>已批准分类标准<select v-model="taxVersion"><option value="">选择版本</option><option v-for="t in taxonomies" :value="t.version">{{t.version}} · {{t.category_count}} 类</option></select></label></div><div v-if="!taxonomies.length" class="warning">! 当前没有批准标准。保存时会记录这一阻塞条件。</div></section><section class="card config"><div class="card-head"><div><small>COMPOSABLE PIPELINE</small><h2>选择候选方法</h2></div><button class="link" @click="go('taxonomy')">方法前置条件</button></div><p class="muted">此处登记候选路线。数据与标准条件未满足时，系统不会伪造分类输出。</p><label v-for="m in methods" class="method-choice"><input type="checkbox" :checked="selectedMethods.includes(m.id)" @change="toggle(m.id)"><span><b>{{m.name}}</b><small>{{m.stage}} · {{m.family}}</small></span><em>{{m.status}}</em></label><div class="chain">{{selectedMethods.map(id=>methods.find(m=>m.id===id)?.name).join('　 →　 ')||'请选择至少一种候选方法'}}</div></section></div><aside class="card settings"><small>REPRODUCIBILITY</small><h2>可复现设置</h2><label>数据划分<select v-model="split"><option value="near_duplicate_group">近重复文本成组划分</option><option value="stratified">分层随机划分</option><option value="fixed_test">固定测试集</option></select></label><label>随机种子<input type="number" v-model.number="seed"></label><div class="callout">固定数据、标准版本、实现版本、参数和种子，才能解释差异。</div><button class="primary full" @click="runPreflight">保存并检查条件</button><div v-if="preflight" class="preflight"><b>{{statusLabel(preflight.status)}} · {{preflight.id}}</b><p v-for="b in preflight.preflight.blockers">{{b}}</p><p v-for="b in preflight.preflight.score_blockers">{{b}}</p></div><div v-if="preflight?.preflight.configuration_valid" class="method-run-input"><h3>本地执行输入</h3><p class="muted">训练文件每行写 id、text、label，预测文件每行写 id、text。标签必须使用已批准标准中的类别编号。</p><label>训练样本 JSONL<input type="file" accept=".jsonl,.ndjson,.txt" @change="onMethodFile($event,'training')"></label><label>待预测样本 JSONL<input type="file" accept=".jsonl,.ndjson,.txt" @change="onMethodFile($event,'prediction')"></label><label>规则 JSON（规则方法需要）<input type="file" accept=".json" @change="onMethodFile($event,'rules')"></label><label>重复次数<input type="number" min="1" max="20" v-model.number="runRepeats"></label><button class="primary full" :disabled="busy" @click="runMethods">{{busy?'正在运行…':'运行所选本地方法'}}</button></div><div v-if="runResult" class="preflight"><b>本地运行已完成 · {{runResult.result.status}}</b><p v-for="[method,items] in runPredictions">{{methods.find(m=>m.id===method)?.name||method}} · {{items.length}} 条预测 · 重复一致率 {{Math.round(runResult.result.repeat_stability[method].rate*100)}}% · 未计算准确率/F1</p></div></aside></div><section class="card registry"><div class="card-head"><div><small>EXPERIMENT LOG</small><h2>实验档案</h2></div><span class="counter">{{experiments.length}}</span></div><div v-if="experiments.length" v-for="e in experiments" class="run"><b>{{e.name}} <small>{{e.id}}</small></b><span>{{e.methods.map(id=>methods.find(m=>m.id===id)?.name||id).join(' / ')}}</span><span>种子 {{e.random_seed}}</span><span class="warn">{{statusLabel(e.status)}}</span><small v-if="e.runs?.length">已保存 {{e.runs.length}} 次本地运行，无正式分数</small></div><p v-else class="muted">配置保存后会显示在这里。</p></section></template>
-<template v-else-if="page==='compare'"><div class="hero compare-hero"><span class="hero-icon"><Workflow :size="17" /></span><div><b>相同样本、相同分类版本、相同配对规则，才可以公平比较。</b><p>当前人工参考判断 {{references.rows||0}} 条。页面不会展示推测出的准确率、F1或“最佳方法”。</p></div><button class="outline" @click="go('experiments')">配置实验</button></div><div class="compare-layout"><section class="card comparison"><div class="card-head"><div><small>COMPARISON MATRIX</small><h2>评测环节与证据要求</h2></div><span class="warn">等待人工参考集</span></div><div class="comparison-row head"><b>评测任务</b><b>保存的输出</b><b>评分前提</b><b>状态</b></div><div v-for="r in [{a:'错误事项识别',b:'事项、证据与边界',c:'人工拆分参考',d:'待准备'},{a:'知识点分类',b:'类别及依据',c:'冻结类别与人工标签',d:'待准备'},{a:'错误表现分类',b:'表现及原文证据',c:'冻结定义与人工标签',d:'待准备'},{a:'扣分关联',b:'分值、类型、事项',c:'原始扣分信息与核验',d:'数据可读'}]" class="comparison-row"><b>{{r.a}}</b><span>{{r.b}}</span><span>{{r.c}}</span><em>{{r.d}}</em></div><div class="metric-empty"><span>◇</span><div><b>正式指标尚未生成</b><p>先建立并核验人工参考判断，再在同一固定测试集上运行全部可比方法。</p></div></div></section><aside class="card"><div class="card-head"><div><small>RUN ARCHIVE</small><h2>实验记录</h2></div><span class="counter">{{experiments.length}}</span></div><div v-if="experiments.length" v-for="e in experiments" class="mini-run"><b>{{e.name}}</b><small>{{e.id}} · {{e.methods.length}} 条路线</small><p>{{e.preflight.blockers[0]||statusLabel(e.status)}}</p></div><div v-else class="empty"><span>▥</span><b>尚无实验记录</b><p>配置和预检结果将保存在本地。</p></div></aside></div><section class="card boundary"><b>研究边界</b><p>模型建议、人工参考判断和系统预检分别保存。只有经过人工确认，并按预先固定规则配对的结果，才用于正式指标计算。</p></section></template></section><footer><span>研究系统原型</span><span>本地数据源 · {{overview?.comment_count||'—'}} 条脱敏评语</span><span>实验配置与人工判断留痕</span></footer></main></div></template>
+  <div class="app-shell">
+    <div class="mobile-backdrop" :class="{ show: mobileOpen }" @click="mobileOpen = false"></div>
 
+    <!-- Collapsible Light-Blue Academic Sidebar -->
+    <aside class="sidebar" :class="{ collapsed, 'mobile-open': mobileOpen }">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><GraduationCap :size="19" /></div>
+        <div class="brand-text">
+          <strong>评语智能分析</strong>
+          <span>大学计算机基础 · 教研台</span>
+        </div>
+      </div>
 
+      <nav class="sidebar-nav" aria-label="主导航">
+        <div class="nav-group-label">教学工作台</div>
+        <button
+          v-for="item in teacherNav"
+          :key="item.id"
+          type="button"
+          class="nav-btn"
+          :class="{ active: page === item.id }"
+          :title="collapsed ? item.label : ''"
+          @click="goPage(item.id)"
+        >
+          <component :is="item.icon" :size="18" />
+          <span class="nav-label">{{ item.label }}</span>
+        </button>
 
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">研究与实验</div>
+        <button
+          v-for="item in researchNav"
+          :key="item.id"
+          type="button"
+          class="nav-btn"
+          :class="{ active: page === item.id }"
+          :title="collapsed ? item.label : ''"
+          @click="goPage(item.id)"
+        >
+          <component :is="item.icon" :size="18" />
+          <span class="nav-label">{{ item.label }}</span>
+        </button>
+      </nav>
 
+      <div class="sidebar-footer">
+        <div class="sidebar-meta">
+          <div>本地脱敏教研环境</div>
+          <div>隐私保护 · 留痕可追溯</div>
+        </div>
+        <button
+          type="button"
+          class="collapse-btn"
+          :title="collapsed ? '展开侧栏' : '收起侧栏'"
+          @click="collapsed = !collapsed"
+        >
+          <component :is="collapsed ? PanelLeftOpen : PanelLeftClose" :size="16" />
+        </button>
+      </div>
+    </aside>
 
+    <!-- Main Area -->
+    <div class="main-area" :class="{ collapsed }">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" aria-label="打开导航" @click="mobileOpen = !mobileOpen">
+            <Menu :size="18" />
+          </button>
+          <div class="breadcrumb">
+            <span class="hide-xs">{{ activeMeta.group }} /</span>
+            <strong>{{ activeMeta.label }}</strong>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="status-dot-pill" :class="{ offline: !apiOnline }">
+            <span class="dot"></span>
+            <span class="hide-xs">{{ apiOnline ? '本地服务正常' : '服务未连接' }}</span>
+          </span>
+          <button type="button" class="btn btn-soft btn-sm hide-xs" @click="openPrepSheet()">
+            <Sparkles :size="14" /> 讲评备课单
+          </button>
+          <button type="button" class="btn btn-icon btn-sm" title="刷新当前视图" @click="forceRefresh">
+            <RefreshCw :size="14" />
+          </button>
+        </div>
+      </header>
 
+      <main class="page-body">
+        <WorkbenchHome
+          v-if="page === 'home'"
+          :key="`home-${refreshKey}`"
+          :api="api"
+          @navigate="handleNavigate"
+          @open-prep="openPrepSheet"
+          @open-import="openImportFromHome"
+        />
+        <DiagnosticsBoard
+          v-else-if="page === 'diagnostics'"
+          :key="`diag-${refreshKey}`"
+          :api="api"
+          :initial-params="diagParams"
+          @open-student="id => activeStudentId = id"
+          @open-review="openReview"
+          @open-prep="openPrepSheet"
+        />
+        <ClassesComments
+          v-else-if="page === 'classes'"
+          :key="`cls-${refreshKey}`"
+          :api="api"
+          :open-import-trigger="importTrigger"
+          @open-student="id => activeStudentId = id"
+          @open-review="openReview"
+        />
+        <ReviewWorkbench
+          v-else-if="page === 'review'"
+          :key="`rev-${refreshKey}`"
+          :api="api"
+          :initial-record-id="reviewRecordId"
+          @open-student="id => activeStudentId = id"
+        />
+        <TaxonomyLibrary
+          v-else-if="page === 'taxonomy'"
+          :key="`tax-${refreshKey}`"
+          :api="api"
+          @open-review="openReview"
+        />
+        <MethodExperimentHub
+          v-else-if="page === 'lab'"
+          :key="`lab-${refreshKey}`"
+          :api="api"
+        />
+      </main>
+    </div>
 
+    <!-- Global Shared Drawers -->
+    <StudentDrawer
+      :student-id="activeStudentId"
+      :api="api"
+      @close="activeStudentId = ''"
+      @open-review="openReview"
+    />
+    <LessonPrepDrawer
+      :open="prepOpen"
+      :scope-label="prepScope"
+      :weak-points="prepWeakPoints"
+      :api="api"
+      @close="prepOpen = false"
+    />
+  </div>
+</template>

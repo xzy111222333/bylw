@@ -1,0 +1,617 @@
+<script setup>
+import { computed, onMounted, ref, watch } from 'vue'
+import {
+  Search, Star, Check, Ban, Edit3, PlusCircle, Trash2, History,
+  UserCheck, AlertTriangle, CheckCircle2, Sparkles
+} from 'lucide-vue-next'
+
+const props = defineProps({
+  api: { type: Function, required: true },
+  initialRecordId: { type: String, default: '' },
+})
+const emit = defineEmits(['open-student', 'data-changed'])
+
+const sortBy = ref('disagreement')
+const moduleFilter = ref('')
+const stateFilter = ref('')
+const searchQ = ref('')
+const page = ref(1)
+const queue = ref([])
+const queueTotal = ref(0)
+const queuePages = ref(1)
+const progress = ref({ verified: 0, total: 650, rate: 0 })
+const queueLoading = ref(false)
+
+const activeId = ref(props.initialRecordId || '')
+const detail = ref(null)
+const detailLoading = ref(false)
+const activeModel = ref('GPT')
+const focusedItemId = ref('')
+const showHistory = ref(false)
+const error = ref('')
+const toast = ref('')
+
+// Inline edit state for a candidate item
+const editingItemId = ref('')
+const editForm = ref({ knowledge: '', group: '', behavior: '', reason: '' })
+const saving = ref(false)
+
+// Text selection -> Add missed issue
+const selectedQuote = ref('')
+const showAddManual = ref(false)
+const manualIssueForm = ref({ knowledge: '', group_name: '人工补充', behavior: '', deduction: '', reason: '教师划词补充漏抽问题' })
+
+const reasonChips = ['原文证据明确', '分类边界准确', '模型重复抽取', '修正知识点归属', '并非错误/仅建议']
+
+async function loadQueue(autoSelect = false) {
+  queueLoading.value = true
+  error.value = ''
+  try {
+    const qs = new URLSearchParams({
+      sort: sortBy.value,
+      page: String(page.value),
+      page_size: '25',
+    })
+    if (moduleFilter.value) qs.set('module', moduleFilter.value)
+    if (stateFilter.value) qs.set('state', stateFilter.value)
+    if (searchQ.value.trim()) qs.set('q', searchQ.value.trim())
+    const res = await props.api(`/workspace/review/queue?${qs.toString()}`)
+    queue.value = res.items || []
+    queueTotal.value = res.total || 0
+    queuePages.value = Math.max(1, res.pages || 1)
+    progress.value = res.progress || progress.value
+    if (autoSelect && !activeId.value && queue.value.length) {
+      await openRecord(queue.value[0].id)
+    }
+  } catch (e) {
+    error.value = e.message || '加载待审队列失败'
+  } finally {
+    queueLoading.value = false
+  }
+}
+
+async function openRecord(id) {
+  if (!id) return
+  activeId.value = id
+  detailLoading.value = true
+  editingItemId.value = ''
+  selectedQuote.value = ''
+  showAddManual.value = false
+  error.value = ''
+  try {
+    detail.value = await props.api(`/workspace/review/${encodeURIComponent(id)}`)
+    const firstItems = detail.value?.models?.[activeModel.value] || []
+    focusedItemId.value = firstItems[0]?.id || ''
+  } catch (e) {
+    error.value = e.message || '加载评语详情失败'
+  } finally {
+    detailLoading.value = false
+  }
+}
+
+onMounted(async () => {
+  await loadQueue(!props.initialRecordId)
+  if (props.initialRecordId) {
+    await openRecord(props.initialRecordId)
+  }
+})
+
+watch(() => props.initialRecordId, id => {
+  if (id && id !== activeId.value) openRecord(id)
+})
+
+const activeItems = computed(() => detail.value?.models?.[activeModel.value] || [])
+
+// Build non-overlapping highlighted spans over detail.text
+const highlightedSpans = computed(() => {
+  const text = detail.value?.text || ''
+  if (!text) return []
+  const items = activeItems.value
+  const manuals = detail.value?.manual_issues || []
+  const ranges = []
+  const addRange = (id, quote, label, isManual = false) => {
+    if (!quote) return
+    const start = text.indexOf(quote)
+    if (start < 0) return
+    ranges.push({ id, start, end: start + quote.length, label, isManual })
+  }
+  items.forEach((it, idx) => addRange(it.id, it.evidence, String(idx + 1), false))
+  manuals.forEach((mi, idx) => addRange(mi.id, mi.evidence, `补${idx + 1}`, true))
+  ranges.sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start))
+
+  const spans = []
+  let cursor = 0
+  for (const r of ranges) {
+    if (r.start < cursor) continue
+    if (r.start > cursor) spans.push({ text: text.slice(cursor, r.start), marked: false })
+    spans.push({ text: text.slice(r.start, r.end), marked: true, id: r.id, label: r.label, isManual: r.isManual })
+    cursor = r.end
+  }
+  if (cursor < text.length) spans.push({ text: text.slice(cursor), marked: false })
+  return spans
+})
+
+function onTextMouseUp() {
+  const text = detail.value?.text || ''
+  const sel = window.getSelection()?.toString()?.trim() || ''
+  if (sel && sel.length >= 2 && text.includes(sel)) {
+    selectedQuote.value = sel
+  } else if (!showAddManual.value) {
+    selectedQuote.value = ''
+  }
+}
+
+function startEdit(it) {
+  editingItemId.value = it.id
+  focusedItemId.value = it.id
+  const src = it.decision || it
+  editForm.value = {
+    knowledge: src.knowledge || it.knowledge,
+    group: src.group || it.group,
+    behavior: src.behavior || it.behavior,
+    reason: src.reason || '依据原文逐字核验。',
+  }
+}
+
+async function quickDecision(it, status, customPayload = null) {
+  if (!detail.value) return
+  saving.value = true
+  error.value = ''
+  try {
+    const src = customPayload || {
+      knowledge: it.decision?.knowledge || it.knowledge,
+      group: it.decision?.group || it.group,
+      behavior: it.decision?.behavior || it.behavior,
+      reason: status === 'confirmed' ? '原文证据明确，分类准确。' : '经核验原文，该候选为误报或重复项。',
+    }
+    await props.api(`/workspace/records/${encodeURIComponent(detail.value.id)}/decisions`, {
+      method: 'POST',
+      body: JSON.stringify({
+        model: activeModel.value,
+        item_id: it.id,
+        status,
+        knowledge: src.knowledge,
+        group: src.group,
+        behavior: src.behavior,
+        reason: src.reason,
+      }),
+    })
+    editingItemId.value = ''
+    await Promise.all([openRecord(detail.value.id), loadQueue(false)])
+    toast.value = `已保存 ${activeModel.value} · ${it.id}（${status === 'confirmed' ? '已确认' : '已排除'}）`
+    emit('data-changed')
+  } catch (e) {
+    error.value = e.message || '保存核验判断失败'
+  } finally {
+    saving.value = false
+  }
+}
+
+async function submitManualIssue() {
+  if (!detail.value || !selectedQuote.value) return
+  saving.value = true
+  error.value = ''
+  try {
+    await props.api(`/workspace/records/${encodeURIComponent(detail.value.id)}/manual-issues`, {
+      method: 'POST',
+      body: JSON.stringify({
+        evidence: selectedQuote.value,
+        ...manualIssueForm.value,
+      }),
+    })
+    selectedQuote.value = ''
+    showAddManual.value = false
+    manualIssueForm.value = { knowledge: '', group_name: '人工补充', behavior: '', deduction: '', reason: '教师划词补充漏抽问题' }
+    toast.value = '已补充漏抽问题并关联原文证据。'
+    await Promise.all([openRecord(detail.value.id), loadQueue(false)])
+    emit('data-changed')
+  } catch (e) {
+    error.value = e.message || '补充问题失败'
+  } finally {
+    saving.value = false
+  }
+}
+
+async function deleteManualIssue(issueId) {
+  if (!detail.value) return
+  try {
+    await props.api(`/workspace/records/${encodeURIComponent(detail.value.id)}/manual-issues/${encodeURIComponent(issueId)}`, {
+      method: 'DELETE',
+    })
+    toast.value = '已移除该条人工补充项。'
+    await Promise.all([openRecord(detail.value.id), loadQueue(false)])
+  } catch (e) {
+    error.value = e.message
+  }
+}
+
+async function toggleBookmark() {
+  if (!detail.value) return
+  try {
+    const res = await props.api(`/workspace/bookmarks/${encodeURIComponent(detail.value.id)}`, {
+      method: 'POST',
+      body: JSON.stringify({}),
+    })
+    detail.value.bookmarked = res.bookmarked
+    toast.value = res.bookmarked ? '已收藏至下节课讲评典型案例。' : '已取消案例收藏。'
+    await loadQueue(false)
+    emit('data-changed')
+  } catch (e) {
+    error.value = e.message
+  }
+}
+
+function modPill(m) {
+  return m === 'Word' ? 'pill-blue' : m === 'Excel' ? 'pill-green' : 'pill-orange'
+}
+function stateDot(s) {
+  return { verified: 'sd-green', partial: 'sd-amber', pending: 'sd-slate', clean: 'sd-blue' }[s] || 'sd-slate'
+}
+</script>
+
+<template>
+  <div class="rev-page">
+    <div v-if="error" class="alert-box alert-error">
+      <span>{{ error }}</span>
+      <button class="btn btn-sm" @click="error = ''">关闭</button>
+    </div>
+    <div v-if="toast" class="alert-box alert-success">
+      <span>{{ toast }}</span>
+      <button class="btn btn-sm" @click="toast = ''">好的</button>
+    </div>
+
+    <div class="rev-grid">
+      <!-- Column 1: Smart Prioritized Queue -->
+      <aside class="card rev-queue">
+        <div class="rq-prog">
+          <div class="rq-prog-top">
+            <b>智能待审队列</b>
+            <span class="num">已核验 {{ progress.verified }} / {{ progress.total }}（{{ progress.rate }}%）</span>
+          </div>
+          <div class="prog-track">
+            <div class="prog-fill" :style="{ width: `${Math.min(100, progress.rate)}%` }"></div>
+          </div>
+        </div>
+
+        <div class="rq-filters">
+          <div class="search-wrap">
+            <Search :size="13" class="search-ico" />
+            <input v-model="searchQ" class="input input-sm search-input" placeholder="搜索编号/学生/关键词" @keyup.enter="page = 1; loadQueue(false)" />
+          </div>
+          <div class="rq-selects">
+            <select v-model="sortBy" class="select select-sm" @change="page = 1; loadQueue(false)">
+              <option value="disagreement">分歧最大优先</option>
+              <option value="deduction">共享扣分优先</option>
+              <option value="id">按记录编号</option>
+            </select>
+            <select v-model="moduleFilter" class="select select-sm" @change="page = 1; loadQueue(false)">
+              <option value="">全部模块</option>
+              <option value="Word">Word</option>
+              <option value="Excel">Excel</option>
+              <option value="PPT">PPT</option>
+            </select>
+          </div>
+          <select v-model="stateFilter" class="select select-sm" style="width:100%" @change="page = 1; loadQueue(false)">
+            <option value="">全部核验状态</option>
+            <option value="pending">仅看未核验</option>
+            <option value="partial">部分核验</option>
+            <option value="verified">已核验</option>
+          </select>
+        </div>
+
+        <div class="rq-list">
+          <div v-if="queueLoading && !queue.length" class="empty-box">加载队列中…</div>
+          <button
+            v-for="q in queue"
+            :key="q.id"
+            type="button"
+            class="rq-item"
+            :class="{ active: activeId === q.id }"
+            @click="openRecord(q.id)"
+          >
+            <div class="rq-top">
+              <span class="sd" :class="stateDot(q.review_state)"></span>
+              <b class="num">{{ q.id }}</b>
+              <span class="pill" :class="modPill(q.module)">{{ q.module }}</span>
+              <span v-if="q.disagreement >= 4" class="pill pill-red num">分歧 {{ q.disagreement }}</span>
+              <Star v-if="q.bookmarked" :size="12" color="#d97706" fill="#f59e0b" style="margin-left:auto" />
+            </div>
+            <div class="rq-excerpt">{{ q.excerpt }}</div>
+            <div class="rq-meta num">
+              <span>G:{{ q.counts.GPT }} · Ge:{{ q.counts.Gemini }} · DS:{{ q.counts.DeepSeek }}</span>
+              <span v-if="q.shared_deduction" class="shared-tag">共享扣分</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="rq-pager">
+          <button type="button" class="btn btn-sm" :disabled="page <= 1" @click="page--; loadQueue(false)">上页</button>
+          <span class="card-sub num">{{ page }} / {{ queuePages }}</span>
+          <button type="button" class="btn btn-sm" :disabled="page >= queuePages" @click="page++; loadQueue(false)">下页</button>
+        </div>
+      </aside>
+
+      <!-- Column 2: Full Comment Reading & Highlighter Pane -->
+      <section class="card rev-reader">
+        <div v-if="detailLoading && !detail" class="empty-box">正在加载原文与抽取证据…</div>
+        <div v-else-if="!detail" class="empty-box">请从左侧选择一条评语开始核验</div>
+        <template v-else>
+          <div class="rr-head">
+            <div class="rr-meta">
+              <h2 class="card-title num">{{ detail.id }}</h2>
+              <span class="pill" :class="modPill(detail.module)">{{ detail.module }}</span>
+              <span class="pill pill-slate">{{ detail.assignment }}</span>
+              <button type="button" class="stu-link-btn num" @click="emit('open-student', detail.student)">
+                <UserCheck :size="13" /> 匿名学生 {{ detail.student }}
+              </button>
+              <span v-if="detail.score" class="pill pill-slate num">分数 {{ detail.score }}</span>
+              <span v-if="detail.shared_deduction" class="pill pill-red">含共享扣分</span>
+            </div>
+            <div class="rr-actions">
+              <button type="button" class="btn btn-sm" :class="{ 'btn-soft': detail.bookmarked }" @click="toggleBookmark">
+                <Star :size="14" :fill="detail.bookmarked ? '#f59e0b' : 'none'" :color="detail.bookmarked ? '#d97706' : 'currentColor'" />
+                {{ detail.bookmarked ? '已收藏讲评案例' : '收藏为典型案例' }}
+              </button>
+              <button type="button" class="btn btn-sm" @click="showHistory = !showHistory">
+                <History :size="14" /> 留痕({{ detail.history?.length || 0 }})
+              </button>
+            </div>
+          </div>
+
+          <div class="rr-tip">
+            <Sparkles :size="13" />
+            <span>点击荧光高亮证据可同步定位右侧卡片；<b>用鼠标划选任意评语原文</b>可直接补充模型漏抽的问题事项。</span>
+          </div>
+
+          <div class="reading-canvas" @mouseup="onTextMouseUp">
+            <template v-for="(sp, idx) in highlightedSpans" :key="idx">
+              <mark
+                v-if="sp.marked"
+                class="ev-mark"
+                :class="{ active: focusedItemId === sp.id }"
+                @click="focusedItemId = sp.id"
+              ><span class="ev-idx">{{ sp.label }}</span>{{ sp.text }}</mark>
+              <template v-else>{{ sp.text }}</template>
+            </template>
+          </div>
+
+          <!-- Text-Selection Capture Bar -->
+          <div v-if="selectedQuote" class="sel-capture">
+            <div class="sel-quote-row">
+              <span>已划选原文证据：</span>
+              <mark class="ev-mark">{{ selectedQuote }}</mark>
+              <button v-if="!showAddManual" type="button" class="btn btn-primary btn-sm" @click="showAddManual = true">
+                <PlusCircle :size="13" /> 补充为漏抽问题
+              </button>
+              <button type="button" class="btn btn-sm" @click="selectedQuote = ''; showAddManual = false">取消</button>
+            </div>
+
+            <div v-if="showAddManual" class="manual-form">
+              <div class="mf-grid">
+                <input v-model="manualIssueForm.knowledge" class="input input-sm" placeholder="知识点名称 *（如：正文自动目录）" />
+                <input v-model="manualIssueForm.group_name" class="input input-sm" placeholder="功能分组（如：目录与引用）" />
+              </div>
+              <input v-model="manualIssueForm.behavior" class="input input-sm" placeholder="具体错误表现 *（如：未更新目录页码）" />
+              <div class="mf-grid">
+                <input v-model="manualIssueForm.deduction" class="input input-sm" placeholder="扣分关联（可选，如：合计扣1分）" />
+                <input v-model="manualIssueForm.reason" class="input input-sm" placeholder="补充说明" />
+              </div>
+              <div class="mf-foot">
+                <button type="button" class="btn btn-primary btn-sm" :disabled="saving" @click="submitManualIssue">
+                  保存人工补充问题
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Audit History Drawer/Panel -->
+          <div v-if="showHistory" class="hist-panel">
+            <div class="hist-head"><b>该评语人工核验留痕记录（追加式审计，不覆盖历史）</b></div>
+            <div v-if="!detail.history?.length" class="card-sub" style="padding:8px 0">尚无人工核验记录</div>
+            <div v-for="(h, i) in detail.history" :key="i" class="hist-row">
+              <span class="pill" :class="h.status === 'confirmed' ? 'pill-green' : 'pill-red'">{{ h.status === 'confirmed' ? '确认' : '排除' }}</span>
+              <b>{{ h.model }} · {{ h.item_id }}</b>
+              <span>{{ h.knowledge }} / {{ h.behavior }}</span>
+              <small>依据：{{ h.reason }} · {{ h.created_at.slice(0, 19).replace('T', ' ') }}</small>
+            </div>
+          </div>
+        </template>
+      </section>
+
+      <!-- Column 3: Structured Decision Cards & 3-Model Comparison -->
+      <aside class="card rev-cards">
+        <div class="rc-head">
+          <h3 class="card-title">结构化问题与三模型对照</h3>
+          <div v-if="detail" class="seg-tabs model-tabs">
+            <button
+              v-for="m in ['GPT', 'Gemini', 'DeepSeek']"
+              :key="m"
+              type="button"
+              class="seg-tab num"
+              :class="{ active: activeModel === m }"
+              @click="activeModel = m; editingItemId = ''"
+            >
+              {{ m }} ({{ detail.models?.[m]?.length || 0 }})
+            </button>
+          </div>
+        </div>
+
+        <div v-if="detail" class="rc-body">
+          <div v-if="!activeItems.length" class="empty-box" style="padding:24px">
+            {{ activeModel }} 在本条评语下未抽取错误项（可能为表扬或无错）
+          </div>
+
+          <article
+            v-for="(it, idx) in activeItems"
+            :key="it.id"
+            class="issue-card"
+            :class="{
+              focused: focusedItemId === it.id,
+              confirmed: it.decision?.status === 'confirmed',
+              excluded: it.decision?.status === 'excluded'
+            }"
+            @click="focusedItemId = it.id"
+          >
+            <div class="ic-top">
+              <span class="ev-idx">{{ idx + 1 }}</span>
+              <strong class="ic-kp">{{ it.decision?.knowledge || it.knowledge }}</strong>
+              <span class="pill pill-slate">{{ it.decision?.group || it.group }}</span>
+              <span v-if="it.decision?.status === 'confirmed'" class="pill pill-green" style="margin-left:auto">已确认</span>
+              <span v-else-if="it.decision?.status === 'excluded'" class="pill pill-red" style="margin-left:auto">已排除</span>
+              <span v-else class="pill pill-amber" style="margin-left:auto">待核验</span>
+            </div>
+
+            <div class="ic-beh">{{ it.decision?.behavior || it.behavior }}</div>
+            <div class="ic-ev">原文证据：“{{ it.evidence }}”</div>
+            <div v-if="it.decision?.reason" class="ic-reason">核验依据：{{ it.decision.reason }}</div>
+
+            <!-- Inline Edit Form -->
+            <div v-if="editingItemId === it.id" class="ic-editor" @click.stop>
+              <input v-model="editForm.knowledge" class="input input-sm" placeholder="修正知识点" />
+              <input v-model="editForm.group" class="input input-sm" placeholder="功能分组" />
+              <input v-model="editForm.behavior" class="input input-sm" placeholder="修正错误表现" />
+              <input v-model="editForm.reason" class="input input-sm" placeholder="填写判断依据 *" />
+              <div class="chip-row">
+                <button v-for="ch in reasonChips" :key="ch" type="button" class="chip-btn" @click="editForm.reason = ch">{{ ch }}</button>
+              </div>
+              <div class="ic-edit-btns">
+                <button type="button" class="btn btn-success btn-sm" :disabled="saving" @click="quickDecision(it, 'confirmed', editForm)">
+                  <Check :size="13" /> 确认并保存修正
+                </button>
+                <button type="button" class="btn btn-danger-soft btn-sm" :disabled="saving" @click="quickDecision(it, 'excluded', editForm)">
+                  <Ban :size="13" /> 排除误报
+                </button>
+                <button type="button" class="btn btn-sm" @click="editingItemId = ''">取消</button>
+              </div>
+            </div>
+
+            <!-- Quick Action Strip -->
+            <div v-else class="ic-actions" @click.stop>
+              <button type="button" class="btn btn-soft btn-sm" :disabled="saving" @click="quickDecision(it, 'confirmed')">
+                <Check :size="13" /> 确认
+              </button>
+              <button type="button" class="btn btn-sm" @click="startEdit(it)">
+                <Edit3 :size="13" /> 修正
+              </button>
+              <button type="button" class="btn btn-danger-soft btn-sm" :disabled="saving" @click="quickDecision(it, 'excluded')">
+                <Ban :size="13" /> 排除
+              </button>
+            </div>
+          </article>
+
+          <!-- Teacher Supplemented Manual Issues -->
+          <div v-if="detail.manual_issues?.length" class="manual-sec">
+            <div class="ms-title">教师划词补充问题（{{ detail.manual_issues.length }}）</div>
+            <article v-for="(mi, idx) in detail.manual_issues" :key="mi.id" class="issue-card manual">
+              <div class="ic-top">
+                <span class="ev-idx" style="background:#2563eb">补{{ idx + 1 }}</span>
+                <strong class="ic-kp">{{ mi.knowledge }}</strong>
+                <span class="pill pill-blue">人工补充</span>
+                <button type="button" class="btn btn-danger-soft btn-icon btn-sm" style="margin-left:auto" @click="deleteManualIssue(mi.id)">
+                  <Trash2 :size="12" />
+                </button>
+              </div>
+              <div class="ic-beh">{{ mi.behavior }}</div>
+              <div class="ic-ev">原文证据：“{{ mi.evidence }}”</div>
+            </article>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.rev-grid { display: grid; grid-template-columns: 280px minmax(0, 1fr) 375px; gap: 14px; align-items: start; }
+.rev-queue { display: flex; flex-direction: column; max-height: calc(100vh - 96px); position: sticky; top: 72px; overflow: hidden; }
+.rq-prog { padding: 12px 14px; border-bottom: 1px solid var(--border); background: var(--surface-subtle); }
+.rq-prog-top { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; margin-bottom: 6px; }
+.rq-prog-top span { font-size: 11.5px; color: var(--primary); font-weight: 600; }
+.prog-track { height: 6px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+.prog-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.3s; }
+
+.rq-filters { padding: 10px 12px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 7px; }
+.search-wrap { position: relative; }
+.search-ico { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+.search-input { width: 100%; padding-left: 26px; }
+.rq-selects { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+.rq-list { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+.rq-item {
+  width: 100%; text-align: left; padding: 8px 9px; border-radius: 8px;
+  border: 1px solid #edf2f8; background: #fff; transition: all 0.14s;
+}
+.rq-item:hover { border-color: #bfdbfe; background: #f8fbff; }
+.rq-item.active { border-color: var(--primary); background: var(--primary-soft); }
+.rq-top { display: flex; align-items: center; gap: 5px; font-size: 12.5px; margin-bottom: 4px; }
+.sd { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.sd-green { background: var(--green); }
+.sd-amber { background: var(--amber); }
+.sd-blue { background: var(--cyan); }
+.sd-slate { background: #cbd5e1; }
+.rq-excerpt { font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
+.rq-meta { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--muted); }
+.shared-tag { color: var(--red); font-weight: 600; }
+.rq-pager { padding: 8px 12px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+
+/* Column 2: Reader */
+.rev-reader { padding: 16px 18px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.rr-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.rr-meta, .rr-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.stu-link-btn { display: inline-flex; align-items: center; gap: 4px; border: 1px solid #dbeafe; background: var(--primary-soft); color: var(--primary); border-radius: 6px; padding: 3px 8px; font-size: 12px; font-weight: 600; }
+.rr-tip { display: flex; align-items: center; gap: 6px; padding: 8px 11px; border-radius: 7px; background: #f8fafd; border: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+.reading-canvas {
+  padding: 18px 20px; border-radius: 9px; border: 1px solid var(--border); background: #fff;
+  font-size: 15.5px; line-height: 1.95; color: var(--ink); white-space: pre-wrap;
+  user-select: text; min-height: 220px;
+}
+.sel-capture { border: 1px solid #93c5fd; background: #f8fbff; border-radius: 8px; padding: 11px 13px; display: flex; flex-direction: column; gap: 10px; }
+.sel-quote-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; }
+.manual-form { display: flex; flex-direction: column; gap: 8px; }
+.mf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mf-foot { display: flex; justify-content: flex-end; }
+
+.hist-panel { border-top: 1px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.hist-head { font-size: 12.5px; color: var(--ink-2); }
+.hist-row { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; font-size: 12px; padding: 6px 8px; background: var(--surface-subtle); border-radius: 6px; }
+.hist-row small { color: var(--muted); width: 100%; }
+
+/* Column 3: Decision Cards */
+.rev-cards { display: flex; flex-direction: column; max-height: calc(100vh - 96px); position: sticky; top: 72px; overflow: hidden; }
+.rc-head { padding: 13px 14px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 9px; }
+.model-tabs { width: 100%; }
+.model-tabs .seg-tab { flex: 1; text-align: center; font-size: 12px; }
+.rc-body { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+
+.issue-card {
+  border: 1px solid var(--border); border-radius: 9px; padding: 11px 12px; background: #fff;
+  display: flex; flex-direction: column; gap: 7px; transition: border-color 0.15s, box-shadow 0.15s;
+}
+.issue-card.focused { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12); }
+.issue-card.confirmed { border-left: 3.5px solid var(--green); }
+.issue-card.excluded { border-left: 3.5px solid var(--red); opacity: 0.78; }
+.issue-card.manual { border-left: 3.5px solid var(--primary); background: #f8fbff; }
+.ic-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ic-kp { font-size: 13.5px; color: var(--ink); }
+.ic-beh { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+.ic-ev { font-size: 12px; color: var(--muted); background: #fefce8; padding: 5px 8px; border-radius: 5px; border-left: 2px solid #eab308; }
+.ic-reason { font-size: 11.5px; color: #047857; }
+.ic-actions { display: flex; align-items: center; gap: 6px; padding-top: 4px; border-top: 1px dashed #e2e8f0; }
+.ic-editor { display: flex; flex-direction: column; gap: 7px; padding-top: 6px; border-top: 1px dashed #cbd5e1; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip-btn { border: 1px solid var(--border); background: var(--surface-subtle); color: var(--ink-2); font-size: 11px; padding: 2px 7px; border-radius: 999px; }
+.chip-btn:hover { border-color: var(--primary); color: var(--primary); }
+.ic-edit-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.manual-sec { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+.ms-title { font-size: 12px; font-weight: 700; color: var(--primary); }
+
+@media (max-width: 1220px) {
+  .rev-grid { grid-template-columns: 260px minmax(0, 1fr); }
+  .rev-cards { grid-column: 1 / -1; position: static; max-height: none; }
+}
+@media (max-width: 860px) {
+  .rev-grid { grid-template-columns: 1fr; }
+  .rev-queue { position: static; max-height: 360px; }
+  .mf-grid { grid-template-columns: 1fr; }
+}
+</style>

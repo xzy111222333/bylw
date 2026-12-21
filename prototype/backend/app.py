@@ -8,6 +8,7 @@ from flask_cors import CORS
 from method_runner import run_experiment as execute_methods
 from teaching import init_teaching, teaching_api
 from lab import lab_api
+from workspace import init_workspace, workspace_api
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA_FILE = ROOT / '清洗后数据' / '02_非空评语_脱敏.csv'
@@ -28,7 +29,8 @@ METHODS = [
 
 app = Flask(__name__)
 web_port = int(os.environ.get('PROTOTYPE_WEB_PORT', '5173'))
-CORS(app, resources={r'/api/*': {'origins': [f'http://{host}:{web_port}' for host in ('127.0.0.1', 'localhost')]}})
+_ports = {5173, 5187, web_port}
+CORS(app, resources={r'/api/*': {'origins': [f'http://{host}:{p}' for host in ('127.0.0.1', 'localhost') for p in sorted(_ports)]}})
 
 
 @contextmanager
@@ -59,6 +61,7 @@ def connect():
         rationale TEXT NOT NULL, status TEXT NOT NULL, created_at TEXT NOT NULL,
         updated_at TEXT NOT NULL)''')
     init_teaching(db)
+    init_workspace(db)
     return db
 
 
@@ -75,6 +78,7 @@ def load_comments():
 
 app.register_blueprint(teaching_api(load_comments, lambda: DATA_FILE, db_session))
 app.register_blueprint(lab_api(load_comments, db_session))
+app.register_blueprint(workspace_api(load_comments, lambda: DATA_FILE, db_session, lambda: TAXONOMY_DIR, lambda: get_reference_status()))
 
 
 def taxonomy_files():

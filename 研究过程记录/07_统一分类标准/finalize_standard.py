@@ -171,7 +171,7 @@ def main():
         '课程资料覆盖不完整，分类范围是本批Word、Excel、PPT评语及现有课程材料，不能声称穷尽计算机基础课。']
     b.dump(HERE/'分类标准草案.json',d)
     b.write_csv(HERE/'逐类研究者审阅记录.csv',decisions)
-    b.dump(HERE/'首轮人工审查任务.json',{'version':b.VERSION,'purpose':'先检验20个重点类别的名称、边界与示例，不是用20条评语开发整个分类体系','category_ids':FIRST_IDS,'blind_to_other_reviewers':True,'show_model_names':False})
+    b.dump(HERE/'首轮人工审查任务.json',{'version':b.VERSION,'purpose':'研究者版历史首轮卡片，仅用于类别说明的试审，不是用20条评语开发整个分类体系。正式人工任务按08_分类压缩与人工任务量化方案执行，第一轮最多30个高风险或代表节点。','category_ids':FIRST_IDS,'blind_to_other_reviewers':True,'show_model_names':False})
     (HERE/'02_问题拆分与计分规则.md').write_text(RULES,encoding='utf8')
     counts='、'.join(f'{k}{v}项' for k,v in d['category_count'].items())
     text=f'''# 统一分类说明（协调AI整理草案 v0.1）

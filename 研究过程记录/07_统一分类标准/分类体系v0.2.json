@@ -1,0 +1,75 @@
+{
+  "version": "taxonomy-0.2-research-draft",
+  "status": "researcher proposal; requires independent annotator and course-teacher review",
+  "input_record_count": 650,
+  "input_sha256": "9af730d86a67c8d6a1bc219265858c796273692edfa7236ac6393e2171e94658",
+  "design_rule": "Separate observable issue manifestations from course knowledge nodes. Categories are provisional nodes, not a claim that the count is uniquely determined.",
+  "course_node_hierarchy": [
+    "software",
+    "operation_domain",
+    "teachable_knowledge",
+    "optional_operation_detail"
+  ],
+  "issue_dimensions": {
+    "issue_status": [
+      {"id": "IS01", "name": "明确指出的问题", "include": "教师明确指出某项内容或操作不符合要求。"},
+      {"id": "IS02", "name": "建议或提醒", "include": "只有建议、检查提醒或可以改进的意见，未明确说已有错误。"},
+      {"id": "IS03", "name": "正面或没有指出错误", "include": "只有表扬、符合要求或没有明确指出偏差。"},
+      {"id": "IS04", "name": "文件或任务状态", "include": "未提交、错误文件、任务缺失等，不等同于软件内部操作错误。"},
+      {"id": "IS05", "name": "证据不足或相互矛盾", "include": "无法判断是否有错或对应对象，或原文互相冲突。明确有错但表现不明仍选IS01。"},
+      {"id": "IS06", "name": "没有相关信息", "include": "本评语未谈到该主题，不等同于学生没有错误。"}
+    ],
+    "observable_manifestation": [
+      {"id": "IM01", "name": "少了或没有完成", "definition": "明确指出要求内容、对象或设置缺失。"},
+      {"id": "IM02", "name": "多了或重复", "definition": "明确指出多余内容、对象、记录或重复项。"},
+      {"id": "IM03", "name": "内容、数值或参数不符", "definition": "原文明确指出实际文字、数值、设置参数或显示格式与要求不一致。"},
+      {"id": "IM04", "name": "位置或顺序不符", "definition": "对象已存在但放置位置、先后次序不符。部分对象缺少选IM01并记录缺少范围，多出对象选IM02。"},
+      {"id": "IM05", "name": "实现方法不符", "definition": "原文明说使用了不符合要求的方法。只看结果不能推断方法。"}
+    ],
+    "evidence_precision": [
+      {"id": "EP01", "name": "具体偏差明确"},
+      {"id": "EP02", "name": "复合要求整体不符，不能逐项确认"},
+      {"id": "EP03", "name": "问题明确，具体表现不明"}
+    ],
+    "important_rule": "表现仅保留五种。EP02/EP03独立记录，表现不能确定时为null并说明理由。偶数页缺页码选IM01，范围为偶数页。旧B06/B07分别迁移至EP02/EP03，不直接映射为新的错误表现。五种表现为研究者修订建议，待独立试标验证。"
+  },
+  "operation_domains": [
+    {"id": "WD01", "software": "Word", "name": "文字与段落", "candidate_nodes": ["W001", "W002", "W003", "W004", "W005", "W006", "W007", "W008", "W050", "W051"]},
+    {"id": "WD02", "software": "Word", "name": "页面与分节", "candidate_nodes": ["W010", "W011", "W012", "W013", "W014", "W052", "W053", "W057"]},
+    {"id": "WD03", "software": "Word", "name": "页眉、页脚与页码", "candidate_nodes": ["W015", "W016", "W017", "W018", "W019", "W020", "W021", "W022", "W058", "W059"]},
+    {"id": "WD04", "software": "Word", "name": "图片、文本框与艺术字", "candidate_nodes": ["W023", "W024", "W025", "W026", "W027", "W028", "W029", "W030"]},
+    {"id": "WD05", "software": "Word", "name": "表格", "candidate_nodes": ["W031", "W032", "W033", "W034", "W056"]},
+    {"id": "WD06", "software": "Word", "name": "邮件合并", "candidate_nodes": ["W035", "W036", "W037", "W038"]},
+    {"id": "WD07", "software": "Word", "name": "样式与自动编号", "candidate_nodes": ["W039", "W040", "W041", "W042", "W055"]},
+    {"id": "WD08", "software": "Word", "name": "自动目录、题注与引用", "candidate_nodes": ["W043", "W044", "W045", "W046", "W047", "W048", "W054"]},
+    {"id": "WD09", "software": "Word", "name": "日期自动更新", "candidate_nodes": ["W049"]},
+    {"id": "ED01", "software": "Excel", "name": "数据录入与单元格设置", "candidate_nodes": ["E001", "E002", "E003", "E004", "E005", "E006", "E017", "E018", "E022", "E023", "E024", "E025"]},
+    {"id": "ED02", "software": "Excel", "name": "公式与计算", "candidate_nodes": ["E007", "E008", "E009", "E010", "E011", "E012", "E026", "E027", "E030", "E031"]},
+    {"id": "ED03", "software": "Excel", "name": "筛选与结果整理", "candidate_nodes": ["E015", "E016"]},
+    {"id": "ED04", "software": "Excel", "name": "条件格式", "candidate_nodes": ["E013"]},
+    {"id": "ED05", "software": "Excel", "name": "图表", "candidate_nodes": ["E019", "E020", "E021", "E028", "E029"]},
+    {"id": "PD01", "software": "PPT", "name": "文字与页面可读性", "candidate_nodes": ["P001", "P007", "P008", "P022", "P024"]},
+    {"id": "PD02", "software": "PPT", "name": "页面布局与母版", "candidate_nodes": ["P004", "P005", "P006", "P017", "P018", "P019", "P031"]},
+    {"id": "PD03", "software": "PPT", "name": "图片、形状与交互", "candidate_nodes": ["P009", "P010", "P011", "P023", "P025"]},
+    {"id": "PD04", "software": "PPT", "name": "表格", "candidate_nodes": ["P015", "P028"]},
+    {"id": "PD05", "software": "PPT", "name": "图表", "candidate_nodes": ["P012", "P013", "P020", "P021", "P026", "P027", "P029", "P030"]},
+    {"id": "PD06", "software": "PPT", "name": "年代顺序图", "candidate_nodes": ["P014"]},
+    {"id": "PD07", "software": "PPT", "name": "音频", "candidate_nodes": ["P016"]}
+  ],
+  "current_117_node_definitions": "见分类标准草案.json；其中每个节点均保留候选编号、定义、纳入/排除条件、源模型卡、引文和人工验证状态。上述operation_domains是第一版导航重组，不代表这些具体节点已确认属于合适的层级。",
+  "evidence_states": ["candidate_quote_only", "reviewer_confirmed_issue", "course_material_only", "teacher_confirmed_course_node", "no_support_found", "needs_adjudication"],
+  "counting_rules": {
+    "student_count": "在选定范围内按匿名学生ID去重。",
+    "comment_count": "按评语记录ID去重。",
+    "issue_count": "按人工裁决后的独立问题ID计数。",
+    "parent_node_count": "子节点按所选统计单位取并集，不直接加总子节点人数。",
+    "course_only_node": "未确认本语料中出现问题的课程节点不进入错误频次、参考答案或分类指标分母。"
+  },
+  "not_yet_claimed": [
+    "未声称117项是最优或唯一数量。",
+    "未声称所有候选引用都是错误证据。",
+    "未声称操作领域已得到教师认可。",
+    "未形成最终教师审核参考答案。",
+    "未计算方法准确率、F1、分类一致率或真实类别频次。"
+  ]
+}

@@ -98,33 +98,46 @@ def lab_api(load_comments, db_session):
         if not isinstance(data, dict):
             return jsonify(error='需要 JSON 实验配置'), 400
         task, source, methods, ids = (data.get(k) for k in ('task','source','methods','ids'))
-        if task not in ('single','full') or source not in ('synthetic','local') or (source=='local' and task!='full'):
+        if task not in ('single','full') or source not in ('synthetic','local','custom') or (source=='local' and task!='full'):
             return jsonify(error='请输入有效任务与数据来源'), 400
-        for values in (methods, ids):
-            if not isinstance(values,list) or not values or not all(isinstance(x,str) for x in values) or len(values)!=len(set(values)):
-                return jsonify(error='方法与样本不得为空或重复'), 400
-        if not set(methods) <= NAMES.keys() or len(ids)>5:
-            return jsonify(error='方法不受支持或超过单批5条上限'), 400
+        if not isinstance(methods,list) or not methods or not all(isinstance(x,str) for x in methods) or len(methods)!=len(set(methods)):
+            return jsonify(error='方法不得为空或重复'), 400
+        if not set(methods) <= NAMES.keys():
+            return jsonify(error='包含不受支持的方法'), 400
+        if source == 'custom':
+            custom_rows = data.get('custom_rows')
+            if not isinstance(custom_rows, list) or not custom_rows or len(custom_rows) > 5:
+                return jsonify(error='自由输入评语须为1至5条'), 400
+            rows_to_run = []
+            for idx_row, cr in enumerate(custom_rows, 1):
+                if not isinstance(cr, dict) or not isinstance(cr.get('text'), str) or not cr['text'].strip():
+                    return jsonify(error='每条自由输入评语不能为空'), 400
+                mod = cr.get('module') if cr.get('module') in ('Word','Excel','PPT') else 'Word'
+                rows_to_run.append({'id': str(cr.get('id') or f'U{idx_row}'), 'module': mod, 'text': cr['text'].strip()})
+        else:
+            if not isinstance(ids,list) or not ids or not all(isinstance(x,str) for x in ids) or len(ids)!=len(set(ids)) or len(ids)>5:
+                return jsonify(error='样本不得为空、重复或超过单批5条上限'), 400
+            pool = records(load_comments) if source=='local' else EXAMPLES[task]
+            selected = {r['id']:r for r in pool}
+            if not set(ids) <= selected.keys():
+                return jsonify(error='样本编号与来源不匹配'), 400
+            rows_to_run = [selected[k] for k in ids]
         key = None
         if set(methods).intersection(REMOTE):
-            if source!='synthetic' or data.get('consent') is not True:
-                return jsonify(error='仅允许明确确认付费的预置合成样本'), 403
+            if source not in ('synthetic', 'custom') or data.get('consent') is not True:
+                return jsonify(error='仅允许明确确认付费的预置合成样本或手动测试文本'), 403
             key = get_key()
             if not key:
                 return jsonify(error='未配置研究用 GPT 凭据'), 409
-        pool = records(load_comments) if source=='local' else EXAMPLES[task]
-        selected = {r['id']:r for r in pool}
-        if not set(ids) <= selected.keys():
-            return jsonify(error='样本编号与来源不匹配'), 400
         if not RUN_LOCK.acquire(blocking=False):
             return jsonify(error='已有方法正在运行，请稍后查看历史'), 409
         try:
-            result = execute([selected[k] for k in ids], task, methods, source, key)
+            result = execute(rows_to_run, task, methods, source, key)
             body = json.dumps(result, ensure_ascii=False, allow_nan=False)
             with db_session() as db:
                 init_store(db)
                 db.execute('INSERT INTO lab_runs VALUES(?,?,?,?,?,?)',
-                           (result['id'],result['created_at'],task,json.dumps(methods),len(ids),body))
+                           (result['id'],result['created_at'],task,json.dumps(methods),len(rows_to_run),body))
             return body, 201, {'Content-Type':'application/json'}
         finally:
             RUN_LOCK.release()
