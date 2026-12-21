@@ -3,7 +3,8 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
 
-const outputDir = path.resolve(process.cwd(), '..', '..', '研究过程记录', '07_研究系统原型规划', 'assets')
+const outputDir = path.resolve(process.cwd(), '..', '..', '研究过程记录', '07_研究系统原型规划', 'assets', `verification-${Date.now()}`)
+fs.mkdirSync(outputDir, { recursive: true })
 
 async function main() {
   const browser = await chromium.launch({
@@ -15,7 +16,14 @@ async function main() {
     const page = await browser.newPage({ viewport: { width: 1440, height: 960 } })
     const errors = []
     page.on('pageerror', e => errors.push(e.message))
-    page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) })
+    page.on('console', m => {
+      if (m.type() === 'error' && !m.text().includes('401 (UNAUTHORIZED)')) errors.push(m.text())
+    })
+    page.on('response', response => {
+      if (response.status() >= 400 && !(response.status() === 401 && new URL(response.url()).pathname === '/api/auth/me')) {
+        errors.push(`HTTP ${response.status()} ${new URL(response.url()).pathname}`)
+      }
+    })
 
     const testApiPort = process.env.TEST_API_PORT
     const apiBase = process.env.VITE_API_BASE || 'http://127.0.0.1:5000/api'
@@ -29,6 +37,13 @@ async function main() {
 
     await page.goto(process.env.TEST_WEB_URL || 'http://127.0.0.1:5173/', { waitUntil: 'networkidle' })
 
+    // New browser contexts start unauthenticated. Use the isolated demo account.
+    if (await page.getByText('教师登录').count()) {
+      await page.locator('input[autocomplete="username"]').fill('teacher')
+      await page.locator('input[autocomplete="current-password"]').fill('teacher123')
+      await page.locator('button.auth-submit').click()
+    }
+
     // Page 1: 教学工作台 (Home)
     await page.getByText('作业评语智能诊断与讲评备课工作台').waitFor()
     await page.locator('.echart-box canvas').first().waitFor()
@@ -38,7 +53,7 @@ async function main() {
     await page.locator('.sidebar-nav').getByRole('button', { name: '教学诊断看板' }).click()
     await page.getByText('高频薄弱知识点排行').waitFor()
     await page.locator('.cov-row').nth(1).click()
-    await page.waitForTimeout(600)
+    await page.locator('.drill-meta').waitFor()
     await page.screenshot({ path: path.join(outputDir, 'ui-v2-diagnostics.png'), fullPage: true })
 
     // Open Student Drawer from repeated-error alert
@@ -46,9 +61,17 @@ async function main() {
     await page.getByText(/历次错误轨迹/).waitFor()
     await page.locator('.drawer-head .btn-icon').click()
 
-    // Open Lesson Prep Drawer
+    // Open Lesson Prep Drawer and persist an immutable snapshot.
     await page.getByRole('button', { name: '生成下节课讲评单' }).click()
     await page.getByText('生成下节课讲评备课单').waitFor()
+    await page.getByRole('button', { name: '保存快照' }).click()
+    await page.getByText(/已保存快照 PREP-/).waitFor()
+    await page.locator('.drawer-head .btn-icon').click()
+    await page.locator('.filter-controls select').nth(3).selectOption('verified_only')
+    await page.getByText('当前筛选条件下暂无问题数据').waitFor()
+    await page.getByRole('button', { name: '生成下节课讲评单' }).click()
+    await page.locator('.md-preview').first().filter({ hasText: '仅已完成人工核验' }).waitFor()
+    assert.equal(await page.locator('.check-item').count(), 0)
     await page.locator('.drawer-head .btn-icon').click()
 
     // Page 3: 班级与评语管理 + CSV Import Anonymization Wizard
@@ -66,6 +89,14 @@ async function main() {
     await page.getByRole('button', { name: '确认脱敏并入库' }).click()
     await page.getByText('评语表格导入完成').waitFor()
     await page.getByRole('button', { name: '完成关闭' }).click()
+    await page.locator('.tree-cls').first().click()
+    await page.getByRole('button', { name: '学生', exact: true }).click()
+    await page.getByRole('heading', { name: '学生名单', exact: true }).waitFor()
+    await page.getByRole('button', { name: '设置', exact: true }).click()
+    await page.getByRole('heading', { name: '班级设置', exact: true }).waitFor()
+    await page.locator('.tree-asg').first().click()
+    await page.getByRole('button', { name: '分析任务', exact: true }).click()
+    await page.getByText(/暂无分析任务/).waitFor()
     await page.screenshot({ path: path.join(outputDir, 'ui-v2-classes.png'), fullPage: true })
 
     // Page 4: 抽取核验台
@@ -73,7 +104,7 @@ async function main() {
     await page.getByText('智能待审队列').waitFor()
     await page.locator('.issue-card').first().waitFor()
     await page.locator('.issue-card .ic-actions button', { hasText: '确认' }).first().click()
-    await page.getByText(/已保存 GPT/).waitFor()
+    await page.getByText(/已保存/).waitFor()
     await page.screenshot({ path: path.join(outputDir, 'ui-v2-review.png'), fullPage: true })
 
     // Page 5: 课程知识点库
@@ -97,11 +128,12 @@ async function main() {
 
     // Responsive Overflow Verification across 1440 / 1024 / 390
     await page.locator('.sidebar-nav').getByRole('button', { name: '教学工作台' }).click()
-    await page.waitForTimeout(250)
+    await page.getByText('作业评语智能诊断与讲评备课工作台').waitFor()
     for (const width of [1440, 1024, 390]) {
       await page.setViewportSize({ width, height: 900 })
-      await page.waitForTimeout(200)
+      await page.waitForFunction(() => document.documentElement.scrollWidth <= window.innerWidth, { timeout: 3000 })
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
+      if (overflow) console.error(await page.evaluate(() => ({ width: innerWidth, scrollWidth: document.documentElement.scrollWidth, elements: [...document.querySelectorAll('body *')].filter(element => element.getBoundingClientRect().right > innerWidth + 1 && getComputedStyle(element).position !== 'fixed').slice(0, 12).map(element => ({ className: element.className, right: element.getBoundingClientRect().right })) })))
       assert.equal(overflow, false, `视口 ${width}px 出现横向溢出`)
     }
 

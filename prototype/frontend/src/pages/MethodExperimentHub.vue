@@ -2,9 +2,11 @@
 import { computed, nextTick, onMounted, ref, shallowRef } from 'vue'
 import {
   Play, Download, History, Clock3, Search, ShieldCheck, FlaskConical,
-  BarChart3, SlidersHorizontal, FileJson, Plus, Trash2, AlertTriangle, CheckCircle2
+  BarChart3, SlidersHorizontal, FileJson, Plus, Trash2, AlertTriangle, CheckCircle2,
+  Layers, Cpu, Sparkles, ArrowRight
 } from 'lucide-vue-next'
 import EChartBox from '../components/EChartBox.vue'
+import { formatDateTime } from '../utils/format'
 
 const props = defineProps({
   api: { type: Function, required: true },
@@ -84,7 +86,30 @@ const behLookup = computed(() => {
 })
 
 function methodLabel(id) {
-  return catalog.value?.methods?.find(m => m.id === id)?.name || id
+  const found = catalog.value?.methods?.find(m => m.id === id) || batchMethods.value.find(m => m.id === id)
+  if (found?.name) return found.name
+  return {
+    'keyword-rules': '关键词与正则规则',
+    'tfidf-linear-svc': 'TF-IDF + Linear SVC',
+    'tfidf-logistic-regression': 'TF-IDF + 逻辑回归',
+    'tfidf-complement-nb': 'TF-IDF + ComplementNB',
+    'embedding-knn': '语义向量近邻匹配',
+    'setfit-fewshot': 'SetFit 少样本分类',
+    'llm-direct': '大模型直接提取',
+    'llm-zero-shot': '大模型零样本提取',
+    'llm-rag': '知识约束大模型 (RAG)',
+    'llm-module': '课程知识约束大模型',
+    'rules-llm-hybrid': '规则拆分 + 大模型分类',
+  }[id] || id
+}
+
+function expStatusMeta(status) {
+  return {
+    blocked: { label: '待补齐前置条件', cls: 'pill-amber' },
+    ready: { label: '就绪可运行', cls: 'pill-blue' },
+    completed: { label: '已完成', cls: 'pill-green' },
+    saved_pending_runner: { label: '已保存待运行', cls: 'pill-slate' },
+  }[status] || { label: status || '已保存', cls: 'pill-slate' }
 }
 
 function toggleMethod(id) {
@@ -273,7 +298,7 @@ async function saveExperiment() {
         random_seed: Number(expSeed.value),
       }),
     })
-    batchMsg.value = `已保存实验档案 ${res.id}（状态：${res.status}）。`
+    batchMsg.value = `已保存实验档案 ${res.id}（状态：${expStatusMeta(res.status).label}）。`
     expName.value = ''
     await loadBatch()
     activeExp.value = experiments.value.find(x => x.id === res.id) || experiments.value[0]
@@ -311,14 +336,74 @@ async function runBatchLocal() {
   }
 }
 
-// ==================== TAB 3: EVALUATION BOARD ====================
+// ==================== TAB 3: EVALUATION COMPARISON BOARD ====================
 const evalData = ref(null)
 const evalLoading = ref(false)
+
+const FIVE_FAMILIES = [
+  {
+    key: 'rules',
+    name: '规则方法',
+    desc: '关键词、正则与否定/范围边界规则',
+    cost: '很低 · 本地',
+    match: m => m.id.includes('rule') || String(m.family || '').includes('规则'),
+  },
+  {
+    key: 'ml',
+    name: '传统机器学习',
+    desc: '字符级 TF-IDF + SVM / 逻辑回归 / NB',
+    cost: '很低 · 本地',
+    match: m => m.id.includes('tfidf') || String(m.family || '').includes('传统'),
+  },
+  {
+    key: 'embedding',
+    name: '语义向量匹配',
+    desc: '句向量近邻 / 原型相似度检索',
+    cost: '较低 · 本地向量',
+    match: m => m.id.includes('embed') || m.id.includes('knn') || String(m.family || '').includes('向量'),
+  },
+  {
+    key: 'fewshot',
+    name: '少样本学习',
+    desc: 'SetFit 对比学习与小样本学习曲线',
+    cost: '中等 · 本地训练',
+    match: m => m.id.includes('setfit') || String(m.family || '').includes('少样本'),
+  },
+  {
+    key: 'llm',
+    name: '大模型及组合管线',
+    desc: '零样本 / 课程知识约束 RAG / 规则+大模型',
+    cost: '较高 · 远程 API',
+    match: m => m.id.includes('llm') || m.remote || String(m.family || '').includes('大模型') || String(m.family || '').includes('组合'),
+  },
+]
+
+const CORE_ROUTES = [
+  { id: 'keyword-rules', name: '关键词规则', family: '规则方法', cost: '很低', matchIds: ['keyword-rules'] },
+  { id: 'tfidf-linear-svc', name: 'TF-IDF + SVM', family: '传统机器学习', cost: '很低', matchIds: ['tfidf-linear-svc', 'tfidf-logistic-regression'] },
+  { id: 'embedding-knn', name: '语义向量匹配', family: '语义向量', cost: '较低', matchIds: ['embedding-knn', 'bge-knn', 'sentence-knn'] },
+  { id: 'llm-direct', name: '大模型直接提取', family: '大语言模型', cost: '较高', matchIds: ['llm-direct', 'llm-zero-shot'] },
+  { id: 'llm-rag', name: '知识约束大模型', family: '混合 / RAG', cost: '较高', matchIds: ['llm-rag', 'llm-module', 'rules-llm-hybrid'] },
+]
 
 async function loadEval() {
   evalLoading.value = true
   try {
-    evalData.value = await props.api('/workspace/eval-summary')
+    const summary = await props.api('/workspace/eval-summary')
+    const liveTelemetry = (liveRun.value?.results || []).filter(r => r.status === 'ok').map(result => {
+      const items = (result.outputs || []).flatMap(output => output.items || [])
+      const abstentions = items.filter(item => !item.knowledge_id || item.knowledge_id === 'ABSTAIN').length
+      return {
+        method: result.method,
+        runs: 1,
+        avg_ms: result.ms,
+        preds: items.length,
+        abstain_rate: items.length ? Math.round(abstentions * 1000 / items.length) / 10 : 0,
+      }
+    })
+    const backendTelemetry = Array.isArray(summary.method_telemetry) ? summary.method_telemetry : []
+    summary.method_telemetry = liveTelemetry.length ? liveTelemetry : backendTelemetry
+    evalData.value = summary
   } catch (err) {
     liveError.value = err.message
   } finally {
@@ -326,39 +411,203 @@ async function loadEval() {
   }
 }
 
-const threeModelOption = computed(() => {
-  const bm = evalData.value?.three_model?.by_module
-  if (!bm) return {}
-  const mods = ['Word', 'Excel', 'PPT']
+const allRegisteredMethods = computed(() => {
+  const map = new Map()
+  for (const m of [...(catalog.value?.methods || []), ...(batchMethods.value || [])]) {
+    if (m?.id && !map.has(m.id)) map.set(m.id, m)
+  }
+  return Array.from(map.values())
+})
+
+const familyCoverage = computed(() => {
+  const list = allRegisteredMethods.value
+  return FIVE_FAMILIES.map(f => {
+    const matched = list.filter(f.match)
+    const hasLocal = matched.some(m => !m.remote && !String(m.status || '').includes('待'))
+    const hasRemote = matched.some(m => m.remote)
+    let badge = '待接入验证'
+    let badgeCls = 'pill-slate'
+    if (hasLocal) { badge = '本地已接入'; badgeCls = 'pill-green' }
+    else if (hasRemote) { badge = 'API 待授权'; badgeCls = 'pill-amber' }
+    else if (matched.length) { badge = '待模型环境'; badgeCls = 'pill-blue' }
+    return { ...f, count: matched.length, badge, badgeCls, names: matched.map(m => m.name) }
+  })
+})
+
+// Combine backend formal_matrix (when gold standard exists) with real telemetry for the 5 core routes
+const benchmarkRows = computed(() => {
+  const formalList = Array.isArray(evalData.value?.formal_matrix) ? evalData.value.formal_matrix : []
+  const formalById = new Map(formalList.map(r => [r.method_id || r.method, r]))
+  const telemetryList = evalData.value?.method_telemetry || []
+  const telemetryById = new Map(telemetryList.map(t => [t.method, t]))
+  const formalReady = Boolean(evalData.value?.formal_metrics_available && formalList.length)
+
+  const rows = CORE_ROUTES.map(route => {
+    const f = route.matchIds.map(id => formalById.get(id)).find(Boolean) || null
+    const t = route.matchIds.map(id => telemetryById.get(id)).find(Boolean) || null
+    return {
+      id: route.id,
+      name: f?.method_name || route.name,
+      family: f?.family || route.family,
+      cost: f?.cost_level || route.cost,
+      issue_f1: formalReady && f?.issue_f1 != null ? Number(f.issue_f1) : null,
+      knowledge_acc: formalReady && f?.knowledge_acc != null ? Number(f.knowledge_acc) : null,
+      behavior_acc: formalReady && f?.behavior_acc != null ? Number(f.behavior_acc) : null,
+      deduction_acc: formalReady && f?.deduction_acc != null ? Number(f.deduction_acc) : null,
+      runs: t?.runs ?? f?.runs ?? 0,
+      avg_ms: t?.avg_ms ?? f?.avg_ms ?? null,
+      preds: t?.preds ?? f?.preds ?? null,
+      abstain_rate: t?.abstain_rate ?? f?.abstain_rate ?? null,
+      formalReady,
+    }
+  })
+
+  // Append any extra telemetry methods from current live run not already in CORE_ROUTES
+  const coveredIds = new Set(CORE_ROUTES.flatMap(r => r.matchIds))
+  for (const t of telemetryList) {
+    if (coveredIds.has(t.method)) continue
+    rows.push({
+      id: t.method,
+      name: methodLabel(t.method),
+      family: catalog.value?.methods?.find(m => m.id === t.method)?.family || '对照路线',
+      cost: t.method.includes('llm') ? '较高' : '很低',
+      issue_f1: null,
+      knowledge_acc: null,
+      behavior_acc: null,
+      deduction_acc: null,
+      runs: t.runs,
+      avg_ms: t.avg_ms,
+      preds: t.preds,
+      abstain_rate: t.abstain_rate,
+      formalReady: false,
+    })
+  }
+  return rows
+})
+
+// ECharts Heatmap for 4 Thesis Core Metrics x 5 Representative Methods
+const heatmapOption = computed(() => {
+  const cols = ['问题识别 F1', '知识点准确率', '错误表现准确率', '扣分关系准确率']
+  const rows = benchmarkRows.value.slice(0, 5)
+  const yLabels = rows.map(r => r.name)
+  const formalReady = rows.some(r => r.issue_f1 != null)
+
+  const data = []
+  rows.forEach((r, y) => {
+    const vals = [r.issue_f1, r.knowledge_acc, r.behavior_acc, r.deduction_acc]
+    vals.forEach((v, x) => {
+      data.push([x, y, v == null ? -1 : v])
+    })
+  })
+
   return {
-    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-    legend: { top: 0, right: 0, textStyle: { fontSize: 12 } },
-    grid: { left: 46, right: 16, top: 32, bottom: 28 },
-    xAxis: { type: 'category', data: mods, axisLine: { lineStyle: { color: '#dce6f2' } } },
-    yAxis: { type: 'value', name: '抽取事项数', splitLine: { lineStyle: { color: '#eef3f9', type: 'dashed' } } },
-    series: [
-      { name: 'GPT', type: 'bar', barMaxWidth: 26, itemStyle: { color: '#2563eb', borderRadius: [4, 4, 0, 0] }, data: mods.map(m => bm.GPT?.[m] || 0) },
-      { name: 'Gemini', type: 'bar', barMaxWidth: 26, itemStyle: { color: '#0ea5e9', borderRadius: [4, 4, 0, 0] }, data: mods.map(m => bm.Gemini?.[m] || 0) },
-      { name: 'DeepSeek', type: 'bar', barMaxWidth: 26, itemStyle: { color: '#14b8a6', borderRadius: [4, 4, 0, 0] }, data: mods.map(m => bm.DeepSeek?.[m] || 0) },
-    ],
+    tooltip: {
+      position: 'top',
+      formatter: params => {
+        const [x, y, v] = params.data
+        const row = rows[y]
+        if (v < 0) {
+          return `<b>${row.name}</b> · ${cols[x]}<br/>状态：尚未导入独立人工金标（不虚构指标）`
+        }
+        return `<b>${row.name}</b> · ${cols[x]}<br/>实测得分：<b>${v}%</b>`
+      },
+    },
+    grid: { left: 108, right: 18, top: 14, bottom: 48 },
+    xAxis: {
+      type: 'category',
+      data: cols,
+      splitArea: { show: false },
+      axisLine: { lineStyle: { color: '#dce6f2' } },
+      axisTick: { show: false },
+      axisLabel: { color: '#334155', fontSize: 11, interval: 0 },
+    },
+    yAxis: {
+      type: 'category',
+      data: yLabels,
+      inverse: true,
+      axisLine: { show: false },
+      axisTick: { show: false },
+      axisLabel: { color: '#0f172a', fontSize: 11.5, fontWeight: 600 },
+    },
+    visualMap: formalReady
+      ? {
+          min: 50,
+          max: 100,
+          calculable: false,
+          orient: 'horizontal',
+          left: 'center',
+          bottom: 0,
+          itemWidth: 12,
+          itemHeight: 120,
+          text: ['100%', '50%'],
+          textStyle: { fontSize: 11, color: '#64748b' },
+          inRange: { color: ['#dbeafe', '#60a5fa', '#2563eb', '#0f766e'] },
+        }
+      : {
+          show: false,
+          pieces: [{ min: -2, max: 0, color: '#f1f5f9' }],
+        },
+    series: [{
+      name: '评测矩阵',
+      type: 'heatmap',
+      data,
+      itemStyle: {
+        borderRadius: 6,
+        borderColor: '#ffffff',
+        borderWidth: 4,
+      },
+      label: {
+        show: true,
+        fontSize: 11.5,
+        fontWeight: 600,
+        formatter: p => (p.data[2] < 0 ? '待金标' : `${p.data[2]}%`),
+        color: p => (p.data[2] < 0 ? '#94a3b8' : p.data[2] >= 80 ? '#ffffff' : '#0f172a'),
+      },
+    }],
   }
 })
 
 const latencyOption = computed(() => {
   const list = evalData.value?.method_telemetry || []
   return {
-    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-    grid: { left: 132, right: 48, top: 14, bottom: 26 },
-    xAxis: { type: 'value', name: 'ms', splitLine: { lineStyle: { color: '#eef3f9', type: 'dashed' } } },
-    yAxis: { type: 'category', data: list.map(x => methodLabel(x.method)), axisLine: { show: false }, axisTick: { show: false } },
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' },
+      formatter: params => {
+        const p = params[0]
+        const item = list[p.dataIndex]
+        if (!item) return ''
+        return `<b>${methodLabel(item.method)}</b><br/>平均耗时：${item.avg_ms} ms<br/>预测片段：${item.preds} 项<br/>知识弃权率：${item.abstain_rate}%`
+      },
+    },
+    grid: { left: 132, right: 56, top: 14, bottom: 28 },
+    xAxis: {
+      type: 'value',
+      name: 'ms',
+      nameTextStyle: { color: '#94a3b8', fontSize: 11 },
+      splitLine: { lineStyle: { color: '#eef3f9', type: 'dashed' } },
+      axisLabel: { color: '#64748b', fontSize: 11 },
+    },
+    yAxis: {
+      type: 'category',
+      data: list.map(x => methodLabel(x.method)),
+      axisLine: { show: false },
+      axisTick: { show: false },
+      axisLabel: { color: '#334155', fontSize: 11.5 },
+    },
     series: [{
       type: 'bar',
-      barMaxWidth: 18,
-      itemStyle: { color: '#3b82f6', borderRadius: [0, 5, 5, 0] },
+      barMaxWidth: 20,
+      itemStyle: { color: '#2563eb', borderRadius: [0, 5, 5, 0] },
       data: list.map(x => x.avg_ms),
-      label: { show: true, position: 'right', fontSize: 11, formatter: '{c} ms' },
+      label: { show: true, position: 'right', fontSize: 11, color: '#1e3a8a', formatter: '{c} ms' },
     }],
   }
+})
+
+const totalDecisions = computed(() => {
+  const td = evalData.value?.teacher_decisions || {}
+  return Number(td.confirmed || 0) + Number(td.excluded || 0)
 })
 
 onMounted(async () => {
@@ -371,10 +620,10 @@ onMounted(async () => {
     <!-- Top Hub Tab Switcher -->
     <section class="card hub-bar">
       <div class="hb-left">
-        <FlaskConical :size="17" color="#2563eb" />
+        <span class="hb-ico"><FlaskConical :size="17" /></span>
         <div>
           <strong class="hb-title">多方法抽取实验台</strong>
-          <span class="card-sub">研究与答辩专用 · 覆盖规则、传统监督、语义向量、SetFit 与大模型 API 五大路线</span>
+          <span class="card-sub">研究与答辩专用 · 覆盖规则、传统监督、语义向量、少样本与大模型 API 五大路线</span>
         </div>
       </div>
       <div class="seg-tabs">
@@ -470,7 +719,7 @@ onMounted(async () => {
               <select id="lab-history" class="select select-sm" @change="openSavedRun($event.target.value); $event.target.value = ''">
                 <option value="" disabled selected>实验历史 ({{ history.length }})</option>
                 <option v-for="h in history" :key="h.id" :value="h.id">
-                  {{ h.created_at.slice(0, 16).replace('T', ' ') }} · {{ h.count }}条 · {{ h.methods.map(methodLabel).join('、') }}
+                  {{ formatDateTime(h.created_at) }} · {{ h.count }}条 · {{ h.methods.map(methodLabel).join('、') }}
                 </option>
               </select>
             </label>
@@ -599,7 +848,7 @@ onMounted(async () => {
           <div class="bf-stack">
             <div>
               <label class="f-lbl">实验名称 *</label>
-              <input v-model="expName" class="input" style="width:100%" placeholder="例如：任务书三路线对比实验 v1" />
+              <input v-model="expName" class="input" style="width:100%" placeholder="例如：任务书五路线统一测试集实验 v1" />
             </div>
             <div class="bf-row-2">
               <div>
@@ -655,9 +904,9 @@ onMounted(async () => {
             >
               <div class="er-top">
                 <b>{{ e.name }}</b>
-                <span class="pill" :class="e.status === 'blocked' ? 'pill-red' : 'pill-green'">{{ e.status }}</span>
+                <span class="pill" :class="expStatusMeta(e.status).cls">{{ expStatusMeta(e.status).label }}</span>
               </div>
-              <div class="card-sub num">{{ e.id }} · 种子 {{ e.random_seed }} · {{ e.methods.join(', ') }} · 运行 {{ e.runs?.length || 0 }} 次</div>
+              <div class="card-sub num">{{ e.id }} · 种子 {{ e.random_seed }} · {{ e.methods.map(methodLabel).join('、') }} · 运行 {{ e.runs?.length || 0 }} 次</div>
             </button>
           </div>
 
@@ -695,83 +944,143 @@ onMounted(async () => {
       <template v-else-if="evalData">
         <!-- Honest Reference Set Gate Notice -->
         <div class="alert-box" :class="evalData.formal_metrics_available ? 'alert-success' : 'alert-warn'">
-          <div style="display:flex;align-items:center;gap:8px">
-            <component :is="evalData.formal_metrics_available ? CheckCircle2 : AlertTriangle" :size="16" />
+          <div class="gate-row">
+            <component :is="evalData.formal_metrics_available ? CheckCircle2 : AlertTriangle" :size="16" style="flex:none" />
             <span>
-              <b>正式指标边界说明：</b>{{ evalData.reference_set?.message }}
-              （当前页面仅展示真实可测的三模型提取规模、一致性、实测耗时与弃权率，绝不伪造 Precision / Recall / F1。）
+              <b>正式评测基准边界：</b>{{ evalData.reference_set?.message || '尚未导入独立人工参考集（Gold Standard）。' }}
+              在人工参考真值冻结前，正式准确率与 F1 槽位严格保持待接入状态，仅展示真实运行的耗时、弃权率与多方法一致性。
             </span>
           </div>
         </div>
 
+        <!-- Top 4 Eval KPI Cards -->
         <div class="eval-kpis">
           <div class="card card-pad">
             <div class="card-sub">全量基线评语数</div>
-            <div class="ek-val num">{{ evalData.base_record_count }} 条</div>
+            <div class="ek-val num">{{ evalData.base_record_count }} <small>条</small></div>
           </div>
           <div class="card card-pad">
-            <div class="card-sub">三模型事项数完全一致率</div>
-            <div class="ek-val num">{{ evalData.three_model.exact_count_agree_rate }}%</div>
-            <div class="card-sub num">{{ evalData.three_model.exact_count_agree }} / {{ evalData.base_record_count }} 条完全一致</div>
+            <div class="card-sub">五大路线已注册方法</div>
+            <div class="ek-val num">{{ allRegisteredMethods.length }} <small>种</small></div>
           </div>
           <div class="card card-pad">
             <div class="card-sub">已留档实验室运行</div>
-            <div class="ek-val num">{{ evalData.lab_run_count }} 次</div>
+            <div class="ek-val num">{{ evalData.lab_run_count }} <small>次</small></div>
           </div>
           <div class="card card-pad">
             <div class="card-sub">累计教师人工核验决策</div>
-            <div class="ek-val num">{{ (evalData.teacher_decisions.confirmed || 0) + (evalData.teacher_decisions.excluded || 0) }} 条</div>
-            <div class="card-sub num">确认 {{ evalData.teacher_decisions.confirmed || 0 }} · 排除 {{ evalData.teacher_decisions.excluded || 0 }}</div>
+            <div class="ek-val num">{{ totalDecisions }} <small>条</small></div>
+            <div class="card-sub num">确认 {{ evalData.teacher_decisions?.confirmed || 0 }} · 排除 {{ evalData.teacher_decisions?.excluded || 0 }}</div>
           </div>
         </div>
 
+        <!-- 5 Method Families Coverage Strip -->
+        <section class="card card-pad">
+          <div class="card-head" style="margin-bottom:10px">
+            <h3 class="card-title"><Layers :size="15" color="#2563eb" /> 五大方法家族覆盖总览</h3>
+            <span class="card-sub">对齐论文方法对照架构 · 规则 / 传统机器学习 / 语义向量 / 少样本 / 大模型</span>
+          </div>
+          <div class="fam-overview-grid">
+            <div v-for="f in familyCoverage" :key="f.key" class="fo-card">
+              <div class="fo-top">
+                <b>{{ f.name }}</b>
+                <span class="pill" :class="f.badgeCls">{{ f.badge }}</span>
+              </div>
+              <div class="fo-desc">{{ f.desc }}</div>
+              <div class="fo-foot num">
+                <span>已登记 {{ f.count }} 项</span>
+                <span>{{ f.cost }}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dual-Column High-Density BI Charts -->
         <div class="eval-charts">
           <section class="card card-pad">
             <div class="card-head">
-              <h3 class="card-title"><BarChart3 :size="15" color="#2563eb" /> 三模型全量抽取事项数对比（650条真实评语）</h3>
-              <span class="card-sub num">
-                GPT {{ evalData.three_model.totals.GPT }} · Gemini {{ evalData.three_model.totals.Gemini }} · DeepSeek {{ evalData.three_model.totals.DeepSeek }}
+              <div>
+                <h3 class="card-title"><BarChart3 :size="15" color="#2563eb" /> 论文四维评测矩阵热力图</h3>
+                <span class="card-sub">
+                  {{ evalData.formal_metrics_available ? '基于独立人工参考集自动着色' : '等待独立人工参考集导入后自动激活热力梯度（零虚构分数）' }}
+                </span>
+              </div>
+              <span class="pill" :class="evalData.formal_metrics_available ? 'pill-green' : 'pill-slate'">
+                {{ evalData.formal_metrics_available ? '金标已就绪' : '待金标' }}
               </span>
             </div>
-            <EChartBox :option="threeModelOption" height="260px" />
+            <EChartBox :option="heatmapOption" height="268px" />
           </section>
 
           <section class="card card-pad">
             <div class="card-head">
-              <h3 class="card-title"><Clock3 :size="15" color="#0ea5e9" /> 实验室方法实测平均耗时对比</h3>
-              <span class="card-sub">源自已保存的真实运行档案</span>
+              <div>
+                <h3 class="card-title"><Clock3 :size="15" color="#0ea5e9" /> 各方法实测耗时对比</h3>
+                <span class="card-sub">源自本次 / 历史已完成实验室运行</span>
+              </div>
+              <span class="pill pill-blue num">{{ evalData.method_telemetry.length }} 条实测</span>
             </div>
-            <EChartBox v-if="evalData.method_telemetry.length" :option="latencyOption" height="260px" />
-            <div v-else class="empty-box">尚无已保存的实验运行，请在「实时多方法对照」中运行一次即可生成耗时对比图。</div>
+            <EChartBox v-if="evalData.method_telemetry.length" :option="latencyOption" height="268px" />
+            <div v-else class="empty-box empty-action">
+              <Cpu :size="26" color="#94a3b8" />
+              <p>当前会话尚未运行多方法实时对照，点击下方即可立即实测耗时与弃权率。</p>
+              <button type="button" class="btn btn-soft btn-sm" @click="activeTab = 'live'">
+                前往运行多方法对比 <ArrowRight :size="13" />
+              </button>
+            </div>
           </section>
         </div>
 
-        <section v-if="evalData.method_telemetry.length" class="card card-pad">
+        <!-- Unified Thesis Benchmark & Telemetry Matrix Table -->
+        <section class="card card-pad">
           <div class="card-head">
-            <h3 class="card-title"><span class="title-dot teal"></span> 各方法实测耗时与弃权率明细表</h3>
+            <div>
+              <h3 class="card-title"><span class="title-dot teal"></span> 各方法实测耗时与弃权率明细表</h3>
+              <span class="card-sub">整合论文核心 4 维准确率槽位、成本梯度与实测工程遥测 · 接入人工金标后自动填满</span>
+            </div>
+            <span class="pill pill-blue">统一评测协议</span>
           </div>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
                 <tr>
                   <th>方法路线</th>
-                  <th>实测次数</th>
-                  <th>平均耗时 (ms)</th>
-                  <th>累计预测片段</th>
-                  <th>知识标签弃权率</th>
-                  <th>正式 F1 状态</th>
+                  <th>方法家族</th>
+                  <th>问题识别 F1</th>
+                  <th>知识点准确率</th>
+                  <th>错误表现准确率</th>
+                  <th>扣分关系准确率</th>
+                  <th>实测耗时</th>
+                  <th>知识弃权率</th>
+                  <th>处理成本</th>
+                  <th>正式状态</th>
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="t in evalData.method_telemetry" :key="t.method">
-                  <td><b>{{ methodLabel(t.method) }}</b></td>
-                  <td class="num">{{ t.runs }}</td>
-                  <td class="num">{{ t.avg_ms }} ms</td>
-                  <td class="num">{{ t.preds }}</td>
+                <tr v-for="r in benchmarkRows" :key="r.id">
+                  <td><b>{{ r.name }}</b></td>
+                  <td><span class="card-sub">{{ r.family }}</span></td>
+                  <td class="num">{{ r.issue_f1 != null ? `${r.issue_f1}%` : '待金标' }}</td>
+                  <td class="num">{{ r.knowledge_acc != null ? `${r.knowledge_acc}%` : '待金标' }}</td>
+                  <td class="num">{{ r.behavior_acc != null ? `${r.behavior_acc}%` : '待金标' }}</td>
+                  <td class="num">{{ r.deduction_acc != null ? `${r.deduction_acc}%` : '待金标' }}</td>
+                  <td class="num">{{ r.avg_ms != null ? `${r.avg_ms} ms` : '—' }}</td>
                   <td class="num">
-                    <span class="pill" :class="t.abstain_rate > 50 ? 'pill-amber' : 'pill-green'">{{ t.abstain_rate }}%</span>
+                    <span v-if="r.abstain_rate != null" class="pill" :class="r.abstain_rate > 50 ? 'pill-amber' : 'pill-green'">
+                      {{ r.abstain_rate }}%
+                    </span>
+                    <span v-else class="card-sub">—</span>
                   </td>
-                  <td><span class="pill pill-slate">待导入人工参考集</span></td>
+                  <td>
+                    <span class="pill" :class="r.cost === '很低' ? 'pill-green' : r.cost === '较低' ? 'pill-blue' : 'pill-amber'">
+                      {{ r.cost }}
+                    </span>
+                  </td>
+                  <td>
+                    <span class="pill" :class="r.formalReady ? 'pill-green' : r.avg_ms != null ? 'pill-blue' : 'pill-slate'">
+                      {{ r.formalReady ? '已正式评测' : r.avg_ms != null ? '已工程实测' : '待运行/待金标' }}
+                    </span>
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -799,6 +1108,7 @@ onMounted(async () => {
 .lab-hub { display: flex; flex-direction: column; gap: 14px; }
 .hub-bar { padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .hb-left { display: flex; align-items: center; gap: 10px; }
+.hb-ico { width: 34px; height: 34px; border-radius: 9px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; flex: none; }
 .hb-title { display: block; font-size: 15px; font-weight: 700; color: var(--ink); }
 
 .live-setup { display: grid; grid-template-columns: 1.05fr 1fr; gap: 14px; align-items: start; }
@@ -822,7 +1132,7 @@ onMounted(async () => {
 .pi-txt { font-size: 12px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 .hist-select { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
-.hist-select select { max-width: 220px; }
+.hist-select select { max-width: 240px; }
 .family-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
 .fam-lbl { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
 .fam-chips { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -871,16 +1181,34 @@ onMounted(async () => {
 .method-run-input { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
 
 /* Tab 3 Eval */
-.eval-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+.tab-eval { display: flex; flex-direction: column; gap: 14px; }
+.gate-row { display: flex; align-items: flex-start; gap: 8px; line-height: 1.55; }
+.eval-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .ek-val { font-size: 24px; font-weight: 800; color: var(--ink); margin-top: 4px; }
-.eval-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.ek-val small { font-size: 12px; font-weight: 500; color: var(--muted); }
+
+.fam-overview-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.fo-card {
+  border: 1px solid var(--border); border-radius: 9px; padding: 11px 12px;
+  background: var(--surface-subtle); display: flex; flex-direction: column; gap: 6px;
+}
+.fo-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 13px; color: var(--ink); }
+.fo-desc { font-size: 11.5px; color: var(--muted); line-height: 1.45; flex: 1; }
+.fo-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--ink-2); padding-top: 5px; border-top: 1px dashed #e2e8f0; }
+
+.eval-charts { display: grid; grid-template-columns: 1.12fr 1fr; gap: 14px; }
+.empty-action { padding: 48px 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.empty-action p { margin: 0; max-width: 300px; line-height: 1.5; }
 .json-pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; font-size: 12px; overflow: auto; margin: 0; line-height: 1.55; }
 
+@media (max-width: 1200px) {
+  .fam-overview-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (max-width: 1024px) {
   .live-setup, .batch-grid, .eval-charts { grid-template-columns: 1fr; }
   .eval-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 560px) {
-  .eval-kpis, .bf-row-2 { grid-template-columns: 1fr; }
+@media (max-width: 640px) {
+  .fam-overview-grid, .eval-kpis, .bf-row-2 { grid-template-columns: 1fr; }
 }
 </style>

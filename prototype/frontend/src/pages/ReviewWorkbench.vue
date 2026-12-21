@@ -4,6 +4,7 @@ import {
   Search, Star, Check, Ban, Edit3, PlusCircle, Trash2, History,
   UserCheck, AlertTriangle, CheckCircle2, Sparkles
 } from 'lucide-vue-next'
+import { formatDateTime } from '../utils/format'
 
 const props = defineProps({
   api: { type: Function, required: true },
@@ -25,8 +26,9 @@ const queueLoading = ref(false)
 const activeId = ref(props.initialRecordId || '')
 const detail = ref(null)
 const detailLoading = ref(false)
-const activeModel = ref('GPT')
+const activeModel = ref('')
 const focusedItemId = ref('')
+const availableSources = computed(() => Object.keys(detail.value?.models || {}))
 const showHistory = ref(false)
 const error = ref('')
 const toast = ref('')
@@ -80,6 +82,8 @@ async function openRecord(id) {
   error.value = ''
   try {
     detail.value = await props.api(`/workspace/review/${encodeURIComponent(id)}`)
+    const sources = Object.keys(detail.value?.models || {})
+    activeModel.value = detail.value?.adopted_source || sources[0] || ''
     const firstItems = detail.value?.models?.[activeModel.value] || []
     focusedItemId.value = firstItems[0]?.id || ''
   } catch (e) {
@@ -101,6 +105,10 @@ watch(() => props.initialRecordId, id => {
 })
 
 const activeItems = computed(() => detail.value?.models?.[activeModel.value] || [])
+
+watch(availableSources, sources => {
+  if (sources.length && !sources.includes(activeModel.value)) activeModel.value = detail.value?.adopted_source || sources[0]
+}, { immediate: true })
 
 // Build non-overlapping highlighted spans over detail.text
 const highlightedSpans = computed(() => {
@@ -178,7 +186,7 @@ async function quickDecision(it, status, customPayload = null) {
     })
     editingItemId.value = ''
     await Promise.all([openRecord(detail.value.id), loadQueue(false)])
-    toast.value = `已保存 ${activeModel.value} · ${it.id}（${status === 'confirmed' ? '已确认' : '已排除'}）`
+    toast.value = `已保存 ${sourceShort(activeModel.value)} · ${it.id}（${status === 'confirmed' ? '已确认' : '已排除'}）`
     emit('data-changed')
   } catch (e) {
     error.value = e.message || '保存核验判断失败'
@@ -225,6 +233,34 @@ async function deleteManualIssue(issueId) {
   }
 }
 
+async function adoptSource(source) {
+  if (!detail.value || !source) return
+  try {
+    await props.api(`/workspace/records/${encodeURIComponent(detail.value.id)}/adopt`, {
+      method: 'POST', body: JSON.stringify({ source }),
+    })
+    await openRecord(detail.value.id)
+    toast.value = `已采用${detail.value.adopted_source_label || source}作为当前统计来源。`
+    emit('data-changed')
+  } catch (e) {
+    error.value = e.message || '采用结果来源失败'
+  }
+}
+
+async function completeReview() {
+  if (!detail.value) return
+  try {
+    await props.api(`/workspace/records/${encodeURIComponent(detail.value.id)}/complete`, {
+      method: 'POST', body: JSON.stringify({ updated_at: detail.value.updated_at }),
+    })
+    await Promise.all([openRecord(detail.value.id), loadQueue(false)])
+    toast.value = '已完成整条评语核验。'
+    emit('data-changed')
+  } catch (e) {
+    error.value = e.message || '完成核验失败'
+  }
+}
+
 async function toggleBookmark() {
   if (!detail.value) return
   try {
@@ -246,6 +282,22 @@ function modPill(m) {
 }
 function stateDot(s) {
   return { verified: 'sd-green', partial: 'sd-amber', pending: 'sd-slate', clean: 'sd-blue' }[s] || 'sd-slate'
+}
+function sourceShort(key) {
+  return {
+    'keyword-rules': '规则',
+    'tfidf-linear-svc': '字符SVM',
+    'tfidf-logistic-regression': '字符逻辑回归',
+    'llm-direct': '大模型直连',
+    'llm-module': '大模型模块约束',
+    GPT: '旧GPT来源',
+    Gemini: '旧Gemini来源',
+    DeepSeek: '旧DeepSeek来源',
+  }[key] || key
+}
+function sourceSummary(row) {
+  const entries = Object.entries(row?.counts || {}).filter(([, count]) => Number(count) > 0)
+  return entries.length ? entries.map(([key, count]) => `${sourceShort(key)} ${count}项`).join(' · ') : '暂无分析结果'
 }
 </script>
 
@@ -318,7 +370,7 @@ function stateDot(s) {
             </div>
             <div class="rq-excerpt">{{ q.excerpt }}</div>
             <div class="rq-meta num">
-              <span>G:{{ q.counts.GPT }} · Ge:{{ q.counts.Gemini }} · DS:{{ q.counts.DeepSeek }}</span>
+              <span>{{ sourceSummary(q) }}</span>
               <span v-if="q.shared_deduction" class="shared-tag">共享扣分</span>
             </div>
           </button>
@@ -341,6 +393,7 @@ function stateDot(s) {
               <h2 class="card-title num">{{ detail.id }}</h2>
               <span class="pill" :class="modPill(detail.module)">{{ detail.module }}</span>
               <span class="pill pill-slate">{{ detail.assignment }}</span>
+              <span class="pill" :class="detail.analysis_status === 'stale' ? 'pill-red' : 'pill-blue'">{{ detail.adopted_source_label || (detail.adopted_source ? sourceShort(detail.adopted_source) : '尚未采用结果') }}</span>
               <button type="button" class="stu-link-btn num" @click="emit('open-student', detail.student)">
                 <UserCheck :size="13" /> 匿名学生 {{ detail.student }}
               </button>
@@ -354,6 +407,18 @@ function stateDot(s) {
               </button>
               <button type="button" class="btn btn-sm" @click="showHistory = !showHistory">
                 <History :size="14" /> 留痕({{ detail.history?.length || 0 }})
+              </button>
+              <button v-if="detail.adopted_source !== activeModel" type="button" class="btn btn-soft btn-sm" @click="adoptSource(activeModel)">
+                采用 {{ detail.sources_meta?.[activeModel]?.label || sourceShort(activeModel) }}
+              </button>
+              <button
+                type="button"
+                class="btn btn-success btn-sm"
+                :disabled="detail.review_state !== 'verified' && detail.review_state !== 'clean'"
+                :title="detail.review_state !== 'verified' && detail.review_state !== 'clean' ? '请先在右侧确认或排除当前采用来源下的全部待核验项' : '标记本条评语已完成人工核验'"
+                @click="completeReview"
+              >
+                <CheckCircle2 :size="14" /> 完成整条核验
               </button>
             </div>
           </div>
@@ -410,9 +475,9 @@ function stateDot(s) {
             <div v-if="!detail.history?.length" class="card-sub" style="padding:8px 0">尚无人工核验记录</div>
             <div v-for="(h, i) in detail.history" :key="i" class="hist-row">
               <span class="pill" :class="h.status === 'confirmed' ? 'pill-green' : 'pill-red'">{{ h.status === 'confirmed' ? '确认' : '排除' }}</span>
-              <b>{{ h.model }} · {{ h.item_id }}</b>
+              <b>{{ sourceShort(h.model) }} · {{ h.item_id }}</b>
               <span>{{ h.knowledge }} / {{ h.behavior }}</span>
-              <small>依据：{{ h.reason }} · {{ h.created_at.slice(0, 19).replace('T', ' ') }}</small>
+              <small>依据：{{ h.reason }} · {{ formatDateTime(h.created_at) }}</small>
             </div>
           </div>
         </template>
@@ -424,21 +489,22 @@ function stateDot(s) {
           <h3 class="card-title">结构化问题与三模型对照</h3>
           <div v-if="detail" class="seg-tabs model-tabs">
             <button
-              v-for="m in ['GPT', 'Gemini', 'DeepSeek']"
+              v-for="m in availableSources"
               :key="m"
               type="button"
               class="seg-tab num"
               :class="{ active: activeModel === m }"
+              :title="detail.sources_meta?.[m]?.label || sourceShort(m)"
               @click="activeModel = m; editingItemId = ''"
             >
-              {{ m }} ({{ detail.models?.[m]?.length || 0 }})
+              {{ detail.sources_meta?.[m]?.label || sourceShort(m) }} ({{ detail.models?.[m]?.length || 0 }})
             </button>
           </div>
         </div>
 
         <div v-if="detail" class="rc-body">
           <div v-if="!activeItems.length" class="empty-box" style="padding:24px">
-            {{ activeModel }} 在本条评语下未抽取错误项（可能为表扬或无错）
+            {{ detail.sources_meta?.[activeModel]?.label || sourceShort(activeModel) }} 在本条评语下未抽取错误项（可能为表扬或无错）
           </div>
 
           <article
@@ -523,7 +589,7 @@ function stateDot(s) {
 
 <style scoped>
 .rev-grid { display: grid; grid-template-columns: 280px minmax(0, 1fr) 375px; gap: 14px; align-items: start; }
-.rev-queue { display: flex; flex-direction: column; max-height: calc(100vh - 96px); position: sticky; top: 72px; overflow: hidden; }
+.rev-queue { display: flex; flex-direction: column; max-height: calc(100vh - 92px); position: sticky; top: 70px; overflow: hidden; }
 .rq-prog { padding: 12px 14px; border-bottom: 1px solid var(--border); background: var(--surface-subtle); }
 .rq-prog-top { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; margin-bottom: 6px; }
 .rq-prog-top span { font-size: 11.5px; color: var(--primary); font-weight: 600; }
@@ -577,7 +643,7 @@ function stateDot(s) {
 .hist-row small { color: var(--muted); width: 100%; }
 
 /* Column 3: Decision Cards */
-.rev-cards { display: flex; flex-direction: column; max-height: calc(100vh - 96px); position: sticky; top: 72px; overflow: hidden; }
+.rev-cards { display: flex; flex-direction: column; max-height: calc(100vh - 92px); position: sticky; top: 70px; overflow: hidden; }
 .rc-head { padding: 13px 14px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 9px; }
 .model-tabs { width: 100%; }
 .model-tabs .seg-tab { flex: 1; text-align: center; font-size: 12px; }

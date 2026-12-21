@@ -195,6 +195,14 @@ function modPill(m) {
       </label>
     </section>
 
+    <!-- Data-Driven Taxonomy Provenance Strip (Hua et al., 2026) -->
+    <section class="card prov-strip">
+      <div class="prov-badge">数据驱动归纳体系</div>
+      <p class="prov-text">
+        本知识点库采用<b>数据驱动 × 课程目标对齐</b>的归纳范式（参考 Hua 等, 2026, <i>Curriculum-aligned analysis of assessment feedback</i>），从真实作业评语中自底向上提炼细粒度知识点与 7 类错误表现，并作为版本化 JSON 规范独立演进与冻结，确保多方法实验与教学统计基于同一套可审计口径。
+      </p>
+    </section>
+
     <div v-if="error" class="alert-box alert-error">
       <span>{{ error }}</span>
       <button class="btn btn-sm" @click="error = ''">关闭</button>
@@ -406,7 +414,18 @@ function modPill(m) {
 .tb-title { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13.5px; }
 
 .tax-grid { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 14px; align-items: start; }
-.tax-tree { display: flex; flex-direction: column; max-height: calc(100vh - 150px); position: sticky; top: 72px; overflow: hidden; }
+.prov-strip {
+  padding: 10px 14px; display: flex; align-items: flex-start; gap: 10px;
+  background: linear-gradient(90deg, #f8fbff 0%, #ffffff 100%);
+  border-left: 3.5px solid var(--primary);
+}
+.prov-badge {
+  flex: none; font-size: 11.5px; font-weight: 700; color: var(--primary);
+  background: var(--primary-soft); border: 1px solid #bfdbfe;
+  padding: 2px 8px; border-radius: 6px; margin-top: 1px;
+}
+.prov-text { margin: 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
+.tax-tree { display: flex; flex-direction: column; max-height: calc(100vh - 144px); position: sticky; top: 70px; overflow: hidden; }
 .tt-top { padding: 12px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
 .tt-tabs { width: 100%; }
 .tt-tabs .seg-tab { flex: 1; text-align: center; }

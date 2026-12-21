@@ -1,11 +1,14 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
-import { X, Download, Printer, FileSpreadsheet, Sparkles, CheckSquare, Square } from 'lucide-vue-next'
+import { X, Download, Printer, FileSpreadsheet, Sparkles, CheckSquare, Square, Clock } from 'lucide-vue-next'
+import { formatDateTime } from '../utils/format'
 
 const props = defineProps({
   open: { type: Boolean, default: false },
   scopeLabel: { type: String, default: '全部教学班 · 全部模块' },
   weakPoints: { type: Array, default: () => [] },
+  caliber: { type: String, default: 'predicted' },
+  courseId: { type: String, default: '' },
   api: { type: Function, required: true },
 })
 const emit = defineEmits(['close'])
@@ -16,10 +19,24 @@ const selectedKps = ref([])
 const bookmarks = ref([])
 const selectedCases = ref([])
 const loading = ref(false)
+const saving = ref(false)
+const savedId = ref('')
+const snapshots = ref([])
+const snapshotError = ref('')
+const caliberLabel = computed(() => props.caliber === 'verified_only' ? '仅已完成人工核验' : '当前采用结果预测，含未核验结果')
 
 watch(() => props.open, async val => {
   if (!val) return
+  savedId.value = ''
+  snapshotError.value = ''
   selectedKps.value = props.weakPoints.slice(0, 5).map(w => w.knowledge)
+  try {
+    const history = await props.api('/workspace/lesson-preps')
+    snapshots.value = history.items || []
+  } catch (e) {
+    snapshotError.value = e.message
+    snapshots.value = []
+  }
   loading.value = true
   try {
     const res = await props.api('/workspace/bookmarks')
@@ -51,12 +68,13 @@ const markdownText = computed(() => {
     `# ${title.value}`,
     '',
     `- **诊断范围**：${props.scopeLabel}`,
+    `- **统计口径**：${caliberLabel.value}`,
     `- **生成时间**：${new Date().toLocaleString('zh-CN')}`,
     `- **备课说明**：${teacherNote.value}`,
     '',
     '## 一、下节课重点补讲知识点',
     '',
-    '| 序号 | 模块 | 薄弱知识点 | 出错学生数 | 班级出错率 | 问题事项数 | 建议演示重点 |',
+    '| 序号 | 模块 | 薄弱知识点 | 出错学生数 | 已分析学生涉及比例 | 问题事项数 | 建议演示重点 |',
     '| --- | --- | --- | ---: | ---: | ---: | --- |',
   ]
   chosenWeak.value.forEach((w, idx) => {
@@ -94,10 +112,41 @@ function exportMarkdown() {
 }
 
 function exportCsv() {
-  const header = ['序号', '模块', '薄弱知识点', '出错学生数', '出错率(%)', '问题事项数']
+  const header = ['序号', '模块', '薄弱知识点', '出错学生数', '已分析学生涉及比例(%)', '问题事项数']
   const rows = chosenWeak.value.map((w, i) => [i + 1, w.module, w.knowledge, w.students, w.rate, w.items])
   const csv = [header, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n')
   downloadFile(csv, '薄弱知识点讲评清单.csv', 'text/csv;charset=utf-8')
+}
+
+async function saveSnapshot() {
+  saving.value = true
+  savedId.value = ''
+  try {
+    const res = await props.api('/workspace/lesson-preps', {
+      method: 'POST',
+      body: JSON.stringify({
+        course_id: props.courseId,
+        scope_label: props.scopeLabel,
+        caliber_label: caliberLabel.value,
+        verified_coverage_text: '当前快照保留生成时的统计范围和人工核验状态。',
+        title: title.value,
+        teacher_note: teacherNote.value,
+        snapshot: {
+          weak_points: chosenWeak.value,
+          cases: chosenCases.value,
+          generated_at: new Date().toISOString(),
+        },
+        contains_unverified: props.caliber !== 'verified_only' || chosenCases.value.length > 0,
+      }),
+    })
+    savedId.value = res.id || ''
+    const history = await props.api('/workspace/lesson-preps')
+    snapshots.value = history.items || []
+  } catch {
+    savedId.value = '保存失败'
+  } finally {
+    saving.value = false
+  }
 }
 
 function printSheet() {
@@ -110,7 +159,7 @@ function printSheet() {
   const casesHtml = chosenCases.value.map((c, i) =>
     `<div style="border:1px solid #dbe4f0;border-radius:8px;padding:10px 12px;margin-bottom:10px;"><b>案例 ${i + 1} · ${esc(c.record_id)}（${esc(c.assignment)}）</b><pre style="white-space:pre-wrap;font-family:inherit;margin:6px 0 0;color:#334155;">${esc(c.text)}</pre></div>`
   ).join('')
-  win.document.write(`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>${esc(title.value)}</title><style>body{font-family:"Microsoft YaHei UI",sans-serif;padding:28px;color:#0f172a;line-height:1.6}table{width:100%;border-collapse:collapse;margin:12px 0 20px}th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left}th{background:#f1f5f9}</style></head><body><h2>${esc(title.value)}</h2><p style="color:#475569">范围：${esc(props.scopeLabel)} ｜ ${esc(teacherNote.value)}</p><h3>一、重点补讲知识点</h3><table><thead><tr><th>#</th><th>模块</th><th>知识点</th><th>出错学生数</th><th>出错率</th></tr></thead><tbody>${rowsHtml}</tbody></table><h3>二、脱敏典型评语案例</h3>${casesHtml || '<p>暂未勾选典型案例。</p>'}</body></html>`)
+  win.document.write(`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>${esc(title.value)}</title><style>body{font-family:"Microsoft YaHei UI",sans-serif;padding:28px;color:#0f172a;line-height:1.6}table{width:100%;border-collapse:collapse;margin:12px 0 20px}th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left}th{background:#f1f5f9}</style></head><body><h2>${esc(title.value)}</h2><p style="color:#475569">范围：${esc(props.scopeLabel)} ｜ ${esc(caliberLabel.value)} ｜ ${esc(teacherNote.value)}</p><h3>一、重点补讲知识点</h3><table><thead><tr><th>#</th><th>模块</th><th>知识点</th><th>出错学生数</th><th>已分析学生涉及比例</th></tr></thead><tbody>${rowsHtml}</tbody></table><h3>二、脱敏典型评语案例</h3>${casesHtml || '<p>暂未勾选典型案例。</p>'}</body></html>`)
   win.document.close()
   win.focus()
   win.print()
@@ -126,6 +175,7 @@ function printSheet() {
           <div>
             <h2>生成下节课讲评备课单</h2>
             <div class="card-sub">当前范围：{{ scopeLabel }}</div>
+            <div class="card-sub">统计口径：{{ caliberLabel }}。收藏案例单独选取，可能包含未核验评语。</div>
           </div>
         </div>
         <button class="btn btn-icon" @click="emit('close')" aria-label="关闭"><X :size="16" /></button>
@@ -181,8 +231,48 @@ function printSheet() {
           <div class="prep-sec-head"><strong>3. 讲评单预览（Markdown）</strong></div>
           <pre class="md-preview">{{ markdownText }}</pre>
         </div>
+        <div class="prep-sec">
+          <div class="prep-sec-head"><strong>4. 已保存讲评快照（{{ snapshots.length }} 份）</strong></div>
+          <p v-if="snapshotError" class="alert-box alert-error">{{ snapshotError }}</p>
+          <p v-else-if="!snapshots.length" class="card-sub">尚未保存讲评快照，点击下方「保存快照」即可固定当前备课版本。</p>
+          <div v-else class="snap-list">
+            <details v-for="snapshot in snapshots" :key="snapshot.id" class="snap-card">
+              <summary class="snap-sum">
+                <div class="snap-title-row">
+                  <b>{{ snapshot.title }}</b>
+                  <span class="pill" :class="snapshot.contains_unverified ? 'pill-amber' : 'pill-green'">
+                    {{ snapshot.caliber_label || (snapshot.contains_unverified ? '含预测口径' : '仅人工核验') }}
+                  </span>
+                </div>
+                <div class="snap-meta num">
+                  <span><Clock :size="11" /> {{ formatDateTime(snapshot.created_at) }}</span>
+                  <span>{{ snapshot.scope_label }}</span>
+                  <span>{{ (snapshot.snapshot?.weak_points || []).length }} 个知识点 · {{ (snapshot.snapshot?.cases || []).length }} 条案例</span>
+                </div>
+              </summary>
+              <div class="snap-detail">
+                <p v-if="snapshot.teacher_note" class="snap-note">{{ snapshot.teacher_note }}</p>
+                <div v-if="(snapshot.snapshot?.weak_points || []).length" class="snap-kps">
+                  <span
+                    v-for="point in snapshot.snapshot.weak_points"
+                    :key="`${point.module}-${point.knowledge}`"
+                    class="pill pill-blue num"
+                  >{{ point.module }} · {{ point.knowledge }}（{{ point.students }}人 / {{ point.rate }}%）</span>
+                </div>
+                <div v-if="(snapshot.snapshot?.cases || []).length" class="snap-quotes">
+                  <blockquote v-for="record in snapshot.snapshot.cases" :key="record.record_id" class="snap-quote">
+                    <b>{{ record.record_id }}</b>：{{ record.text }}
+                  </blockquote>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
       </div>
       <div class="drawer-foot">
+        <span v-if="savedId && savedId !== '保存失败'" class="card-sub">已保存快照 {{ savedId }}</span>
+        <span v-else-if="savedId === '保存失败'" class="card-sub" style="color:var(--red)">保存失败，请重试</span>
+        <button class="btn btn-soft" :disabled="saving" @click="saveSnapshot">{{ saving ? '保存中…' : '保存快照' }}</button>
         <button class="btn" @click="exportCsv"><FileSpreadsheet :size="15" /> 导出清单 CSV</button>
         <button class="btn" @click="printSheet"><Printer :size="15" /> 打印 / 存 PDF</button>
         <button class="btn btn-primary" @click="exportMarkdown"><Download :size="15" /> 导出 Markdown 备课单</button>
@@ -219,5 +309,21 @@ function printSheet() {
   padding: 12px; font-size: 12px; line-height: 1.6; white-space: pre-wrap;
   max-height: 220px; overflow: auto; margin: 0; color: var(--ink-2);
 }
+.snap-list { display: flex; flex-direction: column; gap: 8px; }
+.snap-card {
+  border: 1px solid var(--border); border-radius: 8px; background: #fff;
+  padding: 10px 12px; transition: border-color 0.15s;
+}
+.snap-card[open] { border-color: #93c5fd; background: #fbfdff; }
+.snap-sum { list-style: none; cursor: pointer; display: flex; flex-direction: column; gap: 5px; }
+.snap-sum::-webkit-details-marker { display: none; }
+.snap-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--ink); }
+.snap-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); }
+.snap-meta span { display: inline-flex; align-items: center; gap: 4px; }
+.snap-detail { margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--border); display: flex; flex-direction: column; gap: 8px; }
+.snap-note { margin: 0; font-size: 12px; color: var(--ink-2); line-height: 1.5; }
+.snap-kps { display: flex; flex-wrap: wrap; gap: 5px; }
+.snap-quotes { display: flex; flex-direction: column; gap: 6px; }
+.snap-quote { margin: 0; padding: 7px 10px; border-left: 3px solid #93c5fd; background: var(--surface-subtle); border-radius: 0 6px 6px 0; font-size: 12px; color: var(--ink-2); line-height: 1.55; }
 @media (max-width: 600px) { .check-list { grid-template-columns: 1fr; } }
 </style>

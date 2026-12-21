@@ -1,0 +1,24 @@
+{
+  "version": "taxonomy-revision-integration-0.3",
+  "status": "等待Excel/PPT依据文件后合并，AI建议未经人工验证",
+  "inputs": [
+    "Word层级修订依据_v0.3.json",
+    "Excel与PPT层级修订依据_v0.3.json"
+  ],
+  "word_counts": {
+    "old_candidate_count": 58,
+    "core_node_count": 8,
+    "with_direct_evidence": 56,
+    "without_direct_evidence": 2,
+    "missing_candidate_ids": [
+      "W009"
+    ]
+  },
+  "integration_rules": [
+    "每个旧候选唯一映射到一个核心域",
+    "证据按软件严格归属",
+    "无直接评语证据的课程节点不进入错误频次分母",
+    "父级统计取子节点并集，不直接相加",
+    "未决边界保留给独立审查"
+  ]
+}

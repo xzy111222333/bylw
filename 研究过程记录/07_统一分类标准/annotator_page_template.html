@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>计算机基础课程评语独立标注</title>
+<style>
+:root{--ink:#172b3a;--muted:#5d7180;--line:#d8e2e7;--paper:#fff;--bg:#f4f7f8;--brand:#0d6b67;--brand-soft:#e7f5f2;--warn:#fff6e5;--danger:#a74736;--shadow:0 8px 24px rgba(24,55,69,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}header,main{max-width:1100px;margin:auto;padding:22px 18px}header{padding-bottom:8px}h1{margin:0 0 8px;font-size:28px}h2{font-size:21px;margin:0 0 10px}h3{font-size:18px;margin:0 0 8px}.muted{color:var(--muted)}.notice{background:var(--warn);border:1px solid #f1d59b;border-radius:12px;padding:14px 16px;margin:14px 0}.card,.issue,.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px;margin:14px 0}.toolbar{position:sticky;top:0;z-index:4;background:#f4f7f8f5;backdrop-filter:blur(8px);padding:10px 0;display:flex;gap:9px;align-items:center;flex-wrap:wrap}.toolbar button,.toolbar select{height:42px}.progress{font-weight:700;color:var(--brand);margin-left:auto}button,select,input,textarea{font:inherit;border:1px solid #aabdc5;border-radius:9px;padding:9px;background:#fff;color:inherit}button{cursor:pointer;background:var(--brand-soft);border-color:#9ccfc8;font-weight:700}button:hover{filter:brightness(.97)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #9bd5d0;outline-offset:2px}.primary{background:var(--brand);color:white;border-color:var(--brand)}.ghost{background:#fff}.comment{white-space:pre-wrap;background:#f8fafb;border:1px solid var(--line);border-radius:10px;padding:15px;max-height:330px;overflow:auto}.meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:14px}.meta span{background:#eef3f5;border-radius:99px;padding:2px 9px}.step{display:flex;align-items:center;gap:8px;margin:15px 0 4px;font-weight:700}.step b{width:27px;height:27px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center}.choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px}.choice{display:block;border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff;cursor:pointer}.choice:hover{border-color:var(--brand)}.choice input{margin-right:7px;accent-color:var(--brand)}.choice small{display:block;color:var(--muted);margin:4px 0 0 25px}.issue-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.issue-index{color:var(--brand);font-weight:800}.remove{background:#fff1ef;border-color:#efb8ad;color:var(--danger);padding:5px 9px}.field{margin:10px 0}.field label{display:block;font-weight:700;margin-bottom:5px}.field textarea{width:100%;min-height:60px;resize:vertical}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hidden{display:none!important}.empty{text-align:center;padding:42px 18px}.legend{font-size:14px;color:var(--muted)}@media(max-width:680px){header,main{padding:16px 12px}.split{grid-template-columns:1fr}.progress{width:100%;margin-left:0}.toolbar{position:static}.comment{max-height:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>计算机基础课程评语独立标注</h1>
+  <p class="muted">请根据老师原始评语判断问题。页面不会展示任何模型答案。看不清时可以选择“信息不足”，不要凭感觉猜。</p>
+  <div class="notice"><strong>本轮范围</strong>　当前是首轮试标，共24道“文件级题目”，来自22条原始评语记录，包含50条系统预分的待核对片段。24不是知识点种类，也不是最终标注总量。本轮只用来检查页面和规则是否好用，后续还会分批审类别、再做复验和正式参考答案。</div>
+  <div class="panel">
+    <div class="split"><div><label for="annotator"><strong>你的标注者代号</strong></label><input id="annotator" placeholder="例如 A01" autocomplete="off"></div><div><label for="session"><strong>任务批次</strong></label><input id="session" value="独立试标第一轮（24题）" readonly></div></div>
+    <p class="legend">请使用研究者分配的代号。不要填写姓名。代号只用于区分不同人的独立答案。</p>
+  </div>
+</header>
+<main>
+  <div class="toolbar">
+    <button id="prev" class="ghost">上一条</button><button id="next" class="primary">保存并下一条</button><button id="export">导出我的标注</button><button id="clear">清空当前答案</button><span id="progress" class="progress"></span>
+  </div>
+  <section id="work"></section>
+</main>
+<script>
+const P=__PAYLOAD__, fingerprint='__FINGERPRINT__';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let index=0, answers={};
+const key=()=>`annotator-${fingerprint}-${($('#annotator').value||'unknown').trim()}`;
+function taskKey(){return P.records[index].task_id;}
+function save(){localStorage.setItem(key(),JSON.stringify({version:P.version,annotator:$('#annotator').value.trim(),answers,updated_at:new Date().toISOString()}));}
+function load(){try{const x=JSON.parse(localStorage.getItem(key())||'{}');answers=x.answers||{};}catch(e){answers={};}}
+function category(id){return P.categories.find(c=>c.id===id);}
+function domainsFor(module){return P.domains.filter(d=>d.software===module);}
+function render(){
+ const r=P.records[index], a=answers[taskKey()]||{status:'error',issues:r.issues.map(quote=>({quote,domain:'',node:'',manifestation:'',uncertain:'',note:''}))};
+ $('#progress').textContent=`第 ${index+1} / ${P.records.length} 条`;
+ $('#work').innerHTML=`<article class="card"><div class="meta"><span>${esc(r.module)}</span><span>${esc(r.batch)}</span><span>作业文件：${esc(r.file)}</span><span>原评语记录由系统保存</span></div><h2>本题对应的作业文件评语</h2><div class="comment">${esc(r.comment)}</div><div class="step"><b>1</b>这条评语属于什么情况？</div><div class="choice-grid">${P.statuses.map(s=>`<label class="choice"><input type="radio" name="status" value="${s.id}" ${a.status===s.id?'checked':''}>${s.name}</label>`).join('')}</div><div id="issues"></div><div class="step"><b>2</b>核对系统预分出的事项</div><p class="legend">系统已按分号预分出事项。请先核对原文片段，再选择错误表现和教学知识点。只有确实漏掉了一项时，才点击“补充遗漏事项”。</p><button id="add" type="button" class="ghost" onclick="addCurrentIssue()">＋ 补充遗漏事项</button><p class="legend">如果这个文件没有明确问题，选择相应状态后直接保存并下一条。</p></article>`;
+ window.addCurrentIssue=()=>{const currentAnswer=answers[taskKey()]||{status:'error',issues:[]}; addIssue(currentAnswer);};
+ document.querySelectorAll('input[name=status]').forEach(x=>x.onchange=()=>{a.status=x.value;answers[taskKey()]=a;save();});
+ renderIssues(a);
+}
+function addIssue(a){
+ a.issues.push({quote:'',domain:'',node:'',manifestation:'',uncertain:'',note:''});
+ answers[taskKey()]=a;
+ save();
+ renderIssues(a);
+}
+function renderIssues(a){
+ const box=$('#issues'); if(!box)return;
+ box.innerHTML=a.issues.map((it,i)=>`<section class="issue"><div class="issue-head"><h3><span class="issue-index">问题 ${i+1}</span></h3><button class="remove" data-i="${i}">删除这一项</button></div>
+ <div class="field"><label>系统预分出的原文片段（请核对，可修改）</label><textarea data-field="quote" data-i="${i}" placeholder="这里填写原文片段，不要改写">${esc(it.quote)}</textarea></div>
+ <div class="field"><label>这个问题怎么错？</label><div class="choice-grid">${P.manifestations.map(m=>`<label class="choice"><input type="radio" name="man-${i}" data-field="manifestation" data-i="${i}" value="${m.id}" ${it.manifestation===m.id?'checked':''}>${m.name}</label>`).join('')}</div></div>
+ <div class="split"><div class="field"><label>先选操作领域</label><select data-field="domain" data-i="${i}"><option value="">请选择</option>${domainsFor(rModule()).map(d=>`<option value="${d.id}" ${it.domain===d.id?'selected':''}>${esc(d.name)}</option>`).join('')}</select></div><div class="field"><label>再选具体知识点</label><select data-field="node" data-i="${i}"><option value="">请选择，不能确定时留空</option>${(it.domain?P.categories.filter(c=>c.module===rModule()&&c.group===domainsFor(rModule()).find(d=>d.id===it.domain)?.name):[]).map(c=>`<option value="${c.id}" ${it.node===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div></div>
+ <div class="field"><label><input type="checkbox" data-field="uncertain" data-i="${i}" ${it.uncertain?'checked':''}> 信息不足，暂时只能停在操作领域或无法确定</label></div>
+ <div class="field"><label>补充说明（可选）</label><textarea data-field="note" data-i="${i}" placeholder="例如：评语没有说明具体是字号还是颜色">${esc(it.note)}</textarea></div>
+ </section>`).join('');
+ box.querySelectorAll('[data-field]').forEach(el=>{el.onchange=()=>{const i=+el.dataset.i, f=el.dataset.field; a.issues[i][f]=el.type==='checkbox'?el.checked:el.value; answers[taskKey()]=a; save(); if(f==='domain')renderIssues(a);};});
+ box.querySelectorAll('.remove').forEach(btn=>btn.onclick=()=>{a.issues.splice(+btn.dataset.i,1);answers[taskKey()]=a;save();renderIssues(a);});
+}
+function rModule(){return P.records[index].module;}
+function persistCurrent(){const r=P.records[index]; if(!answers[taskKey()])answers[taskKey()]={status:'error',issues:[]}; save();}
+// The annotator ID is read when saving/exporting. Do not rerender the card while the user is typing it.
+$('#next').onclick=()=>{persistCurrent();if(index<P.records.length-1){index++;render();}else alert('已经到最后一条。请点击“导出我的标注”保存文件。');};
+$('#prev').onclick=()=>{persistCurrent();if(index>0){index--;render();}};
+$('#clear').onclick=()=>{if(confirm('清空当前文件题目的答案？')){delete answers[taskKey()];save();render();}};
+$('#export').onclick=()=>{persistCurrent();const out={version:P.version,annotator:$('#annotator').value.trim(),exported_at:new Date().toISOString(),records:P.records.map(r=>({task_id:r.task_id,record_id:r.record_id,module:r.module,batch:r.batch,file:r.file,comment:r.comment,presegmented_issues:r.issues,annotation:answers[r.task_id]||null}))};const blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`独立标注_${out.annotator||'未填写'}_${fingerprint}.json`;a.click();URL.revokeObjectURL(a.href);};
+load();render();
+</script>
+</body>
+</html>

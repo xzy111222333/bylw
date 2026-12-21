@@ -17,6 +17,8 @@ class WorkspaceApiTests(unittest.TestCase):
         app.DB_FILE = Path(self.temp.name) / 'ws.db'
         app.TAXONOMY_DIR = Path(self.temp.name) / 'tax'
         self.client = app.app.test_client()
+        login = self.client.post('/api/auth/login', json={'username': 'teacher', 'password': 'teacher123'})
+        self.assertEqual(login.status_code, 200)
 
     def test_home_and_diagnostics_and_cross_class(self):
         home = self.client.get('/api/workspace/home')
@@ -35,6 +37,16 @@ class WorkspaceApiTests(unittest.TestCase):
         self.assertGreater(len(dd['drilldown']['behaviors']), 0)
         self.assertEqual(len(dd['cross_class']), 2)
         self.assertGreater(len(dd['cross_class'][0]['items']), 0)
+        self.assertTrue(dd['cross_class'][0]['left_assignment'])
+        self.assertTrue(dd['cross_class'][0]['right_assignment'])
+        self.assertIn('left_count', dd['cross_class'][0]['items'][0])
+        self.assertTrue(dd['repeat_students'][0]['modules'])
+        self.assertEqual(len(dd['batch_trend']['error_rates']), len(dd['batch_trend']['batches']))
+        self.assertTrue(dd['typical_cases']['top_freq'][0]['excerpt'])
+        confirmed = self.client.get('/api/workspace/diagnostics?module=Word&caliber=verified_only').get_json()
+        self.assertEqual(confirmed['weak_points'], [])
+        self.assertEqual(confirmed['coverage']['included_records'], 0)
+        self.assertTrue(all(value is None for value in confirmed['batch_trend']['error_rates']))
 
         # Student trajectory
         stu_id = dd['repeat_students'][0]['student']
@@ -127,6 +139,60 @@ class WorkspaceApiTests(unittest.TestCase):
         self.assertEqual(up.status_code, 200)
         tx2 = self.client.get('/api/workspace/taxonomy').get_json()
         self.assertEqual(tx2['categories'][0]['name'], '文字核对修订')
+
+    def test_auth_isolation_stable_identity_and_stale_analysis(self):
+        guest = app.app.test_client()
+        self.assertEqual(guest.get('/api/workspace/home').status_code, 401)
+        registered = self.client.post('/api/auth/register', json={
+            'username': 'isolated_teacher', 'password': 'secret123', 'display_name': '隔离教师',
+        })
+        self.assertEqual(registered.status_code, 201)
+        self.assertEqual(self.client.get('/api/workspace/home').get_json()['kpis']['comments'], 0)
+        course = self.client.post('/api/workspace/courses', json={
+            'name': '隔离课程', 'semester': '2026春',
+        })
+        self.assertEqual(course.status_code, 201)
+        self.assertEqual(self.client.post('/api/workspace/classes', json={
+            'name': '新建班', 'semester': '2026春', 'course_id': course.get_json()['id'],
+        }).status_code, 201)
+        classes = self.client.get('/api/workspace/classes').get_json()['classes']
+        self.assertEqual(len(classes), 1)
+
+        # Login as demo again and verify the registered teacher cannot see demo records.
+        self.client.post('/api/auth/logout')
+        self.assertEqual(self.client.post('/api/auth/login', json={'username': 'teacher', 'password': 'teacher123'}).status_code, 200)
+        self.assertEqual(self.client.get('/api/workspace/home').get_json()['kpis']['comments'], 650)
+
+    def test_stable_roster_identity_and_analysis_job(self):
+        classes = self.client.get('/api/workspace/classes').get_json()['classes']
+        cid = classes[0]['id']
+        self.assertEqual(self.client.post(f'/api/workspace/classes/{cid}/roster', json={
+            'students': [{'student_id': '20260001', 'display_alias': '学生甲'}],
+        }).status_code, 201)
+        self.assertEqual(self.client.post('/api/workspace/comments', json={
+            'class_id': cid, 'assignment': '批量分析测试', 'module': 'Word',
+            'raw_sid': '20260001', 'comment': '未插入自动目录，标题没有居中。',
+        }).status_code, 201)
+        self.assertEqual(self.client.post('/api/workspace/comments', json={
+            'class_id': cid, 'assignment': '批量分析测试2', 'module': 'Word',
+            'raw_sid': '20260001', 'comment': '页码没有设置。',
+        }).status_code, 201)
+        rows = self.client.get('/api/workspace/comments?q=T001&page_size=20').get_json()['items']
+        self.assertGreaterEqual(len(rows), 2)
+        self.assertEqual(len({r['student'] for r in rows}), 1)
+        assignment = next(a for a in self.client.get('/api/workspace/assignments').get_json()['assignments'] if a['name'] == '批量分析测试')
+        job = self.client.post(f"/api/workspace/assignments/{assignment['id']}/analysis", json={'method': 'keyword-rules', 'scope': 'all'})
+        self.assertEqual(job.status_code, 201)
+        self.assertEqual(job.get_json()['job']['status'], 'completed')
+        rid = next(r['id'] for r in self.client.get('/api/workspace/comments?assignment=批量分析测试').get_json()['items'])
+        detail = self.client.get(f'/api/workspace/review/{rid}').get_json()
+        self.assertIn('keyword-rules', detail['models'])
+        self.assertEqual(detail['adopted_source'], 'keyword-rules')
+        edited = self.client.put(f'/api/workspace/comments/{rid}', json={
+            'comment': '已修改评语，页码没有设置。', 'text_version': detail['text_version'],
+        })
+        self.assertEqual(edited.status_code, 200)
+        self.assertEqual(self.client.get(f'/api/workspace/review/{rid}').get_json()['analysis_status'], 'stale')
 
     def test_custom_free_text_lab_and_eval_summary(self):
         run = self.client.post(

@@ -11,10 +11,14 @@
             "id": "1f6ffc693a4a158f",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "目的.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "新标签页"
+              "title": "目的"
             }
           }
         ]
@@ -183,10 +187,10 @@
   },
   "active": "1f6ffc693a4a158f",
   "lastOpenFiles": [
-    "我要实现的效果.md",
     "别人的流程.md",
-    "目的.md",
     "问题所在-目前好难搞.md",
+    "目的.md",
+    "我要实现的效果.md",
     "欢迎.md"
   ]
 }

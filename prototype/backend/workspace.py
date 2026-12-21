@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import csv
-import io
 import json
 import re
 import uuid
@@ -9,1400 +7,903 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, g, jsonify, request
 
-from local_pipelines import DEDUCTION, PRAISE, segment
-from teaching import MODELS, OBSERVATIONS, MANIFEST, load_source
+from auth import DEMO_USER_ID, resolve_user
+from teaching import MANIFEST, MODELS, OBSERVATIONS
+from workspace_core import (
+    anonymize_text, effective_items, guess_mapping, infer_demo_class_id,
+    is_valid_score, load_teacher_dataset, record_review_state,
+    resolve_or_create_student,
+)
+from workspace_exec import (
+    ANALYSIS_METHODS, execute_single_record, extract_deduction_tag,
+    has_shared_deduction, is_praise_only, source_label,
+)
+from workspace_store import init_workspace_schema
 
 ROOT = Path(__file__).resolve().parents[2]
 DRAFT_TAXONOMY = ROOT / '研究过程记录' / '07_统一分类标准' / '分类标准草案.json'
-
-DEFAULT_CLASSES = [
-    ('CLS-THU', '周四班（2026秋）', '2026秋', '周四实验课教学班（Word/Excel 5个批次）'),
-    ('CLS-EXP', '实验班（2026秋）', '2026秋', '实验课对照班（Word/PPT 3个批次）'),
-]
-
-BEHAVIOR_PATTERNS = [
-    ('B01', '缺少或未完成', re.compile(r'缺[少失]|未[插设添填提启用给做加分]|没有[插设添填提启用做加分]|漏|无页码|无目录')),
-    ('B02', '多余或重复', re.compile(r'多[余出写]|重复|保留默认')),
-    ('B03', '内容、数值或参数不符', re.compile(r'应为|要求为|字号|磅|厘米|颜色|双线|格式|日期|公式|函数|写反|错误|不对|不符|保留\d+位|排序|名称|文字为')),
-    ('B04', '位置或范围不符', re.compile(r'居中|对齐|位置|范围|区域|只[有用应在]|仅|未全部|顶端|底端|奇数页|偶数页|首页|分节|链接到前一节|取消链接|跨页')),
-    ('B05', '实现方法不符', re.compile(r'手[工打动]|代替|空格|回车|自定义序列|自动|样式')),
-    ('B06', '整体或复合不符合', re.compile(r'整体|全部未|较多|多处')),
-]
-
-NAME_COL_HINTS = ('姓名', '学生姓名', 'name')
-SID_COL_HINTS = ('学号', '学生编号', '匿名编号', '学生id', 'student', 'id')
-TEXT_COL_HINTS = ('评语', '批改', '反馈', '意见', 'comment', 'feedback')
-SCORE_COL_HINTS = ('分数', '成绩', '得分', 'score', 'grade')
-DEDUCT_COL_HINTS = ('扣分', '减分', 'deduction')
-
-
-def _infer_class_id(source_file: str) -> str:
-    if '作业(1)' in (source_file or '') or '实验0' in (source_file or ''):
-        return 'CLS-EXP'
-    return 'CLS-THU'
-
-
-def _classify_nature(text: str) -> tuple[str, str]:
-    for bid, bname, pat in BEHAVIOR_PATTERNS:
-        if pat.search(text or ''):
-            return bid, bname
-    return 'B07', '其他或笼统表述'
-
-
-def _has_shared_deduction(text: str) -> bool:
-    return bool(re.search(r'(?:合计|共计?|总计|错误较多).*?(?:扣|减)\s*\d+(?:\.\d+)?\s*分', text or ''))
-
-
-def _extract_deduction_tag(text: str) -> str:
-    m = DEDUCTION.search(text or '')
-    return m.group(0).strip() if m else ''
-
-
-def _is_praise_only(row_status: str, text: str, item_count: int) -> bool:
-    if row_status == '仅表扬':
-        return True
-    if item_count == 0 and PRAISE.search(text or '') and len((text or '').strip()) <= 36:
-        return True
-    return False
+ALLOWED_MODULES = {'Word', 'Excel', 'PPT'}
 
 
 def init_workspace(db) -> None:
-    db.execute('''CREATE TABLE IF NOT EXISTS ws_classes (
-        id TEXT PRIMARY KEY, name TEXT NOT NULL, semester TEXT NOT NULL,
-        note TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL)''')
-    db.execute('''CREATE TABLE IF NOT EXISTS ws_assignments (
-        id TEXT PRIMARY KEY, class_id TEXT NOT NULL, name TEXT NOT NULL,
-        module TEXT NOT NULL, source_file TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL)''')
-    db.execute('''CREATE TABLE IF NOT EXISTS ws_custom_comments (
-        id TEXT PRIMARY KEY, student_id TEXT NOT NULL, class_id TEXT NOT NULL,
-        assignment TEXT NOT NULL, module TEXT NOT NULL, score TEXT NOT NULL DEFAULT '',
-        deduction TEXT NOT NULL DEFAULT '', comment TEXT NOT NULL,
-        status TEXT NOT NULL DEFAULT '待整理', source_file TEXT NOT NULL DEFAULT '',
-        models_json TEXT NOT NULL DEFAULT '{}', created_at TEXT NOT NULL)''')
-    db.execute('''CREATE TABLE IF NOT EXISTS ws_bookmarks (
-        record_id TEXT PRIMARY KEY, note TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL)''')
-    db.execute('''CREATE TABLE IF NOT EXISTS ws_manual_issues (
-        id TEXT PRIMARY KEY, record_id TEXT NOT NULL, knowledge TEXT NOT NULL,
-        group_name TEXT NOT NULL DEFAULT '人工补充', behavior TEXT NOT NULL,
-        evidence TEXT NOT NULL, deduction TEXT NOT NULL DEFAULT '',
-        reason TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL)''')
-    db.execute('''CREATE TABLE IF NOT EXISTS ws_taxonomy_overrides (
-        version TEXT NOT NULL, category_id TEXT NOT NULL,
-        name TEXT NOT NULL, definition TEXT NOT NULL,
-        include_text TEXT NOT NULL DEFAULT '', exclude_text TEXT NOT NULL DEFAULT '',
-        status TEXT NOT NULL DEFAULT '待人工独立验证', enabled INTEGER NOT NULL DEFAULT 1,
-        updated_at TEXT NOT NULL, PRIMARY KEY (version, category_id))''')
-    db.execute('''CREATE TABLE IF NOT EXISTS ws_meta (
-        key TEXT PRIMARY KEY, value TEXT NOT NULL)''')
-    now = datetime.now(timezone.utc).isoformat()
-    for cid, name, sem, note in DEFAULT_CLASSES:
-        db.execute(
-            'INSERT OR IGNORE INTO ws_classes (id, name, semester, note, created_at) VALUES (?,?,?,?,?)',
-            (cid, name, sem, note, now),
-        )
+    init_workspace_schema(db)
 
 
-def _parse_uploaded_table(filename: str, raw_bytes: bytes, sheet_name: str | None = None):
-    ext = Path(filename or '').suffix.lower()
-    sheets: list[str] = []
-    headers: list[str] = []
-    rows: list[list[str]] = []
-    if ext == '.csv':
-        text = None
-        for enc in ('utf-8-sig', 'gb18030', 'utf-8'):
-            try:
-                text = raw_bytes.decode(enc)
-                break
-            except UnicodeDecodeError:
-                continue
-        if text is None:
-            raise ValueError('CSV 编码无法识别，请另存为 UTF-8 或 GBK 格式。')
-        parsed = list(csv.reader(io.StringIO(text)))
-        sheets = ['CSV默认表']
-        if parsed:
-            headers = [str(c or '').strip() for c in parsed[0]]
-            rows = [[str(c or '').strip() for c in r] for r in parsed[1:] if any(str(c or '').strip() for c in r)]
-    elif ext == '.xlsx':
-        import openpyxl
-        wb = openpyxl.load_workbook(io.BytesIO(raw_bytes), read_only=True, data_only=True)
-        sheets = list(wb.sheetnames)
-        target = sheet_name if sheet_name in sheets else sheets[0]
-        ws = wb[target]
-        all_rows = [[('' if v is None else str(v).strip()) for v in row] for row in ws.iter_rows(values_only=True)]
-        wb.close()
-        non_empty = [r for r in all_rows if any(r)]
-        if non_empty:
-            headers = non_empty[0]
-            rows = non_empty[1:]
-    elif ext == '.xls':
-        import xlrd
-        wb = xlrd.open_workbook(file_contents=raw_bytes)
-        sheets = wb.sheet_names()
-        target = sheet_name if sheet_name in sheets else sheets[0]
-        ws = wb.sheet_by_name(target)
-        all_rows = [[str(ws.cell_value(r, c)).strip() for c in range(ws.ncols)] for r in range(ws.nrows)]
-        non_empty = [r for r in all_rows if any(r)]
-        if non_empty:
-            headers = non_empty[0]
-            rows = non_empty[1:]
-    else:
-        raise ValueError('仅支持 .xlsx、.xls、.csv 格式文件。')
-    if not headers:
-        raise ValueError('表格为空或缺少表头行。')
-    return sheets, headers, rows
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat()
 
 
-def _guess_mapping(headers: list[str]) -> dict[str, str]:
-    def find(hints):
-        for h in headers:
-            low = h.lower()
-            if any(k in low for k in hints):
-                return h
-        return ''
-    return {
-        'student_id_col': find(SID_COL_HINTS),
-        'name_col': find(NAME_COL_HINTS),
-        'comment_col': find(TEXT_COL_HINTS) or (headers[-1] if headers else ''),
-        'score_col': find(SCORE_COL_HINTS),
-        'deduction_col': find(DEDUCT_COL_HINTS),
-    }
+def _json(value, default):
+    try:
+        return json.loads(value) if value else default
+    except (TypeError, ValueError, json.JSONDecodeError):
+        return default
 
 
-def _anonymize_text(text: str, raw_name: str, raw_sid: str, anon_id: str) -> str:
-    out = (text or '').strip()
-    if raw_name and len(raw_name) >= 2:
-        out = out.replace(raw_name, '[姓名已脱敏]')
-    if raw_sid and len(raw_sid) >= 4:
-        out = out.replace(raw_sid, f'[{anon_id}]')
-    out = re.sub(r'\b\d{8,14}\b', f'[{anon_id}]', out)
-    return out
-
-
-def _auto_rule_extract(text: str, module: str) -> list[dict]:
-    items, _ = segment({'id': 'tmp', 'text': text, 'module': module}, 'full')
-    out = []
-    for idx, it in enumerate(items, 1):
-        ev = it['evidence']
-        bid, bname = _classify_nature(ev)
-        know = '待归类操作点'
-        grp = f'{module}综合操作'
-        for kw, kname, gname in [
-            ('目录', '正文自动目录', '目录与引用'),
-            ('页码', '页码设置', '页眉页脚与页码'),
-            ('页眉', '页眉设置', '页眉页脚与页码'),
-            ('页脚', '页脚设置', '页眉页脚与页码'),
-            ('分节', '分节与页面布局', '页面布局'),
-            ('页边距', '页边距设置', '页面布局'),
-            ('装订线', '装订线设置', '页面布局'),
-            ('邮件合并', '邮件合并', '邮件合并'),
-            ('艺术字', '艺术字设置', '图文混排'),
-            ('文本框', '文本框设置', '图文混排'),
-            ('边框', '表格边框设置', '表格排版'),
-            ('样式', '样式与段落格式', '样式与段落'),
-            ('居中', '段落对齐', '文字与段落'),
-            ('字号', '字号设置', '文字与段落'),
-            ('IF', 'IF函数条件判断', '公式与函数'),
-            ('筛选', '数据筛选', '数据管理'),
-            ('排序', '数据排序', '数据管理'),
-            ('引用', '单元格引用', '公式与函数'),
-            ('母版', '幻灯片母版', '母版与主题'),
-            ('切换', '幻灯片切换效果', '动画与切换'),
-            ('超链接', '超链接与动作', '交互链接'),
-        ]:
-            if kw.lower() in ev.lower():
-                know, grp = kname, gname
-                break
-        out.append({
-            'id': f'L{idx}',
-            'knowledge': know,
-            'group': grp,
-            'behavior': f'{bname}：{ev}',
-            'object': module,
-            'evidence': ev,
-            'decision': None,
-        })
-    return out
+def _require_user(db_session):
+    def guard():
+        with db_session() as db:
+            user = resolve_user(db)
+        if not user:
+            return jsonify(error='请先登录教师账户。', code='AUTH_REQUIRED'), 401
+        g.teacher = user
+        return None
+    return guard
 
 
 def workspace_api(load_comments, comments_path, db_session, taxonomy_dir_fn, get_reference_status_fn):
     api = Blueprint('workspace', __name__, url_prefix='/api/workspace')
 
-    def _load_merged_dataset():
-        revision = tuple((path, path.stat().st_mtime_ns) for path in (comments_path(), OBSERVATIONS, MANIFEST))
-        version, base_records = load_source(load_comments, revision)
-        raw_csv_map = {r['记录编号']: r for r in load_comments()}
+    @api.before_request
+    def authenticate_workspace():
+        # CORS preflight has no application credentials and must reach Flask-CORS.
+        if request.method == 'OPTIONS':
+            return None
+        return _require_user(db_session)()
 
+    def teacher_id() -> str:
+        return g.teacher['id']
+
+    def dataset(course_id=''):
+        return load_teacher_dataset(db_session, load_comments, comments_path, teacher_id(), course_id=course_id)
+
+    def find_record(record_id, course_id=''):
+        data = dataset(course_id)
+        return data, next((r for r in data['records'] if r['id'] == record_id), None)
+
+    def owned_course(db, course_id):
+        return db.execute(
+            'SELECT * FROM ws_courses WHERE id=? AND teacher_id=?', (course_id, teacher_id())
+        ).fetchone()
+
+    def owned_class(db, class_id):
+        return db.execute(
+            'SELECT * FROM ws_classes WHERE id=? AND teacher_id=?', (class_id, teacher_id())
+        ).fetchone()
+
+    def assignment_row(db, assignment_id):
+        return db.execute(
+            '''SELECT a.*, c.course_id FROM ws_assignments a
+               JOIN ws_classes c ON c.id=a.class_id
+               WHERE a.id=? AND a.teacher_id=? AND c.teacher_id=?''',
+            (assignment_id, teacher_id(), teacher_id()),
+        ).fetchone()
+
+    def ensure_assignment(db, class_id, name, module, source_file=''):
+        row = db.execute(
+            'SELECT * FROM ws_assignments WHERE class_id=? AND name=? AND teacher_id=?',
+            (class_id, name, teacher_id()),
+        ).fetchone()
+        if row:
+            return row
+        aid = 'ASG-' + uuid.uuid4().hex[:8].upper()
+        now = _now()
+        db.execute(
+            '''INSERT INTO ws_assignments
+               (id,class_id,name,module,source_file,created_at,teacher_id,shared_key,due_date)
+               VALUES (?,?,?,?,?,?,?,?,?)''',
+            (aid, class_id, name, module, source_file, now, teacher_id(), '', ''),
+        )
+        return db.execute('SELECT * FROM ws_assignments WHERE id=?', (aid,)).fetchone()
+
+    def record_state(db, record_id):
+        return db.execute(
+            'SELECT * FROM ws_record_state WHERE teacher_id=? AND record_id=?',
+            (teacher_id(), record_id),
+        ).fetchone()
+
+    def save_state(db, record_id, **values):
+        old = record_state(db, record_id)
+        now = _now()
+        fields = {
+            'edited_text': old['edited_text'] if old else None,
+            'text_version': int(old['text_version']) if old else 1,
+            'adopted_source': old['adopted_source'] if old else '',
+            'review_completed': int(old['review_completed']) if old else 0,
+            'review_completed_by': old['review_completed_by'] if old else '',
+            'review_completed_at': old['review_completed_at'] if old else '',
+        }
+        fields.update(values)
+        db.execute(
+            '''INSERT INTO ws_record_state
+               (teacher_id,record_id,edited_text,text_version,adopted_source,review_completed,
+                review_completed_by,review_completed_at,updated_at)
+               VALUES (?,?,?,?,?,?,?,?,?)
+               ON CONFLICT(teacher_id,record_id) DO UPDATE SET
+                 edited_text=excluded.edited_text,text_version=excluded.text_version,
+                 adopted_source=excluded.adopted_source,review_completed=excluded.review_completed,
+                 review_completed_by=excluded.review_completed_by,review_completed_at=excluded.review_completed_at,
+                 updated_at=excluded.updated_at''',
+            (teacher_id(), record_id, fields['edited_text'], fields['text_version'],
+             fields['adopted_source'], fields['review_completed'], fields['review_completed_by'],
+             fields['review_completed_at'], now),
+        )
+        return now
+
+    def record_url_data(rec):
+        items, included = effective_items(rec, request.args.get('caliber', 'predicted'))
+        return items, included
+
+    @api.get('/courses')
+    def list_courses():
         with db_session() as db:
-            init_workspace(db)
-            # Latest teaching decisions keyed by (record_id, model, item_id)
-            dec_rows = db.execute('''SELECT * FROM teaching_decisions WHERE id IN (
-                SELECT MAX(id) FROM teaching_decisions WHERE version=?
-                GROUP BY record_id, model, item_id)''', (version,)).fetchall()
-            latest_dec = defaultdict(dict)
-            for r in dec_rows:
-                latest_dec[r['record_id']][(r['model'], r['item_id'])] = {
-                    'status': r['status'], 'knowledge': r['knowledge'],
-                    'group': r['group'], 'behavior': r['behavior'],
-                    'reason': r['reason'], 'created_at': r['created_at'],
-                }
-            bookmarks = {r['record_id']: r['note'] for r in db.execute('SELECT record_id, note FROM ws_bookmarks').fetchall()}
-            manual_by_rec = defaultdict(list)
-            for r in db.execute('SELECT * FROM ws_manual_issues ORDER BY created_at DESC').fetchall():
-                manual_by_rec[r['record_id']].append(dict(r))
-            custom_rows = db.execute('SELECT * FROM ws_custom_comments ORDER BY created_at DESC').fetchall()
-            classes = [dict(r) for r in db.execute('SELECT * FROM ws_classes ORDER BY created_at ASC').fetchall()]
-            custom_assignments = [dict(r) for r in db.execute('SELECT * FROM ws_assignments ORDER BY created_at ASC').fetchall()]
+            init_workspace_schema(db)
+            rows = db.execute(
+                'SELECT * FROM ws_courses WHERE teacher_id=? ORDER BY is_demo DESC,created_at ASC',
+                (teacher_id(),),
+            ).fetchall()
+        return jsonify(courses=[dict(r) for r in rows])
 
-        records = []
-        for rid, rec in base_records.items():
-            raw = raw_csv_map.get(rid, {})
-            src_file = raw.get('来源文件', '')
-            cid = _infer_class_id(src_file)
-            decs = latest_dec.get(rid, {})
-            models_copy = {}
-            for m in MODELS:
-                items = []
-                for it in rec['models'][m]:
-                    d = decs.get((m, it['id']))
-                    items.append(dict(it, decision=d) if d else dict(it))
-                models_copy[m] = items
-            records.append({
-                'id': rid,
-                'student': rec['student'],
-                'class_id': cid,
-                'module': rec['module'],
-                'assignment': rec['assignment'],
-                'source_file': src_file,
-                'score': raw.get('原始分数', ''),
-                'deduction': raw.get('原始扣分', '') or _extract_deduction_tag(rec['text']),
-                'row_status': raw.get('记录状态', '待整理'),
-                'text': rec['text'],
-                'models': models_copy,
-                'manual_issues': manual_by_rec.get(rid, []),
-                'bookmarked': rid in bookmarks,
-                'bookmark_note': bookmarks.get(rid, ''),
-                'is_custom': False,
-            })
+    @api.post('/courses')
+    def create_course():
+        data = request.get_json(silent=True) or {}
+        name = str(data.get('name') or '').strip()
+        semester = str(data.get('semester') or '').strip()
+        if not name or not semester:
+            return jsonify(error='课程名称和学期不能为空。'), 400
+        cid = 'CRS-' + uuid.uuid4().hex[:8].upper()
+        now = _now()
+        with db_session() as db:
+            init_workspace_schema(db)
+            db.execute(
+                '''INSERT INTO ws_courses(id,teacher_id,name,semester,description,is_demo,created_at)
+                   VALUES (?,?,?,?,?,?,?)''',
+                (cid, teacher_id(), name, semester, str(data.get('description') or '').strip(), 0, now),
+            )
+        return jsonify(id=cid, name=name, semester=semester, description=data.get('description') or '', created_at=now), 201
 
-        for cr in custom_rows:
-            rid = cr['id']
-            decs = latest_dec.get(rid, {})
-            parsed_models = json.loads(cr['models_json'] or '{}')
-            models_copy = {}
-            for m in MODELS:
-                raw_items = parsed_models.get(m, [])
-                models_copy[m] = [
-                    dict(it, decision=decs.get((m, it['id']))) if decs.get((m, it['id'])) else dict(it)
-                    for it in raw_items
-                ]
-            records.append({
-                'id': rid,
-                'student': cr['student_id'],
-                'class_id': cr['class_id'],
-                'module': cr['module'],
-                'assignment': cr['assignment'],
-                'source_file': cr['source_file'],
-                'score': cr['score'],
-                'deduction': cr['deduction'] or _extract_deduction_tag(cr['comment']),
-                'row_status': cr['status'],
-                'text': cr['comment'],
-                'models': models_copy,
-                'manual_issues': manual_by_rec.get(rid, []),
-                'bookmarked': rid in bookmarks,
-                'bookmark_note': bookmarks.get(rid, ''),
-                'is_custom': True,
-            })
-
-        # Merge base assignments + custom assignments
-        seen_assign = set()
-        assignments = []
-        for r in records:
-            key = (r['class_id'], r['assignment'])
-            if key not in seen_assign:
-                seen_assign.add(key)
-                assignments.append({
-                    'id': f"{r['class_id']}::{r['assignment']}",
-                    'class_id': r['class_id'],
-                    'name': r['assignment'],
-                    'module': r['module'],
-                    'source_file': r['source_file'],
-                })
-        for ca in custom_assignments:
-            key = (ca['class_id'], ca['name'])
-            if key not in seen_assign:
-                seen_assign.add(key)
-                assignments.append(ca)
-
-        return version, records, classes, assignments, bookmarks
-
-    def _effective_items(rec: dict, model: str) -> list[dict]:
-        if model == 'confirmed':
-            out = []
-            for it in rec['models']['GPT']:
-                dec = it.get('decision')
-                if dec and dec['status'] == 'confirmed':
-                    out.append({
-                        'id': it['id'],
-                        'knowledge': dec['knowledge'],
-                        'group': dec['group'],
-                        'behavior': dec['behavior'],
-                        'evidence': it['evidence'],
-                        'status': 'confirmed',
-                    })
-            for mi in rec.get('manual_issues', []):
-                out.append({
-                    'id': mi['id'],
-                    'knowledge': mi['knowledge'],
-                    'group': mi['group_name'],
-                    'behavior': mi['behavior'],
-                    'evidence': mi['evidence'],
-                    'status': 'confirmed',
-                })
-            return out
-
-        m = model if model in MODELS else 'GPT'
-        out = []
-        for it in rec['models'].get(m, []):
-            dec = it.get('decision')
-            if dec and dec['status'] == 'excluded':
-                continue
-            out.append({
-                'id': it['id'],
-                'knowledge': dec['knowledge'] if dec else it['knowledge'],
-                'group': dec['group'] if dec else it['group'],
-                'behavior': dec['behavior'] if dec else it['behavior'],
-                'evidence': it['evidence'],
-                'status': dec['status'] if dec else 'pending',
-            })
-        for mi in rec.get('manual_issues', []):
-            out.append({
-                'id': mi['id'],
-                'knowledge': mi['knowledge'],
-                'group': mi['group_name'],
-                'behavior': mi['behavior'],
-                'evidence': mi['evidence'],
-                'status': 'confirmed',
-            })
-        return out
-
-    def _record_review_state(rec: dict) -> str:
-        gpt_items = rec['models'].get('GPT', [])
-        if not gpt_items and not rec.get('manual_issues'):
-            return 'clean'
-        decided = sum(1 for it in gpt_items if it.get('decision') and it['decision']['status'] in ('confirmed', 'excluded'))
-        if decided == len(gpt_items) and (gpt_items or rec.get('manual_issues')):
-            return 'verified'
-        if decided > 0 or rec.get('manual_issues'):
-            return 'partial'
-        return 'pending'
-
-    def _disagreement_score(rec: dict) -> int:
-        counts = [len(rec['models'][m]) for m in MODELS]
-        spread = max(counts) - min(counts)
-        ksets = [set(it['knowledge'] for it in rec['models'][m]) for m in MODELS]
-        union = set().union(*ksets)
-        inter = set.intersection(*ksets) if ksets else set()
-        jaccard_gap = len(union - inter)
-        return spread * 3 + jaccard_gap
+    @api.put('/courses/<course_id>')
+    def update_course(course_id):
+        data = request.get_json(silent=True) or {}
+        name = str(data.get('name') or '').strip()
+        semester = str(data.get('semester') or '').strip()
+        if not name or not semester:
+            return jsonify(error='课程名称和学期不能为空。'), 400
+        with db_session() as db:
+            row = owned_course(db, course_id)
+            if not row:
+                return jsonify(error='课程不存在或无权访问。'), 404
+            db.execute(
+                'UPDATE ws_courses SET name=?,semester=?,description=? WHERE id=? AND teacher_id=?',
+                (name, semester, str(data.get('description') or '').strip(), course_id, teacher_id()),
+            )
+        return jsonify(id=course_id, name=name, semester=semester)
 
     @api.get('/home')
     def home_summary():
-        version, records, classes, assignments, bookmarks = _load_merged_dataset()
-        total_comments = len(records)
-        students = {r['student'] for r in records}
-        stu_assign = defaultdict(set)
-        for r in records:
-            stu_assign[r['student']].add(r['assignment'])
-        multi_assign_students = sum(1 for v in stu_assign.values() if len(v) > 1)
-
-        total_items = 0
-        verified_items = 0
-        praise_count = 0
-        shared_deduction_count = 0
-        high_disagree_count = 0
-        nature_counts = Counter()
-        by_module_comments = Counter()
-        by_module_batches = defaultdict(set)
+        data = dataset(request.args.get('course_id', '').strip())
+        records = data['records']
+        selected_course = next((c for c in data['courses'] if c['id'] == data['active_course_id']), None)
+        nature = Counter()
+        module_comments = Counter()
+        module_batches = defaultdict(set)
         kp_students = defaultdict(set)
         kp_items = Counter()
-        kp_meta = {}
-        batch_stats = defaultdict(lambda: {'comments': 0, 'items': 0, 'verified': 0, 'students': set(), 'module': '', 'class_id': ''})
-
-        for r in records:
-            mod = r['module']
-            by_module_comments[mod] += 1
-            by_module_batches[mod].add(r['assignment'])
-            items = _effective_items(r, 'GPT')
-            if _is_praise_only(r['row_status'], r['text'], len(items)):
-                praise_count += 1
-            if _has_shared_deduction(r['text']):
-                shared_deduction_count += 1
-            if _disagreement_score(r) >= 4:
-                high_disagree_count += 1
-
-            bs = batch_stats[r['assignment']]
-            bs['comments'] += 1
-            bs['students'].add(r['student'])
-            bs['module'] = mod
-            bs['class_id'] = r['class_id']
-            bs['items'] += len(items)
-            if _record_review_state(r) == 'verified':
-                bs['verified'] += 1
-
-            for it in items:
-                total_items += 1
-                if it['status'] == 'confirmed':
-                    verified_items += 1
-                bid, bname = _classify_nature(it['behavior'] + ' ' + it['evidence'])
-                nature_counts[(bid, bname)] += 1
-                kkey = (mod, it['knowledge'])
-                kp_students[kkey].add(r['student'])
-                kp_items[kkey] += 1
-                kp_meta[kkey] = it['group']
-
-        def top_list(mod_filter: str | None = None, limit: int = 10):
+        kp_group = {}
+        task_queue = {'pending': [], 'failed': []}
+        total_items = verified_items = 0
+        analyzed_records = 0
+        stable_analyzed_students = set()
+        verified_records = 0
+        batches = defaultdict(lambda: {'module':'','class_id':'','comments':0,'students':set(),'items':0,'verified':0})
+        for rec in records:
+            module_comments[rec['module']] += 1
+            module_batches[rec['module']].add(rec['assignment'])
+            items, included = effective_items(rec, 'predicted')
+            if included and rec['analysis_status'] == 'analyzed':
+                analyzed_records += 1
+                if rec.get('identity_stable'):
+                    stable_analyzed_students.add(rec['student_internal_id'])
+            if rec['analysis_status'] in ('unanalyzed', 'stale'):
+                task_queue['pending'].append({'id':rec['id'],'assignment':rec['assignment'],'status':rec['analysis_status']})
+            if rec['analysis_status'] == 'failed':
+                task_queue['failed'].append({'id':rec['id'],'assignment':rec['assignment'],'status':'failed'})
+            if record_review_state(rec) == 'verified':
+                verified_records += 1
+            confirmed, _ = effective_items(rec, 'verified_only')
+            verified_items += len(confirmed)
+            total_items += len(items)
+            bs = batches[rec['assignment']]
+            bs['module'] = rec['module']; bs['class_id'] = rec['class_id']
+            bs['comments'] += 1; bs['students'].add(rec['student']); bs['items'] += len(items)
+            bs['verified'] += 1 if record_review_state(rec) == 'verified' else 0
+            for item in items:
+                nature[item['behavior'].split('：',1)[0]] += 1
+                key = (rec['module'], item['knowledge'])
+                kp_students[key].add(rec['student'])
+                kp_items[key] += 1
+                kp_group[key] = item['group']
+        def rankings(module=''):
+            students = {r['student'] for r in records if not module or r['module'] == module}
             rows = []
-            mod_students = len({r['student'] for r in records if not mod_filter or r['module'] == mod_filter}) or 1
-            for (mod, kname), stus in kp_students.items():
-                if mod_filter and mod != mod_filter:
+            for (mod, knowledge), people in kp_students.items():
+                if module and mod != module:
                     continue
-                rows.append({
-                    'module': mod,
-                    'knowledge': kname,
-                    'group': kp_meta[(mod, kname)],
-                    'students': len(stus),
-                    'rate': round(len(stus) * 100.0 / mod_students, 1),
-                    'items': kp_items[(mod, kname)],
-                })
-            rows.sort(key=lambda x: (-x['students'], -x['items'], x['knowledge']))
-            return rows[:limit]
-
+                rows.append({'module':mod,'knowledge':knowledge,'group':kp_group[(mod,knowledge)],
+                             'students':len(people),'items':kp_items[(mod,knowledge)],
+                             'rate':round(len(people)*100/max(1,len(students)),1)})
+            return sorted(rows,key=lambda x:(-x['students'],-x['items'],x['knowledge']))[:10]
         module_cards = []
-        for mod in ('Word', 'Excel', 'PPT'):
-            top1 = top_list(mod, 1)
-            module_cards.append({
-                'module': mod,
-                'comments': by_module_comments[mod],
-                'batches': len(by_module_batches[mod]),
-                'top_knowledge': top1[0]['knowledge'] if top1 else '暂无高频错误',
-                'top_students': top1[0]['students'] if top1 else 0,
-            })
-
-        donut = [
-            {'id': bid, 'name': bname, 'value': cnt}
-            for (bid, bname), cnt in nature_counts.most_common()
-        ]
-        batches = [
-            {
-                'assignment': name,
-                'module': st['module'],
-                'class_id': st['class_id'],
-                'comments': st['comments'],
-                'students': len(st['students']),
-                'items': st['items'],
-                'avg_items': round(st['items'] / max(1, st['comments']), 2),
-                'verified_records': st['verified'],
-            }
-            for name, st in sorted(batch_stats.items(), key=lambda kv: -kv[1]['items'])
-        ]
-
-        verified_records = sum(1 for r in records if _record_review_state(r) == 'verified')
+        for module in ('Word','Excel','PPT'):
+            top = rankings(module)[:1]
+            module_cards.append({'module':module,'comments':module_comments[module],
+                'batches':len(module_batches[module]),'top_knowledge':top[0]['knowledge'] if top else '暂无可用预测',
+                'top_students':top[0]['students'] if top else 0})
+        batch_density = []
+        for name, item in sorted(batches.items(), key=lambda x:-x[1]['items']):
+            batch_density.append({'assignment':name,'module':item['module'],'class_id':item['class_id'],
+                'comments':item['comments'],'students':len(item['students']),'items':item['items'],
+                'avg_items':round(item['items']/max(1,item['comments']),2),'verified_records':item['verified']})
+        comments = len(records)
         return jsonify({
-            'version': version,
-            'course_name': '大学计算机基础',
-            'class_count': len(classes),
-            'assignment_count': len(assignments),
-            'kpis': {
-                'students': len(students),
-                'comments': total_comments,
-                'issues': total_items,
-                'verified_items': verified_items,
-                'verified_records': verified_records,
-                'verified_rate': round(verified_items * 100.0 / max(1, total_items), 1),
-                'word_batches': len(by_module_batches['Word']),
-                'excel_batches': len(by_module_batches['Excel']),
-                'ppt_batches': len(by_module_batches['PPT']),
-                'praise_count': praise_count,
-                'shared_deduction_count': shared_deduction_count,
-                'multi_assign_students': multi_assign_students,
-                'high_disagree_count': high_disagree_count,
-                'bookmarked_count': len(bookmarks),
-            },
-            'module_cards': module_cards,
-            'nature_donut': donut,
-            'batch_density': batches,
-            'rankings': {
-                'ALL': top_list(None, 10),
-                'Word': top_list('Word', 10),
-                'Excel': top_list('Excel', 10),
-                'PPT': top_list('PPT', 10),
-            },
-            'classes': classes,
-            'assignments': assignments,
+            'version':data['version'], 'course_id':data['active_course_id'],
+            'course_name':selected_course['name'] if selected_course else '尚未建立课程',
+            'semester':selected_course['semester'] if selected_course else '',
+            'empty': comments == 0,
+            'class_count':len(data['classes']), 'assignment_count':len(data['assignments']),
+            'kpis': {'students':len({r['student'] for r in records}), 'comments':comments,
+                'issues':total_items,'verified_items':verified_items,
+                'verified_records':verified_records,'verified_rate':round(verified_items*100/max(1,total_items),1),
+                'analyzed_records':analyzed_records,'analysis_rate':round(analyzed_records*100/max(1,comments),1),
+                'stable_analyzed_students':len(stable_analyzed_students)},
+            'coverage': {'record_total':comments,'analyzed_records':analyzed_records,
+                'stable_analyzed_students':len(stable_analyzed_students),
+                'note':'比例仅以已成功分析且身份稳定的记录或学生为分母，未导入名册时不推断缺交。'},
+            'task_queue':task_queue, 'module_cards':module_cards,
+            'nature_donut':[{'id':k,'name':k,'value':v} for k,v in nature.most_common()],
+            'batch_density':batch_density,'rankings':{'ALL':rankings(),'Word':rankings('Word'),
+                'Excel':rankings('Excel'),'PPT':rankings('PPT')},
+            'classes':data['classes'],'assignments':data['assignments'],
         })
 
     @api.get('/diagnostics')
     def diagnostics():
-        version, records, classes, assignments, bookmarks = _load_merged_dataset()
-        class_id = request.args.get('class_id', '').strip()
-        module = request.args.get('module', '').strip()
-        assignment = request.args.get('assignment', '').strip()
-        model = request.args.get('model', 'GPT').strip()
-        selected_kp = request.args.get('knowledge', '').strip()
-
-        filtered = records
-        if class_id:
-            filtered = [r for r in filtered if r['class_id'] == class_id]
-        if module:
-            filtered = [r for r in filtered if r['module'] == module]
-        if assignment:
-            filtered = [r for r in filtered if r['assignment'] == assignment]
-
-        total_comments = len(filtered)
-        unique_students = {r['student'] for r in filtered}
-        student_denom = len(unique_students) or 1
-
-        kp_students = defaultdict(set)
-        kp_items = Counter()
-        kp_meta = {}
-        kp_behaviors = defaultdict(lambda: defaultdict(set))
-        kp_natures = defaultdict(Counter)
-        kp_samples = defaultdict(list)
-
-        total_issues = 0
-        verified_issues = 0
-        praise_records = 0
-        batch_nature = defaultdict(Counter)
-        batch_issue_students = defaultdict(set)
-        batch_total_students = defaultdict(set)
-        student_errors = defaultdict(lambda: {'assignments': set(), 'modules': set(), 'kps': Counter(), 'total_items': 0})
-
-        typical_high = []
-        typical_shared = []
-        typical_bookmarked = []
-
-        for r in filtered:
-            items = _effective_items(r, model)
-            batch_total_students[r['assignment']].add(r['student'])
-            if items:
-                batch_issue_students[r['assignment']].add(r['student'])
-            if _is_praise_only(r['row_status'], r['text'], len(items)):
-                praise_records += 1
-
-            se = student_errors[r['student']]
-            if items:
-                se['assignments'].add(r['assignment'])
-                se['modules'].add(r['module'])
-                se['total_items'] += len(items)
-
-            first_kp = items[0]['knowledge'] if items else '无错/表扬'
-            case_row = {
-                'id': r['id'],
-                'student': r['student'],
-                'module': r['module'],
-                'assignment': r['assignment'],
-                'knowledge': first_kp,
-                'issue_count': len(items),
-                'deduction': r['deduction'],
-                'shared_deduction': _has_shared_deduction(r['text']),
-                'bookmarked': r['bookmarked'],
-                'excerpt': r['text'][:86] + ('…' if len(r['text']) > 86 else ''),
-                'text': r['text'],
-            }
-            if r['bookmarked']:
-                typical_bookmarked.append(case_row)
-            if case_row['shared_deduction']:
-                typical_shared.append(case_row)
-            if len(items) >= 3:
-                typical_high.append(case_row)
-
+        data = dataset(request.args.get('course_id', '').strip())
+        class_id = request.args.get('class_id', '').strip(); module = request.args.get('module','').strip()
+        assignment = request.args.get('assignment','').strip(); caliber = request.args.get('caliber','predicted').strip()
+        selected = [r for r in data['records'] if (not class_id or r['class_id']==class_id)
+                    and (not module or r['module']==module) and (not assignment or r['assignment']==assignment)]
+        unique_students = {r['student'] for r in selected}
+        kp_students=defaultdict(set); kp_items=Counter(); kp_meta={}; kp_beh=defaultdict(lambda:defaultdict(set)); samples=defaultdict(list)
+        total_issues=verified=0; analyzed=0; excluded=0
+        included_students = set()
+        record_items = {}
+        confirmed_total = 0
+        for rec in selected:
+            items, included = effective_items(rec, caliber)
+            record_items[rec['id']] = items
+            if included:
+                analyzed += 1
+                if rec.get('identity_stable'):
+                    included_students.add(rec['student'])
+            else: excluded += 1
+            total_issues += len(items)
+            confirmed_total += len(effective_items(rec, 'verified_only')[0])
+            verified = confirmed_total
             for it in items:
-                total_issues += 1
-                if it['status'] == 'confirmed':
-                    verified_issues += 1
-                kname = it['knowledge']
-                kp_students[kname].add(r['student'])
-                kp_items[kname] += 1
-                kp_meta[kname] = {'module': r['module'], 'group': it['group']}
-                kp_behaviors[kname][it['behavior']].add(r['student'])
-                bid, bname = _classify_nature(it['behavior'] + ' ' + it['evidence'])
-                kp_natures[kname][(bid, bname)] += 1
-                batch_nature[r['assignment']][bname] += 1
-                se['kps'][kname] += 1
-                if len(kp_samples[kname]) < 8:
-                    kp_samples[kname].append({
-                        'record_id': r['id'],
-                        'student': r['student'],
-                        'assignment': r['assignment'],
-                        'module': r['module'],
-                        'evidence': it['evidence'],
-                        'behavior': it['behavior'],
-                        'deduction': r['deduction'],
-                        'bookmarked': r['bookmarked'],
-                        'text': r['text'],
-                    })
-
-        weak_points = []
-        for kname, stus in kp_students.items():
-            weak_points.append({
-                'knowledge': kname,
-                'module': kp_meta[kname]['module'],
-                'group': kp_meta[kname]['group'],
-                'students': len(stus),
-                'total_students': len(unique_students),
-                'rate': round(len(stus) * 100.0 / student_denom, 1),
-                'items': kp_items[kname],
-            })
-        weak_points.sort(key=lambda x: (-x['students'], -x['items'], x['knowledge']))
-
-        active_kp = selected_kp if selected_kp in kp_students else (weak_points[0]['knowledge'] if weak_points else '')
-        drilldown = None
-        if active_kp:
-            beh_rows = [
-                {'behavior': beh, 'students': len(stus), 'rate': round(len(stus) * 100.0 / max(1, len(kp_students[active_kp])), 1)}
-                for beh, stus in kp_behaviors[active_kp].items()
-            ]
-            beh_rows.sort(key=lambda x: (-x['students'], x['behavior']))
-            nat_rows = [
-                {'id': bid, 'name': bname, 'count': cnt}
-                for (bid, bname), cnt in kp_natures[active_kp].most_common()
-            ]
-            drilldown = {
-                'knowledge': active_kp,
-                'module': kp_meta[active_kp]['module'],
-                'group': kp_meta[active_kp]['group'],
-                'students': len(kp_students[active_kp]),
-                'rate': round(len(kp_students[active_kp]) * 100.0 / student_denom, 1),
-                'items': kp_items[active_kp],
-                'behaviors': beh_rows[:8],
-                'natures': nat_rows,
-                'samples': kp_samples[active_kp][:5],
-            }
-
-        # Cross-class comparison across paired assignments on full dataset
-        pairs = [
-            ('word3_pair', '样式与目录（Word3 vs 实验04）', 'Word3', '实验04文字3样式和目录'),
-            ('longdoc_pair', '长文档排版（长文档 vs 实验05）', 'Word长文档排版', '实验05文字4长文档排版'),
-        ]
-        cross_class = []
-        for pid, title, a_thu, a_exp in pairs:
-            thu_recs = [r for r in records if r['assignment'] == a_thu]
-            exp_recs = [r for r in records if r['assignment'] == a_exp]
-            thu_total = len({r['student'] for r in thu_recs}) or 1
-            exp_total = len({r['student'] for r in exp_recs}) or 1
-            thu_kp = defaultdict(set)
-            exp_kp = defaultdict(set)
-            for r in thu_recs:
-                for it in _effective_items(r, model):
-                    thu_kp[it['knowledge']].add(r['student'])
-            for r in exp_recs:
-                for it in _effective_items(r, model):
-                    exp_kp[it['knowledge']].add(r['student'])
-            all_k = set(thu_kp) | set(exp_kp)
-            ranked = sorted(all_k, key=lambda k: -(len(thu_kp[k]) + len(exp_kp[k])))[:7]
-            cross_class.append({
-                'id': pid,
-                'title': title,
-                'thu_label': f'周四班（{len(thu_recs)}人）',
-                'exp_label': f'实验班（{len(exp_recs)}人）',
-                'items': [
-                    {
-                        'knowledge': k,
-                        'thu_count': len(thu_kp[k]),
-                        'exp_count': len(exp_kp[k]),
-                        'thu_rate': round(len(thu_kp[k]) * 100.0 / thu_total, 1),
-                        'exp_rate': round(len(exp_kp[k]) * 100.0 / exp_total, 1),
-                        'tag': '跨班共性难点' if (len(thu_kp[k]) >= 8 and len(exp_kp[k]) >= 8) else ('周四班偏高' if len(thu_kp[k]) > len(exp_kp[k]) else '实验班偏高'),
-                    }
-                    for k in ranked
-                ],
-            })
-
-        # Multi-batch trend
-        batch_names = [a['name'] for a in assignments if a['name'] in batch_total_students]
-        trend_series_keys = ['缺少或未完成', '内容、数值或参数不符', '位置或范围不符', '实现方法不符']
-        batch_trend = {
-            'batches': batch_names,
-            'error_rates': [
-                round(len(batch_issue_students[b]) * 100.0 / max(1, len(batch_total_students[b])), 1)
-                for b in batch_names
-            ],
-            'series': [
-                {'name': k, 'data': [batch_nature[b][k] for b in batch_names]}
-                for k in trend_series_keys
-            ],
-        }
-
-        # Repeated-error students (across >=2 assignments)
-        repeat_students = []
-        for stu, st in student_errors.items():
-            if len(st['assignments']) >= 2:
-                top_k, top_cnt = st['kps'].most_common(1)[0] if st['kps'] else ('', 0)
-                repeat_students.append({
-                    'student': stu,
-                    'assignments': len(st['assignments']),
-                    'total_items': st['total_items'],
-                    'top_knowledge': top_k,
-                    'top_count': top_cnt,
-                    'modules': sorted(st['modules']),
-                })
-        repeat_students.sort(key=lambda x: (-x['assignments'], -x['total_items'], x['student']))
-
-        typical_high.sort(key=lambda x: -x['issue_count'])
-        return jsonify({
-            'version': version,
-            'filters': {'class_id': class_id, 'module': module, 'assignment': assignment, 'model': model},
-            'options': {'classes': classes, 'assignments': assignments, 'models': list(MODELS) + ['confirmed']},
-            'summary': {
-                'comments': total_comments,
-                'students': len(unique_students),
-                'issues': total_issues,
-                'avg_issues': round(total_issues / max(1, total_comments), 2),
-                'top_knowledge': weak_points[0]['knowledge'] if weak_points else '暂无',
-                'top_rate': weak_points[0]['rate'] if weak_points else 0.0,
-                'verified_issues': verified_issues,
-                'verified_rate': round(verified_issues * 100.0 / max(1, total_issues), 1),
-                'praise_records': praise_records,
-                'clean_rate': round(praise_records * 100.0 / max(1, total_comments), 1),
-                'bookmarked_count': len(bookmarks),
-            },
-            'weak_points': weak_points[:12],
-            'coverage_bars': weak_points[:6],
-            'drilldown': drilldown,
-            'cross_class': cross_class,
-            'batch_trend': batch_trend,
-            'repeat_students': repeat_students[:12],
-            'typical_cases': {
-                'top_freq': typical_high[:10],
-                'shared_deduction': typical_shared[:10],
-                'bookmarked': typical_bookmarked[:10],
-            },
-        })
+                k=it['knowledge']; kp_students[k].add(rec['student']); kp_items[k]+=1; kp_meta[k]={'module':rec['module'],'group':it['group']}
+                kp_beh[k][it['behavior']].add(rec['student'])
+                if len(samples[k])<8: samples[k].append({'record_id':rec['id'],'student':rec['student'],'assignment':rec['assignment'],'module':rec['module'],'evidence':it['evidence'],'behavior':it['behavior'],'text':rec['text']})
+        weak=[]
+        for k, people in kp_students.items():
+            denom = len(included_students) or 1
+            weak.append({'knowledge':k,'module':kp_meta[k]['module'],'group':kp_meta[k]['group'],'students':len(people),'total_students':denom,'rate':round(len(people)*100/denom,1),'items':kp_items[k]})
+        weak.sort(key=lambda x:(-x['students'],-x['items'],x['knowledge']))
+        active = request.args.get('knowledge','').strip() or (weak[0]['knowledge'] if weak else '')
+        drill = None
+        if active in kp_students:
+            denom=len(kp_students[active]) or 1
+            drill={'knowledge':active,'module':kp_meta[active]['module'],'group':kp_meta[active]['group'],'students':len(kp_students[active]),'items':kp_items[active],
+                   'rate':round(len(kp_students[active])*100/max(1,len(included_students)),1),
+                   'behaviors':[{'behavior':b,'students':len(s),'rate':round(len(s)*100/denom,1)} for b,s in sorted(kp_beh[active].items(),key=lambda x:-len(x[1]))[:8]],
+                   'samples':samples[active][:5]}
+        repeat=defaultdict(lambda:{'assignments':set(),'items':0,'kps':Counter()})
+        for rec in selected:
+            items,_=effective_items(rec,caliber)
+            for it in items:
+                repeat[rec['student']]['assignments'].add(rec['assignment']); repeat[rec['student']]['items']+=1; repeat[rec['student']]['kps'][it['knowledge']]+=1
+        repeat_rows=[]
+        student_modules = defaultdict(set)
+        for rec in selected:
+            if rec.get('student'):
+                student_modules[rec['student']].add(rec['module'])
+        for student,v in repeat.items():
+            if len(v['assignments'])>=2:
+                k,c=v['kps'].most_common(1)[0]
+                repeat_rows.append({'student':student,'assignments':len(v['assignments']),'total_items':v['items'],'top_knowledge':k,'top_count':c,'modules':sorted(student_modules[student])})
+        cross=[]
+        pairs=defaultdict(list)
+        for a in data['assignments']:
+            if a.get('shared_key'): pairs[a['shared_key']].append(a)
+        for key, pair in pairs.items():
+            if len(pair)<2: continue
+            left,right=pair[:2]
+            lr=[r for r in selected if r['assignment']==left['name']]; rr=[r for r in selected if r['assignment']==right['name']]
+            if not lr or not rr: continue
+            lk=defaultdict(set); rk=defaultdict(set)
+            for r in lr:
+                for it,_ in [effective_items(r,caliber)]:
+                    for item in it: lk[item['knowledge']].add(r['student'])
+            for r in rr:
+                for it,_ in [effective_items(r,caliber)]:
+                    for item in it: rk[item['knowledge']].add(r['student'])
+            allk=sorted(set(lk)|set(rk),key=lambda x:-(len(lk[x])+len(rk[x])))[:7]
+            cross.append({'id':key,'title':key,'shared_key':key,'left_assignment':left['name'],'right_assignment':right['name'],
+                'items':[{'knowledge':k,'left_count':len(lk[k]),'right_count':len(rk[k]),'left_rate':round(len(lk[k])*100/max(1,len({r['student'] for r in lr})),1),'right_rate':round(len(rk[k])*100/max(1,len({r['student'] for r in rr})),1)} for k in allk]})
+        batch_names = list(dict.fromkeys(r['assignment'] for r in selected))
+        batch_people = defaultdict(set)
+        batch_errors = defaultdict(set)
+        behavior_counts = defaultdict(Counter)
+        cases = []
+        for rec in selected:
+            items = record_items[rec['id']]
+            _, included = effective_items(rec, caliber)
+            if included and rec.get('identity_stable'):
+                batch_people[rec['assignment']].add(rec['student'])
+                if items:
+                    batch_errors[rec['assignment']].add(rec['student'])
+            for item in items:
+                behavior_counts[item['behavior']][rec['assignment']] += 1
+            if included:
+                cases.append({'id':rec['id'],'knowledge':'、'.join(dict.fromkeys(i['knowledge'] for i in items)),
+                    'excerpt':rec['text'],'deduction':rec['deduction'],'bookmarked':rec['bookmarked'],
+                    'issue_count':len(items)})
+        frequent_behaviors = sorted(behavior_counts, key=lambda b:-sum(behavior_counts[b].values()))[:6]
+        batch_trend = {'batches':batch_names,
+            'error_rates':[round(len(batch_errors[n])*100/len(batch_people[n]),1) if batch_people[n] else None for n in batch_names],
+            'series':[{'name':b,'data':[behavior_counts[b][n] for n in batch_names]} for b in frequent_behaviors]}
+        cases.sort(key=lambda c:-c['issue_count'])
+        typical_cases = {'top_freq':cases[:8],
+            'shared_deduction':[c for c in cases if has_shared_deduction(c['excerpt'])][:8],
+            'bookmarked':[c for c in cases if c['bookmarked']]}
+        return jsonify({'version':data['version'],'filters':{'class_id':class_id,'module':module,'assignment':assignment,'caliber':caliber},
+            'caliber':caliber,'coverage':{'records_in_scope':len(selected),'included_records':analyzed,'excluded_records':excluded,'denominator_note':'未分析、失败、过期或无稳定身份记录不进入相应比例分母。'},
+            'options':{'classes':data['classes'],'assignments':data['assignments'],'calibers':['predicted','verified_only']},
+            'summary':{'comments':len(selected),'students':len(unique_students),'issues':total_issues,'avg_issues':round(total_issues/max(1,len(selected)),2),'top_knowledge':weak[0]['knowledge'] if weak else '暂无','top_rate':weak[0]['rate'] if weak else 0,'verified_issues':verified,'verified_rate':round(verified*100/max(1,total_issues),1)},
+            'weak_points':weak[:12],'coverage_bars':weak[:6],'drilldown':drill,'cross_class':cross,'batch_trend':batch_trend,'repeat_students':sorted(repeat_rows,key=lambda x:(-x['assignments'],-x['total_items']))[:12],
+            'typical_cases':typical_cases})
 
     @api.get('/students/<student_id>')
-    def student_trajectory(student_id: str):
-        _, records, classes, _, _ = _load_merged_dataset()
-        class_map = {c['id']: c['name'] for c in classes}
-        stu_recs = [r for r in records if r['student'] == student_id]
-        if not stu_recs:
-            return jsonify(error='未找到该匿名学生的作业记录。'), 404
-        kp_counter = Counter()
-        timeline = []
-        for r in stu_recs:
-            items = _effective_items(r, 'GPT')
-            for it in items:
-                kp_counter[it['knowledge']] += 1
-            timeline.append({
-                'record_id': r['id'],
-                'class_name': class_map.get(r['class_id'], r['class_id']),
-                'module': r['module'],
-                'assignment': r['assignment'],
-                'score': r['score'],
-                'deduction': r['deduction'],
-                'issue_count': len(items),
-                'items': items,
-                'text': r['text'],
-            })
-        return jsonify({
-            'student': student_id,
-            'record_count': len(stu_recs),
-            'total_issues': sum(t['issue_count'] for t in timeline),
-            'recurring_kps': [{'knowledge': k, 'count': c} for k, c in kp_counter.most_common(8)],
-            'timeline': timeline,
-        })
+    def student_trajectory(student_id):
+        data=dataset(request.args.get('course_id','').strip())
+        rows=[r for r in data['records'] if r['student']==student_id or r['student_internal_id']==student_id]
+        if not rows: return jsonify(error='未找到该匿名学生的作业记录。'),404
+        timeline=[]; counter=Counter()
+        for r in rows:
+            items,_=effective_items(r,'predicted')
+            for it in items: counter[it['knowledge']]+=1
+            timeline.append({'record_id':r['id'],'class_id':r['class_id'],'module':r['module'],'assignment':r['assignment'],'score':r['score'],'deduction':r['deduction'],'issue_count':len(items),'items':items,'text':r['text'],'review_state':record_review_state(r)})
+        return jsonify(student=student_id,record_count=len(rows),total_issues=sum(x['issue_count'] for x in timeline),recurring_kps=[{'knowledge':k,'count':v} for k,v in counter.most_common(8)],timeline=timeline)
 
     @api.get('/classes')
     def list_classes():
-        _, records, classes, assignments, _ = _load_merged_dataset()
-        class_stats = defaultdict(lambda: {'comments': 0, 'students': set()})
-        assign_stats = defaultdict(lambda: {'comments': 0, 'students': set(), 'verified': 0})
-        for r in records:
-            class_stats[r['class_id']]['comments'] += 1
-            class_stats[r['class_id']]['students'].add(r['student'])
-            ak = (r['class_id'], r['assignment'])
-            assign_stats[ak]['comments'] += 1
-            assign_stats[ak]['students'].add(r['student'])
-            if _record_review_state(r) == 'verified':
-                assign_stats[ak]['verified'] += 1
-        enriched_classes = []
-        for c in classes:
-            cid = c['id']
-            c_assigns = []
-            for a in assignments:
-                if a['class_id'] != cid:
-                    continue
-                st = assign_stats[(cid, a['name'])]
-                c_assigns.append(dict(a, comments=st['comments'], students=len(st['students']), verified=st['verified']))
-            enriched_classes.append(dict(
-                c,
-                comments=class_stats[cid]['comments'],
-                students=len(class_stats[cid]['students']),
-                assignments=c_assigns,
-            ))
-        return jsonify(classes=enriched_classes)
+        data=dataset(request.args.get('course_id','').strip()); stats=defaultdict(lambda:{'comments':0,'students':set()}); astats=defaultdict(lambda:{'comments':0,'students':set(),'verified':0,'analyzed':0})
+        for r in data['records']:
+            stats[r['class_id']]['comments']+=1; stats[r['class_id']]['students'].add(r['student']); a=astats[(r['class_id'],r['assignment'])]; a['comments']+=1; a['students'].add(r['student']); a['analyzed']+=r['analysis_status']=='analyzed'; a['verified']+=record_review_state(r)=='verified'
+        out=[]
+        for c in data['classes']:
+            item=dict(c); item.update(comments=stats[c['id']]['comments'],students=len(stats[c['id']]['students']))
+            item['assignments']=[]
+            for a in data['assignments']:
+                if a['class_id']==c['id']:
+                    s=astats[(c['id'],a['name'])]; item['assignments'].append(dict(a,comments=s['comments'],students=len(s['students']),verified=s['verified'],analyzed=s['analyzed']))
+            out.append(item)
+        return jsonify(classes=out)
 
     @api.post('/classes')
     def create_class():
-        data = request.get_json(silent=True) or {}
-        name = (data.get('name') or '').strip()
-        semester = (data.get('semester') or '2026秋').strip()
-        note = (data.get('note') or '').strip()
-        if not name:
-            return jsonify(error='请填写教学班名称。'), 400
-        cid = 'CLS-' + uuid.uuid4().hex[:6].upper()
-        now = datetime.now(timezone.utc).isoformat()
+        data=request.get_json(silent=True) or {}; name=str(data.get('name') or '').strip(); semester=str(data.get('semester') or '').strip()
+        course_id=str(data.get('course_id') or '').strip()
+        if not name or not semester: return jsonify(error='请填写教学班名称和学期。'),400
         with db_session() as db:
-            init_workspace(db)
-            db.execute('INSERT INTO ws_classes VALUES (?,?,?,?,?)', (cid, name, semester, note, now))
-        return jsonify(id=cid, name=name, semester=semester, note=note, created_at=now), 201
+            init_workspace_schema(db)
+            if not course_id:
+                row=db.execute('SELECT id FROM ws_courses WHERE teacher_id=? ORDER BY created_at LIMIT 1',(teacher_id(),)).fetchone(); course_id=row['id'] if row else ''
+            if not course_id or not owned_course(db,course_id): return jsonify(error='课程不存在或无权访问。'),403
+            cid='CLS-'+uuid.uuid4().hex[:8].upper(); now=_now()
+            db.execute('''INSERT INTO ws_classes(id,name,semester,note,created_at,teacher_id,course_id,archived,provenance_note) VALUES(?,?,?,?,?,?,?,?,?)''',(cid,name,semester,str(data.get('note') or '').strip(),now,teacher_id(),course_id,0,''))
+        return jsonify(id=cid,name=name,semester=semester,course_id=course_id,created_at=now),201
+
+    @api.put('/classes/<class_id>')
+    def update_class(class_id):
+        data=request.get_json(silent=True) or {}
+        with db_session() as db:
+            if not owned_class(db,class_id): return jsonify(error='班级不存在或无权访问。'),404
+            fields=[]; vals=[]
+            for key in ('name','semester','note','course_id','archived'):
+                if key in data:
+                    if key=='course_id' and not owned_course(db,str(data[key])): return jsonify(error='目标课程无权访问。'),403
+                    fields.append(f'{key}=?'); vals.append(data[key] if key=='archived' else str(data[key]).strip())
+            if fields: vals += [class_id,teacher_id()]; db.execute(f'UPDATE ws_classes SET {",".join(fields)} WHERE id=? AND teacher_id=?',vals)
+        return jsonify(id=class_id)
+
+    @api.get('/classes/<class_id>/roster')
+    def get_roster(class_id):
+        with db_session() as db:
+            if not owned_class(db,class_id): return jsonify(error='班级不存在或无权访问。'),404
+            rows=db.execute('''SELECT s.id,s.anon_code,s.masked_sid,s.display_alias,m.status,m.joined_at FROM ws_class_members m JOIN ws_students s ON s.id=m.student_id WHERE m.class_id=? AND m.teacher_id=? ORDER BY s.anon_code''',(class_id,teacher_id())).fetchall()
+        return jsonify(items=[dict(r) for r in rows])
+
+    @api.post('/classes/<class_id>/roster')
+    def import_roster(class_id):
+        data=request.get_json(silent=True) or {}; rows=data.get('students')
+        if not isinstance(rows,list): return jsonify(error='students必须为数组。'),400
+        with db_session() as db:
+            if not owned_class(db,class_id): return jsonify(error='班级不存在或无权访问。'),404
+            imported=0; unstable=0
+            for row in rows:
+                row=row if isinstance(row,dict) else {'student_id':str(row)}
+                sid=str(row.get('student_id') or '').strip(); alias=str(row.get('display_alias') or row.get('name') or '').strip()
+                if not sid: unstable+=1
+                resolve_or_create_student(db,teacher_id(),sid,alias,class_id,str(row.get('anon_code') or ''))
+                imported+=1
+        return jsonify(imported=imported,unstable=unstable),201
+
+    @api.get('/assignments')
+    def list_assignments():
+        data=dataset(request.args.get('course_id','').strip()); return jsonify(assignments=data['assignments'])
 
     @api.post('/assignments')
     def create_assignment():
-        data = request.get_json(silent=True) or {}
-        class_id = (data.get('class_id') or '').strip()
-        name = (data.get('name') or '').strip()
-        module = (data.get('module') or 'Word').strip()
-        if not class_id or not name or module not in ('Word', 'Excel', 'PPT'):
-            return jsonify(error='请填写有效的班级、作业名称与课程模块。'), 400
-        aid = 'ASG-' + uuid.uuid4().hex[:6].upper()
-        now = datetime.now(timezone.utc).isoformat()
+        data=request.get_json(silent=True) or {}; cid=str(data.get('class_id') or '').strip(); name=str(data.get('name') or '').strip(); module=str(data.get('module') or '').strip()
+        if not cid or not name or module not in ALLOWED_MODULES: return jsonify(error='请填写有效的班级、作业名称与课程模块。'),400
         with db_session() as db:
-            init_workspace(db)
-            db.execute('INSERT INTO ws_assignments VALUES (?,?,?,?,?,?)', (aid, class_id, name, module, '手动新建', now))
-        return jsonify(id=aid, class_id=class_id, name=name, module=module), 201
+            if not owned_class(db,cid): return jsonify(error='班级不存在或无权访问。'),403
+            row=ensure_assignment(db,cid,name,module); return jsonify(dict(row)),201
+
+    @api.put('/assignments/<assignment_id>')
+    def update_assignment(assignment_id):
+        data=request.get_json(silent=True) or {}
+        with db_session() as db:
+            row=assignment_row(db,assignment_id)
+            if not row: return jsonify(error='作业不存在或无权访问。'),404
+            fields=[]; vals=[]
+            for key in ('name','module','due_date','shared_key'):
+                if key in data:
+                    if key=='module' and data[key] not in ALLOWED_MODULES: return jsonify(error='课程模块无效。'),400
+                    fields.append(f'{key}=?'); vals.append(str(data[key]).strip())
+            if fields: vals += [assignment_id,teacher_id()]; db.execute(f'UPDATE ws_assignments SET {",".join(fields)} WHERE id=? AND teacher_id=?',vals)
+        return jsonify(id=assignment_id)
+
+    def list_comment_rows():
+        data=dataset(request.args.get('course_id','').strip()); cls={c['id']:c['name'] for c in data['classes']}; rows=[]
+        for r in data['records']:
+            if request.args.get('class_id','').strip() and r['class_id']!=request.args['class_id'].strip(): continue
+            if request.args.get('assignment','').strip() and r['assignment']!=request.args['assignment'].strip(): continue
+            if request.args.get('module','').strip() and r['module']!=request.args['module'].strip(): continue
+            q=request.args.get('q','').strip().casefold()
+            if q and not any(q in str(v or '').casefold() for v in (r['id'],r['student'],r['assignment'],r['text'])): continue
+            items,_=effective_items(r,'predicted'); state=record_review_state(r)
+            rows.append({'id':r['id'],'student':r['student'],'class_id':r['class_id'],'class_name':cls.get(r['class_id'],r['class_id']),'module':r['module'],'assignment':r['assignment'],'score':r['score'],'deduction':r['deduction'],'text':r['text'],'issue_count':len(items),'review_state':state,'analysis_status':r['analysis_status'],'adopted_source':r['adopted_source'],'adopted_source_label':r['adopted_source_label'],'bookmarked':r['bookmarked'],'is_custom':r['is_custom'],'source_file':r['source_file']})
+        page=max(1,int(request.args.get('page',1))); size=min(100,max(1,int(request.args.get('page_size',20)))); total=len(rows); start=(page-1)*size
+        return rows[start:start+size],total,page,size
 
     @api.get('/comments')
     def list_comments():
-        _, records, classes, _, _ = _load_merged_dataset()
-        class_map = {c['id']: c['name'] for c in classes}
-        class_id = request.args.get('class_id', '').strip()
-        assignment = request.args.get('assignment', '').strip()
-        module = request.args.get('module', '').strip()
-        status = request.args.get('status', '').strip()
-        review_state = request.args.get('review_state', '').strip()
-        q = request.args.get('q', '').strip().casefold()
-        page = max(1, int(request.args.get('page', 1)))
-        size = min(100, max(1, int(request.args.get('page_size', 20))))
-
-        rows = []
-        for r in records:
-            if class_id and r['class_id'] != class_id:
-                continue
-            if assignment and r['assignment'] != assignment:
-                continue
-            if module and r['module'] != module:
-                continue
-            items = _effective_items(r, 'GPT')
-            is_praise = _is_praise_only(r['row_status'], r['text'], len(items))
-            if status == 'praise' and not is_praise:
-                continue
-            if status == 'has_issue' and is_praise:
-                continue
-            rstate = _record_review_state(r)
-            if review_state and rstate != review_state:
-                continue
-            if q and not any(q in (v or '').casefold() for v in (r['id'], r['student'], r['assignment'], r['text'])):
-                continue
-            rows.append({
-                'id': r['id'],
-                'student': r['student'],
-                'class_id': r['class_id'],
-                'class_name': class_map.get(r['class_id'], r['class_id']),
-                'module': r['module'],
-                'assignment': r['assignment'],
-                'score': r['score'],
-                'deduction': r['deduction'],
-                'text': r['text'],
-                'issue_count': len(items),
-                'review_state': rstate,
-                'is_praise': is_praise,
-                'bookmarked': r['bookmarked'],
-                'is_custom': r['is_custom'],
-                'source_file': r['source_file'],
-            })
-        total = len(rows)
-        start = (page - 1) * size
-        return jsonify(items=rows[start:start + size], total=total, page=page, page_size=size, pages=(total + size - 1) // size)
+        rows,total,page,size=list_comment_rows(); return jsonify(items=rows,total=total,page=page,page_size=size,pages=(total+size-1)//size)
 
     @api.post('/comments')
     def add_comment():
-        data = request.get_json(silent=True) or {}
-        class_id = (data.get('class_id') or 'CLS-THU').strip()
-        assignment = (data.get('assignment') or '').strip()
-        module = (data.get('module') or 'Word').strip()
-        comment = (data.get('comment') or '').strip()
-        student_id = (data.get('student_id') or '').strip()
-        score = str(data.get('score') or '').strip()
-        if not assignment or not comment or module not in ('Word', 'Excel', 'PPT'):
-            return jsonify(error='请填写作业批次、课程模块与评语内容。'), 400
-        rid = 'C' + uuid.uuid4().hex[:6].upper()
-        if not student_id:
-            student_id = 'S' + str(200 + int(uuid.uuid4().hex[:3], 16) % 799)
-        anon_comment = _anonymize_text(comment, (data.get('raw_name') or '').strip(), (data.get('raw_sid') or '').strip(), student_id)
-        extracted = _auto_rule_extract(anon_comment, module)
-        models_json = json.dumps({'GPT': extracted, 'Gemini': [], 'DeepSeek': []}, ensure_ascii=False)
-        now = datetime.now(timezone.utc).isoformat()
+        data=request.get_json(silent=True) or {}; cid=str(data.get('class_id') or '').strip(); assignment=str(data.get('assignment') or '').strip(); module=str(data.get('module') or 'Word').strip(); text=str(data.get('comment') or '').strip()
+        if not cid or not assignment or not text or module not in ALLOWED_MODULES: return jsonify(error='请填写班级、作业批次、课程模块与评语内容。'),400
+        if not is_valid_score(str(data.get('score') or '')): return jsonify(error='分数格式或范围无效。'),400
         with db_session() as db:
-            init_workspace(db)
-            db.execute(
-                'INSERT INTO ws_custom_comments VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
-                (rid, student_id, class_id, assignment, module, score, _extract_deduction_tag(anon_comment),
-                 anon_comment, '待整理', '手动录入', models_json, now),
-            )
-        return jsonify(id=rid, student=student_id, issue_count=len(extracted)), 201
+            if not owned_class(db,cid): return jsonify(error='班级不存在或无权访问。'),403
+            row=ensure_assignment(db,cid,assignment,module,'手动录入')
+            raw_sid=str(data.get('raw_sid') or data.get('student_id') or '').strip(); raw_name=str(data.get('raw_name') or '').strip()
+            sid,anon,stable=resolve_or_create_student(db,teacher_id(),raw_sid,raw_name,cid,str(data.get('anon_code') or ''))
+            rid='C-'+uuid.uuid4().hex[:8].upper(); clean=anonymize_text(text,raw_name,raw_sid,anon); now=_now()
+            db.execute('''INSERT INTO ws_custom_comments(id,student_id,class_id,assignment,module,score,deduction,comment,status,source_file,models_json,created_at,teacher_id,text_version,adopted_source,is_empty,identity_stable,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',(rid,sid,cid,assignment,module,str(data.get('score') or '').strip(),str(data.get('deduction') or '').strip() or extract_deduction_tag(clean),clean,'待整理','手动录入','{}',now,teacher_id(),1,'',0 if clean else 1,1 if stable else 0,now))
+        return jsonify(id=rid,student=anon,identity_stable=stable,issue_count=0),201
+
+    @api.put('/comments/<record_id>')
+    def edit_comment(record_id):
+        data=request.get_json(silent=True) or {}; text=str(data.get('comment') or '').strip()
+        if not text: return jsonify(error='评语内容不能为空。'),400
+        current_data, rec=find_record(record_id)
+        if not rec: return jsonify(error='未找到该评语记录。'),404
+        if not rec['is_custom']: return jsonify(error='示范课程基线评语为只读数据。'),403
+        with db_session() as db:
+            row=db.execute('SELECT * FROM ws_custom_comments WHERE id=? AND teacher_id=?',(record_id,teacher_id())).fetchone()
+            if not row: return jsonify(error='评语不存在或无权访问。'),404
+            expected=data.get('text_version')
+            if expected is not None and int(expected)!=int(row['text_version']): return jsonify(error='评语已在其他窗口修改，请刷新后重试。',code='VERSION_CONFLICT'),409
+            newver=int(row['text_version'])+1; now=_now()
+            db.execute('INSERT INTO ws_comment_revisions(id,teacher_id,record_id,old_text,new_text,reason,created_at) VALUES(?,?,?,?,?,?,?)',('REV-'+uuid.uuid4().hex[:8].upper(),teacher_id(),record_id,row['comment'],text,str(data.get('reason') or ''),now))
+            db.execute('UPDATE ws_custom_comments SET comment=?,text_version=?,updated_at=? WHERE id=? AND teacher_id=?',(text,newver,now,record_id,teacher_id()))
+            db.execute('UPDATE ws_analysis_outputs SET is_stale=1 WHERE teacher_id=? AND record_id=? AND text_version<?',(teacher_id(),record_id,newver))
+            save_state(db,record_id,edited_text=text,text_version=newver,review_completed=0,review_completed_by='',review_completed_at='')
+        return jsonify(id=record_id,text_version=newver,analysis_status='stale')
 
     @api.delete('/comments/<record_id>')
-    def delete_custom_comment(record_id: str):
+    def delete_comment(record_id):
         with db_session() as db:
-            init_workspace(db)
-            cur = db.execute('DELETE FROM ws_custom_comments WHERE id=?', (record_id,))
-            if cur.rowcount == 0:
-                return jsonify(error='仅允许删除自定义导入或手动录入的评语；原始650条研究基线只读保护。'), 403
+            row=db.execute('SELECT id FROM ws_custom_comments WHERE id=? AND teacher_id=?',(record_id,teacher_id())).fetchone()
+            if not row: return jsonify(error='仅允许删除当前教师的自定义评语，示范基线只读保护。'),403
+            db.execute('DELETE FROM ws_custom_comments WHERE id=? AND teacher_id=?',(record_id,teacher_id()))
+            db.execute('DELETE FROM ws_record_state WHERE teacher_id=? AND record_id=?',(teacher_id(),record_id))
         return jsonify(deleted=record_id)
+
+    def read_import(f, sheet=None):
+        from workspace_core import parse_uploaded_table
+        return parse_uploaded_table(f.filename or '', f.read(), sheet)
 
     @api.post('/import/preview')
     def import_preview():
-        if 'file' not in request.files:
-            return jsonify(error='请上传 .xlsx、.xls 或 .csv 文件。'), 400
-        f = request.files['file']
-        sheet = request.form.get('sheet') or None
-        try:
-            sheets, headers, rows = _parse_uploaded_table(f.filename or '', f.read(), sheet)
-        except ValueError as exc:
-            return jsonify(error=str(exc)), 400
-        mapping = _guess_mapping(headers)
-        for key in list(mapping):
-            if request.form.get(key) in headers:
-                mapping[key] = request.form[key]
-        idx = {h: i for i, h in enumerate(headers)}
-        preview = []
-        for i, row in enumerate(rows[:10], 1):
-            def cell(col):
-                ci = idx.get(col)
-                return row[ci] if ci is not None and ci < len(row) else ''
-            raw_name = cell(mapping['name_col'])
-            raw_sid = cell(mapping['student_id_col'])
-            raw_comment = cell(mapping['comment_col'])
-            anon_id = f'S{200 + i:03d}'
-            preview.append({
-                'row_no': i,
-                'raw_student': ' / '.join(x for x in (raw_sid, raw_name) if x) or f'第{i}行',
-                'anon_student': anon_id,
-                'raw_comment': raw_comment,
-                'anon_comment': _anonymize_text(raw_comment, raw_name, raw_sid, anon_id),
-                'score': cell(mapping['score_col']),
-                'deduction': cell(mapping['deduction_col']) or _extract_deduction_tag(raw_comment),
-            })
-        return jsonify(filename=f.filename, sheets=sheets, active_sheet=sheet or sheets[0], headers=headers,
-                       mapping=mapping, total_rows=len(rows), preview=preview)
+        f=request.files.get('file')
+        if not f: return jsonify(error='请上传 .xlsx、.xls 或 .csv 文件。'),400
+        try: sheets,headers,rows=read_import(f,request.form.get('sheet') or None)
+        except ValueError as exc: return jsonify(error=str(exc)),400
+        mapping=guess_mapping(headers); mapping.update({k:request.form[k] for k in mapping if request.form.get(k) in headers})
+        idx={h:i for i,h in enumerate(headers)}; preview=[]
+        for no,row in enumerate(rows[:10],1):
+            def cell(col): return row[idx[col]] if col in idx and idx[col]<len(row) else ''
+            name=cell(mapping['name_col']); sid=cell(mapping['student_id_col']); text=cell(mapping['comment_col']); anon=f'U{no:04d}'
+            preview.append({'row_no':no,'raw_student':' / '.join(x for x in (sid,name) if x) or f'第{no}行','anon_student':anon,'raw_comment':text,'anon_comment':anonymize_text(text,name,sid,anon),'score':cell(mapping['score_col']),'deduction':cell(mapping['deduction_col']) or extract_deduction_tag(text)})
+        return jsonify(filename=f.filename,sheets=sheets,active_sheet=request.form.get('sheet') or sheets[0],headers=headers,mapping=mapping,total_rows=len(rows),preview=preview)
 
     @api.post('/import/commit')
     def import_commit():
-        if 'file' not in request.files:
-            return jsonify(error='请上传评语表格文件。'), 400
-        f = request.files['file']
-        class_id = (request.form.get('class_id') or 'CLS-THU').strip()
-        assignment = (request.form.get('assignment') or Path(f.filename or '新导入作业').stem).strip()
-        module = (request.form.get('module') or 'Word').strip()
-        sheet = request.form.get('sheet') or None
-        auto_extract = request.form.get('auto_extract', 'true').lower() != 'false'
-        if module not in ('Word', 'Excel', 'PPT'):
-            return jsonify(error='课程模块必须为 Word、Excel 或 PPT。'), 400
-        try:
-            _, headers, rows = _parse_uploaded_table(f.filename or '', f.read(), sheet)
-        except ValueError as exc:
-            return jsonify(error=str(exc)), 400
-        mapping = _guess_mapping(headers)
-        for key in list(mapping):
-            if request.form.get(key) is not None:
-                mapping[key] = request.form.get(key) or ''
-        idx = {h: i for i, h in enumerate(headers)}
-        now = datetime.now(timezone.utc).isoformat()
-        imported = 0
-        extracted_total = 0
-        sid_map = {}
+        f=request.files.get('file')
+        if not f: return jsonify(error='请上传评语表格文件。'),400
+        cid=str(request.form.get('class_id') or '').strip(); assignment=str(request.form.get('assignment') or Path(f.filename or '新导入作业').stem).strip(); module=str(request.form.get('module') or 'Word').strip()
+        if module not in ALLOWED_MODULES: return jsonify(error='课程模块必须为 Word、Excel 或 PPT。'),400
+        try: _,headers,rows=read_import(f,request.form.get('sheet') or None)
+        except ValueError as exc: return jsonify(error=str(exc)),400
+        mapping=guess_mapping(headers); mapping.update({k:request.form.get(k) or '' for k in mapping if request.form.get(k) is not None}); idx={h:i for i,h in enumerate(headers)}
         with db_session() as db:
-            init_workspace(db)
-            existing_custom = db.execute('SELECT COUNT(*) FROM ws_custom_comments').fetchone()[0]
-            seq = existing_custom + 1
-            for i, row in enumerate(rows, 1):
-                def cell(col):
-                    ci = idx.get(col)
-                    return row[ci] if ci is not None and ci < len(row) else ''
-                raw_comment = cell(mapping['comment_col']).strip()
-                if not raw_comment:
+            if not owned_class(db,cid): return jsonify(error='班级不存在或无权访问。'),403
+            ensure_assignment(db,cid,assignment,module,f.filename or '')
+            imported=skipped=invalid=0; extracted=0; seen=set(); now=_now()
+            for no,row in enumerate(rows,1):
+                def cell(col): return row[idx[col]].strip() if col in idx and idx[col]<len(row) else ''
+                text=cell(mapping['comment_col']); sid=cell(mapping['student_id_col']); name=cell(mapping['name_col']); score=cell(mapping['score_col'])
+                if not text: continue
+                if not is_valid_score(score): invalid+=1; continue
+                key=(sid or name or f'row-{no}',assignment,cid)
+                if key in seen: skipped+=1; continue
+                seen.add(key); internal,anon,stable=resolve_or_create_student(db,teacher_id(),sid,name,cid)
+                clean=anonymize_text(text,name,sid,anon); rid='IMP-'+uuid.uuid4().hex[:8].upper()
+                extracted_items, _, _ = execute_single_record({'id': rid, 'text': clean, 'module': module}, 'keyword-rules')
+                extracted += len(extracted_items)
+                db.execute('''INSERT INTO ws_custom_comments(id,student_id,class_id,assignment,module,score,deduction,comment,status,source_file,models_json,created_at,teacher_id,text_version,adopted_source,is_empty,identity_stable,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',(rid,internal,cid,assignment,module,score,cell(mapping['deduction_col']) or extract_deduction_tag(clean),clean,'待整理',f.filename or '表格导入',json.dumps({'keyword-rules': extracted_items}, ensure_ascii=False),now,teacher_id(),1,'keyword-rules',0 if clean else 1,1 if stable else 0,now)); imported+=1
+            if not imported: return jsonify(error='所选评语列没有可导入的非空评语。',invalid_rows=invalid),400
+        return jsonify(imported=imported,skipped=skipped,invalid=invalid,extracted_issues=extracted,assignment=assignment,class_id=cid),201
+
+    def job_payload(db, job_id):
+        row=db.execute('SELECT * FROM ws_analysis_jobs WHERE id=? AND teacher_id=?',(job_id,teacher_id())).fetchone()
+        if not row: return None
+        items=[dict(x) for x in db.execute('SELECT * FROM ws_analysis_job_items WHERE job_id=? ORDER BY created_at',(job_id,)).fetchall()]
+        return dict(row,items=items)
+
+    def execute_job(job_id, only_ids=None):
+        with db_session() as db:
+            job = db.execute(
+                '''SELECT j.*, c.course_id FROM ws_analysis_jobs j
+                   JOIN ws_classes c ON c.id=j.class_id AND c.teacher_id=j.teacher_id
+                   WHERE j.id=? AND j.teacher_id=?''',
+                (job_id, teacher_id()),
+            ).fetchone()
+            if not job:
+                return None
+            method = job['method']
+            taxonomy = job['taxonomy_version']
+            course_id = job['course_id']
+            ids = only_ids or [r['record_id'] for r in db.execute(
+                "SELECT record_id FROM ws_analysis_job_items WHERE job_id=? AND status IN ('queued','failed')",
+                (job_id,),
+            ).fetchall()]
+        records_by_id = {r['id']: r for r in dataset(course_id)['records']}
+        with db_session() as db:
+            job = db.execute(
+                '''SELECT j.*, c.course_id FROM ws_analysis_jobs j
+                   JOIN ws_classes c ON c.id=j.class_id AND c.teacher_id=j.teacher_id
+                   WHERE j.id=? AND j.teacher_id=?''',
+                (job_id, teacher_id()),
+            ).fetchone()
+            if not job:
+                return None
+            db.execute('UPDATE ws_analysis_jobs SET status=? WHERE id=?', ('running', job_id))
+            for rid in ids:
+                ji = db.execute(
+                    'SELECT * FROM ws_analysis_job_items WHERE job_id=? AND record_id=?',
+                    (job_id, rid),
+                ).fetchone()
+                if not ji:
                     continue
-                raw_name = cell(mapping['name_col']).strip()
-                raw_sid = cell(mapping['student_id_col']).strip()
-                stu_key = raw_sid or raw_name or f'row-{i}'
-                if stu_key not in sid_map:
-                    sid_map[stu_key] = f'S{200 + existing_custom + len(sid_map) + 1:03d}'
-                anon_id = sid_map[stu_key]
-                anon_comment = _anonymize_text(raw_comment, raw_name, raw_sid, anon_id)
-                extracted = _auto_rule_extract(anon_comment, module) if auto_extract else []
-                extracted_total += len(extracted)
-                rid = f'IMP{seq:04d}'
-                seq += 1
+                db.execute('UPDATE ws_analysis_job_items SET status=?,updated_at=? WHERE id=?', ('running', _now(), ji['id']))
+                rec = records_by_id.get(rid)
+                try:
+                    if not rec:
+                        raise ValueError('评语不在当前教师工作区。')
+                    items, groups, meta = execute_single_record(rec, method, taxonomy)
+                    oid = 'OUT-' + uuid.uuid4().hex[:8].upper()
+                    now = _now()
+                    state = record_state(db, rid)
+                    version = int(state['text_version']) if state else int(rec.get('text_version') or 1)
+                    db.execute(
+                        '''INSERT INTO ws_analysis_outputs
+                           (id,teacher_id,record_id,job_id,method,taxonomy_version,text_version,is_stale,
+                            items_json,groups_json,raw_meta_json,created_at)
+                           VALUES(?,?,?,?,?,?,?,?,?,?,?,?)''',
+                        (oid, teacher_id(), rid, job_id, method, taxonomy, version, 0,
+                         json.dumps(items, ensure_ascii=False), json.dumps(groups, ensure_ascii=False),
+                         json.dumps(meta, ensure_ascii=False), now),
+                    )
+                    if not state or not state['adopted_source']:
+                        save_state(db, rid, adopted_source=method)
+                    db.execute(
+                        'UPDATE ws_analysis_job_items SET status=?,output_id=?,latency_ms=?,updated_at=? WHERE id=?',
+                        ('succeeded', oid, float(meta.get('ms') or 0), now, ji['id']),
+                    )
+                except Exception as exc:
+                    db.execute(
+                        'UPDATE ws_analysis_job_items SET status=?,error_message=?,updated_at=? WHERE id=?',
+                        ('failed', str(exc), _now(), ji['id']),
+                    )
+            counts = db.execute(
+                'SELECT status,COUNT(*) n FROM ws_analysis_job_items WHERE job_id=? GROUP BY status',
+                (job_id,),
+            ).fetchall()
+            stats = {r['status']: r['n'] for r in counts}
+            total = sum(stats.values())
+            failed = stats.get('failed', 0)
+            done = stats.get('succeeded', 0)
+            status = 'failed' if failed and not done else ('partial' if failed else ('completed' if done == total else 'running'))
+            db.execute(
+                'UPDATE ws_analysis_jobs SET status=?,success_count=?,failed_count=?,finished_at=? WHERE id=?',
+                (status, done, failed, _now(), job_id),
+            )
+            return job_payload(db, job_id)
+
+    @api.post('/assignments/<assignment_id>/analysis')
+    def create_analysis_job(assignment_id):
+        data=request.get_json(silent=True) or {}; method=str(data.get('method') or 'keyword-rules').strip(); taxonomy=str(data.get('taxonomy_version') or '').strip(); consent=bool(data.get('consented'))
+        if method not in {x['id'] for x in ANALYSIS_METHODS}: return jsonify(error='分析方法无效。'),400
+        remote=next(x for x in ANALYSIS_METHODS if x['id']==method)['remote']
+        if remote and not consent: return jsonify(error='付费远程模型必须先明确提交调用同意。',code='CONSENT_REQUIRED'),400
+        with db_session() as db:
+            a=assignment_row(db,assignment_id)
+            if not a: return jsonify(error='作业不存在或无权访问。'),404
+            course_id, class_id, assignment_name = a['course_id'], a['class_id'], a['name']
+        recs=[r for r in dataset(course_id)['records'] if r['assignment']==assignment_name and r['class_id']==class_id]
+        scope=str(data.get('scope') or 'unanalyzed')
+        selected=[]
+        for r in recs:
+            if scope=='all' or (scope=='failed' and r['analysis_status']=='failed') or (scope=='unanalyzed' and r['analysis_status'] in ('unanalyzed','stale','failed')):
+                selected.append(r)
+        with db_session() as db:
+            a=assignment_row(db,assignment_id)
+            if not a: return jsonify(error='作业不存在或无权访问。'),404
+            jid='JOB-'+uuid.uuid4().hex[:8].upper(); now=_now()
+            db.execute('''INSERT INTO ws_analysis_jobs
+               (id,teacher_id,class_id,assignment,module,method,taxonomy_version,status,total_count,consented,created_at)
+               VALUES(?,?,?,?,?,?,?,?,?,?,?)''',
+               (jid,teacher_id(),a['class_id'],a['name'],a['module'],method,taxonomy,'queued',len(selected),1 if consent else 0,now))
+            for r in selected:
                 db.execute(
-                    'INSERT INTO ws_custom_comments VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
-                    (rid, anon_id, class_id, assignment, module, cell(mapping['score_col']),
-                     cell(mapping['deduction_col']) or _extract_deduction_tag(anon_comment),
-                     anon_comment, '待整理', f.filename or '表格导入',
-                     json.dumps({'GPT': extracted, 'Gemini': [], 'DeepSeek': []}, ensure_ascii=False), now),
+                    'INSERT INTO ws_analysis_job_items(id,job_id,record_id,status,created_at,updated_at) VALUES(?,?,?,?,?,?)',
+                    ('JI-'+uuid.uuid4().hex[:8].upper(),jid,r['id'],'queued',now,now),
                 )
-                imported += 1
-        if imported == 0:
-            return jsonify(error='所选评语列没有非空评语可导入。'), 400
-        return jsonify(imported=imported, extracted_issues=extracted_total, assignment=assignment, class_id=class_id), 201
+        result=execute_job(jid)
+        return jsonify(job=result),201
+
+    @api.get('/tasks')
+    def list_tasks():
+        with db_session() as db:
+            rows = db.execute(
+                'SELECT * FROM ws_analysis_jobs WHERE teacher_id=? ORDER BY created_at DESC',
+                (teacher_id(),),
+            ).fetchall()
+        return jsonify(items=[dict(r) for r in rows])
+
+    @api.get('/analysis/jobs')
+    def list_jobs():
+        with db_session() as db:
+            rows=db.execute('SELECT * FROM ws_analysis_jobs WHERE teacher_id=? ORDER BY created_at DESC',(teacher_id(),)).fetchall()
+            out=[]
+            for r in rows: out.append(job_payload(db,r['id']))
+        return jsonify(items=out)
+
+    @api.get('/analysis/jobs/<job_id>')
+    def get_job(job_id):
+        with db_session() as db: payload=job_payload(db,job_id)
+        return jsonify(job=payload) if payload else (jsonify(error='任务不存在或无权访问。'),404)
+
+    @api.post('/analysis/jobs/<job_id>/retry')
+    def retry_job(job_id):
+        with db_session() as db:
+            row=db.execute('SELECT * FROM ws_analysis_jobs WHERE id=? AND teacher_id=?',(job_id,teacher_id())).fetchone()
+            if not row: return jsonify(error='任务不存在或无权访问。'),404
+            db.execute('UPDATE ws_analysis_job_items SET status=\'queued\',error_message=\'\' WHERE job_id=? AND status=\'failed\'',(job_id,))
+        result=execute_job(job_id); return jsonify(job=result)
+
+    @api.post('/analysis/jobs/<job_id>/cancel')
+    def cancel_job(job_id):
+        with db_session() as db:
+            cur=db.execute('UPDATE ws_analysis_jobs SET status=\'cancelled\',finished_at=? WHERE id=? AND teacher_id=? AND status IN (\'queued\',\'running\')',(_now(),job_id,teacher_id()))
+            if not cur.rowcount: return jsonify(error='任务不存在或已结束。'),409
+            db.execute('UPDATE ws_analysis_job_items SET status=\'cancelled\',updated_at=? WHERE job_id=? AND status IN (\'queued\',\'running\')',(_now(),job_id))
+        return jsonify(cancelled=job_id)
+
+    @api.post('/records/<record_id>/adopt')
+    def adopt_source(record_id):
+        data=request.get_json(silent=True) or {}; source=str(data.get('source') or data.get('method') or '').strip(); _,rec=find_record(record_id)
+        if not rec or source not in rec['models']: return jsonify(error='结果来源不存在或无权访问。'),404
+        if rec['sources_meta'].get(source,{}).get('is_stale'): return jsonify(error='该结果已过期，重新分析后才能采用。'),409
+        with db_session() as db: save_state(db,record_id,adopted_source=source)
+        return jsonify(record_id=record_id,adopted_source=source,adopted_source_label=source_label(source))
 
     @api.get('/review/queue')
     def review_queue():
-        _, records, _, _, _ = _load_merged_dataset()
-        sort_by = request.args.get('sort', 'disagreement').strip()
-        module = request.args.get('module', '').strip()
-        state = request.args.get('state', '').strip()
-        q = request.args.get('q', '').strip().casefold()
-        page = max(1, int(request.args.get('page', 1)))
-        size = min(80, max(1, int(request.args.get('page_size', 30))))
-
-        total_all = len(records)
-        verified_all = sum(1 for r in records if _record_review_state(r) == 'verified')
-
-        queue = []
-        for r in records:
-            if module and r['module'] != module:
-                continue
-            rstate = _record_review_state(r)
-            if state and rstate != state:
-                continue
-            if q and not any(q in (v or '').casefold() for v in (r['id'], r['student'], r['assignment'], r['text'])):
-                continue
-            dscore = _disagreement_score(r)
-            queue.append({
-                'id': r['id'],
-                'student': r['student'],
-                'module': r['module'],
-                'assignment': r['assignment'],
-                'review_state': rstate,
-                'disagreement': dscore,
-                'shared_deduction': _has_shared_deduction(r['text']),
-                'bookmarked': r['bookmarked'],
-                'counts': {m: len(r['models'][m]) for m in MODELS},
-                'manual_count': len(r['manual_issues']),
-                'excerpt': r['text'][:52] + ('…' if len(r['text']) > 52 else ''),
-            })
-        if sort_by == 'disagreement':
-            queue.sort(key=lambda x: (-x['disagreement'], x['review_state'] == 'verified', x['id']))
-        elif sort_by == 'deduction':
-            queue.sort(key=lambda x: (not x['shared_deduction'], -x['disagreement'], x['id']))
-        else:
-            queue.sort(key=lambda x: x['id'])
-
-        total = len(queue)
-        start = (page - 1) * size
-        return jsonify(
-            items=queue[start:start + size],
-            total=total,
-            page=page,
-            page_size=size,
-            pages=(total + size - 1) // size,
-            progress={'verified': verified_all, 'total': total_all, 'rate': round(verified_all * 100.0 / max(1, total_all), 1)},
-        )
+        data=dataset(request.args.get('course_id','').strip()); items=[]
+        for r in data['records']:
+            state=record_review_state(r); module=request.args.get('module','').strip(); q=request.args.get('q','').strip().casefold()
+            if module and r['module']!=module: continue
+            if request.args.get('state','').strip() and state!=request.args['state'].strip(): continue
+            if q and not any(q in str(v or '').casefold() for v in (r['id'],r['student'],r['assignment'],r['text'])): continue
+            counts={k:len(v) for k,v in r['models'].items()}; items.append({'id':r['id'],'student':r['student'],'module':r['module'],'assignment':r['assignment'],'review_state':state,'analysis_status':r['analysis_status'],'adopted_source':r['adopted_source'],'adopted_source_label':r['adopted_source_label'],'disagreement':sum(counts.values())-min(counts.values()) if counts else 0,'bookmarked':r['bookmarked'],'counts':counts,'manual_count':len(r['manual_issues']),'excerpt':r['text'][:52]})
+        items.sort(key=lambda x:(-x['disagreement'],x['review_state']=='verified',x['id'])); page=max(1,int(request.args.get('page',1))); size=min(80,max(1,int(request.args.get('page_size',30)))); total=len(items); start=(page-1)*size
+        verified=sum(record_review_state(r)=='verified' for r in data['records']); return jsonify(items=items[start:start+size],total=total,page=page,page_size=size,pages=(total+size-1)//size,progress={'verified':verified,'total':len(data['records']),'rate':round(verified*100/max(1,len(data['records'])),1)})
 
     @api.get('/review/<record_id>')
-    def review_detail(record_id: str):
-        version, records, classes, _, _ = _load_merged_dataset()
-        class_map = {c['id']: c['name'] for c in classes}
-        rec = next((r for r in records if r['id'] == record_id), None)
-        if not rec:
-            return jsonify(error='未找到该评语记录。'), 404
+    def review_detail(record_id):
+        data,rec=find_record(record_id)
+        if not rec: return jsonify(error='未找到该评语记录。'),404
         with db_session() as db:
-            hist = [dict(r) for r in db.execute(
-                '''SELECT model, item_id, status, knowledge, "group", behavior, reason, created_at
-                   FROM teaching_decisions WHERE version=? AND record_id=? ORDER BY id DESC''',
-                (version, record_id),
-            ).fetchall()]
-        return jsonify(dict(rec, class_name=class_map.get(rec['class_id'], rec['class_id']),
-                            review_state=_record_review_state(rec),
-                            shared_deduction=_has_shared_deduction(rec['text']),
-                            history=hist))
+            hist=[dict(r) for r in db.execute('SELECT * FROM ws_item_decisions WHERE teacher_id=? AND record_id=? ORDER BY id DESC',(teacher_id(),record_id)).fetchall()]
+            revisions=[dict(r) for r in db.execute('SELECT * FROM ws_comment_revisions WHERE teacher_id=? AND record_id=? ORDER BY created_at DESC',(teacher_id(),record_id)).fetchall()]
+        return jsonify(dict(rec,review_state=record_review_state(rec),history=hist,revisions=revisions,shared_deduction=has_shared_deduction(rec['text'])))
 
     @api.post('/records/<record_id>/decisions')
-    def save_record_decision(record_id: str):
-        version, records, _, _, _ = _load_merged_dataset()
-        rec = next((r for r in records if r['id'] == record_id), None)
-        if not rec:
-            return jsonify(error='未找到该评语记录。'), 404
-        data = request.get_json(silent=True) or {}
-        model = (data.get('model') or 'GPT').strip()
-        item_id = (data.get('item_id') or '').strip()
-        status = (data.get('status') or '').strip()
-        knowledge = (data.get('knowledge') or '').strip()
-        group_name = (data.get('group') or '').strip()
-        behavior = (data.get('behavior') or '').strip()
-        reason = (data.get('reason') or '').strip()
-        if model not in MODELS or status not in ('confirmed', 'excluded', 'pending'):
-            return jsonify(error='模型或判断状态无效。'), 400
-        if not any(it['id'] == item_id for it in rec['models'].get(model, [])):
-            return jsonify(error='未找到该候选问题项。'), 404
-        if not reason:
-            return jsonify(error='请填写判断依据。'), 400
-        if status == 'confirmed' and not (knowledge and behavior):
-            return jsonify(error='确认问题时请保留知识点和错误表现。'), 400
-        now = datetime.now(timezone.utc).isoformat()
+    def save_decision(record_id):
+        _,rec=find_record(record_id)
+        if not rec: return jsonify(error='未找到该评语记录。'),404
+        data=request.get_json(silent=True) or {}; source=str(data.get('model') or data.get('source') or rec['adopted_source']).strip(); item_id=str(data.get('item_id') or '').strip(); status=str(data.get('status') or '').strip(); reason=str(data.get('reason') or '').strip()
+        if source not in rec['models'] or status not in ('confirmed','excluded','pending'): return jsonify(error='结果来源或判断状态无效。'),400
+        item=next((x for x in rec['models'][source] if x['id']==item_id),None)
+        if not item: return jsonify(error='未找到候选问题项。'),404
+        if not reason: return jsonify(error='请填写判断依据。'),400
+        if status=='confirmed' and not all(str(data.get(k) or '').strip() for k in ('knowledge','group','behavior')): return jsonify(error='确认问题时请填写知识点、分组和错误表现。'),400
+        now=_now()
         with db_session() as db:
-            db.execute('''INSERT INTO teaching_decisions
-                (version, record_id, model, item_id, status, knowledge, "group", behavior, reason, created_at)
-                VALUES (?,?,?,?,?,?,?,?,?,?)''',
-                (version, record_id, model, item_id, status, knowledge, group_name or '核验归类', behavior, reason, now))
-        return jsonify(status=status, knowledge=knowledge, group=group_name or '核验归类', behavior=behavior, reason=reason, created_at=now), 201
+            db.execute('''INSERT INTO ws_item_decisions(teacher_id,version,record_id,source_key,item_id,status,knowledge,group_name,behavior,deduction_group,prev_json,reason,operator_name,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',(teacher_id(),data.get('version') or 'workspace-v2',record_id,source,item_id,status,str(data.get('knowledge') or item['knowledge']),str(data.get('group') or item['group']),str(data.get('behavior') or item['behavior']),str(data.get('deduction_group') or item.get('deduction_group_id') or ''),'{}',reason,g.teacher['display_name'],now))
+        return jsonify(status=status,source=source,item_id=item_id,created_at=now),201
+
+    @api.post('/records/<record_id>/complete')
+    def complete_review(record_id):
+        _,rec=find_record(record_id)
+        if not rec: return jsonify(error='未找到该评语记录。'),404
+        expected=request.get_json(silent=True) or {}; expected_at=expected.get('updated_at')
+        if expected_at and expected_at!=rec.get('updated_at'): return jsonify(error='记录已被其他窗口更新，请刷新。',code='VERSION_CONFLICT'),409
+        if record_review_state(rec) not in ('verified','clean'): return jsonify(error='仍有候选事项未处理，不能完成整条核验。'),409
+        with db_session() as db:
+            now=_now(); save_state(db,record_id,review_completed=1,review_completed_by=g.teacher['display_name'],review_completed_at=now)
+        return jsonify(record_id=record_id,review_completed=True,completed_at=now)
+
+    @api.get('/records/<record_id>/history')
+    def record_history(record_id):
+        with db_session() as db:
+            rows=db.execute('SELECT * FROM ws_item_decisions WHERE teacher_id=? AND record_id=? ORDER BY id DESC',(teacher_id(),record_id)).fetchall(); revisions=db.execute('SELECT * FROM ws_comment_revisions WHERE teacher_id=? AND record_id=? ORDER BY created_at DESC',(teacher_id(),record_id)).fetchall()
+        return jsonify(decisions=[dict(r) for r in rows],revisions=[dict(r) for r in revisions])
 
     @api.post('/records/<record_id>/manual-issues')
-    def add_manual_issue(record_id: str):
-        _, records, _, _, _ = _load_merged_dataset()
-        rec = next((r for r in records if r['id'] == record_id), None)
-        if not rec:
-            return jsonify(error='未找到该评语记录。'), 404
-        data = request.get_json(silent=True) or {}
-        evidence = (data.get('evidence') or '').strip()
-        knowledge = (data.get('knowledge') or '').strip()
-        behavior = (data.get('behavior') or '').strip()
-        group_name = (data.get('group_name') or '人工补充').strip()
-        deduction = (data.get('deduction') or '').strip()
-        reason = (data.get('reason') or '教师划词补充漏抽事项').strip()
-        if not evidence or evidence not in rec['text']:
-            return jsonify(error='补充的原文证据必须逐字连续出现在当前评语中。'), 400
-        if not knowledge or not behavior:
-            return jsonify(error='请填写知识点和错误表现描述。'), 400
-        mid = 'MAN-' + uuid.uuid4().hex[:8].upper()
-        now = datetime.now(timezone.utc).isoformat()
-        with db_session() as db:
-            init_workspace(db)
-            db.execute('INSERT INTO ws_manual_issues VALUES (?,?,?,?,?,?,?,?,?)',
-                       (mid, record_id, knowledge, group_name, behavior, evidence, deduction, reason, now))
-        return jsonify(id=mid, record_id=record_id, knowledge=knowledge, group_name=group_name,
-                       behavior=behavior, evidence=evidence, deduction=deduction, reason=reason, created_at=now), 201
+    def add_manual_issue(record_id):
+        _,rec=find_record(record_id)
+        if not rec: return jsonify(error='未找到该评语记录。'),404
+        data=request.get_json(silent=True) or {}; evidence=str(data.get('evidence') or '').strip(); knowledge=str(data.get('knowledge') or '').strip(); behavior=str(data.get('behavior') or '').strip()
+        if not evidence or evidence not in rec['text']: return jsonify(error='补充的原文证据必须逐字连续出现在当前评语中。'),400
+        if not knowledge or not behavior: return jsonify(error='请填写知识点和错误表现描述。'),400
+        mid='MAN-'+uuid.uuid4().hex[:8].upper(); now=_now()
+        with db_session() as db: db.execute('''INSERT INTO ws_manual_issues(id,record_id,knowledge,group_name,behavior,evidence,deduction,reason,created_at,teacher_id) VALUES(?,?,?,?,?,?,?,?,?,?)''',(mid,record_id,knowledge,str(data.get('group_name') or '人工补充'),behavior,evidence,str(data.get('deduction') or ''),str(data.get('reason') or '教师划词补充漏抽事项'),now,teacher_id()))
+        return jsonify(id=mid,record_id=record_id,created_at=now),201
 
     @api.delete('/records/<record_id>/manual-issues/<issue_id>')
-    def delete_manual_issue(record_id: str, issue_id: str):
-        with db_session() as db:
-            init_workspace(db)
-            db.execute('DELETE FROM ws_manual_issues WHERE id=? AND record_id=?', (issue_id, record_id))
+    def delete_manual_issue(record_id,issue_id):
+        with db_session() as db: db.execute('DELETE FROM ws_manual_issues WHERE id=? AND record_id=? AND teacher_id=?',(issue_id,record_id,teacher_id()))
         return jsonify(deleted=issue_id)
 
     @api.post('/bookmarks/<record_id>')
-    def toggle_bookmark(record_id: str):
-        data = request.get_json(silent=True) or {}
-        note = (data.get('note') or '').strip()
-        now = datetime.now(timezone.utc).isoformat()
+    def toggle_bookmark(record_id):
+        _,rec=find_record(record_id)
+        if not rec: return jsonify(error='未找到该评语记录。'),404
+        data=request.get_json(silent=True) or {}; now=_now()
         with db_session() as db:
-            init_workspace(db)
-            exists = db.execute('SELECT 1 FROM ws_bookmarks WHERE record_id=?', (record_id,)).fetchone()
-            if exists and data.get('force') is not True:
-                db.execute('DELETE FROM ws_bookmarks WHERE record_id=?', (record_id,))
-                return jsonify(record_id=record_id, bookmarked=False)
-            db.execute('INSERT OR REPLACE INTO ws_bookmarks VALUES (?,?,?)', (record_id, note, now))
-            return jsonify(record_id=record_id, bookmarked=True, note=note)
+            old=db.execute('SELECT * FROM ws_bookmarks WHERE record_id=? AND teacher_id=?',(record_id,teacher_id())).fetchone()
+            if old and data.get('force') is not True:
+                db.execute('DELETE FROM ws_bookmarks WHERE record_id=? AND teacher_id=?',(record_id,teacher_id())); return jsonify(record_id=record_id,bookmarked=False)
+            db.execute('INSERT OR REPLACE INTO ws_bookmarks(record_id,note,created_at,teacher_id) VALUES(?,?,?,?)',(record_id,str(data.get('note') or ''),now,teacher_id()))
+        return jsonify(record_id=record_id,bookmarked=True,note=str(data.get('note') or ''))
 
     @api.get('/bookmarks')
     def list_bookmarks():
-        _, records, _, _, _ = _load_merged_dataset()
-        items = []
-        for r in records:
-            if not r['bookmarked']:
-                continue
-            eff = _effective_items(r, 'GPT')
-            items.append({
-                'record_id': r['id'],
-                'student': r['student'],
-                'module': r['module'],
-                'assignment': r['assignment'],
-                'deduction': r['deduction'],
-                'note': r['bookmark_note'],
-                'text': r['text'],
-                'knowledges': list(dict.fromkeys(it['knowledge'] for it in eff))[:4],
-            })
-        return jsonify(items=items)
+        data=dataset(request.args.get('course_id','').strip()); return jsonify(items=[{'record_id':r['id'],'student':r['student'],'module':r['module'],'assignment':r['assignment'],'note':r['bookmark_note'],'text':r['text'],'knowledges':[x['knowledge'] for x in effective_items(r,'predicted')[0]][:4]} for r in data['records'] if r['bookmarked']])
+
+    def taxonomy_objects():
+        draft=json.loads(DRAFT_TAXONOMY.read_text(encoding='utf-8-sig')); versions=[{'version':draft['version'],'label':f"{draft['version']}（AI统一草案 · {len(draft['categories'])}项）",'approved':False,'category_count':len(draft['categories'])}]; loaded={}; directory=taxonomy_dir_fn(); directory.mkdir(parents=True,exist_ok=True)
+        for p in sorted(directory.glob('*.json')):
+            try:
+                obj=json.loads(p.read_text(encoding='utf-8-sig'))
+                if obj.get('version') and isinstance(obj.get('categories'),list): loaded[obj['version']]=obj; versions.append({'version':obj['version'],'label':f"{obj['version']} · {len(obj['categories'])}项",'approved':bool(obj.get('approved')),'category_count':len(obj['categories'])})
+            except (OSError,ValueError,json.JSONDecodeError): continue
+        return draft,loaded,versions
 
     @api.get('/taxonomy')
     def get_taxonomy():
-        _, records, _, _, _ = _load_merged_dataset()
-        draft = json.loads(DRAFT_TAXONOMY.read_text(encoding='utf-8-sig'))
-        versions = [{
-            'version': draft['version'],
-            'label': f"{draft['version']}（AI 统一草案 · {len(draft['categories'])} 项）",
-            'approved': False,
-            'category_count': len(draft['categories']),
-        }]
-        tax_dir = taxonomy_dir_fn()
-        tax_dir.mkdir(parents=True, exist_ok=True)
-        loaded_custom = {}
-        for path in sorted(tax_dir.glob('*.json')):
-            try:
-                obj = json.loads(path.read_text(encoding='utf-8-sig'))
-                if obj.get('version') and isinstance(obj.get('categories'), list):
-                    loaded_custom[obj['version']] = obj
-                    versions.append({
-                        'version': obj['version'],
-                        'label': f"{obj['version']}（已批准版本 · {len(obj['categories'])} 项）",
-                        'approved': bool(obj.get('approved')),
-                        'category_count': len(obj['categories']),
-                    })
-            except Exception:
-                continue
-
+        draft,loaded,versions=taxonomy_objects()
         with db_session() as db:
-            init_workspace(db)
-            meta_row = db.execute('SELECT value FROM ws_meta WHERE key=?', ('active_taxonomy_version',)).fetchone()
-            active_ver = request.args.get('version') or (meta_row['value'] if meta_row else draft['version'])
-            if active_ver != draft['version'] and active_ver not in loaded_custom:
-                active_ver = draft['version']
-            overrides = {
-                r['category_id']: dict(r)
-                for r in db.execute('SELECT * FROM ws_taxonomy_overrides WHERE version=?', (active_ver,)).fetchall()
-            }
-
-        src = draft if active_ver == draft['version'] else loaded_custom[active_ver]
-        # Compute live hit student counts by matching category name or evidence_query against observations
-        obs_students_by_text = defaultdict(set)
-        for r in records:
-            for it in _effective_items(r, 'GPT'):
-                obs_students_by_text[(r['module'], it['knowledge'])].add(r['student'])
-
-        cats = []
+            row=db.execute('SELECT value FROM ws_meta WHERE key=?',(f'active_taxonomy_version:{teacher_id()}',)).fetchone(); active=request.args.get('version') or (row['value'] if row else draft['version']); src=loaded.get(active,draft)
+            ovs={r['category_id']:dict(r) for r in db.execute('SELECT * FROM ws_taxonomy_overrides WHERE teacher_id=? AND version=?',(teacher_id(),active)).fetchall()}
+        cats=[]
         for c in src['categories']:
-            cid = c['id']
-            ov = overrides.get(cid)
-            mod = c.get('module', 'Word')
-            name = ov['name'] if ov else c.get('name', cid)
-            hits = set()
-            pat = c.get('evidence_query', '')
-            for (omod, oknow), stus in obs_students_by_text.items():
-                if omod != mod:
-                    continue
-                if name in oknow or oknow in name or (pat and re.search(pat, oknow, re.I)):
-                    hits |= stus
-            cats.append({
-                'id': cid,
-                'module': mod,
-                'group': c.get('group', '未分组'),
-                'name': name,
-                'definition': ov['definition'] if ov else c.get('definition', ''),
-                'include': ov['include_text'] if ov else c.get('include', ''),
-                'exclude': ov['exclude_text'] if ov else c.get('exclude', ''),
-                'status': ov['status'] if ov else c.get('status', '待人工独立验证'),
-                'enabled': bool(ov['enabled']) if ov else True,
-                'scope': c.get('scope', ''),
-                'researcher_note': c.get('researcher_note', ''),
-                'source_cards': c.get('source_cards', []),
-                'examples': c.get('examples', []),
-                'hit_students': len(hits),
-            })
-
-        return jsonify({
-            'active_version': active_ver,
-            'approved': bool(src.get('approved', False)),
-            'status_text': src.get('status', '教师已审核版本' if src.get('approved') else 'AI 协调草案，待人工冻结'),
-            'versions': versions,
-            'categories': cats,
-            'behaviors': src.get('behaviors', draft.get('behaviors', [])),
-        })
+            ov=ovs.get(c['id']); cats.append({'id':c['id'],'module':c.get('module','Word'),'group':c.get('group','未分组'),'name':ov['name'] if ov else c.get('name',c['id']),'definition':ov['definition'] if ov else c.get('definition',''),'include':ov['include_text'] if ov else c.get('include',''),'exclude':ov['exclude_text'] if ov else c.get('exclude',''),'status':ov['status'] if ov else c.get('status','待人工独立验证'),'enabled':bool(ov['enabled']) if ov else True,'scope':c.get('scope',''),'researcher_note':c.get('researcher_note',''),'source_cards':c.get('source_cards',[]),'examples':c.get('examples',[])})
+        return jsonify(active_version=active,approved=bool(src.get('approved')),status_text=src.get('status','AI协调草案，待人工冻结'),versions=versions,categories=cats,behaviors=src.get('behaviors',draft.get('behaviors',[])))
 
     @api.put('/taxonomy/active')
     def set_active_taxonomy():
-        data = request.get_json(silent=True) or {}
-        ver = (data.get('version') or '').strip()
-        if not ver:
-            return jsonify(error='请提供版本号。'), 400
-        with db_session() as db:
-            init_workspace(db)
-            db.execute('INSERT OR REPLACE INTO ws_meta VALUES (?,?)', ('active_taxonomy_version', ver))
-        return jsonify(active_version=ver)
+        version=str((request.get_json(silent=True) or {}).get('version') or '').strip()
+        if not version: return jsonify(error='请提供版本号。'),400
+        with db_session() as db: db.execute('INSERT OR REPLACE INTO ws_meta(key,value) VALUES(?,?)',(f'active_taxonomy_version:{teacher_id()}',version))
+        return jsonify(active_version=version)
 
     @api.put('/taxonomy/category/<cat_id>')
-    def update_taxonomy_category(cat_id: str):
-        data = request.get_json(silent=True) or {}
-        ver = (data.get('version') or 'unified-0.1-ai-coordinated').strip()
-        name = (data.get('name') or '').strip()
-        definition = (data.get('definition') or '').strip()
-        if not name or not definition:
-            return jsonify(error='知识点名称和定义不能为空。'), 400
-        now = datetime.now(timezone.utc).isoformat()
+    def update_taxonomy_category(cat_id):
+        data=request.get_json(silent=True) or {}; version=str(data.get('version') or 'unified-0.1-ai-coordinated').strip(); name=str(data.get('name') or '').strip(); definition=str(data.get('definition') or '').strip()
+        if not name or not definition: return jsonify(error='知识点名称和定义不能为空。'),400
+        with db_session() as db: db.execute('''INSERT OR REPLACE INTO ws_taxonomy_overrides(teacher_id,version,category_id,name,definition,include_text,exclude_text,status,enabled,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)''',(teacher_id(),version,cat_id,name,definition,str(data.get('include') or ''),str(data.get('exclude') or ''),str(data.get('status') or '教师已修订'),1 if data.get('enabled',True) else 0,_now()))
+        return jsonify(version=version,category_id=cat_id)
+
+    @api.post('/lesson-preps')
+    def save_lesson_prep():
+        data=request.get_json(silent=True) or {}; scope=str(data.get('scope_label') or '').strip() or '当前教学范围'; title=str(data.get('title') or '').strip() or '讲评备课单'; snapshot=data.get('snapshot') if isinstance(data.get('snapshot'),dict) else {}; course=str(data.get('course_id') or '').strip()
+        pid='PREP-'+uuid.uuid4().hex[:8].upper(); now=_now(); contains=bool(data.get('contains_unverified',True))
+        with db_session() as db: db.execute('''INSERT INTO ws_lesson_preps(id,teacher_id,course_id,scope_label,caliber_label,verified_coverage_text,title,teacher_note,practice_note,contains_unverified,snapshot_json,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)''',(pid,teacher_id(),course,scope,str(data.get('caliber_label') or '模型预测'),str(data.get('verified_coverage_text') or ''),title,str(data.get('teacher_note') or ''),str(data.get('practice_note') or ''),1 if contains else 0,json.dumps(snapshot,ensure_ascii=False),now))
+        return jsonify(id=pid,created_at=now,title=title,contains_unverified=contains),201
+
+    @api.get('/lesson-preps')
+    def list_lesson_preps():
+        course = request.args.get('course_id', '').strip()
         with db_session() as db:
-            init_workspace(db)
-            db.execute('''INSERT OR REPLACE INTO ws_taxonomy_overrides
-                (version, category_id, name, definition, include_text, exclude_text, status, enabled, updated_at)
-                VALUES (?,?,?,?,?,?,?,?,?)''',
-                (ver, cat_id, name, definition, (data.get('include') or '').strip(),
-                 (data.get('exclude') or '').strip(), (data.get('status') or '教师已修订').strip(),
-                 1 if data.get('enabled', True) else 0, now))
-        return jsonify(version=ver, category_id=cat_id, updated_at=now)
+            rows=db.execute('SELECT * FROM ws_lesson_preps WHERE teacher_id=? AND (? = \'\' OR course_id=?) ORDER BY created_at DESC',(teacher_id(),course,course)).fetchall()
+        return jsonify(items=[dict(r, snapshot=_json(r['snapshot_json'],{})) for r in rows])
 
     @api.get('/eval-summary')
     def evaluation_summary():
-        _, records, _, _, _ = _load_merged_dataset()
-        ref_status = get_reference_status_fn()
-        base_recs = [r for r in records if not r['is_custom']]
-        model_totals = {m: sum(len(r['models'][m]) for r in base_recs) for m in MODELS}
-        model_by_module = {m: Counter() for m in MODELS}
-        exact_count_agree = 0
-        for r in base_recs:
-            c = [len(r['models'][m]) for m in MODELS]
-            if c[0] == c[1] == c[2]:
-                exact_count_agree += 1
-            for m in MODELS:
-                model_by_module[m][r['module']] += len(r['models'][m])
-
-        # Real lab_runs telemetry (latency & abstention)
-        method_latencies = defaultdict(list)
-        method_abstains = Counter()
-        method_preds = Counter()
-        run_count = 0
+        data = dataset(request.args.get('course_id', '').strip())
+        ref = get_reference_status_fn()
         with db_session() as db:
             try:
-                run_rows = db.execute('SELECT result FROM lab_runs ORDER BY created_at DESC LIMIT 30').fetchall()
-                run_count = len(run_rows)
-                for row in run_rows:
-                    res = json.loads(row['result'])
-                    for m in res.get('results', []):
-                        mid = m['method']
-                        if m.get('ms') is not None:
-                            method_latencies[mid].append(float(m['ms']))
-                        for out in m.get('outputs', []):
-                            for it in out.get('items', []):
-                                method_preds[mid] += 1
-                                if not it.get('knowledge_id'):
-                                    method_abstains[mid] += 1
+                lab_runs = db.execute('SELECT COUNT(*) FROM lab_runs').fetchone()[0]
             except Exception:
-                pass
-            dec_rows = db.execute('SELECT status, COUNT(*) as cnt FROM teaching_decisions GROUP BY status').fetchall()
-            decision_stats = {row['status']: row['cnt'] for row in dec_rows}
-
-        latency_chart = [
-            {
-                'method': m,
-                'avg_ms': round(sum(vals) / len(vals), 1),
-                'runs': len(vals),
-                'preds': method_preds[m],
-                'abstain_rate': round(method_abstains[m] * 100.0 / max(1, method_preds[m]), 1) if method_preds[m] else 0.0,
-            }
-            for m, vals in sorted(method_latencies.items(), key=lambda kv: sum(kv[1]) / len(kv[1]))
-        ]
-        return jsonify({
-            'reference_set': ref_status,
-            'formal_metrics_available': bool(ref_status.get('available')),
-            'base_record_count': len(base_recs),
-            'three_model': {
-                'totals': model_totals,
-                'by_module': {m: dict(model_by_module[m]) for m in MODELS},
-                'exact_count_agree': exact_count_agree,
-                'exact_count_agree_rate': round(exact_count_agree * 100.0 / max(1, len(base_recs)), 1),
-            },
-            'lab_run_count': run_count,
-            'method_telemetry': latency_chart,
-            'teacher_decisions': decision_stats,
-        })
+                lab_runs = 0
+        return jsonify(
+            reference_set=ref,
+            formal_metrics_available=bool(ref.get('available')),
+            base_record_count=sum(not r['is_custom'] for r in data['records']),
+            lab_run_count=lab_runs,
+            teacher_decisions={},
+        )
 
     return api

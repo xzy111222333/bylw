@@ -50,6 +50,7 @@ function modClass(m) {
         <div v-if="loading" class="empty-box">正在加载该生历次作业记录…</div>
         <div v-else-if="error" class="alert-box alert-error">{{ error }}</div>
         <template v-else-if="data">
+          <p class="card-sub">以下为当前采用的分析结果，包含未核验预测，仅反映已导入评语。</p>
           <div class="recur-box">
             <div class="recur-title">高频反复出错知识点</div>
             <div class="recur-tags">
@@ -84,7 +85,7 @@ function modClass(m) {
                   <span>{{ it.behavior }}</span>
                 </div>
               </div>
-              <div v-else class="card-sub">本批次无待改错误项（达标或仅表扬）</div>
+              <div v-else class="card-sub">当前没有可展示的问题项，请结合分析与核验状态查看原文。</div>
             </article>
           </div>
         </template>

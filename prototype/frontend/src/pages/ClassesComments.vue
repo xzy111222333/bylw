@@ -2,11 +2,21 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import {
   FolderOpen, FolderPlus, FilePlus2, Upload, Download, Search, Trash2,
-  CheckCircle2, Clock, ShieldCheck, Plus, X, ExternalLink, UserCheck, FileSpreadsheet
+  CheckCircle2, Clock, ShieldCheck, Plus, X, ExternalLink, UserCheck,
+  FileSpreadsheet, Save, RefreshCw, Edit3, Calendar, ChevronRight, Users
 } from 'lucide-vue-next'
+import {
+  analysisStatusMeta,
+  formatDateTime,
+  formatDeductionTag,
+  getClassSchedule,
+  saveClassSchedule,
+} from '../utils/format'
 
 const props = defineProps({
   api: { type: Function, required: true },
+  courses: { type: Array, default: () => [] },
+  activeCourse: { type: Object, default: null },
   openImportTrigger: { type: Number, default: 0 },
 })
 const emit = defineEmits(['open-student', 'open-review', 'data-changed'])
@@ -28,9 +38,44 @@ const totalPages = ref(1)
 const error = ref('')
 const notice = ref('')
 
+const classTab = ref('assignments') // 'assignments' | 'students' | 'settings'
+const assignmentTab = ref('comments') // 'comments' | 'analysis' | 'overview'
+
+// Roster management
+const roster = ref([])
+const rosterText = ref('')
+const singleStudent = ref({ student_id: '', anon_code: '', display_alias: '', name: '' })
+const rosterLoading = ref(false)
+const rosterBusy = ref(false)
+
+// Class settings
+const classSettings = ref({
+  name: '',
+  semester: '',
+  note: '',
+  course_id: '',
+  schedule_time: '',
+  archived: false,
+})
+const settingsBusy = ref(false)
+
+// Assignment batch analysis & metadata
+const jobs = ref([])
+const jobsLoading = ref(false)
+const analysisMethod = ref('keyword-rules')
+const analysisScope = ref('unanalyzed')
+const analysisConsented = ref(false)
+const analysisBusy = ref(false)
+const assignMetaForm = ref({ due_date: '', shared_task_key: '' })
+const assignMetaBusy = ref(false)
+
+const selectedClassRecord = computed(() => classes.value.find(c => c.id === selectedClass.value) || null)
+const selectedAssignmentRecord = computed(() => selectedClassRecord.value?.assignments?.find(a => a.name === selectedAssignment.value) || null)
+const assignmentId = computed(() => selectedAssignmentRecord.value?.id || '')
+
 // Create class / assignment inline state
 const showNewClass = ref(false)
-const newClassForm = ref({ name: '', semester: '2026秋', note: '' })
+const newClassForm = ref({ name: '', semester: props.activeCourse?.semester || '2026秋季学期', schedule_time: '', note: '' })
 const showNewAssign = ref(false)
 const newAssignForm = ref({ class_id: 'CLS-THU', name: '', module: 'Word' })
 
@@ -47,6 +92,11 @@ const manualForm = ref({
   comment: '',
 })
 const manualBusy = ref(false)
+
+// Edit single custom comment drawer
+const editingComment = ref(null)
+const editCommentForm = ref({ comment: '', reason: '教师修订评语表述' })
+const editCommentBusy = ref(false)
 
 // 3-Step Excel/CSV Import & Live Anonymization Wizard Drawer
 const showImport = ref(false)
@@ -78,6 +128,8 @@ async function loadClasses() {
       manualForm.value.class_id = classes.value[0].id
       newAssignForm.value.class_id = classes.value[0].id
     }
+    if (selectedClass.value) syncClassSettings()
+    if (selectedAssignment.value) syncAssignMeta()
   } catch (e) {
     error.value = e.message || '加载班级目录失败'
   }
@@ -107,6 +159,232 @@ async function loadComments() {
   }
 }
 
+async function loadRoster() {
+  if (!selectedClass.value) return
+  rosterLoading.value = true
+  try {
+    const res = await props.api(`/workspace/classes/${encodeURIComponent(selectedClass.value)}/roster`)
+    roster.value = res.items || []
+  } catch (e) {
+    error.value = e.message || '加载学生名单失败'
+  } finally {
+    rosterLoading.value = false
+  }
+}
+
+function parseRosterInput(rawText) {
+  const text = String(rawText || '').trim()
+  if (!text) return []
+  if (text.startsWith('[')) {
+    try {
+      const parsed = JSON.parse(text)
+      return Array.isArray(parsed) ? parsed : []
+    } catch {
+      // fallback to delimited rows
+    }
+  }
+  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean)
+  const out = []
+  for (let i = 0; i < lines.length; i += 1) {
+    const cols = lines[i].split(/[,，\t;；]/).map(v => v.trim())
+    if (i === 0 && /学号|student|编号/i.test(cols[0] || '')) continue
+    const [student_id, anon_code, name, display_alias] = cols
+    if (!student_id && !anon_code) continue
+    out.push({
+      student_id: student_id || '',
+      anon_code: anon_code || '',
+      name: name || '',
+      display_alias: display_alias || anon_code || student_id,
+    })
+  }
+  return out
+}
+
+async function addSingleStudent() {
+  const s = singleStudent.value
+  if (!selectedClass.value) return
+  if (!s.student_id.trim() && !s.anon_code.trim()) {
+    error.value = '请至少填写学号或匿名编号'
+    return
+  }
+  rosterBusy.value = true
+  error.value = ''
+  try {
+    await props.api(`/workspace/classes/${encodeURIComponent(selectedClass.value)}/roster`, {
+      method: 'POST',
+      body: JSON.stringify({
+        students: [{
+          student_id: s.student_id.trim(),
+          anon_code: s.anon_code.trim(),
+          display_alias: s.display_alias.trim() || s.anon_code.trim() || s.student_id.trim(),
+          name: s.name.trim(),
+        }],
+      }),
+    })
+    singleStudent.value = { student_id: '', anon_code: '', display_alias: '', name: '' }
+    notice.value = '已登记 1 名学生至当前教学班。'
+    await Promise.all([loadRoster(), loadClasses()])
+  } catch (e) {
+    error.value = e.message || '新增学生失败'
+  } finally {
+    rosterBusy.value = false
+  }
+}
+
+async function saveRosterBatch() {
+  const students = parseRosterInput(rosterText.value)
+  if (!selectedClass.value || !students.length) {
+    error.value = '请粘贴至少一行有效学生名单（格式：学号,匿名编号,姓名）'
+    return
+  }
+  rosterBusy.value = true
+  error.value = ''
+  try {
+    const res = await props.api(`/workspace/classes/${encodeURIComponent(selectedClass.value)}/roster`, {
+      method: 'POST',
+      body: JSON.stringify({ students }),
+    })
+    rosterText.value = ''
+    notice.value = `已批量导入 ${res.imported ?? students.length} 名学生（学号已脱敏哈希，不按姓名合并）。`
+    await Promise.all([loadRoster(), loadClasses()])
+  } catch (e) {
+    error.value = e.message || '保存学生名单失败'
+  } finally {
+    rosterBusy.value = false
+  }
+}
+
+async function onRosterCsvUpload(e) {
+  const file = e.target.files?.[0]
+  if (!file) return
+  try {
+    rosterText.value = await file.text()
+    notice.value = `已读取表格文件「${file.name}」，请核对下方内容后点击「批量导入名单」。`
+  } catch {
+    error.value = '读取名单文件失败，请确认文件为 UTF-8 编码的 CSV / TXT。'
+  } finally {
+    e.target.value = ''
+  }
+}
+
+function syncClassSettings() {
+  const c = selectedClassRecord.value || {}
+  classSettings.value = {
+    name: c.name || '',
+    semester: c.semester || '',
+    note: c.note || '',
+    course_id: c.course_id || props.activeCourse?.id || '',
+    schedule_time: getClassSchedule(c),
+    archived: Boolean(c.archived),
+  }
+}
+
+function syncAssignMeta() {
+  const a = selectedAssignmentRecord.value || {}
+  assignMetaForm.value = {
+    due_date: a.due_date || '',
+    shared_task_key: a.shared_task_key || '',
+  }
+}
+
+async function saveClassSettings() {
+  if (!selectedClass.value) return
+  settingsBusy.value = true
+  error.value = ''
+  try {
+    await props.api(`/workspace/classes/${encodeURIComponent(selectedClass.value)}`, {
+      method: 'PUT',
+      body: JSON.stringify(classSettings.value),
+    })
+    saveClassSchedule(selectedClass.value, classSettings.value.schedule_time)
+    notice.value = '班级设置与上课时间已保存。'
+    await loadClasses()
+  } catch (e) {
+    error.value = e.message || '保存班级设置失败'
+  } finally {
+    settingsBusy.value = false
+  }
+}
+
+async function saveAssignmentMeta() {
+  if (!assignmentId.value) return
+  assignMetaBusy.value = true
+  error.value = ''
+  try {
+    await props.api(`/workspace/assignments/${encodeURIComponent(assignmentId.value)}`, {
+      method: 'PUT',
+      body: JSON.stringify(assignMetaForm.value),
+    })
+    notice.value = '作业批次属性已更新。'
+    await loadClasses()
+  } catch (e) {
+    error.value = e.message || '保存作业属性失败'
+  } finally {
+    assignMetaBusy.value = false
+  }
+}
+
+async function loadJobs() {
+  jobsLoading.value = true
+  try {
+    const res = await props.api(`/workspace/analysis/jobs${assignmentId.value ? `?assignment_id=${encodeURIComponent(assignmentId.value)}` : ''}`)
+    jobs.value = res.items || []
+  } catch (e) {
+    error.value = e.message || '加载分析任务失败'
+  } finally {
+    jobsLoading.value = false
+  }
+}
+
+function methodLabel(method) {
+  return {
+    'keyword-rules': '关键词规则（本地）',
+    'tfidf-linear-svc': 'TF-IDF + Linear SVC（本地）',
+    'tfidf-logistic-regression': 'TF-IDF + 逻辑回归（本地）',
+    'llm-direct': '大模型直连（远程 API）',
+    'llm-module': '课程知识约束大模型（远程 API）',
+  }[method] || method
+}
+function methodCost(method) {
+  return method?.startsWith('llm-') ? '远程调用，按量计费' : '本地运行，零调用费'
+}
+function jobStatusLabel(status) {
+  return { queued: '排队中', running: '运行中', completed: '已完成', failed: '失败' }[status] || status
+}
+
+async function startAnalysis() {
+  if (!assignmentId.value || (analysisMethod.value.startsWith('llm-') && !analysisConsented.value)) return
+  analysisBusy.value = true
+  error.value = ''
+  try {
+    await props.api(`/workspace/assignments/${encodeURIComponent(assignmentId.value)}/analysis`, {
+      method: 'POST',
+      body: JSON.stringify({
+        method: analysisMethod.value,
+        taxonomy_version: 'current',
+        scope: analysisScope.value,
+        consented: analysisConsented.value,
+      }),
+    })
+    notice.value = '批量分析任务已提交执行。'
+    await Promise.all([loadJobs(), loadComments(), loadClasses()])
+  } catch (e) {
+    error.value = e.message || '创建分析任务失败'
+  } finally {
+    analysisBusy.value = false
+  }
+}
+
+async function retryJob(job) {
+  try {
+    await props.api(`/workspace/analysis/jobs/${encodeURIComponent(job.id)}/retry`, { method: 'POST' })
+    notice.value = `已重试任务 ${job.id}。`
+    await loadJobs()
+  } catch (e) {
+    error.value = e.message || '重试分析任务失败'
+  }
+}
+
 onMounted(async () => {
   await loadClasses()
   await loadComments()
@@ -119,8 +397,14 @@ watch(() => props.openImportTrigger, val => {
 function pickScope(cid, assign = '') {
   selectedClass.value = cid
   selectedAssignment.value = assign
+  classTab.value = 'assignments'
+  assignmentTab.value = 'comments'
   page.value = 1
+  if (cid) syncClassSettings()
+  if (assign) syncAssignMeta()
   loadComments()
+  if (cid && !assign) loadRoster()
+  if (assign) loadJobs()
 }
 
 function onFilterChange() {
@@ -131,7 +415,7 @@ function onFilterChange() {
 const activeScopeTitle = computed(() => {
   if (selectedAssignment.value) return selectedAssignment.value
   if (selectedClass.value) {
-    return classes.value.find(c => c.id === selectedClass.value)?.name || selectedClass.value
+    return selectedClassRecord.value?.name || selectedClass.value
   }
   return '全部教学班与作业批次'
 })
@@ -139,11 +423,17 @@ const activeScopeTitle = computed(() => {
 async function createClass() {
   if (!newClassForm.value.name.trim()) return
   try {
-    await props.api('/workspace/classes', {
+    const res = await props.api('/workspace/classes', {
       method: 'POST',
-      body: JSON.stringify(newClassForm.value),
+      body: JSON.stringify({
+        ...newClassForm.value,
+        course_id: props.activeCourse?.id || '',
+      }),
     })
-    newClassForm.value = { name: '', semester: '2026秋', note: '' }
+    if (res?.id && newClassForm.value.schedule_time.trim()) {
+      saveClassSchedule(res.id, newClassForm.value.schedule_time)
+    }
+    newClassForm.value = { name: '', semester: props.activeCourse?.semester || '2026秋季学期', schedule_time: '', note: '' }
     showNewClass.value = false
     notice.value = '已创建新教学班。'
     await loadClasses()
@@ -181,13 +471,50 @@ async function submitManual() {
     manualForm.value.raw_name = ''
     manualForm.value.raw_sid = ''
     manualForm.value.score = ''
-    notice.value = `已录入脱敏评语 ${res.id}（匿名编号 ${res.student}），规则预抽取 ${res.issue_count} 项问题。`
+    notice.value = `已录入脱敏评语 ${res.id}（匿名编号 ${res.student}）。`
     await Promise.all([loadClasses(), loadComments()])
     emit('data-changed')
   } catch (e) {
     error.value = e.message
   } finally {
     manualBusy.value = false
+  }
+}
+
+function openEditComment(row) {
+  editingComment.value = row
+  editCommentForm.value = {
+    comment: row.text || '',
+    reason: '教师修订评语内容',
+  }
+}
+
+async function saveCommentEdit() {
+  if (!editingComment.value) return
+  const text = editCommentForm.value.comment.trim()
+  if (!text) {
+    error.value = '评语正文不能为空'
+    return
+  }
+  editCommentBusy.value = true
+  error.value = ''
+  try {
+    await props.api(`/workspace/comments/${encodeURIComponent(editingComment.value.id)}`, {
+      method: 'PUT',
+      body: JSON.stringify({
+        comment: text,
+        text_version: editingComment.value.text_version,
+        reason: editCommentForm.value.reason.trim() || '教师修订',
+      }),
+    })
+    notice.value = `已更新评语 ${editingComment.value.id}（旧分析结果已标记为「待重分析」并保留修订留痕）。`
+    editingComment.value = null
+    await loadComments()
+    emit('data-changed')
+  } catch (e) {
+    error.value = e.message || '修改评语失败'
+  } finally {
+    editCommentBusy.value = false
   }
 }
 
@@ -288,10 +615,10 @@ async function commitImport() {
 }
 
 function exportCurrentCsv() {
-  const header = ['记录编号', '匿名学生', '教学班', '模块', '作业批次', '原始分数', '扣分线索', '抽取事项数', '核验状态', '评语内容']
+  const header = ['记录编号', '匿名学生', '教学班', '模块', '作业批次', '原始分数', '扣分线索', '抽取事项数', '核验状态', '分析状态', '评语内容']
   const rows = comments.value.map(r => [
     r.id, r.student, r.class_name, r.module, r.assignment,
-    r.score, r.deduction, r.issue_count, reviewLabel(r.review_state), r.text,
+    r.score, r.deduction, r.issue_count, reviewLabel(r.review_state), analysisStatusMeta(r.analysis_status).label, r.text,
   ])
   const csv = [header, ...rows]
     .map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','))
@@ -345,6 +672,7 @@ function reviewPill(st) {
         <!-- Inline New Class Form -->
         <div v-if="showNewClass" class="inline-form">
           <input v-model="newClassForm.name" class="input input-sm" placeholder="班级名称，如：计科2303周二班" />
+          <input v-model="newClassForm.schedule_time" class="input input-sm" placeholder="上课时间，如：周二 3–4 节" />
           <div class="if-row">
             <input v-model="newClassForm.semester" class="input input-sm" placeholder="学期" style="flex:1" />
             <button type="button" class="btn btn-primary btn-sm" @click="createClass">创建</button>
@@ -387,7 +715,10 @@ function reviewPill(st) {
             >
               <div class="tn-text">
                 <b>{{ cls.name }}</b>
-                <small class="num">{{ cls.students }}人 · {{ cls.comments }}条</small>
+                <small class="num">
+                  {{ cls.students }}人 · {{ cls.comments }}条
+                  <template v-if="getClassSchedule(cls)"> · {{ getClassSchedule(cls) }}</template>
+                </small>
               </div>
             </button>
             <div class="tree-children">
@@ -408,139 +739,423 @@ function reviewPill(st) {
         </div>
       </aside>
 
-      <!-- Right Main Table Workspace -->
+      <!-- Right Main Workspace (Strictly Single-Level Context Tabs + Breadcrumb) -->
       <section class="card cc-main">
-        <div class="cc-toolbar">
-          <div class="cc-title-block">
-            <h2 class="card-title">{{ activeScopeTitle }}</h2>
-            <span class="pill pill-blue num">共 {{ total }} 条评语</span>
+        <!-- Context Breadcrumb + Single-Level Tab Strip -->
+        <div v-if="selectedClass" class="scope-bar">
+          <div class="scope-crumbs">
+            <button type="button" class="crumb-link" @click="pickScope('', '')">全部教学班</button>
+            <ChevronRight :size="13" class="crumb-sep" />
+            <button
+              type="button"
+              class="crumb-link"
+              :class="{ current: !selectedAssignment }"
+              @click="pickScope(selectedClass, '')"
+            >{{ selectedClassRecord?.name || selectedClass }}</button>
+            <template v-if="selectedAssignment">
+              <ChevronRight :size="13" class="crumb-sep" />
+              <span class="crumb-current">{{ selectedAssignment }}</span>
+            </template>
+            <span v-if="!selectedAssignment && getClassSchedule(selectedClassRecord)" class="pill pill-blue">
+              <Clock :size="11" /> {{ getClassSchedule(selectedClassRecord) }}
+            </span>
           </div>
-          <div class="cc-actions">
-            <button type="button" class="btn btn-sm" @click="showManualDrawer = true">
-              <Plus :size="14" /> 手动录入
-            </button>
-            <button type="button" class="btn btn-sm" @click="exportCurrentCsv">
-              <Download :size="14" /> 导出 CSV
-            </button>
-            <button type="button" class="btn btn-primary btn-sm" @click="openImportWizard">
-              <Upload :size="14" /> 导入 Excel / CSV 评语
-            </button>
+
+          <!-- Class-level Tabs (shown ONLY when viewing a class) -->
+          <div v-if="!selectedAssignment" class="seg-tabs">
+            <button type="button" class="seg-tab" :class="{ active: classTab === 'assignments' }" @click="classTab = 'assignments'">作业</button>
+            <button type="button" class="seg-tab" :class="{ active: classTab === 'students' }" @click="classTab = 'students'; loadRoster()">学生</button>
+            <button type="button" class="seg-tab" :class="{ active: classTab === 'settings' }" @click="classTab = 'settings'; syncClassSettings()">设置</button>
+          </div>
+
+          <!-- Assignment-level Tabs (shown ONLY when viewing an assignment) -->
+          <div v-else class="seg-tabs">
+            <button type="button" class="seg-tab" :class="{ active: assignmentTab === 'comments' }" @click="assignmentTab = 'comments'">评语与结果</button>
+            <button type="button" class="seg-tab" :class="{ active: assignmentTab === 'analysis' }" @click="assignmentTab = 'analysis'; loadJobs()">分析任务</button>
+            <button type="button" class="seg-tab" :class="{ active: assignmentTab === 'overview' }" @click="assignmentTab = 'overview'; syncAssignMeta()">教学概览</button>
           </div>
         </div>
 
-        <!-- Search & Filter Strip -->
-        <div class="cc-filters">
-          <div class="search-wrap">
-            <Search :size="14" class="search-ico" />
-            <input
-              v-model="searchQuery"
-              class="input input-sm search-input"
-              placeholder="搜索记录编号、匿名学生（如 S017）或评语关键词…"
-              @keyup.enter="onFilterChange"
-            />
+        <!-- CLASS VIEW: STUDENTS ROSTER -->
+        <div v-if="selectedClass && !selectedAssignment && classTab === 'students'" class="detail-panel">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">学生名单</h3>
+              <div class="card-sub">采用教师隔离的脱敏学号稳定匹配学生身份，绝不按姓名模糊合并。</div>
+            </div>
+            <span class="pill pill-blue num"><Users :size="12" /> 已登记 {{ roster.length }} 人</span>
           </div>
-          <select v-model="moduleFilter" class="select select-sm" @change="onFilterChange">
-            <option value="">全部模块</option>
-            <option value="Word">Word</option>
-            <option value="Excel">Excel</option>
-            <option value="PPT">PPT</option>
-          </select>
-          <select v-model="statusFilter" class="select select-sm" @change="onFilterChange">
-            <option value="">全部类型</option>
-            <option value="has_issue">含错误问题</option>
-            <option value="praise">仅表扬 / 无错</option>
-          </select>
-          <select v-model="reviewFilter" class="select select-sm" @change="onFilterChange">
-            <option value="">全部核验状态</option>
-            <option value="pending">待核验</option>
-            <option value="partial">部分核验</option>
-            <option value="verified">已核验</option>
-            <option value="clean">无错/表扬</option>
-          </select>
-          <button type="button" class="btn btn-soft btn-sm" @click="onFilterChange">筛选</button>
-        </div>
 
-        <!-- Data Table -->
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th style="width:92px">编号</th>
-                <th style="width:92px">匿名学生</th>
-                <th style="width:170px">模块与作业批次</th>
-                <th>脱敏评语原文摘要</th>
-                <th style="width:90px">分数/扣分</th>
-                <th style="width:72px">问题数</th>
-                <th style="width:88px">核验状态</th>
-                <th style="width:118px">操作</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-if="tableLoading && !comments.length">
-                <td colspan="8" class="empty-box">正在加载评语数据…</td>
-              </tr>
-              <tr v-else-if="!comments.length">
-                <td colspan="8" class="empty-box">当前筛选条件下暂无评语记录</td>
-              </tr>
-              <template v-else>
-              <tr v-for="r in comments" :key="r.id">
-                <td>
-                  <b class="num">{{ r.id }}</b>
-                  <span v-if="r.is_custom" class="pill pill-violet" style="margin-left:4px;font-size:10px">导入</span>
-                </td>
-                <td>
-                  <button type="button" class="stu-pill-btn num" @click="emit('open-student', r.student)" title="查看历次作业轨迹">
-                    <UserCheck :size="12" /> {{ r.student }}
-                  </button>
-                </td>
-                <td>
-                  <div class="mod-cell">
-                    <span class="pill" :class="modPill(r.module)">{{ r.module }}</span>
-                    <span class="asg-sub" :title="r.assignment">{{ r.assignment }}</span>
-                  </div>
-                </td>
-                <td>
-                  <div class="text-cell" :title="r.text">{{ r.text }}</div>
-                </td>
-                <td class="num">
-                  <div v-if="r.score" class="score-val">{{ r.score }} 分</div>
-                  <div v-if="r.deduction" class="deduct-val">{{ r.deduction }}</div>
-                  <span v-if="!r.score && !r.deduction" class="card-sub">—</span>
-                </td>
-                <td class="num">
-                  <span class="pill" :class="r.issue_count > 0 ? 'pill-amber' : 'pill-slate'">{{ r.issue_count }} 项</span>
-                </td>
-                <td>
-                  <span class="pill" :class="reviewPill(r.review_state)">{{ reviewLabel(r.review_state) }}</span>
-                </td>
-                <td>
-                  <div class="row-ops">
-                    <button type="button" class="btn btn-sm" @click="emit('open-review', r.id)">
-                      <ExternalLink :size="12" /> 核验
+          <!-- Quick Single Student Add -->
+          <div class="quick-add-box">
+            <div class="qa-title">快速登记单名学生</div>
+            <div class="qa-row">
+              <input v-model="singleStudent.student_id" class="input input-sm" placeholder="学号（用于稳定脱敏）" />
+              <input v-model="singleStudent.anon_code" class="input input-sm" placeholder="匿名编号（如 S088，可留空）" />
+              <input v-model="singleStudent.display_alias" class="input input-sm" placeholder="展示别名（可选）" />
+              <input v-model="singleStudent.name" class="input input-sm" placeholder="姓名（仅作脱敏参考）" />
+              <button type="button" class="btn btn-soft btn-sm" :disabled="rosterBusy" @click="addSingleStudent">
+                <Plus :size="13" /> 添加
+              </button>
+            </div>
+          </div>
+
+          <div v-if="rosterLoading" class="empty-box">正在加载学生名单…</div>
+          <div v-else class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>匿名编号</th>
+                  <th>展示别名</th>
+                  <th>脱敏学号</th>
+                  <th>在班状态</th>
+                  <th>登记时间</th>
+                  <th style="width:100px">轨迹</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="s in roster" :key="s.student_id">
+                  <td><b class="num">{{ s.anon_code || '—' }}</b></td>
+                  <td>{{ s.display_alias || s.anon_code || '—' }}</td>
+                  <td class="num card-sub">{{ s.sid_masked || '已哈希脱敏' }}</td>
+                  <td><span class="pill pill-green">{{ s.status === 'active' || !s.status ? '在读' : s.status }}</span></td>
+                  <td class="num card-sub">{{ formatDateTime(s.joined_at) }}</td>
+                  <td>
+                    <button type="button" class="btn btn-sm" @click="emit('open-student', s.anon_code)">
+                      历次轨迹
                     </button>
-                    <button
-                      v-if="r.is_custom"
-                      type="button"
-                      class="btn btn-danger-soft btn-icon btn-sm"
-                      title="删除此自定义记录"
-                      @click="removeCustom(r)"
-                    >
-                      <Trash2 :size="13" />
-                    </button>
-                  </div>
-                </td>
-              </tr>
-              </template>
-            </tbody>
-          </table>
+                  </td>
+                </tr>
+                <tr v-if="!roster.length">
+                  <td colspan="6" class="empty-box">当前班级尚未导入学生名单；也可直接导入评语表格自动建立匿名编号。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Batch Chinese Paste / CSV Import -->
+          <div class="detail-form" style="margin-top:14px">
+            <div class="roster-batch-head">
+              <label class="f-lbl" style="margin:0">批量粘贴或上传学生名单（每行：学号, 匿名编号, 姓名，支持逗号或 Tab 分隔）</label>
+              <label class="btn btn-sm" style="cursor:pointer">
+                <Upload :size="13" /> 读取 CSV 文件
+                <input type="file" accept=".csv,.txt" @change="onRosterCsvUpload" hidden />
+              </label>
+            </div>
+            <textarea
+              v-model="rosterText"
+              class="textarea"
+              rows="4"
+              placeholder="示例（直接从教务系统 Excel 复制两三列粘贴即可）：&#10;20260001, S001, 张三&#10;20260002, S002, 李四"
+            ></textarea>
+            <div>
+              <button type="button" class="btn btn-primary btn-sm" :disabled="rosterBusy" @click="saveRosterBatch">
+                <Users :size="13" /> {{ rosterBusy ? '导入中…' : '批量导入名单' }}
+              </button>
+            </div>
+          </div>
         </div>
 
-        <!-- Pagination -->
-        <div class="cc-pager">
-          <span class="card-sub num">第 {{ page }} / {{ totalPages }} 页 · 共 {{ total }} 条</span>
-          <div class="pager-btns">
-            <button type="button" class="btn btn-sm" :disabled="page <= 1" @click="page--; loadComments()">上一页</button>
-            <button type="button" class="btn btn-sm" :disabled="page >= totalPages" @click="page++; loadComments()">下一页</button>
+        <!-- CLASS VIEW: SETTINGS -->
+        <div v-else-if="selectedClass && !selectedAssignment && classTab === 'settings'" class="detail-panel detail-form">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">班级设置</h3>
+              <div class="card-sub">维护教学班归属课程、学期与上课节次时间，供工作台与诊断筛选联动。</div>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div>
+              <label class="f-lbl">班级名称 *</label>
+              <input v-model="classSettings.name" class="input" style="width:100%" />
+            </div>
+            <div>
+              <label class="f-lbl">所属课程</label>
+              <select v-model="classSettings.course_id" class="select" style="width:100%">
+                <option value="">未指定课程</option>
+                <option v-for="c in courses" :key="c.id" :value="String(c.id)">
+                  {{ c.name || c.course_name }}{{ c.semester ? ` · ${c.semester}` : '' }}
+                </option>
+              </select>
+            </div>
+            <div>
+              <label class="f-lbl">所属学期</label>
+              <input v-model="classSettings.semester" class="input" style="width:100%" placeholder="如：2026秋季学期" />
+            </div>
+            <div>
+              <label class="f-lbl">上课时间 / 节次</label>
+              <input v-model="classSettings.schedule_time" class="input" style="width:100%" placeholder="如：周四 3–4 节 · 机房 A302" />
+            </div>
+          </div>
+          <div>
+            <label class="f-lbl">教学班备注</label>
+            <input v-model="classSettings.note" class="input" style="width:100%" placeholder="例如：实验课对照班、重修合班说明等" />
+          </div>
+          <label class="auto-check">
+            <input v-model="classSettings.archived" type="checkbox" />
+            <span>归档此教学班（保留历史数据，默认不作为当前授课班）</span>
+          </label>
+          <div>
+            <button type="button" class="btn btn-primary btn-sm" :disabled="settingsBusy" @click="saveClassSettings">
+              <Save :size="13" /> {{ settingsBusy ? '保存中…' : '保存设置' }}
+            </button>
+          </div>
+        </div>
+
+        <!-- ASSIGNMENT VIEW: BATCH ANALYSIS JOBS -->
+        <div v-else-if="selectedAssignment && assignmentTab === 'analysis'" class="detail-panel">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">分析任务</h3>
+              <div class="card-sub">{{ selectedAssignmentRecord?.name }} · {{ selectedAssignmentRecord?.module }} · 批量抽取与失败重试</div>
+            </div>
+            <button type="button" class="btn btn-sm" @click="loadJobs"><RefreshCw :size="13" /> 刷新</button>
+          </div>
+          <div class="form-grid-2">
+            <div>
+              <label class="f-lbl">分析方法</label>
+              <select v-model="analysisMethod" class="select" style="width:100%">
+                <option v-for="m in ['keyword-rules','tfidf-linear-svc','tfidf-logistic-regression','llm-direct','llm-module']" :key="m" :value="m">
+                  {{ methodLabel(m) }} · {{ methodCost(m) }}
+                </option>
+              </select>
+            </div>
+            <div>
+              <label class="f-lbl">处理范围</label>
+              <select v-model="analysisScope" class="select" style="width:100%">
+                <option value="unanalyzed">仅未分析 / 待重分析</option>
+                <option value="all">全部评语记录</option>
+                <option value="failed">仅失败记录</option>
+              </select>
+            </div>
+          </div>
+          <label v-if="analysisMethod.startsWith('llm-')" class="auto-check" style="margin-top:10px">
+            <input v-model="analysisConsented" type="checkbox" />
+            <span>我已确认将此作业批次的脱敏评语发送至远程大模型接口（按量计费）</span>
+          </label>
+          <div style="margin-top:12px">
+            <button type="button" class="btn btn-primary btn-sm" :disabled="analysisBusy || (analysisMethod.startsWith('llm-') && !analysisConsented)" @click="startAnalysis">
+              {{ analysisBusy ? '创建中…' : '开始批量分析' }}
+            </button>
+          </div>
+          <div class="table-wrap" style="margin-top:14px">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>任务编号</th>
+                  <th>执行方法</th>
+                  <th>任务状态</th>
+                  <th>处理进度</th>
+                  <th>创建时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="j in jobs" :key="j.id">
+                  <td class="num">{{ j.id }}</td>
+                  <td>{{ methodLabel(j.method) }}</td>
+                  <td>
+                    <span class="pill" :class="j.status === 'failed' ? 'pill-red' : j.status === 'completed' ? 'pill-green' : 'pill-blue'">
+                      {{ jobStatusLabel(j.status) }}
+                    </span>
+                  </td>
+                  <td class="num">{{ j.processed ?? j.completed_count ?? 0 }} / {{ j.total ?? j.total_count ?? 0 }}</td>
+                  <td class="num card-sub">{{ formatDateTime(j.created_at) }}</td>
+                  <td>
+                    <button v-if="j.status === 'failed'" type="button" class="btn btn-sm" @click="retryJob(j)">重试失败项</button>
+                    <span v-else class="card-sub">—</span>
+                  </td>
+                </tr>
+                <tr v-if="!jobs.length">
+                  <td colspan="6" class="empty-box">暂无分析任务</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ASSIGNMENT VIEW: TEACHING OVERVIEW & METADATA -->
+        <div v-else-if="selectedAssignment && assignmentTab === 'overview'" class="detail-panel detail-form">
+          <div class="card-head" style="margin-bottom:0">
+            <div>
+              <h3 class="card-title">教学概览</h3>
+              <div class="card-sub">{{ selectedClassRecord?.name }} · {{ selectedAssignmentRecord?.name }}</div>
+            </div>
+            <span class="pill" :class="modPill(selectedAssignmentRecord?.module)">{{ selectedAssignmentRecord?.module }}</span>
+          </div>
+          <div class="overview-grid">
+            <div><b class="num">{{ selectedAssignmentRecord?.comments ?? total }}</b><span>批改评语记录</span></div>
+            <div><b class="num">{{ selectedAssignmentRecord?.analyzed ?? 0 }}</b><span>已完成分析</span></div>
+            <div><b class="num">{{ selectedAssignmentRecord?.verified ?? 0 }}</b><span>已完成人工核验</span></div>
+          </div>
+          <p class="card-sub" style="margin:0">统计口径严格以当前已导入且已分析的评语为分母，页面不推断未交作业情况或班级整体掌握率。</p>
+          <div class="form-grid-2" style="margin-top:6px">
+            <div>
+              <label class="f-lbl"><Calendar :size="12" /> 作业截止日期（可选）</label>
+              <input v-model="assignMetaForm.due_date" type="date" class="input" style="width:100%" />
+            </div>
+            <div>
+              <label class="f-lbl">跨班同题对比分组键（可选）</label>
+              <input v-model="assignMetaForm.shared_task_key" class="input" style="width:100%" placeholder="相同分组键的作业将在诊断看板自动对比" />
+            </div>
+          </div>
+          <div>
+            <button type="button" class="btn btn-soft btn-sm" :disabled="assignMetaBusy" @click="saveAssignmentMeta">
+              <Save :size="13" /> {{ assignMetaBusy ? '保存中…' : '保存作业属性' }}
+            </button>
+          </div>
+        </div>
+
+        <!-- DEFAULT / COMMENTS TABLE VIEW -->
+        <div v-else>
+          <div class="cc-toolbar">
+            <div class="cc-title-block">
+              <h2 class="card-title">{{ activeScopeTitle }}</h2>
+              <span class="pill pill-blue num">共 {{ total }} 条评语</span>
+            </div>
+            <div class="cc-actions">
+              <button type="button" class="btn btn-sm" @click="showManualDrawer = true">
+                <Plus :size="14" /> 手动录入
+              </button>
+              <button type="button" class="btn btn-sm" @click="exportCurrentCsv">
+                <Download :size="14" /> 导出 CSV
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" @click="openImportWizard">
+                <Upload :size="14" /> 导入 Excel / CSV 评语
+              </button>
+            </div>
+          </div>
+
+          <!-- Search & Filter Strip -->
+          <div class="cc-filters">
+            <div class="search-wrap">
+              <Search :size="14" class="search-ico" />
+              <input
+                v-model="searchQuery"
+                class="input input-sm search-input"
+                placeholder="搜索记录编号、匿名学生（如 S017）或评语关键词…"
+                @keyup.enter="onFilterChange"
+              />
+            </div>
+            <select v-model="moduleFilter" class="select select-sm" @change="onFilterChange">
+              <option value="">全部模块</option>
+              <option value="Word">Word</option>
+              <option value="Excel">Excel</option>
+              <option value="PPT">PPT</option>
+            </select>
+            <select v-model="statusFilter" class="select select-sm" @change="onFilterChange">
+              <option value="">全部类型</option>
+              <option value="has_issue">含错误问题</option>
+              <option value="praise">仅表扬 / 无错</option>
+            </select>
+            <select v-model="reviewFilter" class="select select-sm" @change="onFilterChange">
+              <option value="">全部核验状态</option>
+              <option value="pending">待核验</option>
+              <option value="partial">部分核验</option>
+              <option value="verified">已核验</option>
+              <option value="clean">无错/表扬</option>
+            </select>
+            <button type="button" class="btn btn-soft btn-sm" @click="onFilterChange">筛选</button>
+          </div>
+
+          <!-- Data Table -->
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:96px">编号</th>
+                  <th style="width:92px">匿名学生</th>
+                  <th style="width:166px">模块与作业批次</th>
+                  <th>脱敏评语原文摘要</th>
+                  <th style="width:92px">分数/扣分</th>
+                  <th style="width:72px">问题数</th>
+                  <th style="width:96px">核验状态</th>
+                  <th style="width:92px">分析状态</th>
+                  <th style="width:138px">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-if="tableLoading && !comments.length">
+                  <td colspan="9" class="empty-box">正在加载评语数据…</td>
+                </tr>
+                <tr v-else-if="!comments.length">
+                  <td colspan="9" class="empty-box">当前筛选条件下暂无评语记录</td>
+                </tr>
+                <template v-else>
+                  <tr v-for="r in comments" :key="r.id">
+                    <td>
+                      <b class="num">{{ r.id }}</b>
+                      <span v-if="r.is_custom" class="pill pill-violet" style="margin-left:4px;font-size:10px">导入</span>
+                    </td>
+                    <td>
+                      <button type="button" class="stu-pill-btn num" @click="emit('open-student', r.student)" title="查看历次作业轨迹">
+                        <UserCheck :size="12" /> {{ r.student }}
+                      </button>
+                    </td>
+                    <td>
+                      <div class="mod-cell">
+                        <span class="pill" :class="modPill(r.module)">{{ r.module }}</span>
+                        <span class="asg-sub" :title="r.assignment">{{ r.assignment }}</span>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="text-cell" :title="r.text">{{ r.text }}</div>
+                    </td>
+                    <td class="num">
+                      <div v-if="r.score" class="score-val">{{ r.score }} 分</div>
+                      <div v-if="r.deduction" class="deduct-val">{{ formatDeductionTag(r.deduction) }}</div>
+                      <span v-if="!r.score && !r.deduction" class="card-sub">—</span>
+                    </td>
+                    <td class="num">
+                      <span class="pill" :class="r.issue_count > 0 ? 'pill-amber' : 'pill-slate'">{{ r.issue_count }} 项</span>
+                    </td>
+                    <td>
+                      <span class="pill" :class="reviewPill(r.review_state)">{{ reviewLabel(r.review_state) }}</span>
+                      <div v-if="r.adopted_source_label" class="source-sub" :title="r.adopted_source_label">{{ r.adopted_source_label }}</div>
+                    </td>
+                    <td>
+                      <span class="pill" :class="analysisStatusMeta(r.analysis_status).cls">
+                        {{ analysisStatusMeta(r.analysis_status).label }}
+                      </span>
+                    </td>
+                    <td>
+                      <div class="row-ops">
+                        <button type="button" class="btn btn-sm" @click="emit('open-review', r.id)">
+                          <ExternalLink :size="12" /> 核验
+                        </button>
+                        <button
+                          v-if="r.is_custom"
+                          type="button"
+                          class="btn btn-icon btn-sm"
+                          title="编辑自定义评语"
+                          @click="openEditComment(r)"
+                        >
+                          <Edit3 :size="12" />
+                        </button>
+                        <button
+                          v-if="r.is_custom"
+                          type="button"
+                          class="btn btn-danger-soft btn-icon btn-sm"
+                          title="删除此自定义记录"
+                          @click="removeCustom(r)"
+                        >
+                          <Trash2 :size="12" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div class="cc-pager">
+            <span class="card-sub num">第 {{ page }} / {{ totalPages }} 页 · 共 {{ total }} 条</span>
+            <div class="pager-btns">
+              <button type="button" class="btn btn-sm" :disabled="page <= 1" @click="page--; loadComments()">上一页</button>
+              <button type="button" class="btn btn-sm" :disabled="page >= totalPages" @click="page++; loadComments()">下一页</button>
+            </div>
           </div>
         </div>
       </section>
@@ -750,12 +1365,70 @@ function reviewPill(st) {
         </div>
       </aside>
     </div>
+
+    <!-- Edit Custom Comment Drawer -->
+    <div v-if="editingComment" class="drawer-backdrop" @click.self="editingComment = null">
+      <aside class="drawer-panel" style="width:min(520px, 95vw)" role="dialog" aria-label="编辑评语内容">
+        <div class="drawer-head">
+          <div>
+            <h2>编辑评语 · {{ editingComment.id }}</h2>
+            <div class="card-sub">修订后将保留修改留痕，并将旧抽取结果标记为「待重分析」</div>
+          </div>
+          <button class="btn btn-icon" @click="editingComment = null"><X :size="16" /></button>
+        </div>
+        <div class="drawer-body wiz-form">
+          <div>
+            <label class="f-lbl">评语正文 *</label>
+            <textarea v-model="editCommentForm.comment" class="textarea" rows="6" style="width:100%"></textarea>
+          </div>
+          <div>
+            <label class="f-lbl">修订原因说明</label>
+            <input v-model="editCommentForm.reason" class="input" style="width:100%" placeholder="如：修正错别字或补充扣分说明" />
+          </div>
+        </div>
+        <div class="drawer-foot">
+          <button type="button" class="btn" @click="editingComment = null">取消</button>
+          <button type="button" class="btn btn-primary" :disabled="editCommentBusy" @click="saveCommentEdit">
+            <Save :size="14" /> {{ editCommentBusy ? '保存中…' : '保存评语修订' }}
+          </button>
+        </div>
+      </aside>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.cc-layout { display: grid; grid-template-columns: 262px minmax(0, 1fr); gap: 14px; align-items: start; }
-.cc-tree { padding: 14px 12px; position: sticky; top: 72px; max-height: calc(100vh - 96px); display: flex; flex-direction: column; }
+.cc-layout { display: grid; grid-template-columns: 268px minmax(0, 1fr); gap: 14px; align-items: start; }
+.scope-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--surface-subtle);
+}
+.scope-crumbs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; }
+.crumb-link {
+  border: none; background: transparent; padding: 2px 4px; border-radius: 5px;
+  color: var(--muted); font-size: 13px; font-weight: 500;
+}
+.crumb-link:hover { color: var(--primary); background: var(--primary-soft); }
+.crumb-link.current { color: var(--ink); font-weight: 700; }
+.crumb-sep { color: #cbd5e1; }
+.crumb-current { color: var(--ink); font-weight: 700; }
+
+.detail-panel { padding: 16px; }
+.detail-form { display: flex; flex-direction: column; gap: 12px; }
+.quick-add-box {
+  padding: 11px 12px; border-radius: 8px; background: var(--surface-subtle);
+  border: 1px solid var(--border); margin-bottom: 12px;
+}
+.qa-title { font-size: 12px; font-weight: 700; color: var(--ink-2); margin-bottom: 8px; }
+.qa-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 8px; align-items: center; }
+.roster-batch-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+.overview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.overview-grid > div { padding: 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-subtle); }
+.overview-grid b { display: block; font-size: 22px; color: var(--primary); line-height: 1.2; }
+.overview-grid span { color: var(--muted); font-size: 12px; margin-top: 3px; display: block; }
+
+.cc-tree { padding: 14px 12px; position: sticky; top: 70px; max-height: calc(100vh - 92px); display: flex; flex-direction: column; }
 .tree-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px; }
 .tree-head-actions { display: flex; gap: 4px; }
 .inline-form { display: flex; flex-direction: column; gap: 6px; padding: 9px; margin-bottom: 10px; background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 7px; }
@@ -769,8 +1442,9 @@ function reviewPill(st) {
 .tree-node:hover { background: var(--surface-hover); color: var(--ink); }
 .tree-node.active { background: var(--primary-soft); color: var(--primary); border-color: #bfdbfe; font-weight: 600; }
 .tree-group { display: flex; flex-direction: column; gap: 2px; }
+.tn-text { min-width: 0; }
 .tn-text b { display: block; font-size: 13px; }
-.tn-text small { font-size: 11px; color: var(--muted); font-weight: 400; }
+.tn-text small { font-size: 11px; color: var(--muted); font-weight: 400; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tree-children { padding-left: 10px; display: flex; flex-direction: column; gap: 2px; border-left: 1px solid var(--border); margin-left: 10px; }
 .tree-asg { padding: 5px 8px; font-size: 12.5px; }
 .mod-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
@@ -792,10 +1466,11 @@ function reviewPill(st) {
 .stu-pill-btn { display: inline-flex; align-items: center; gap: 4px; border: 1px solid #dbeafe; background: var(--primary-soft); color: var(--primary); border-radius: 6px; padding: 3px 7px; font-size: 12px; font-weight: 600; }
 .stu-pill-btn:hover { background: #dbeafe; }
 .mod-cell { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; }
-.asg-sub { font-size: 12px; color: var(--ink-2); max-width: 155px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.text-cell { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; max-width: 440px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.asg-sub { font-size: 12px; color: var(--ink-2); max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.text-cell { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; max-width: 420px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .score-val { font-size: 12.5px; font-weight: 700; color: var(--ink); }
 .deduct-val { font-size: 11.5px; color: var(--red); }
+.source-sub { font-size: 11px; color: var(--muted); margin-top: 2px; max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row-ops { display: flex; align-items: center; gap: 5px; }
 .cc-pager { padding: 11px 16px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
 .pager-btns { display: flex; gap: 6px; }
@@ -816,7 +1491,7 @@ function reviewPill(st) {
 .upload-drop:hover { background: #eff6ff; border-color: var(--primary); }
 .upload-drop span { font-size: 12px; color: var(--muted); }
 .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.f-lbl { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); margin-bottom: 5px; }
+.f-lbl { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: var(--ink-2); margin-bottom: 5px; }
 
 .wiz-step2 { display: flex; flex-direction: column; gap: 12px; }
 .privacy-banner { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 8px; background: var(--green-soft); border: 1px solid #a7f3d0; color: #065f46; font-size: 12.5px; }
@@ -832,8 +1507,9 @@ function reviewPill(st) {
 @media (max-width: 1024px) {
   .cc-layout { grid-template-columns: 1fr; }
   .cc-tree { position: static; max-height: 300px; }
+  .qa-row { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
-  .form-grid-2, .map-grid { grid-template-columns: 1fr; }
+  .form-grid-2, .map-grid, .overview-grid, .qa-row { grid-template-columns: 1fr; }
 }
 </style>

@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from flask import Flask, jsonify, request
 from flask_cors import CORS
+from auth import auth_api, init_auth
 from method_runner import run_experiment as execute_methods
 from teaching import init_teaching, teaching_api
 from lab import lab_api
@@ -29,8 +30,12 @@ METHODS = [
 
 app = Flask(__name__)
 web_port = int(os.environ.get('PROTOTYPE_WEB_PORT', '5173'))
-_ports = {5173, 5187, web_port}
-CORS(app, resources={r'/api/*': {'origins': [f'http://{host}:{p}' for host in ('127.0.0.1', 'localhost') for p in sorted(_ports)]}})
+_ports = {5173, 5187, 5190, web_port}
+CORS(
+    app,
+    supports_credentials=True,
+    resources={r'/api/*': {'origins': [f'http://{host}:{p}' for host in ('127.0.0.1', 'localhost') for p in sorted(_ports)]}},
+)
 
 
 @contextmanager
@@ -60,6 +65,7 @@ def connect():
         id TEXT PRIMARY KEY, comment_id TEXT NOT NULL, evidence TEXT NOT NULL,
         rationale TEXT NOT NULL, status TEXT NOT NULL, created_at TEXT NOT NULL,
         updated_at TEXT NOT NULL)''')
+    init_auth(db)
     init_teaching(db)
     init_workspace(db)
     return db
@@ -76,6 +82,7 @@ def load_comments():
     return rows
 
 
+app.register_blueprint(auth_api(db_session))
 app.register_blueprint(teaching_api(load_comments, lambda: DATA_FILE, db_session))
 app.register_blueprint(lab_api(load_comments, db_session))
 app.register_blueprint(workspace_api(load_comments, lambda: DATA_FILE, db_session, lambda: TAXONOMY_DIR, lambda: get_reference_status()))

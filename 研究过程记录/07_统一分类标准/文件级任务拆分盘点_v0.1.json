@@ -1,0 +1,21 @@
+{
+  "source_records": 650,
+  "file_level_segments_before_dedup": 1478,
+  "file_level_segments_after_exact_duplicate_dedup": 916,
+  "pilot_tasks": 24,
+  "record_file_count_distribution": {
+    "3": 138,
+    "1": 192,
+    "2": 225,
+    "4": 79,
+    "5": 5,
+    "10": 2,
+    "6": 5,
+    "9": 1,
+    "8": 1,
+    "7": 2
+  },
+  "unidentified_file_records": 79,
+  "task_id_rule": "{record_id}-F{file_order}",
+  "note": "File-level split is preprocessing for annotation. Semicolon clauses remain presegmented candidates and require annotator confirmation."
+}

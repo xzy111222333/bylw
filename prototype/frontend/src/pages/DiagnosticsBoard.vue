@@ -5,6 +5,11 @@ import {
   CheckCircle2, ExternalLink, TrendingUp, BookOpen, GitCompare
 } from 'lucide-vue-next'
 import EChartBox from '../components/EChartBox.vue'
+import {
+  aggregateTrendSeries,
+  formatDeductionTag,
+  splitKnowledgeTags,
+} from '../utils/format'
 
 const props = defineProps({
   api: { type: Function, required: true },
@@ -15,7 +20,7 @@ const emit = defineEmits(['open-student', 'open-review', 'open-prep'])
 const classId = ref(props.initialParams?.class_id || '')
 const moduleFilter = ref(props.initialParams?.module || '')
 const assignment = ref(props.initialParams?.assignment || '')
-const model = ref('GPT')
+const caliber = ref('predicted')
 const metricMode = ref('students') // 'students' | 'rate'
 const selectedKp = ref(props.initialParams?.knowledge || '')
 const rightChartTab = ref('detail') // 'detail' | 'trend'
@@ -34,11 +39,14 @@ async function load() {
     if (classId.value) qs.set('class_id', classId.value)
     if (moduleFilter.value) qs.set('module', moduleFilter.value)
     if (assignment.value) qs.set('assignment', assignment.value)
-    if (model.value) qs.set('model', model.value)
+    qs.set('caliber', caliber.value)
     if (selectedKp.value) qs.set('knowledge', selectedKp.value)
     data.value = await props.api(`/workspace/diagnostics?${qs.toString()}`)
     if (data.value?.drilldown?.knowledge) {
       selectedKp.value = data.value.drilldown.knowledge
+    }
+    if (pairIdx.value >= (data.value?.cross_class?.length || 0)) {
+      pairIdx.value = 0
     }
   } catch (e) {
     error.value = e.message || '加载教学诊断数据失败'
@@ -63,7 +71,7 @@ function resetFilters() {
   classId.value = ''
   moduleFilter.value = ''
   assignment.value = ''
-  model.value = 'GPT'
+  caliber.value = 'predicted'
   selectedKp.value = ''
   load()
 }
@@ -93,9 +101,17 @@ const scopeLabel = computed(() => {
 })
 
 const summary = computed(() => data.value?.summary || {})
+const coverage = computed(() => data.value?.coverage || { included_records: 0, excluded_records: 0, denominator_note: '' })
 const drilldown = computed(() => data.value?.drilldown || null)
 const activePair = computed(() => (data.value?.cross_class || [])[pairIdx.value] || null)
 const activeCases = computed(() => data.value?.typical_cases?.[caseTab.value] || [])
+
+const coverageRate = computed(() => {
+  const total = Number(summary.value.comments || 0)
+  const inc = Number(coverage.value.included_records || 0)
+  if (!total) return 0
+  return Math.min(100, Math.round((inc / total) * 1000) / 10)
+})
 
 // Chart 1: Weak Points Bar Chart (click to drill down)
 const weakBarOption = computed(() => {
@@ -234,8 +250,8 @@ const crossClassOption = computed(() => {
   const isRate = metricMode.value === 'rate'
   return {
     tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-    legend: { top: 0, right: 6, itemWidth: 10, itemHeight: 10, textStyle: { fontSize: 11.5, color: '#475569' } },
-    grid: { left: 36, right: 12, top: 30, bottom: 48 },
+    legend: { type: 'scroll', top: 0, right: 4, itemWidth: 10, itemHeight: 10, textStyle: { fontSize: 11.5, color: '#475569' } },
+    grid: { left: 36, right: 12, top: 32, bottom: 48 },
     xAxis: {
       type: 'category',
       data: p.items.map(i => i.knowledge.length > 6 ? i.knowledge.slice(0, 6) + '…' : i.knowledge),
@@ -251,36 +267,48 @@ const crossClassOption = computed(() => {
     },
     series: [
       {
-        name: p.thu_label,
+        name: p.left_assignment,
         type: 'bar',
         barMaxWidth: 15,
         itemStyle: { color: '#2563eb', borderRadius: [4, 4, 0, 0] },
-        data: p.items.map(i => isRate ? i.thu_rate : i.thu_count),
+        data: p.items.map(i => isRate ? i.left_rate : i.left_count),
       },
       {
-        name: p.exp_label,
+        name: p.right_assignment,
         type: 'bar',
         barMaxWidth: 15,
         itemStyle: { color: '#14b8a6', borderRadius: [4, 4, 0, 0] },
-        data: p.items.map(i => isRate ? i.exp_rate : i.exp_count),
+        data: p.items.map(i => isRate ? i.right_rate : i.right_count),
       },
     ],
   }
 })
 
-// Chart 4: Nature Multi-Line Trend
+// Chart 4: Aggregated Nature Multi-Line Trend (scrollable single-row legend, never overlaps axis)
 const natureTrendOption = computed(() => {
   const bt = data.value?.batch_trend || { batches: [], series: [] }
-  const colors = ['#2563eb', '#0ea5e9', '#14b8a6', '#f59e0b']
+  const aggregated = aggregateTrendSeries(bt.series || [], (bt.batches || []).length)
+  const colors = ['#2563eb', '#0ea5e9', '#14b8a6', '#f59e0b', '#8b5cf6']
   return {
     color: colors,
     tooltip: { trigger: 'axis' },
-    legend: { top: 0, left: 0, itemWidth: 10, itemHeight: 8, textStyle: { fontSize: 11, color: '#475569' } },
-    grid: { left: 38, right: 12, top: 46, bottom: 44 },
+    legend: {
+      type: 'scroll',
+      top: 0,
+      left: 0,
+      right: 0,
+      itemWidth: 10,
+      itemHeight: 8,
+      itemGap: 12,
+      pageIconSize: 10,
+      textStyle: { fontSize: 11, color: '#475569' },
+    },
+    grid: { left: 38, right: 14, top: 34, bottom: 44 },
     xAxis: {
       type: 'category',
-      data: bt.batches.map(n => n.length > 6 ? n.slice(0, 6) + '…' : n),
+      data: (bt.batches || []).map(n => n.length > 6 ? n.slice(0, 6) + '…' : n),
       axisLine: { lineStyle: { color: '#dce6f2' } },
+      axisTick: { show: false },
       axisLabel: { color: '#475569', fontSize: 10.5, rotate: 20 },
     },
     yAxis: {
@@ -288,7 +316,7 @@ const natureTrendOption = computed(() => {
       splitLine: { lineStyle: { color: '#eef3f9', type: 'dashed' } },
       axisLabel: { color: '#64748b', fontSize: 11 },
     },
-    series: (bt.series || []).map(s => ({
+    series: aggregated.map(s => ({
       name: s.name,
       type: 'line',
       smooth: true,
@@ -299,7 +327,7 @@ const natureTrendOption = computed(() => {
   }
 })
 
-// Semicircle Gauge Builder
+// Symmetric Semicircle Gauge Builder (value centered cleanly inside arc)
 function makeGauge(value, color) {
   return {
     series: [{
@@ -308,17 +336,17 @@ function makeGauge(value, color) {
       endAngle: 0,
       min: 0,
       max: 100,
-      radius: '108%',
+      radius: '104%',
       center: ['50%', '74%'],
-      progress: { show: true, width: 12, roundCap: true, itemStyle: { color } },
-      axisLine: { roundCap: true, lineStyle: { width: 12, color: [[1, '#e8eff8']] } },
+      progress: { show: true, width: 11, roundCap: true, itemStyle: { color } },
+      axisLine: { roundCap: true, lineStyle: { width: 11, color: [[1, '#e8eff8']] } },
       pointer: { show: false },
       axisTick: { show: false },
       splitLine: { show: false },
       axisLabel: { show: false },
       detail: {
-        valueAnimation: true,
-        offsetCenter: [0, '-14%'],
+        valueAnimation: false,
+        offsetCenter: [0, '-12%'],
         fontSize: 17,
         fontWeight: 800,
         color: '#0f172a',
@@ -329,8 +357,13 @@ function makeGauge(value, color) {
   }
 }
 
-const verifyGaugeOption = computed(() => makeGauge(summary.value.verified_rate, '#2563eb'))
-const cleanGaugeOption = computed(() => makeGauge(summary.value.clean_rate, '#14b8a6'))
+const verifyGaugeOption = computed(() => makeGauge(summary.value.verified_rate || 0, '#2563eb'))
+const coverageGaugeOption = computed(() => makeGauge(coverageRate.value, '#14b8a6'))
+
+function caseTags(raw) {
+  const tags = splitKnowledgeTags(raw)
+  return { shown: tags.slice(0, 2), more: Math.max(0, tags.length - 2) }
+}
 
 async function toggleBookmark(recordId) {
   try {
@@ -344,7 +377,7 @@ async function toggleBookmark(recordId) {
 
 <template>
   <div class="diag-page">
-    <!-- Sticky Global Filter Bar -->
+    <!-- Sticky Global Filter Bar (flushed cleanly to 58px topbar) -->
     <section class="card filter-bar">
       <div class="filter-controls">
         <span class="filter-tag"><Filter :size="14" /> 诊断范围</span>
@@ -362,11 +395,9 @@ async function toggleBookmark(recordId) {
           <option value="">全部作业批次</option>
           <option v-for="a in filteredAssignments" :key="a.id" :value="a.name">{{ a.name }}</option>
         </select>
-        <select v-model="model" class="select select-sm" @change="load()">
-          <option value="GPT">口径：GPT 抽取</option>
-          <option value="Gemini">口径：Gemini 抽取</option>
-          <option value="DeepSeek">口径：DeepSeek 抽取</option>
-          <option value="confirmed">口径：仅教师已确认</option>
+        <select v-model="caliber" class="select select-sm" @change="load()">
+          <option value="predicted">口径：当前采用结果预测</option>
+          <option value="verified_only">口径：仅已完成人工核验</option>
         </select>
         <div class="seg-tabs">
           <button type="button" class="seg-tab" :class="{ active: metricMode === 'students' }" @click="metricMode = 'students'">学生数</button>
@@ -377,7 +408,7 @@ async function toggleBookmark(recordId) {
       <button
         type="button"
         class="btn btn-primary btn-sm"
-        @click="emit('open-prep', { scopeLabel, weakPoints: data?.weak_points || [] })"
+        @click="emit('open-prep', { scopeLabel, weakPoints: data?.weak_points || [], caliber })"
       >
         <Sparkles :size="14" /> 生成下节课讲评单
       </button>
@@ -417,8 +448,8 @@ async function toggleBookmark(recordId) {
               <div class="mk-item">
                 <span class="mk-icon amber"><AlertCircle :size="16" /></span>
                 <div>
-                  <div class="mk-lbl">人均问题</div>
-                  <div class="mk-val num">{{ summary.avg_issues }} <small>项</small></div>
+                  <div class="mk-lbl">当前口径问题事项</div>
+                  <div class="mk-val num">{{ summary.issues }} <small>项</small></div>
                 </div>
               </div>
             </div>
@@ -448,7 +479,7 @@ async function toggleBookmark(recordId) {
                 <span class="mk-icon violet"><Star :size="16" /></span>
                 <div>
                   <div class="mk-lbl">讲评收藏</div>
-                  <div class="mk-val num">{{ summary.bookmarked_count }} <small>例</small></div>
+                  <div class="mk-val num">{{ data.typical_cases?.bookmarked?.length || 0 }} <small>例</small></div>
                 </div>
               </div>
             </div>
@@ -485,8 +516,8 @@ async function toggleBookmark(recordId) {
               </div>
               <EChartBox :option="drilldownOption" height="180px" />
               <div class="nature-strip">
-                <span v-for="n in drilldown.natures.slice(0, 4)" :key="n.id" class="pill pill-slate num">
-                  {{ n.name }} {{ n.count }}
+                <span v-for="b in (drilldown.behaviors || []).slice(0, 4)" :key="b.behavior" class="pill pill-slate num">
+                  {{ b.behavior }} · {{ b.students }} 人
                 </span>
               </div>
             </template>
@@ -531,8 +562,8 @@ async function toggleBookmark(recordId) {
         <div class="bi-row-2">
           <section class="card card-pad">
             <div class="card-head">
-              <h3 class="card-title"><GitCompare :size="15" color="#2563eb" /> 跨班同题对比（周四班 vs 实验班）</h3>
-              <div class="seg-tabs">
+              <h3 class="card-title"><GitCompare :size="15" color="#2563eb" /> 同题作业对比</h3>
+              <div v-if="data.cross_class?.length" class="seg-tabs">
                 <button
                   v-for="(pair, idx) in data.cross_class"
                   :key="pair.id"
@@ -541,22 +572,28 @@ async function toggleBookmark(recordId) {
                   :class="{ active: pairIdx === idx }"
                   @click="pairIdx = idx"
                 >
-                  {{ idx === 0 ? 'Word3/实验04' : '长文档/实验05' }}
+                  {{ pair.left_assignment }} / {{ pair.right_assignment }}
                 </button>
               </div>
             </div>
             <EChartBox v-if="activePair" :option="crossClassOption" height="225px" />
+            <div v-else class="empty-box empty-compact">
+              <p>当前筛选范围暂无可对比的同题批次。</p>
+              <button v-if="classId || assignment" type="button" class="btn btn-soft btn-sm" @click="classId = ''; assignment = ''; load()">
+                切换至「全部教学班」查看跨班同题对比
+              </button>
+            </div>
             <div v-if="activePair" class="pair-tags">
-              <span v-for="it in activePair.items.slice(0, 4)" :key="it.knowledge" class="pill" :class="it.tag === '跨班共性难点' ? 'pill-red' : 'pill-blue'">
-                {{ it.knowledge }}：{{ it.tag }}
+              <span v-for="it in activePair.items.slice(0, 4)" :key="it.knowledge" class="pill pill-blue">
+                {{ it.knowledge }}：{{ it.left_count }} / {{ it.right_count }} 人
               </span>
             </div>
           </section>
 
           <section class="card card-pad">
             <div class="card-head">
-              <h3 class="card-title"><span class="title-dot teal"></span> 高危知识点班级出错覆盖率</h3>
-              <span class="card-sub">出错学生 / 范围总学生</span>
+              <h3 class="card-title"><span class="title-dot teal"></span> 高频知识点涉及学生比例</h3>
+              <span class="card-sub">涉及学生 / 已分析学生</span>
             </div>
             <div class="cov-list">
               <button
@@ -580,48 +617,52 @@ async function toggleBookmark(recordId) {
           </section>
         </div>
 
-        <!-- Row 4: Nature Trend + Dual Gauges -->
+        <!-- Row 4: Nature Trend + Symmetric Dual Semicircle Gauges -->
         <div class="bi-row-2">
           <section class="card card-pad">
             <div class="card-head">
               <h3 class="card-title"><span class="title-dot"></span> 各作业批次错误表现趋势</h3>
-              <span class="card-sub">观察不同阶段偏差类型变化</span>
+              <span class="card-sub">按 6 类标准表现归类聚合</span>
             </div>
-            <EChartBox :option="natureTrendOption" height="210px" />
+            <EChartBox :option="natureTrendOption" height="215px" />
           </section>
 
           <div class="gauge-pair">
             <section class="card card-pad gauge-card">
               <div class="card-head" style="margin-bottom:4px">
-                <h3 class="card-title"><span class="title-dot"></span> 核验覆盖率</h3>
+                <h3 class="card-title"><span class="title-dot"></span> 人工核验覆盖率</h3>
               </div>
               <div class="gauge-body">
                 <div class="gauge-nums">
-                  <div class="gn-big num">{{ summary.verified_issues }}</div>
+                  <div class="gn-big num">{{ summary.verified_issues ?? 0 }}</div>
                   <div class="gn-sub">已确认事项</div>
-                  <div class="gn-big-2 num">{{ summary.issues }}</div>
-                  <div class="gn-sub">总识别事项</div>
+                  <div class="gn-big-2 num">{{ summary.issues ?? 0 }}</div>
+                  <div class="gn-sub">当前口径事项</div>
                 </div>
                 <div class="gauge-box">
-                  <EChartBox :option="verifyGaugeOption" height="150px" />
+                  <EChartBox :option="verifyGaugeOption" height="140px" />
                 </div>
               </div>
+              <div class="gauge-foot">持续核验高分歧评语可提高教学分析可信度</div>
             </section>
 
             <section class="card card-pad gauge-card">
               <div class="card-head" style="margin-bottom:4px">
-                <h3 class="card-title"><span class="title-dot teal"></span> 无错/表扬占比</h3>
+                <h3 class="card-title"><span class="title-dot teal"></span> 当前口径分析覆盖</h3>
               </div>
               <div class="gauge-body">
                 <div class="gauge-nums">
-                  <div class="gn-big num">{{ summary.praise_records }}</div>
-                  <div class="gn-sub">达标或表扬</div>
-                  <div class="gn-big-2 num">{{ summary.comments }}</div>
-                  <div class="gn-sub">当前批改总数</div>
+                  <div class="gn-big num">{{ coverage.included_records }}</div>
+                  <div class="gn-sub">纳入统计评语</div>
+                  <div class="gn-big-2 num">{{ summary.comments ?? 0 }}</div>
+                  <div class="gn-sub">范围批改总数</div>
                 </div>
                 <div class="gauge-box">
-                  <EChartBox :option="cleanGaugeOption" height="150px" />
+                  <EChartBox :option="coverageGaugeOption" height="140px" />
                 </div>
+              </div>
+              <div class="gauge-foot" :title="coverage.denominator_note">
+                排除 {{ coverage.excluded_records }} 条未纳入记录{{ coverage.denominator_note ? ` · ${coverage.denominator_note}` : '' }}
               </div>
             </section>
           </div>
@@ -637,13 +678,13 @@ async function toggleBookmark(recordId) {
             <span class="bf-scope">{{ scopeLabel }}</span>
           </div>
           <div class="bf-main">
-            <div class="bf-kp">{{ summary.top_knowledge }}</div>
-            <div class="bf-sub num">涉及学生出错率高达 <b>{{ summary.top_rate }}%</b> · 覆盖 {{ summary.students }} 名学生</div>
+            <div class="bf-kp">{{ summary.top_knowledge || '暂无高发薄弱项' }}</div>
+            <div class="bf-sub num">已分析学生中涉及比例 <b>{{ summary.top_rate }}%</b> · 覆盖 {{ summary.students }} 名学生</div>
           </div>
           <button
             type="button"
             class="bf-btn"
-            @click="emit('open-prep', { scopeLabel, weakPoints: data.weak_points })"
+            @click="emit('open-prep', { scopeLabel, weakPoints: data.weak_points, caliber })"
           >
             <Sparkles :size="14" /> 一键生成课堂讲评备课单
           </button>
@@ -669,7 +710,7 @@ async function toggleBookmark(recordId) {
                   <b>匿名学生 {{ st.student }}</b>
                   <span class="pill pill-amber num">{{ st.assignments }} 次作业 · {{ st.total_items }} 项</span>
                 </div>
-                <div class="ar-desc">反复涉及：{{ st.top_knowledge }}（{{ st.top_count }}次）· {{ st.modules.join('/') }}</div>
+                <div class="ar-desc">反复涉及：{{ st.top_knowledge }}（{{ st.top_count }}次）<template v-if="st.modules?.length"> · {{ st.modules.join('/') }}</template></div>
               </div>
             </button>
             <div v-if="!data.repeat_students.length" class="empty-box" style="padding:18px">当前范围内暂无跨作业反复出错记录</div>
@@ -685,15 +726,23 @@ async function toggleBookmark(recordId) {
           <div class="seg-tabs case-tabs">
             <button type="button" class="seg-tab" :class="{ active: caseTab === 'top_freq' }" @click="caseTab = 'top_freq'">高频多错</button>
             <button type="button" class="seg-tab" :class="{ active: caseTab === 'shared_deduction' }" @click="caseTab = 'shared_deduction'">共享扣分</button>
-            <button type="button" class="seg-tab" :class="{ active: caseTab === 'bookmarked' }" @click="caseTab = 'bookmarked'">已收藏({{ data.typical_cases.bookmarked.length }})</button>
+            <button type="button" class="seg-tab" :class="{ active: caseTab === 'bookmarked' }" @click="caseTab = 'bookmarked'">已收藏({{ data.typical_cases?.bookmarked?.length || 0 }})</button>
           </div>
           <div class="case-table-list">
             <div v-for="c in activeCases.slice(0, 6)" :key="c.id" class="ct-row">
               <div class="ct-main" @click="emit('open-review', c.id)">
                 <div class="ct-top">
-                  <b>{{ c.id }}</b>
-                  <span class="pill pill-slate">{{ c.knowledge }}</span>
-                  <span v-if="c.deduction" class="pill pill-red">{{ c.deduction }}</span>
+                  <b class="num">{{ c.id }}</b>
+                  <span
+                    v-for="tag in caseTags(c.knowledge).shown"
+                    :key="tag"
+                    class="pill pill-slate ct-pill"
+                    :title="tag"
+                  >{{ tag }}</span>
+                  <span v-if="caseTags(c.knowledge).more > 0" class="pill pill-blue num" :title="c.knowledge">
+                    +{{ caseTags(c.knowledge).more }}
+                  </span>
+                  <span v-if="c.deduction" class="pill pill-red num">{{ formatDeductionTag(c.deduction) }}</span>
                 </div>
                 <div class="ct-txt">{{ c.excerpt }}</div>
               </div>
@@ -721,7 +770,8 @@ async function toggleBookmark(recordId) {
 .diag-page { display: flex; flex-direction: column; gap: 14px; }
 .filter-bar {
   padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
-  gap: 10px; flex-wrap: wrap; position: sticky; top: 66px; z-index: 15;
+  gap: 10px; flex-wrap: wrap; position: sticky; top: 58px; z-index: 15;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
 }
 .filter-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .filter-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
@@ -730,6 +780,7 @@ async function toggleBookmark(recordId) {
 .bi-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .bi-rail { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .bi-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.bi-row-2 > * { min-width: 0; }
 
 .mini-kpi-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .mk-item { display: flex; align-items: center; gap: 9px; padding: 8px 10px; background: var(--surface-subtle); border: 1px solid #edf2f8; border-radius: 8px; min-width: 0; }
@@ -759,6 +810,8 @@ async function toggleBookmark(recordId) {
 .star-btn { margin-left: auto; width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border); background: #fff; color: #94a3b8; display: grid; place-items: center; flex: none; }
 .star-btn.active { border-color: #fcd34d; background: #fffbeb; color: #d97706; }
 
+.empty-compact { padding: 36px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.empty-compact p { margin: 0; }
 .pair-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 
 .cov-list { display: flex; flex-direction: column; gap: 9px; }
@@ -775,11 +828,18 @@ async function toggleBookmark(recordId) {
 .cov-stat b { color: var(--ink); }
 .cov-stat span { color: var(--primary); font-weight: 700; }
 
-.gauge-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.gauge-body { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; gap: 4px; }
+.gauge-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; min-width: 0; }
+.gauge-card { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; overflow: hidden; }
+.gauge-body { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: center; gap: 4px; min-width: 0; }
+.gauge-nums, .gauge-box { min-width: 0; }
 .gn-big { font-size: 18px; font-weight: 800; color: var(--ink); line-height: 1.2; }
 .gn-big-2 { font-size: 15px; font-weight: 700; color: var(--ink-2); margin-top: 8px; }
 .gn-sub { font-size: 11px; color: var(--muted); }
+.gauge-foot {
+  margin-top: 4px; padding-top: 6px; border-top: 1px dashed #e6edf7;
+  font-size: 11px; color: var(--muted); line-height: 1.4;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 
 /* Right Rail */
 .blue-focus-card {
@@ -820,6 +880,7 @@ async function toggleBookmark(recordId) {
 .ct-row:hover { border-color: #cbd9ee; background: #f8fbff; }
 .ct-main { flex: 1; min-width: 0; cursor: pointer; }
 .ct-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 12px; margin-bottom: 4px; }
+.ct-pill { max-width: 112px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ct-txt { font-size: 12px; color: var(--muted); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 @media (max-width: 1280px) {

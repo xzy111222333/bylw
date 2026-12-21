@@ -1,0 +1,15 @@
+# From repo root: uv venv --python 3.11 prototype/data/semantic/topics-env
+# uv pip install --python prototype/data/semantic/topics-env/Scripts/python.exe -r prototype/backend/induction/requirements-topics.txt --extra-index-url https://download.pytorch.org/whl/cpu
+# POSIX: replace Scripts/python.exe with bin/python.
+bertopic==0.17.3
+umap-learn==0.5.7
+hdbscan==0.8.40
+numba==0.61.2
+numpy==1.26.4
+scipy==1.15.2
+scikit-learn==1.6.1
+pandas==2.2.3
+sentence-transformers==3.4.1
+transformers==4.48.3
+torch==2.5.1+cpu
+jieba==0.42.1
