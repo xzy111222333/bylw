@@ -1,0 +1,337 @@
+[
+  {
+    "model_label": "Claude",
+    "batch_id": "P01",
+    "knowledge": "Word/页面与图文排版/页眉页脚/首页、奇偶页不同页眉内容",
+    "definition": "在首页不同、奇偶页不同的设置下，首页、奇数页、偶数页的页眉文字按要求分别填写。",
+    "boundary": "只涉及页眉文字内容是否存在、是否正确。页码缺失与日期域另归类；分节和“链接到前一节”问题须有原文明确指出才归入。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "首页页眉为“宋词三百首”，要求为“小山文选”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0059",
+        "quote": "偶数页页眉未设置“唐宋诗词欣赏”",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Claude",
+    "batch_id": "P01",
+    "knowledge": "Word/页面与图文排版/页码插入（奇偶页分别设置）",
+    "definition": "在需要的页面（含奇偶页分别设置时的各类页）插入页码。",
+    "boundary": "只看页码是否出现在指定页面。页码数字格式（如罗马数字）及起始编号属于页码格式与独立编排，原文明确时另记。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "偶数页未插入页码",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Claude",
+    "batch_id": "P01",
+    "knowledge": "Word/页面与图文排版/页眉页脚/插入自动更新日期域",
+    "definition": "在页眉中插入可自动更新的日期域，而不是固定日期文本。",
+    "boundary": "只涉及日期是否为自动更新的域。日期显示格式、页眉文字内容不在此类。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "页眉日期未设置为自动更新的日期域",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "DeepSeek",
+    "batch_id": "P01",
+    "knowledge": "Word页面与图文排版/页眉页脚设置",
+    "definition": "页眉内容、奇偶页页眉及日期域等页眉要素与题目指定值的一致性。",
+    "boundary": "仅涉及页眉区域的文字或域设置；页码插入位置与格式归入页码设置。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "首页页眉为“宋词三百首”，要求为“小山文选”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0059",
+        "quote": "偶数页页眉未设置“唐宋诗词欣赏”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0059",
+        "quote": "页眉日期未设置为自动更新的日期域",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "DeepSeek",
+    "batch_id": "P01",
+    "knowledge": "Word页面与图文排版/页码设置",
+    "definition": "按奇偶页或节插入页码，并使页码存在性与题目要求一致。",
+    "boundary": "仅涉及页码的插入与存在性；页眉文字内容归入页眉页脚设置。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "偶数页未插入页码",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P01",
+    "knowledge": "Word/页面与图文排版/页眉与页脚/首页页眉",
+    "definition": "在启用或配置文档首页页眉时，将首页页眉设置为区别于正文其他页面的指定文本内容。",
+    "boundary": "包含首页页眉内容缺失、内容与要求不符或未与后续页眉区分；不包含奇数页或偶数页页眉设置、页脚内容及页码插入。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "古诗词-实验1-2.docx：首页页眉为“宋词三百首”，要求为“小山文选”",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P01",
+    "knowledge": "Word/页面与图文排版/页眉与页脚/奇偶页不同页眉",
+    "definition": "在启用奇偶页不同设置后，分别为奇数页和偶数页页眉配置各自指定的文本内容。",
+    "boundary": "包含奇数页页眉或偶数页页眉未设置、内容不符或奇偶页内容混淆；不包含首页独立页眉设置、页码插入及页眉中的动态域设置。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "偶数页页眉未设置“唐宋诗词欣赏”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0059",
+        "quote": "奇数页页眉未设置“宋词三百首”",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P01",
+    "knowledge": "Word/页面与图文排版/页眉与页脚/奇偶页页码插入",
+    "definition": "在区分奇偶页的文档版式中，确保奇数页与偶数页均按要求插入并显示页码。",
+    "boundary": "包含奇数页或偶数页漏插页码导致该类页面无页码显示；不包含页眉文字设置，以及已插入页码后的编号格式、位置对齐或起始页码错误。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "偶数页未插入页码",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P01",
+    "knowledge": "Word/页面与图文排版/页眉与页脚/自动更新日期域",
+    "definition": "在页眉中插入带有自动更新属性的日期域，使日期随文档打开或域更新自动刷新。",
+    "boundary": "包含页眉日期以手动静态文本输入或插入日期时未启用自动更新属性；不包含页眉固定标题文字错误或正文区域中的日期格式设置。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "新闻图文混排.docx：页眉日期未设置为自动更新的日期域",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P01",
+    "knowledge": "Word/页面与图文排版/分页面页眉设置",
+    "definition": "为首页、奇数页、偶数页分别设置指定内容的页眉",
+    "boundary": "页眉文字内容设置；页码、页脚、页眉字体格式等不在此项",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "首页页眉为“宋词三百首”，要求为“小山文选”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0059",
+        "quote": "偶数页页眉未设置“唐宋诗词欣赏”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0059",
+        "quote": "奇数页页眉未设置“宋词三百首”",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P01",
+    "knowledge": "Word/页面与图文排版/页码插入",
+    "definition": "在指定页面（如偶数页）插入页码",
+    "boundary": "插入与否及所在页面；页码格式、起始编号等另行判断",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "偶数页未插入页码",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P01",
+    "knowledge": "Word/页面与图文排版/页眉日期域自动更新",
+    "definition": "页眉中的日期应使用可自动更新的日期域而非静态文字",
+    "boundary": "仅涉及日期域的使用；页眉其他内容设置不在此项",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "页眉日期未设置为自动更新的日期域",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P01",
+    "knowledge": "作业提交状态",
+    "definition": "指定作业文件是否按时提交，未提交按文件计扣分",
+    "boundary": "记录提交行为本身，不推断该文件内知识点的完成情况",
+    "support": [
+      {
+        "record_id": "R0066",
+        "quote": "word2上课练习.docx：未提交，扣10分。",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0066",
+        "quote": "邀请函邮件合并完成后.docx：未提交，扣10分。",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0066",
+        "quote": "古诗词-实验1-2.docx：未提交，扣10分。",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GPT",
+    "batch_id": "P01",
+    "knowledge": "作业提交状态",
+    "definition": "根据评语记录作业是否已提交，以及评语明确给出的提交相关扣分",
+    "boundary": "仅记录未提交、已提交或评语明确说明的提交状态，不把未提交扩展为具体内容或操作错误",
+    "support": [
+      {
+        "record_id": "R0066",
+        "quote": "word2上课练习.docx：未提交，扣10分。",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0060",
+        "quote": "六项作业均已提交，未发现需要扣分的问题。",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GPT",
+    "batch_id": "P01",
+    "knowledge": "Word页面与图文排版：奇偶页页眉设置",
+    "definition": "按首页、奇数页和偶数页分别设置页眉内容",
+    "boundary": "记录页眉内容错误或未设置，不延伸推断页眉链接、字体或位置等未被评语提及的属性",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "偶数页页眉未设置“唐宋诗词欣赏”；奇数页页眉未设置“宋词三百首”",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GPT",
+    "batch_id": "P01",
+    "knowledge": "Word页面与图文排版：页码插入",
+    "definition": "在指定页面或页面类型中插入页码",
+    "boundary": "记录明确指出的页码缺失，不推断页码格式、起始值或编排方式",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "偶数页未插入页码",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GPT",
+    "batch_id": "P01",
+    "knowledge": "Word页面与图文排版：首页页眉内容",
+    "definition": "将首页页眉设置为评语要求的指定文字",
+    "boundary": "仅比较评语明确给出的实际文字与要求文字，不扩展到其他页眉属性",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "首页页眉为“宋词三百首”，要求为“小山文选”",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P01",
+    "knowledge": "Word/页面与图文排版/首页及奇偶页页眉分别设置",
+    "definition": "按页面范围分别设置首页、奇数页和偶数页页眉，并使各范围显示指定文字。",
+    "boundary": "只记录页眉文字错误、缺失或页面范围不适用，不据此推断正文格式、页码或分节操作也有错误。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "首页页眉为“宋词三百首”，要求为“小山文选”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0059",
+        "quote": "偶数页页眉未设置“唐宋诗词欣赏”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0059",
+        "quote": "奇数页页眉未设置“宋词三百首”",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P01",
+    "knowledge": "Word/页面与图文排版/指定页面范围插入页码",
+    "definition": "在要求的页面范围内插入页码，可通过指定范围未插入页码来识别偏差。",
+    "boundary": "仅判断页码是否插入及其页面范围，不扩展判断页码格式、起始值或对齐方式。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "偶数页未插入页码",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P01",
+    "knowledge": "Word/页面与图文排版/页眉中的自动更新日期域",
+    "definition": "将页眉日期设置为能够自动更新的日期域，而非未满足自动更新要求的日期内容。",
+    "boundary": "只判断日期域的自动更新属性，不推断日期显示格式或页眉其他内容有误。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "页眉日期未设置为自动更新的日期域",
+        "occurrence": 1
+      }
+    ]
+  }
+]

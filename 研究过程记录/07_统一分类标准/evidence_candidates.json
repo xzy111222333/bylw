@@ -1,0 +1,3992 @@
+[
+  {
+    "id": "W001",
+    "name": "文字与标点核对",
+    "examples": [
+      {
+        "record_id": "R0092",
+        "quote": "封面标题文字未按要求写为“唐宋诗词欣赏”",
+        "start": 200,
+        "end": 220,
+        "source_model": "GPT",
+        "source_local_id": "I8",
+        "observation_knowledge": "标题文字内容",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0095",
+        "quote": "封面标题文字未按要求写为“唐宋诗词欣赏”",
+        "start": 54,
+        "end": 74,
+        "source_model": "GPT",
+        "source_local_id": "I2",
+        "observation_knowledge": "文字内容",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0100",
+        "quote": "封面标题文字未按要求写为“唐宋诗词欣赏”",
+        "start": 125,
+        "end": 145,
+        "source_model": "DeepSeek",
+        "source_local_id": "I4",
+        "observation_knowledge": "文字内容",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W002",
+    "name": "字体设置",
+    "examples": [
+      {
+        "record_id": "R0555",
+        "quote": "中西文字体未设为宋体和Times New Roman",
+        "start": 148,
+        "end": 174,
+        "source_model": "GPT",
+        "source_local_id": "I8",
+        "observation_knowledge": "中文字体",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0260",
+        "quote": "“正文 毕业论文”样式中西文字体未设为宋体和Times New Roman",
+        "start": 72,
+        "end": 109,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "中西文字体设置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0575",
+        "quote": "“正文 毕业论文”样式中西文字体未设为宋体和Times New Roman",
+        "start": 84,
+        "end": 121,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "中西文字体",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W003",
+    "name": "字号设置",
+    "examples": [
+      {
+        "record_id": "R0180",
+        "quote": "标题3样式字号未设为四号",
+        "start": 142,
+        "end": 154,
+        "source_model": "GPT",
+        "source_local_id": "I7",
+        "observation_knowledge": "字体字号",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0202",
+        "quote": "标题3样式字号未设为四号",
+        "start": 84,
+        "end": 96,
+        "source_model": "GPT",
+        "source_local_id": "I5",
+        "observation_knowledge": "字体字号",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0204",
+        "quote": "标题3样式字号未设为四号",
+        "start": 116,
+        "end": 128,
+        "source_model": "GPT",
+        "source_local_id": "I6",
+        "observation_knowledge": "样式字号设置",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W004",
+    "name": "文字加粗、颜色等效果",
+    "examples": [
+      {
+        "record_id": "R0229",
+        "quote": "正文被大面积加粗，未与标题字形区分",
+        "start": 290,
+        "end": 307,
+        "source_model": "DeepSeek",
+        "source_local_id": "I15",
+        "observation_knowledge": "加粗",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0003",
+        "quote": "新闻标题未全部按小三、绿色、加粗设置",
+        "start": 189,
+        "end": 207,
+        "source_model": "DeepSeek",
+        "source_local_id": "I6",
+        "observation_knowledge": "字号、颜色、加粗",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0014",
+        "quote": "新闻标题未全部按小三、绿色、加粗设置",
+        "start": 112,
+        "end": 130,
+        "source_model": "DeepSeek",
+        "source_local_id": "I4",
+        "observation_knowledge": "字号颜色加粗",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W005",
+    "name": "段落对齐",
+    "examples": [
+      {
+        "record_id": "R0180",
+        "quote": "未左对齐",
+        "start": 176,
+        "end": 180,
+        "source_model": "GPT",
+        "source_local_id": "I10",
+        "observation_knowledge": "段落对齐",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0202",
+        "quote": "未左对齐",
+        "start": 79,
+        "end": 83,
+        "source_model": "GPT",
+        "source_local_id": "I8",
+        "observation_knowledge": "段落对齐",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0216",
+        "quote": "未左对齐",
+        "start": 156,
+        "end": 160,
+        "source_model": "GPT",
+        "source_local_id": "I9",
+        "observation_knowledge": "标题样式段落对齐",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W006",
+    "name": "段落缩进",
+    "examples": [
+      {
+        "record_id": "R0555",
+        "quote": "首行缩进未设为2字符",
+        "start": 123,
+        "end": 133,
+        "source_model": "GPT",
+        "source_local_id": "I6",
+        "observation_knowledge": "首行缩进",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0562",
+        "quote": "首行缩进未设为2字符",
+        "start": 99,
+        "end": 109,
+        "source_model": "DeepSeek",
+        "source_local_id": "I4",
+        "observation_knowledge": "首行缩进",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0565",
+        "quote": "首行缩进未设为2字符",
+        "start": 62,
+        "end": 72,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "首行缩进",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W007",
+    "name": "段前与段后间距",
+    "examples": [
+      {
+        "record_id": "R0216",
+        "quote": "段前段后未均设为6磅",
+        "start": 135,
+        "end": 145,
+        "source_model": "GPT",
+        "source_local_id": "I7",
+        "observation_knowledge": "标题样式段前段后间距",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0237",
+        "quote": "段前段后未均设为6磅",
+        "start": 85,
+        "end": 95,
+        "source_model": "Gemini",
+        "source_local_id": "I6",
+        "observation_knowledge": "段前段后间距",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0244",
+        "quote": "段前段后未均设为6磅",
+        "start": 135,
+        "end": 145,
+        "source_model": "Gemini",
+        "source_local_id": "I7",
+        "observation_knowledge": "样式段前段后间距",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W008",
+    "name": "行距设置",
+    "examples": [
+      {
+        "record_id": "R0180",
+        "quote": "行距未设为1.5倍",
+        "start": 166,
+        "end": 175,
+        "source_model": "GPT",
+        "source_local_id": "I9",
+        "observation_knowledge": "行距",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0202",
+        "quote": "行距未设为1.5倍",
+        "start": 108,
+        "end": 117,
+        "source_model": "GPT",
+        "source_local_id": "I7",
+        "observation_knowledge": "行距",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0216",
+        "quote": "行距未设为1.5倍",
+        "start": 146,
+        "end": 155,
+        "source_model": "GPT",
+        "source_local_id": "I8",
+        "observation_knowledge": "标题样式行距",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W010",
+    "name": "页边距设置",
+    "examples": [
+      {
+        "record_id": "R0176",
+        "quote": "页边距未全部设为2.54厘米",
+        "start": 49,
+        "end": 63,
+        "source_model": "GPT",
+        "source_local_id": "I2",
+        "observation_knowledge": "页边距",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0177",
+        "quote": "页边距未全部设为2.54厘米",
+        "start": 95,
+        "end": 109,
+        "source_model": "GPT",
+        "source_local_id": "I4",
+        "observation_knowledge": "页边距",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0179",
+        "quote": "页边距未全部设为2.54厘米",
+        "start": 49,
+        "end": 63,
+        "source_model": "GPT",
+        "source_local_id": "I2",
+        "observation_knowledge": "页边距",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W011",
+    "name": "装订线设置",
+    "examples": [
+      {
+        "record_id": "R0176",
+        "quote": "装订线未设为1厘米",
+        "start": 64,
+        "end": 73,
+        "source_model": "GPT",
+        "source_local_id": "I3",
+        "observation_knowledge": "装订线位置与宽度",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0177",
+        "quote": "装订线未设为1厘米",
+        "start": 110,
+        "end": 119,
+        "source_model": "GPT",
+        "source_local_id": "I5",
+        "observation_knowledge": "装订线位置与宽度",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0179",
+        "quote": "装订线未设为1厘米",
+        "start": 64,
+        "end": 73,
+        "source_model": "GPT",
+        "source_local_id": "I3",
+        "observation_knowledge": "装订线",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W012",
+    "name": "页面分栏",
+    "examples": [
+      {
+        "record_id": "R0014",
+        "quote": "正文未分为3栏",
+        "start": 179,
+        "end": 186,
+        "source_model": "DeepSeek",
+        "source_local_id": "I8",
+        "observation_knowledge": "分栏",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0047",
+        "quote": "正文未分为3栏",
+        "start": 167,
+        "end": 174,
+        "source_model": "DeepSeek",
+        "source_local_id": "I7",
+        "observation_knowledge": "分栏",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W013",
+    "name": "分节符与分页符",
+    "examples": [
+      {
+        "record_id": "R0175",
+        "quote": "目录、图目录、表目录未分别独立分节",
+        "start": 99,
+        "end": 116,
+        "source_model": "DeepSeek",
+        "source_local_id": "I5",
+        "observation_knowledge": "分节",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0180",
+        "quote": "目录、图目录、表目录未分别独立分节",
+        "start": 395,
+        "end": 412,
+        "source_model": "DeepSeek",
+        "source_local_id": "I16",
+        "observation_knowledge": "分节",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0184",
+        "quote": "目录、图目录、表目录未分别独立分节",
+        "start": 212,
+        "end": 229,
+        "source_model": "DeepSeek",
+        "source_local_id": "I9",
+        "observation_knowledge": "目录独立分节",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W014",
+    "name": "水印与页面背景",
+    "examples": [
+      {
+        "record_id": "R0007",
+        "quote": "未插入背景图片水印",
+        "start": 100,
+        "end": 109,
+        "source_model": "DeepSeek",
+        "source_local_id": "I5",
+        "observation_knowledge": "水印",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0014",
+        "quote": "未插入背景图片水印",
+        "start": 204,
+        "end": 213,
+        "source_model": "DeepSeek",
+        "source_local_id": "I10",
+        "observation_knowledge": "背景图片水印",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0015",
+        "quote": "未插入背景图片水印",
+        "start": 174,
+        "end": 183,
+        "source_model": "DeepSeek",
+        "source_local_id": "I5",
+        "observation_knowledge": "背景图片水印",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W015",
+    "name": "首页不同与奇偶页不同",
+    "examples": [
+      {
+        "record_id": "R0001",
+        "quote": "未启用“首页不同”",
+        "start": 54,
+        "end": 63,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "首页不同",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0021",
+        "quote": "未启用“首页不同”",
+        "start": 48,
+        "end": 57,
+        "source_model": "GPT",
+        "source_local_id": "I1",
+        "observation_knowledge": "首页不同",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0070",
+        "quote": "未启用“首页不同”",
+        "start": 96,
+        "end": 105,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "首页不同",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W016",
+    "name": "页眉文字与日期格式",
+    "examples": [
+      {
+        "record_id": "R0045",
+        "quote": "页眉日期格式未按“年、月、日、星期”设置",
+        "start": 97,
+        "end": 117,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "页眉日期格式",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0019",
+        "quote": "页眉日期格式未按“年、月、日、星期”设置。",
+        "start": 175,
+        "end": 196,
+        "source_model": "DeepSeek",
+        "source_local_id": "I4",
+        "observation_knowledge": "页眉日期按年、月、日、星期格式显示",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0022",
+        "quote": "页眉日期格式未按“年、月、日、星期”设置。",
+        "start": 143,
+        "end": 164,
+        "source_model": "DeepSeek",
+        "source_local_id": "I4",
+        "observation_knowledge": "页眉日期按年、月、日、星期格式显示",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W017",
+    "name": "页脚文字",
+    "examples": []
+  },
+  {
+    "id": "W018",
+    "name": "页眉页脚取消“同前节”",
+    "examples": [
+      {
+        "record_id": "R0528",
+        "quote": "第4节的偶数页页眉仍链接到第3节，未取消“同前节”",
+        "start": 37,
+        "end": 62,
+        "source_model": "GPT",
+        "source_local_id": "I2",
+        "observation_knowledge": "偶数页页眉取消同前节",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0531",
+        "quote": "第4节的偶数页页眉仍链接到第3节，未取消“同前节”",
+        "start": 37,
+        "end": 62,
+        "source_model": "GPT",
+        "source_local_id": "I2",
+        "observation_knowledge": "偶数页页眉取消同前节",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0533",
+        "quote": "第4节的偶数页页眉仍链接到第3节，未取消“同前节”",
+        "start": 42,
+        "end": 67,
+        "source_model": "GPT",
+        "source_local_id": "I2",
+        "observation_knowledge": "取消同前节链接",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W019",
+    "name": "用页眉或页脚放置背景图片",
+    "examples": [
+      {
+        "record_id": "R0451",
+        "quote": "正文未设置蝴蝶背景",
+        "start": 324,
+        "end": 333,
+        "source_model": "DeepSeek",
+        "source_local_id": "I11",
+        "observation_knowledge": "蝴蝶背景",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0121",
+        "quote": "未设置目录、正文的蝴蝶背景",
+        "start": 302,
+        "end": 315,
+        "source_model": "Gemini",
+        "source_local_id": "I10",
+        "observation_knowledge": "分节页眉页脚与背景设置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0122",
+        "quote": "未设置目录、正文的蝴蝶背景",
+        "start": 258,
+        "end": 271,
+        "source_model": "DeepSeek",
+        "source_local_id": "I9",
+        "observation_knowledge": "蝴蝶背景",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W020",
+    "name": "页码显示与位置",
+    "examples": [
+      {
+        "record_id": "R0070",
+        "quote": "偶数页未插入页码",
+        "start": 153,
+        "end": 161,
+        "source_model": "DeepSeek",
+        "source_local_id": "I7",
+        "observation_knowledge": "插入页码",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0025",
+        "quote": "偶数页未插入页码。",
+        "start": 98,
+        "end": 107,
+        "source_model": "DeepSeek",
+        "source_local_id": "I4",
+        "observation_knowledge": "偶数页插入页码",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0041",
+        "quote": "偶数页未插入页码。",
+        "start": 34,
+        "end": 43,
+        "source_model": "Gemini",
+        "source_local_id": "I2",
+        "observation_knowledge": "插入页码",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W021",
+    "name": "页码起始值与连续编号",
+    "examples": [
+      {
+        "record_id": "R0201",
+        "quote": "未用页码域设置连续页码",
+        "start": 227,
+        "end": 238,
+        "source_model": "GPT",
+        "source_local_id": "I15",
+        "observation_knowledge": "使用页码域设置连续页码",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0205",
+        "quote": "未用页码域设置连续页码",
+        "start": 202,
+        "end": 213,
+        "source_model": "GPT",
+        "source_local_id": "I12",
+        "observation_knowledge": "使用页码域设置连续页码",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0214",
+        "quote": "未用页码域设置连续页码",
+        "start": 172,
+        "end": 183,
+        "source_model": "GPT",
+        "source_local_id": "I10",
+        "observation_knowledge": "使用页码域设置连续页码",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W022",
+    "name": "页码数字样式",
+    "examples": [
+      {
+        "record_id": "R0098",
+        "quote": "目录页码未设置为大写罗马数字",
+        "start": 78,
+        "end": 92,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "大写罗马数字",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0099",
+        "quote": "目录页码未设置为大写罗马数字",
+        "start": 77,
+        "end": 91,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "大写罗马数字",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0103",
+        "quote": "目录页码未设置为大写罗马数字",
+        "start": 133,
+        "end": 147,
+        "source_model": "DeepSeek",
+        "source_local_id": "I5",
+        "observation_knowledge": "大写罗马数字",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W023",
+    "name": "图片插入与素材选择",
+    "examples": [
+      {
+        "record_id": "R0014",
+        "quote": "未插入背景图片水印。",
+        "start": 204,
+        "end": 214,
+        "source_model": "GPT",
+        "source_local_id": "I10",
+        "observation_knowledge": "插入图片水印",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0015",
+        "quote": "未插入背景图片水印。",
+        "start": 174,
+        "end": 184,
+        "source_model": "GPT",
+        "source_local_id": "I5",
+        "observation_knowledge": "插入图片水印",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0122",
+        "quote": "封面未插入月图片作为竖排艺术字背景",
+        "start": 240,
+        "end": 257,
+        "source_model": "Gemini",
+        "source_local_id": "I8",
+        "observation_knowledge": "插入图片",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W024",
+    "name": "图片与文字的环绕方式",
+    "examples": [
+      {
+        "record_id": "R0031",
+        "quote": "新闻图片未设置紧密型环绕",
+        "start": 29,
+        "end": 41,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "文字环绕",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0043",
+        "quote": "新闻图片未设置紧密型环绕",
+        "start": 92,
+        "end": 104,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "图片环绕方式",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0051",
+        "quote": "新闻图片未设置紧密型环绕",
+        "start": 272,
+        "end": 284,
+        "source_model": "Gemini",
+        "source_local_id": "I7",
+        "observation_knowledge": "图片文字环绕方式",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W025",
+    "name": "图片大小与位置",
+    "examples": [
+      {
+        "record_id": "R0110",
+        "quote": "蝴蝶背景图片未覆盖整个页面",
+        "start": 318,
+        "end": 331,
+        "source_model": "Gemini",
+        "source_local_id": "I11",
+        "observation_knowledge": "图片大小与位置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0435",
+        "quote": "正文蝴蝶背景图片未覆盖整个页面",
+        "start": 160,
+        "end": 175,
+        "source_model": "GPT",
+        "source_local_id": "I9",
+        "observation_knowledge": "图片大小和位置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0524",
+        "quote": "正文蝴蝶背景图片未覆盖整个页面",
+        "start": 117,
+        "end": 132,
+        "source_model": "Gemini",
+        "source_local_id": "I4",
+        "observation_knowledge": "背景图片尺寸覆盖",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W026",
+    "name": "把指定文字放进文本框",
+    "examples": [
+      {
+        "record_id": "R0014",
+        "quote": "两条新闻摘要未全部放入文本框",
+        "start": 97,
+        "end": 111,
+        "source_model": "GPT",
+        "source_local_id": "I3",
+        "observation_knowledge": "将摘要放入文本框",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0049",
+        "quote": "两条新闻摘要未全部放入文本框",
+        "start": 36,
+        "end": 50,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "新闻摘要放入文本框",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0052",
+        "quote": "两条新闻摘要未全部放入文本框",
+        "start": 36,
+        "end": 50,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "内容放入文本框",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W027",
+    "name": "文本框位置与文字方向",
+    "examples": [
+      {
+        "record_id": "R0088",
+        "quote": "封面竖排文本框未置于页面顶端居中",
+        "start": 152,
+        "end": 168,
+        "source_model": "GPT",
+        "source_local_id": "I5",
+        "observation_knowledge": "文本框位置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0092",
+        "quote": "封面竖排文本框未置于页面顶端居中",
+        "start": 221,
+        "end": 237,
+        "source_model": "DeepSeek",
+        "source_local_id": "I9",
+        "observation_knowledge": "文本框位置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0094",
+        "quote": "封面竖排文本框未置于页面顶端居中",
+        "start": 55,
+        "end": 71,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "文本框位置",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W028",
+    "name": "文本框底色与边框",
+    "examples": [
+      {
+        "record_id": "R0001",
+        "quote": "摘要文本框未全部设置要求的灰色底纹",
+        "start": 122,
+        "end": 139,
+        "source_model": "GPT",
+        "source_local_id": "I5",
+        "observation_knowledge": "文本框底纹",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0041",
+        "quote": "摘要文本框未全部设置要求的灰色底纹",
+        "start": 86,
+        "end": 103,
+        "source_model": "Gemini",
+        "source_local_id": "I4",
+        "observation_knowledge": "文本框底纹填充",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0105",
+        "quote": "封面文本框未设置宽下对角线图案填充",
+        "start": 216,
+        "end": 233,
+        "source_model": "Gemini",
+        "source_local_id": "I9",
+        "observation_knowledge": "文本框图案填充",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W029",
+    "name": "艺术字内容与数量",
+    "examples": [
+      {
+        "record_id": "R0088",
+        "quote": "封面艺术字文字未全部按要求写为“唐宋诗词欣赏”",
+        "start": 266,
+        "end": 289,
+        "source_model": "GPT",
+        "source_local_id": "I8",
+        "observation_knowledge": "艺术字文字内容",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0094",
+        "quote": "封面艺术字文字未全部按要求写为“唐宋诗词欣赏”",
+        "start": 95,
+        "end": 118,
+        "source_model": "GPT",
+        "source_local_id": "I3",
+        "observation_knowledge": "艺术字文字内容",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0095",
+        "quote": "封面艺术字文字未全部按要求写为“唐宋诗词欣赏”",
+        "start": 114,
+        "end": 137,
+        "source_model": "GPT",
+        "source_local_id": "I4",
+        "observation_knowledge": "艺术字文字内容",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W030",
+    "name": "艺术字形状与视觉效果",
+    "examples": [
+      {
+        "record_id": "R0008",
+        "quote": "刊名艺术字未设置阴影效果",
+        "start": 109,
+        "end": 121,
+        "source_model": "Gemini",
+        "source_local_id": "I3",
+        "observation_knowledge": "艺术字阴影效果",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0046",
+        "quote": "刊名艺术字未设置阴影效果",
+        "start": 58,
+        "end": 70,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "艺术字阴影效果",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0015",
+        "quote": "刊名艺术字未设置V形转换效果",
+        "start": 159,
+        "end": 173,
+        "source_model": "Gemini",
+        "source_local_id": "I4",
+        "observation_knowledge": "艺术字转换效果",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W031",
+    "name": "Word表格结构与内容",
+    "examples": [
+      {
+        "record_id": "R0172",
+        "quote": "合计未统一保留2位小数",
+        "start": 15,
+        "end": 26,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "保留小数位数",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0472",
+        "quote": "合计未统一保留2位小数",
+        "start": 16,
+        "end": 27,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "数值保留小数位数",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0473",
+        "quote": "合计未统一保留2位小数",
+        "start": 60,
+        "end": 71,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "数值保留小数位数",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W032",
+    "name": "Word表格整体对齐",
+    "examples": [
+      {
+        "record_id": "R0091",
+        "quote": "表格未居中",
+        "start": 70,
+        "end": 75,
+        "source_model": "Gemini",
+        "source_local_id": "I2",
+        "observation_knowledge": "表格对齐",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0092",
+        "quote": "表格未居中",
+        "start": 26,
+        "end": 31,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "表格居中",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0096",
+        "quote": "表格未居中",
+        "start": 65,
+        "end": 70,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "表格居中",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W033",
+    "name": "Word表格边框与底纹",
+    "examples": [
+      {
+        "record_id": "R0046",
+        "quote": "页面边框未按蓝色双线、1.5磅设置",
+        "start": 71,
+        "end": 88,
+        "source_model": "DeepSeek",
+        "source_local_id": "I4",
+        "observation_knowledge": "边框线型和磅值",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0048",
+        "quote": "页面边框未按蓝色双线、1.5磅设置",
+        "start": 168,
+        "end": 185,
+        "source_model": "DeepSeek",
+        "source_local_id": "I5",
+        "observation_knowledge": "边框线型和磅值",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0052",
+        "quote": "页面边框未按蓝色双线、1.5磅设置",
+        "start": 99,
+        "end": 116,
+        "source_model": "GPT",
+        "source_local_id": "I7",
+        "observation_knowledge": "边框颜色、线型和宽度设置",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W034",
+    "name": "Word表格公式",
+    "examples": [
+      {
+        "record_id": "R0105",
+        "quote": "合计栏未在两列均插入求和公式",
+        "start": 16,
+        "end": 30,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "求和公式",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0108",
+        "quote": "合计栏未在两列均插入求和公式",
+        "start": 19,
+        "end": 33,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "求和公式",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0120",
+        "quote": "合计栏未在两列均插入求和公式",
+        "start": 30,
+        "end": 44,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "求和公式插入",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W035",
+    "name": "邮件合并收件人筛选",
+    "examples": [
+      {
+        "record_id": "R0001",
+        "quote": "未按要求仅筛选女士，多出15位男士",
+        "start": 16,
+        "end": 33,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "筛选收件人",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0006",
+        "quote": "未按要求仅筛选女士，多出15位男士",
+        "start": 16,
+        "end": 33,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "筛选收件人",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0007",
+        "quote": "未按要求仅筛选女士，多出15位男士",
+        "start": 16,
+        "end": 33,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "筛选收件人",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W036",
+    "name": "邮件合并字段与数据对应",
+    "examples": [
+      {
+        "record_id": "R0064",
+        "quote": "收件人地址仍为占位文字，未填入通讯录中的地址",
+        "start": 16,
+        "end": 38,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "插入合并域填充收件人地址",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0085",
+        "quote": "收件人地址仍为占位文字，未填入通讯录中的地址",
+        "start": 9,
+        "end": 31,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "收件人地址填充",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0015",
+        "quote": "收件人地址仍为占位文字，未填入通讯录中的地址。",
+        "start": 76,
+        "end": 99,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "收件人地址填充",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W037",
+    "name": "邮件合并条件规则",
+    "examples": [
+      {
+        "record_id": "R0136",
+        "quote": "未按综合评定仅对不合格同学显示补考提示。",
+        "start": 17,
+        "end": 37,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "按综合评定筛选不合格学生显示补考提示",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0165",
+        "quote": "未按综合评定仅对不合格同学显示补考提示。",
+        "start": 17,
+        "end": 37,
+        "source_model": "Gemini",
+        "source_local_id": "I1",
+        "observation_knowledge": "条件规则",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0119",
+        "quote": "未按综合评定仅对不合格同学显示补考提示",
+        "start": 14,
+        "end": 33,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "仅对不合格同学显示提示",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W038",
+    "name": "完成邮件合并与输出范围",
+    "examples": [
+      {
+        "record_id": "R0028",
+        "quote": "3位收件人的地址未出现在合并结果中。",
+        "start": 90,
+        "end": 108,
+        "source_model": "Gemini",
+        "source_local_id": "I2",
+        "observation_knowledge": "插入合并域",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0027",
+        "quote": "28位收件人的地址未出现在合并结果中。",
+        "start": 16,
+        "end": 35,
+        "source_model": "Gemini",
+        "source_local_id": "I1",
+        "observation_knowledge": "插入合并域",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0065",
+        "quote": "29位收件人的地址未出现在合并结果中。",
+        "start": 16,
+        "end": 35,
+        "source_model": "Gemini",
+        "source_local_id": "I1",
+        "observation_knowledge": "合并域插入与数据输出",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W039",
+    "name": "标题样式的应用",
+    "examples": [
+      {
+        "record_id": "R0226",
+        "quote": "标题1样式未居中",
+        "start": 72,
+        "end": 80,
+        "source_model": "DeepSeek",
+        "source_local_id": "I4",
+        "observation_knowledge": "标题1样式对齐",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0182",
+        "quote": "标题2样式未左对齐",
+        "start": 74,
+        "end": 83,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "标题2样式",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0202",
+        "quote": "标题2样式未左对齐",
+        "start": 74,
+        "end": 83,
+        "source_model": "DeepSeek",
+        "source_local_id": "I4",
+        "observation_knowledge": "标题2样式",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W040",
+    "name": "样式中的字体与段落参数",
+    "examples": [
+      {
+        "record_id": "R0204",
+        "quote": "标题3样式字号未设为四号",
+        "start": 116,
+        "end": 128,
+        "source_model": "GPT",
+        "source_local_id": "I6",
+        "observation_knowledge": "样式字号设置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0216",
+        "quote": "标题3样式字号未设为四号",
+        "start": 122,
+        "end": 134,
+        "source_model": "GPT",
+        "source_local_id": "I6",
+        "observation_knowledge": "标题样式字号",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0228",
+        "quote": "标题1样式行距未设为2倍",
+        "start": 237,
+        "end": 249,
+        "source_model": "DeepSeek",
+        "source_local_id": "I15",
+        "observation_knowledge": "标题1样式行距",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W041",
+    "name": "正文样式创建与大纲级别",
+    "examples": [
+      {
+        "record_id": "R0554",
+        "quote": "未创建“正文 毕业论文”段落样式",
+        "start": 167,
+        "end": 183,
+        "source_model": "DeepSeek",
+        "source_local_id": "I6",
+        "observation_knowledge": "创建正文样式",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0582",
+        "quote": "“正文-毕业论文”样式字号未设为小四",
+        "start": 124,
+        "end": 142,
+        "source_model": "GPT",
+        "source_local_id": "I7",
+        "observation_knowledge": "正文样式字号",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0180",
+        "quote": "正文未统一应用“正文 毕业论文”段落样式",
+        "start": 249,
+        "end": 269,
+        "source_model": "DeepSeek",
+        "source_local_id": "I10",
+        "observation_knowledge": "正文 毕业论文样式",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W042",
+    "name": "标题多级自动编号",
+    "examples": [
+      {
+        "record_id": "R0184",
+        "quote": "二、三级小节未关联自动多级编号",
+        "start": 230,
+        "end": 245,
+        "source_model": "DeepSeek",
+        "source_local_id": "I10",
+        "observation_knowledge": "自动多级编号",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0185",
+        "quote": "二、三级小节未关联自动多级编号",
+        "start": 201,
+        "end": 216,
+        "source_model": "DeepSeek",
+        "source_local_id": "I8",
+        "observation_knowledge": "自动多级编号",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0193",
+        "quote": "二、三级小节未关联自动多级编号",
+        "start": 340,
+        "end": 355,
+        "source_model": "DeepSeek",
+        "source_local_id": "I16",
+        "observation_knowledge": "自动多级编号",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W043",
+    "name": "正文自动目录",
+    "examples": [
+      {
+        "record_id": "R0092",
+        "quote": "未插入自动目录",
+        "start": 102,
+        "end": 109,
+        "source_model": "DeepSeek",
+        "source_local_id": "I4",
+        "observation_knowledge": "自动目录",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0105",
+        "quote": "未插入自动目录",
+        "start": 101,
+        "end": 108,
+        "source_model": "DeepSeek",
+        "source_local_id": "I4",
+        "observation_knowledge": "自动目录插入",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0108",
+        "quote": "未插入自动目录",
+        "start": 91,
+        "end": 98,
+        "source_model": "DeepSeek",
+        "source_local_id": "I4",
+        "observation_knowledge": "自动目录",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W044",
+    "name": "图目录",
+    "examples": [
+      {
+        "record_id": "R0189",
+        "quote": "未生成自动图目录",
+        "start": 20,
+        "end": 28,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "自动图目录",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0193",
+        "quote": "未生成自动图目录",
+        "start": 129,
+        "end": 137,
+        "source_model": "GPT",
+        "source_local_id": "I6",
+        "observation_knowledge": "生成自动图目录",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0201",
+        "quote": "未生成自动图目录",
+        "start": 92,
+        "end": 100,
+        "source_model": "GPT",
+        "source_local_id": "I6",
+        "observation_knowledge": "自动生成图目录",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W045",
+    "name": "表目录",
+    "examples": [
+      {
+        "record_id": "R0192",
+        "quote": "未生成自动表目录",
+        "start": 20,
+        "end": 28,
+        "source_model": "GPT",
+        "source_local_id": "I1",
+        "observation_knowledge": "生成自动表目录",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0193",
+        "quote": "未生成自动表目录",
+        "start": 138,
+        "end": 146,
+        "source_model": "GPT",
+        "source_local_id": "I7",
+        "observation_knowledge": "生成自动表目录",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0201",
+        "quote": "未生成自动表目录",
+        "start": 101,
+        "end": 109,
+        "source_model": "DeepSeek",
+        "source_local_id": "I6",
+        "observation_knowledge": "图表目录生成",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W046",
+    "name": "图表题注的自动编号",
+    "examples": [
+      {
+        "record_id": "R0228",
+        "quote": "图题注未使用自动题注编号",
+        "start": 61,
+        "end": 73,
+        "source_model": "DeepSeek",
+        "source_local_id": "I5",
+        "observation_knowledge": "自动题注编号",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0256",
+        "quote": "图题注未使用自动题注编号",
+        "start": 42,
+        "end": 54,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "自动题注编号",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0525",
+        "quote": "图题注未使用自动题注编号",
+        "start": 49,
+        "end": 61,
+        "source_model": "GPT",
+        "source_local_id": "I4",
+        "observation_knowledge": "自动题注编号",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W047",
+    "name": "题注文字与段落格式",
+    "examples": [
+      {
+        "record_id": "R0200",
+        "quote": "表题注未全部居中",
+        "start": 171,
+        "end": 179,
+        "source_model": "GPT",
+        "source_local_id": "I9",
+        "observation_knowledge": "题注居中对齐",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0254",
+        "quote": "表题注未全部居中",
+        "start": 136,
+        "end": 144,
+        "source_model": "DeepSeek",
+        "source_local_id": "I6",
+        "observation_knowledge": "题注居中",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0526",
+        "quote": "表题注未全部居中",
+        "start": 203,
+        "end": 211,
+        "source_model": "GPT",
+        "source_local_id": "I11",
+        "observation_knowledge": "表题注居中对齐",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W048",
+    "name": "交叉引用",
+    "examples": [
+      {
+        "record_id": "R0228",
+        "quote": "正文图表引用未使用交叉引用域",
+        "start": 87,
+        "end": 101,
+        "source_model": "GPT",
+        "source_local_id": "I7",
+        "observation_knowledge": "图题注交叉引用域",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0525",
+        "quote": "正文图表引用未使用交叉引用域",
+        "start": 75,
+        "end": 89,
+        "source_model": "GPT",
+        "source_local_id": "I6",
+        "observation_knowledge": "图表交叉引用域",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0179",
+        "quote": "“如下图所示”未改为图题注的交叉引用",
+        "start": 89,
+        "end": 107,
+        "source_model": "DeepSeek",
+        "source_local_id": "I4",
+        "observation_knowledge": "图题注交叉引用",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W049",
+    "name": "自动更新的日期域",
+    "examples": [
+      {
+        "record_id": "R0051",
+        "quote": "页眉日期未设置为自动更新的日期域",
+        "start": 255,
+        "end": 271,
+        "source_model": "DeepSeek",
+        "source_local_id": "I6",
+        "observation_knowledge": "日期域自动更新",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0058",
+        "quote": "页眉日期未设置为自动更新的日期域",
+        "start": 120,
+        "end": 136,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "插入自动更新日期域",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0059",
+        "quote": "页眉日期未设置为自动更新的日期域",
+        "start": 104,
+        "end": 120,
+        "source_model": "DeepSeek",
+        "source_local_id": "I5",
+        "observation_knowledge": "日期自动更新域",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W050",
+    "name": "首字下沉",
+    "examples": [
+      {
+        "record_id": "R0435",
+        "quote": "第1段未设置首字下沉",
+        "start": 10,
+        "end": 20,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "首字下沉",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0456",
+        "quote": "第1段未设置首字下沉",
+        "start": 42,
+        "end": 52,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "首字下沉",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0498",
+        "quote": "第1段未设置首字下沉",
+        "start": 36,
+        "end": 46,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "首字下沉设置",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W051",
+    "name": "脚注",
+    "examples": [
+      {
+        "record_id": "R0012",
+        "quote": "作者简介未全部加入脚注（缺少1位作者的简介脚注）",
+        "start": 44,
+        "end": 68,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "作者简介纳入脚注",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0022",
+        "quote": "作者简介未全部加入脚注（缺少1位作者的简介脚注）",
+        "start": 70,
+        "end": 94,
+        "source_model": "GPT",
+        "source_local_id": "I2",
+        "observation_knowledge": "插入脚注",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0041",
+        "quote": "作者简介未全部加入脚注（缺少1位作者的简介脚注）",
+        "start": 9,
+        "end": 33,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "脚注插入",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W052",
+    "name": "纸张大小与方向",
+    "examples": [
+      {
+        "record_id": "R0007",
+        "quote": "纸张未全部设置为A3",
+        "start": 51,
+        "end": 61,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "纸张大小",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0030",
+        "quote": "纸张未全部设置为A3",
+        "start": 51,
+        "end": 61,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "纸张大小",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0110",
+        "quote": "成绩单纸张未按15厘米×11厘米设置",
+        "start": 40,
+        "end": 58,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "纸张大小15厘米×11厘米",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W053",
+    "name": "章节从新页或奇数页开始",
+    "examples": [
+      {
+        "record_id": "R0220",
+        "quote": "第4章章首页页码为偶数，未从奇数页开始",
+        "start": 74,
+        "end": 93,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "章首页从奇数页开始",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0540",
+        "quote": "第3章章首页页码为偶数，未从奇数页开始",
+        "start": 251,
+        "end": 270,
+        "source_model": "GPT",
+        "source_local_id": "I13",
+        "observation_knowledge": "章节从奇数页开始",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0548",
+        "quote": "第2章章首页页码为偶数，未从奇数页开始",
+        "start": 245,
+        "end": 264,
+        "source_model": "GPT",
+        "source_local_id": "I14",
+        "observation_knowledge": "章节从奇数页开始",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W054",
+    "name": "目录更新与页码对应",
+    "examples": [
+      {
+        "record_id": "R0143",
+        "quote": "目录页码未独立从I开始",
+        "start": 157,
+        "end": 168,
+        "source_model": "DeepSeek",
+        "source_local_id": "I4",
+        "observation_knowledge": "目录页码独立从I开始",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0137",
+        "quote": "目录页码未设置为大写罗马数字",
+        "start": 166,
+        "end": 180,
+        "source_model": "DeepSeek",
+        "source_local_id": "I5",
+        "observation_knowledge": "目录页码大写罗马数字",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0139",
+        "quote": "目录页码未设置为大写罗马数字",
+        "start": 96,
+        "end": 110,
+        "source_model": "DeepSeek",
+        "source_local_id": "I4",
+        "observation_knowledge": "目录页码大写罗马数字",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W055",
+    "name": "参考文献列表编号",
+    "examples": [
+      {
+        "record_id": "R0186",
+        "quote": "正文第一段未插入参考文献编号的交叉引用域",
+        "start": 91,
+        "end": 111,
+        "source_model": "DeepSeek",
+        "source_local_id": "I4",
+        "observation_knowledge": "参考文献编号交叉引用域",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0201",
+        "quote": "正文第一段未插入参考文献编号的交叉引用域",
+        "start": 185,
+        "end": 205,
+        "source_model": "GPT",
+        "source_local_id": "I13",
+        "observation_knowledge": "插入参考文献编号交叉引用域",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0205",
+        "quote": "正文第一段未插入参考文献编号的交叉引用域",
+        "start": 160,
+        "end": 180,
+        "source_model": "GPT",
+        "source_local_id": "I10",
+        "observation_knowledge": "参考文献编号交叉引用域",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W056",
+    "name": "Word表格数值与数字显示",
+    "examples": [
+      {
+        "record_id": "R0092",
+        "quote": "合计未统一保留2位小数",
+        "start": 32,
+        "end": 43,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "小数位数",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0115",
+        "quote": "合计未统一保留2位小数",
+        "start": 10,
+        "end": 21,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "数值格式保留小数",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0138",
+        "quote": "合计未统一保留2位小数",
+        "start": 10,
+        "end": 21,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "合计保留2位小数",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W057",
+    "name": "页面边框",
+    "examples": [
+      {
+        "record_id": "R0014",
+        "quote": "未设置蓝色双线、1.5磅页面边框",
+        "start": 187,
+        "end": 203,
+        "source_model": "GPT",
+        "source_local_id": "I9",
+        "observation_knowledge": "页面边框颜色、线型和宽度设置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0031",
+        "quote": "未设置蓝色双线、1.5磅页面边框",
+        "start": 12,
+        "end": 28,
+        "source_model": "GPT",
+        "source_local_id": "I1",
+        "observation_knowledge": "页面边框颜色、线型和粗细",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0047",
+        "quote": "未设置蓝色双线、1.5磅页面边框",
+        "start": 175,
+        "end": 191,
+        "source_model": "Gemini",
+        "source_local_id": "I8",
+        "observation_knowledge": "页面边框线型颜色与宽度",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W058",
+    "name": "页眉自动引用章名与节名",
+    "examples": [
+      {
+        "record_id": "R0187",
+        "quote": "未设置随章节变化的页眉域",
+        "start": 33,
+        "end": 45,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "随章节变化的页眉域",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0204",
+        "quote": "未设置随章节变化的页眉域",
+        "start": 33,
+        "end": 45,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "域引用章名节名",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0206",
+        "quote": "未设置随章节变化的页眉域",
+        "start": 33,
+        "end": 45,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "域引用章名节名",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "W059",
+    "name": "页眉页脚距页面边缘的距离",
+    "examples": [
+      {
+        "record_id": "R0045",
+        "quote": "页眉、页脚位置未按1.75厘米和1.5厘米设置",
+        "start": 73,
+        "end": 96,
+        "source_model": "Gemini",
+        "source_local_id": "I2",
+        "observation_knowledge": "页眉页脚距边界位置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0046",
+        "quote": "页眉、页脚位置未按1.75厘米和1.5厘米设置",
+        "start": 10,
+        "end": 33,
+        "source_model": "Gemini",
+        "source_local_id": "I1",
+        "observation_knowledge": "页眉页脚距边界位置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0047",
+        "quote": "页眉、页脚位置未按1.75厘米和1.5厘米设置",
+        "start": 81,
+        "end": 104,
+        "source_model": "Gemini",
+        "source_local_id": "I2",
+        "observation_knowledge": "页眉页脚距边界位置",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E001",
+    "name": "数据录入与填写完整性",
+    "examples": [
+      {
+        "record_id": "R0261",
+        "quote": "库存情况未完整填写",
+        "start": 54,
+        "end": 63,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "库存情况完整填写",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0262",
+        "quote": "库存情况未完整填写",
+        "start": 78,
+        "end": 87,
+        "source_model": "DeepSeek",
+        "source_local_id": "I4",
+        "observation_knowledge": "数据填写",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0263",
+        "quote": "库存情况未完整填写",
+        "start": 101,
+        "end": 110,
+        "source_model": "DeepSeek",
+        "source_local_id": "I6",
+        "observation_knowledge": "数据填写",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E002",
+    "name": "单元格字体、字号与颜色",
+    "examples": [
+      {
+        "record_id": "R0261",
+        "quote": "优秀项未设置红色字体",
+        "start": 256,
+        "end": 266,
+        "source_model": "DeepSeek",
+        "source_local_id": "I9",
+        "observation_knowledge": "字体颜色设置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0273",
+        "quote": "优秀项未设置红色字体",
+        "start": 256,
+        "end": 266,
+        "source_model": "GPT",
+        "source_local_id": "I9",
+        "observation_knowledge": "字体颜色",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0262",
+        "quote": "表头未统一设置楷体加粗",
+        "start": 18,
+        "end": 29,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "字体设置",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E003",
+    "name": "单元格边框",
+    "examples": [
+      {
+        "record_id": "R0262",
+        "quote": "表格未设置黑色粗外边框",
+        "start": 45,
+        "end": 56,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "边框设置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0263",
+        "quote": "表格未设置黑色粗外边框",
+        "start": 68,
+        "end": 79,
+        "source_model": "DeepSeek",
+        "source_local_id": "I5",
+        "observation_knowledge": "边框设置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0268",
+        "quote": "表格未设置黑色粗外边框",
+        "start": 82,
+        "end": 93,
+        "source_model": "DeepSeek",
+        "source_local_id": "I6",
+        "observation_knowledge": "边框设置",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E004",
+    "name": "套用表格样式",
+    "examples": [
+      {
+        "record_id": "R0261",
+        "quote": "采购表未使用蓝色表样式浅色9",
+        "start": 657,
+        "end": 671,
+        "source_model": "DeepSeek",
+        "source_local_id": "I32",
+        "observation_knowledge": "蓝色表样式浅色9",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0273",
+        "quote": "采购表未使用蓝色表样式浅色9",
+        "start": 657,
+        "end": 671,
+        "source_model": "GPT",
+        "source_local_id": "I33",
+        "observation_knowledge": "表格样式",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0279",
+        "quote": "采购表未使用蓝色表样式浅色9",
+        "start": 166,
+        "end": 180,
+        "source_model": "DeepSeek",
+        "source_local_id": "I9",
+        "observation_knowledge": "蓝色表样式浅色9",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E005",
+    "name": "自定义序列填充",
+    "examples": [
+      {
+        "record_id": "R0262",
+        "quote": "商品类别自定义序列未正确填充",
+        "start": 30,
+        "end": 44,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "自定义序列填充",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0263",
+        "quote": "商品类别自定义序列未正确填充",
+        "start": 53,
+        "end": 67,
+        "source_model": "DeepSeek",
+        "source_local_id": "I4",
+        "observation_knowledge": "自定义序列填充",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0268",
+        "quote": "商品类别自定义序列未正确填充",
+        "start": 67,
+        "end": 81,
+        "source_model": "DeepSeek",
+        "source_local_id": "I5",
+        "observation_knowledge": "自定义序列填充",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E006",
+    "name": "数据验证与出错提示",
+    "examples": [
+      {
+        "record_id": "R0268",
+        "quote": "类别数据验证缺失或范围错误",
+        "start": 41,
+        "end": 54,
+        "source_model": "Gemini",
+        "source_local_id": "I3",
+        "observation_knowledge": "数据验证条件与范围",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0285",
+        "quote": "类别数据验证缺失或范围错误",
+        "start": 18,
+        "end": 31,
+        "source_model": "GPT",
+        "source_local_id": "I1",
+        "observation_knowledge": "数据验证规则及范围设置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0287",
+        "quote": "类别数据验证缺失或范围错误",
+        "start": 21,
+        "end": 34,
+        "source_model": "Gemini",
+        "source_local_id": "I1",
+        "observation_knowledge": "数据验证设置",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E007",
+    "name": "公式的使用与书写",
+    "examples": [
+      {
+        "record_id": "R0407",
+        "quote": "C3等31格的单价未使用题目要求的公式。",
+        "start": 169,
+        "end": 189,
+        "source_model": "Gemini",
+        "source_local_id": "I7",
+        "observation_knowledge": "公式使用",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0369",
+        "quote": "G3等31格的应付金额（条件1）未使用题目要求的公式。",
+        "start": 101,
+        "end": 128,
+        "source_model": "Gemini",
+        "source_local_id": "I4",
+        "observation_knowledge": "公式使用",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0433",
+        "quote": "G4等29格的应付金额（条件1）未使用题目要求的公式。",
+        "start": 186,
+        "end": 213,
+        "source_model": "Gemini",
+        "source_local_id": "I7",
+        "observation_knowledge": "公式使用",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E008",
+    "name": "求和、计数、平均值等统计函数",
+    "examples": [
+      {
+        "record_id": "R0261",
+        "quote": "平均值公式缺失或错误",
+        "start": 452,
+        "end": 462,
+        "source_model": "DeepSeek",
+        "source_local_id": "I19",
+        "observation_knowledge": "平均值计算",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0273",
+        "quote": "平均值公式缺失或错误",
+        "start": 452,
+        "end": 462,
+        "source_model": "GPT",
+        "source_local_id": "I19",
+        "observation_knowledge": "平均值计算",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0335",
+        "quote": "平均值公式缺失或错误",
+        "start": 143,
+        "end": 153,
+        "source_model": "DeepSeek",
+        "source_local_id": "I7",
+        "observation_knowledge": "平均值计算",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E009",
+    "name": "IF条件判断与嵌套",
+    "examples": [
+      {
+        "record_id": "R0261",
+        "quote": "IF等级公式缺失或结果错误",
+        "start": 88,
+        "end": 101,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "IF等级判断",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0273",
+        "quote": "IF等级公式缺失或结果错误",
+        "start": 88,
+        "end": 101,
+        "source_model": "GPT",
+        "source_local_id": "I3",
+        "observation_knowledge": "IF函数",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0281",
+        "quote": "IF业绩评价公式缺失或错误",
+        "start": 227,
+        "end": 240,
+        "source_model": "DeepSeek",
+        "source_local_id": "I10",
+        "observation_knowledge": "IF函数",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E010",
+    "name": "数值取整与舍入",
+    "examples": [
+      {
+        "record_id": "R0375",
+        "quote": "G4等8格缺少题目要求的取整后工资公式。",
+        "start": 68,
+        "end": 88,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "取整后工资公式填写",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0382",
+        "quote": "G4等10格缺少题目要求的取整后工资公式",
+        "start": 64,
+        "end": 84,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "取整后工资公式",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0399",
+        "quote": "G4等10格缺少题目要求的取整后工资公式",
+        "start": 14,
+        "end": 34,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "取整后工资公式",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E011",
+    "name": "按条件计算与分类结果",
+    "examples": [
+      {
+        "record_id": "R0382",
+        "quote": "H5等9格缺少题目要求的职务补贴公式",
+        "start": 85,
+        "end": 103,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "职务补贴公式",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0399",
+        "quote": "H5等9格缺少题目要求的职务补贴公式",
+        "start": 35,
+        "end": 53,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "职务补贴公式",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0407",
+        "quote": "H5等9格缺少题目要求的职务补贴公式",
+        "start": 115,
+        "end": 133,
+        "source_model": "DeepSeek",
+        "source_local_id": "I5",
+        "observation_knowledge": "职务补贴公式",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E012",
+    "name": "金额、合计等计算结果",
+    "examples": [
+      {
+        "record_id": "R0261",
+        "quote": "合计公式缺失或错误",
+        "start": 202,
+        "end": 211,
+        "source_model": "DeepSeek",
+        "source_local_id": "I6",
+        "observation_knowledge": "求和合计",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0269",
+        "quote": "合计公式缺失或错误",
+        "start": 95,
+        "end": 104,
+        "source_model": "GPT",
+        "source_local_id": "I4",
+        "observation_knowledge": "合计公式设置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0272",
+        "quote": "合计公式缺失或错误",
+        "start": 96,
+        "end": 105,
+        "source_model": "DeepSeek",
+        "source_local_id": "I4",
+        "observation_knowledge": "合计计算",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E013",
+    "name": "条件格式的规则与范围",
+    "examples": [
+      {
+        "record_id": "R0261",
+        "quote": "贷款额>1500条件格式未正确设置",
+        "start": 360,
+        "end": 377,
+        "source_model": "Gemini",
+        "source_local_id": "I14",
+        "observation_knowledge": "突出显示单元格规则",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0267",
+        "quote": "贷款额>1500条件格式未正确设置",
+        "start": 183,
+        "end": 200,
+        "source_model": "GPT",
+        "source_local_id": "I1",
+        "observation_knowledge": "条件格式及填充色和文字颜色",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0273",
+        "quote": "贷款额>1500条件格式未正确设置",
+        "start": 360,
+        "end": 377,
+        "source_model": "Gemini",
+        "source_local_id": "I14",
+        "observation_knowledge": "突出显示单元格规则",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E015",
+    "name": "筛选条件与结果记录",
+    "examples": [
+      {
+        "record_id": "R0354",
+        "quote": "成绩表漏了2条，如张红。",
+        "start": 217,
+        "end": 229,
+        "source_model": "GPT",
+        "source_local_id": "I7",
+        "observation_knowledge": "筛选结果漏选",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0385",
+        "quote": "成绩表漏了2条，如杨庆义",
+        "start": 15,
+        "end": 27,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "多条件筛选",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0421",
+        "quote": "成绩表漏了4条，如刘建国",
+        "start": 50,
+        "end": 62,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "多条件筛选结果完整性",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E016",
+    "name": "筛选结果的位置与字段标题",
+    "examples": [
+      {
+        "record_id": "R0398",
+        "quote": "原数据表的字段标题被删改",
+        "start": 213,
+        "end": 225,
+        "source_model": "DeepSeek",
+        "source_local_id": "I7",
+        "observation_knowledge": "字段标题",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0261",
+        "quote": "未正确插入商品类别列及标题行",
+        "start": 18,
+        "end": 32,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "插入列与标题行",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0273",
+        "quote": "未正确插入商品类别列及标题行",
+        "start": 18,
+        "end": 32,
+        "source_model": "GPT",
+        "source_local_id": "I1",
+        "observation_knowledge": "插入列和标题行",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E017",
+    "name": "插入或删除行列",
+    "examples": [
+      {
+        "record_id": "R0261",
+        "quote": "采购表未正确删除指定行",
+        "start": 632,
+        "end": 643,
+        "source_model": "DeepSeek",
+        "source_local_id": "I30",
+        "observation_knowledge": "删除指定行",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0273",
+        "quote": "采购表未正确删除指定行",
+        "start": 632,
+        "end": 643,
+        "source_model": "GPT",
+        "source_local_id": "I31",
+        "observation_knowledge": "删除行",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0279",
+        "quote": "采购表未正确删除指定行",
+        "start": 141,
+        "end": 152,
+        "source_model": "DeepSeek",
+        "source_local_id": "I7",
+        "observation_knowledge": "删除指定行",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E018",
+    "name": "原有数据与字段保护",
+    "examples": [
+      {
+        "record_id": "R0270",
+        "quote": "原S900进货日期被修改",
+        "start": 18,
+        "end": 30,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "原有数据",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0398",
+        "quote": "原数据表的字段标题被删改。",
+        "start": 213,
+        "end": 226,
+        "source_model": "GPT",
+        "source_local_id": "I7",
+        "observation_knowledge": "保留原有字段标题",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E019",
+    "name": "图表创建与类型选择",
+    "examples": [
+      {
+        "record_id": "R0261",
+        "quote": "未创建平均值饼图",
+        "start": 501,
+        "end": 509,
+        "source_model": "DeepSeek",
+        "source_local_id": "I23",
+        "observation_knowledge": "创建饼图",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0273",
+        "quote": "未创建平均值饼图",
+        "start": 501,
+        "end": 509,
+        "source_model": "GPT",
+        "source_local_id": "I23",
+        "observation_knowledge": "创建饼图",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0327",
+        "quote": "柱形图数据源错误",
+        "start": 58,
+        "end": 66,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "柱形图数据源设置",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E020",
+    "name": "图表数据区域与数据系列",
+    "examples": [
+      {
+        "record_id": "R0269",
+        "quote": "柱形图数据源错误",
+        "start": 105,
+        "end": 113,
+        "source_model": "DeepSeek",
+        "source_local_id": "I5",
+        "observation_knowledge": "数据源",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0272",
+        "quote": "柱形图数据源错误",
+        "start": 106,
+        "end": 114,
+        "source_model": "GPT",
+        "source_local_id": "I4",
+        "observation_knowledge": "图表数据源设置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0327",
+        "quote": "柱形图数据源错误",
+        "start": 58,
+        "end": 66,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "柱形图数据源设置",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E021",
+    "name": "图表坐标轴范围与刻度",
+    "examples": [
+      {
+        "record_id": "R0286",
+        "quote": "纵轴最大刻度未设置为1400",
+        "start": 118,
+        "end": 132,
+        "source_model": "DeepSeek",
+        "source_local_id": "I6",
+        "observation_knowledge": "纵轴最大刻度设置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0287",
+        "quote": "纵轴最大刻度未设置为1400",
+        "start": 129,
+        "end": 143,
+        "source_model": "DeepSeek",
+        "source_local_id": "I6",
+        "observation_knowledge": "纵轴最大刻度设置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0295",
+        "quote": "纵轴最大刻度未设置为1400",
+        "start": 176,
+        "end": 190,
+        "source_model": "DeepSeek",
+        "source_local_id": "I6",
+        "observation_knowledge": "坐标轴设置",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E022",
+    "name": "日期序列填充",
+    "examples": [
+      {
+        "record_id": "R0281",
+        "quote": "I列未正确粘贴日期序列值",
+        "start": 50,
+        "end": 62,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "日期序列值粘贴",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0296",
+        "quote": "进货日期序列错误或未填完",
+        "start": 29,
+        "end": 41,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "日期序列填充",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0318",
+        "quote": "进货日期序列错误或未填完",
+        "start": 30,
+        "end": 42,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "进货日期序列",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E023",
+    "name": "数字、货币与日期显示格式",
+    "examples": [
+      {
+        "record_id": "R0263",
+        "quote": "进货日期显示为序列号",
+        "start": 30,
+        "end": 40,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "日期格式",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0268",
+        "quote": "进货日期显示为序列号",
+        "start": 30,
+        "end": 40,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "日期格式",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0269",
+        "quote": "进货日期显示为序列号",
+        "start": 18,
+        "end": 28,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "日期格式",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E024",
+    "name": "选择性粘贴数值",
+    "examples": [
+      {
+        "record_id": "R0281",
+        "quote": "H列未完整粘贴进货价数值",
+        "start": 37,
+        "end": 49,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "进货价数值粘贴",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0337",
+        "quote": "H列未完整粘贴进货价数值",
+        "start": 46,
+        "end": 58,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "粘贴数值",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0342",
+        "quote": "I列未正确粘贴日期序列值",
+        "start": 18,
+        "end": 30,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "粘贴日期序列值",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E025",
+    "name": "合并单元格、行高与列宽",
+    "examples": [
+      {
+        "record_id": "R0296",
+        "quote": "标题行高未设为20磅",
+        "start": 18,
+        "end": 28,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "行高设置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0307",
+        "quote": "标题行高未设为20磅",
+        "start": 33,
+        "end": 43,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "行高设置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0276",
+        "quote": "标题文字或合并区域错误",
+        "start": 18,
+        "end": 29,
+        "source_model": "Gemini",
+        "source_local_id": "I1",
+        "observation_knowledge": "标题文字与合并单元格",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E026",
+    "name": "公式中的单元格引用",
+    "examples": [
+      {
+        "record_id": "R0278",
+        "quote": "库存判断公式引用错行",
+        "start": 54,
+        "end": 64,
+        "source_model": "GPT",
+        "source_local_id": "I2",
+        "observation_knowledge": "单元格行引用",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E027",
+    "name": "条件统计函数",
+    "examples": [
+      {
+        "record_id": "R0261",
+        "quote": "不及格门数公式缺失或错误",
+        "start": 555,
+        "end": 567,
+        "source_model": "DeepSeek",
+        "source_local_id": "I25",
+        "observation_knowledge": "不及格门数统计",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0282",
+        "quote": "不及格门数公式缺失或错误",
+        "start": 107,
+        "end": 119,
+        "source_model": "DeepSeek",
+        "source_local_id": "I5",
+        "observation_knowledge": "不及格门数统计",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0291",
+        "quote": "不及格门数公式缺失或错误",
+        "start": 49,
+        "end": 61,
+        "source_model": "GPT",
+        "source_local_id": "I2",
+        "observation_knowledge": "不及格门数统计",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E028",
+    "name": "图表数据标签",
+    "examples": [
+      {
+        "record_id": "R0317",
+        "quote": "饼图未显示数据标签",
+        "start": 83,
+        "end": 92,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "数据标签显示",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E029",
+    "name": "图表标题与图例",
+    "examples": []
+  },
+  {
+    "id": "E030",
+    "name": "名次计算",
+    "examples": [
+      {
+        "record_id": "R0261",
+        "quote": "排名公式缺失或错误",
+        "start": 102,
+        "end": 111,
+        "source_model": "DeepSeek",
+        "source_local_id": "I4",
+        "observation_knowledge": "排名函数",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0273",
+        "quote": "排名公式缺失或错误",
+        "start": 102,
+        "end": 111,
+        "source_model": "GPT",
+        "source_local_id": "I4",
+        "observation_knowledge": "排名函数",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0311",
+        "quote": "IF等级公式缺失或结果错误，-1",
+        "start": 54,
+        "end": 70,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "IF等级公式",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "E031",
+    "name": "时间与时长计算",
+    "examples": [
+      {
+        "record_id": "R0407",
+        "quote": "F4等30格的停放时间未使用题目要求的公式。",
+        "start": 189,
+        "end": 211,
+        "source_model": "GPT",
+        "source_local_id": "I8",
+        "observation_knowledge": "停放时间计算公式",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P001",
+    "name": "文字内容与标点核对",
+    "examples": [
+      {
+        "record_id": "R0643",
+        "quote": "第4页末尾多右引号",
+        "start": 99,
+        "end": 108,
+        "source_model": "GPT",
+        "source_local_id": "I6",
+        "observation_knowledge": "引号使用",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0618",
+        "quote": "第6页年代图文字跨行",
+        "start": 19,
+        "end": 29,
+        "source_model": "GPT",
+        "source_local_id": "I2",
+        "observation_knowledge": "节点文字换行",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0702",
+        "quote": "第4页第一条缺左引号",
+        "start": 42,
+        "end": 52,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "引号使用正确性",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P004",
+    "name": "幻灯片页面完整性",
+    "examples": [
+      {
+        "record_id": "R0655",
+        "quote": "结束页用了正文版式",
+        "start": 46,
+        "end": 55,
+        "source_model": "DeepSeek",
+        "source_local_id": "I4",
+        "observation_knowledge": "结束页使用指定版式",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0678",
+        "quote": "缺要求中的第11页“感谢观看”结束页",
+        "start": 51,
+        "end": 69,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "结束页缺失",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0685",
+        "quote": "缺要求中的第11页“感谢观看”结束页",
+        "start": 51,
+        "end": 69,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "结束页要求",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P005",
+    "name": "母版编辑与统一应用",
+    "examples": [
+      {
+        "record_id": "R0639",
+        "quote": "未完成要求的母版编辑。",
+        "start": 92,
+        "end": 103,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "母版编辑",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0666",
+        "quote": "未完成章节和正文母版编辑",
+        "start": 82,
+        "end": 94,
+        "source_model": "DeepSeek",
+        "source_local_id": "I5",
+        "observation_knowledge": "母版编辑",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0630",
+        "quote": "第4页未应用要求的“仅标题”母版。",
+        "start": 73,
+        "end": 90,
+        "source_model": "DeepSeek",
+        "source_local_id": "I5",
+        "observation_knowledge": "“仅标题”母版应用",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P006",
+    "name": "页面对象布局与对齐",
+    "examples": [
+      {
+        "record_id": "R0622",
+        "quote": "目录编号与条目文字重叠",
+        "start": 94,
+        "end": 105,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "文字重叠",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0672",
+        "quote": "章节标题区和说明的布局与参考相差较大，说明折行。",
+        "start": 90,
+        "end": 114,
+        "source_model": "GPT",
+        "source_local_id": "I6",
+        "observation_knowledge": "标题区布局",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0639",
+        "quote": "封面英文断行。",
+        "start": 119,
+        "end": 126,
+        "source_model": "Gemini",
+        "source_local_id": "I4",
+        "observation_knowledge": "文本框排版",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P007",
+    "name": "文字字体",
+    "examples": [
+      {
+        "record_id": "R0675",
+        "quote": "封面英文用了微软雅黑",
+        "start": 83,
+        "end": 93,
+        "source_model": "DeepSeek",
+        "source_local_id": "I4",
+        "observation_knowledge": "英文字体设置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0700",
+        "quote": "封面主标题偏小，应按要求设为微软雅黑60磅。",
+        "start": 31,
+        "end": 53,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "按题目要求设置字体和字号",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0701",
+        "quote": "章节和结束页标题为黑色54磅，应为白色黑体60磅。",
+        "start": 67,
+        "end": 92,
+        "source_model": "DeepSeek",
+        "source_local_id": "I5",
+        "observation_knowledge": "按题目要求设置颜色、字体和字号",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P008",
+    "name": "文字字号",
+    "examples": [
+      {
+        "record_id": "R0703",
+        "quote": "字号24磅，应为28磅。",
+        "start": 83,
+        "end": 95,
+        "source_model": "DeepSeek",
+        "source_local_id": "I6",
+        "observation_knowledge": "按题目要求设置字号",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0694",
+        "quote": "封面英文统一为60磅，应分别为88、72磅",
+        "start": 88,
+        "end": 109,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "字号设置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0701",
+        "quote": "封面PROFILE用了88磅，应为72磅。",
+        "start": 93,
+        "end": 114,
+        "source_model": "DeepSeek",
+        "source_local_id": "I7",
+        "observation_knowledge": "按题目要求设置字号",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P009",
+    "name": "图片、形状与文本框大小",
+    "examples": [
+      {
+        "record_id": "R0642",
+        "quote": "封面英文在词内换行，应加宽文本框。",
+        "start": 55,
+        "end": 72,
+        "source_model": "Gemini",
+        "source_local_id": "I3",
+        "observation_knowledge": "文本框尺寸与换行",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0639",
+        "quote": "结束页前的年代图节点文字跨行，可加宽节点。",
+        "start": 23,
+        "end": 44,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "文本框宽度调整",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0637",
+        "quote": "第8页图片宽约12.58厘米、左边距约2.92厘米，应为13.5厘米、2厘米",
+        "start": 107,
+        "end": 145,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "图片宽度设置",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P010",
+    "name": "对象填充、轮廓与视觉效果",
+    "examples": [
+      {
+        "record_id": "R0637",
+        "quote": "且未设置18磅黄色发光。",
+        "start": 146,
+        "end": 158,
+        "source_model": "DeepSeek",
+        "source_local_id": "I5",
+        "observation_knowledge": "发光效果设置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0644",
+        "quote": "章节页蓝色矩形填充为RGB(0,176,240)，应按要求改为RGB(143,170,220)。",
+        "start": 35,
+        "end": 83,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "填充颜色",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0701",
+        "quote": "章节和结束页标题为黑色54磅，应为白色黑体60磅。",
+        "start": 67,
+        "end": 92,
+        "source_model": "DeepSeek",
+        "source_local_id": "I5",
+        "observation_knowledge": "按题目要求设置颜色、字体和字号",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P011",
+    "name": "图片素材与插入",
+    "examples": [
+      {
+        "record_id": "R0630",
+        "quote": "第4页说明文字压在两张图片上。",
+        "start": 13,
+        "end": 28,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "文字与图片叠放",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0700",
+        "quote": "封面误用章节配图2.png，应使用建筑照片1.png。",
+        "start": 4,
+        "end": 31,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "按题目要求选用指定图片",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0666",
+        "quote": "图片、标题区及角标直接放在页面中，\n未完成章节和正文母版编辑。",
+        "start": 64,
+        "end": 95,
+        "source_model": "GPT",
+        "source_local_id": "I6",
+        "observation_knowledge": "母版图片设置",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P012",
+    "name": "图表数据系列与类别",
+    "examples": [
+      {
+        "record_id": "R0645",
+        "quote": "应改为三个文物类别和一个票数系列。",
+        "start": 37,
+        "end": 54,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "数据系列",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0680",
+        "quote": "投票图还保留了两组默认示例系列，\n应删除",
+        "start": 36,
+        "end": 56,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "删除默认示例系列",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0634",
+        "quote": "图表第三个类别写成“金瓯永固杯20”，把票数混进名称。",
+        "start": 19,
+        "end": 46,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "类别名称与票数分离",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P013",
+    "name": "图表标题与图例",
+    "examples": [
+      {
+        "record_id": "R0652",
+        "quote": "第5页组合图图例在底部，应置顶",
+        "start": 119,
+        "end": 134,
+        "source_model": "DeepSeek",
+        "source_local_id": "I5",
+        "observation_knowledge": "图例位置设置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0665",
+        "quote": "面积图多了全0系列，图例未删除",
+        "start": 256,
+        "end": 271,
+        "source_model": "DeepSeek",
+        "source_local_id": "I13",
+        "observation_knowledge": "删除多余系列图例",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0656",
+        "quote": "第5页图表标题仍为“系列1”，应改为能说明投票内容的标题",
+        "start": 4,
+        "end": 32,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "图表标题修改为说明内容",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P014",
+    "name": "时间轴与年代顺序图",
+    "examples": [
+      {
+        "record_id": "R0629",
+        "quote": "未包含年代顺序图",
+        "start": 30,
+        "end": 38,
+        "source_model": "GPT",
+        "source_local_id": "I4",
+        "observation_knowledge": "年代顺序图添加",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0680",
+        "quote": "未包含年代顺序图",
+        "start": 27,
+        "end": 35,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "图表或图示插入",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0634",
+        "quote": "未包含年代顺序图。",
+        "start": 47,
+        "end": 56,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "年代顺序图",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P015",
+    "name": "表格的可编辑形式",
+    "examples": [
+      {
+        "record_id": "R0686",
+        "quote": "评选表以图片保存，建议保留可编辑表格",
+        "start": 18,
+        "end": 36,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "可编辑表格",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0642",
+        "quote": "评选表以图片保存，建议保留可编辑表格。",
+        "start": 12,
+        "end": 31,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "表格可编辑性",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P016",
+    "name": "音频插入",
+    "examples": [
+      {
+        "record_id": "R0642",
+        "quote": "第2页未附音频",
+        "start": 4,
+        "end": 11,
+        "source_model": "GPT",
+        "source_local_id": "I1",
+        "observation_knowledge": "音频添加",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0666",
+        "quote": "第2页未附音频",
+        "start": 4,
+        "end": 11,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "音频是否附上",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0626",
+        "quote": "《千里江山图》页未附音频。",
+        "start": 28,
+        "end": 41,
+        "source_model": "Gemini",
+        "source_local_id": "I4",
+        "observation_knowledge": "音频插入",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P017",
+    "name": "幻灯片前后顺序",
+    "examples": [
+      {
+        "record_id": "R0629",
+        "quote": "未包含年代顺序图",
+        "start": 30,
+        "end": 38,
+        "source_model": "GPT",
+        "source_local_id": "I4",
+        "observation_knowledge": "年代顺序图添加",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0634",
+        "quote": "未包含年代顺序图。",
+        "start": 47,
+        "end": 56,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "年代顺序图",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0636",
+        "quote": "未包含年代顺序图。",
+        "start": 34,
+        "end": 43,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "年代顺序图",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P018",
+    "name": "统一背景与模板",
+    "examples": [
+      {
+        "record_id": "R0665",
+        "quote": "未统一应用模板背景和淡出切换",
+        "start": 273,
+        "end": 287,
+        "source_model": "DeepSeek",
+        "source_local_id": "I14",
+        "observation_knowledge": "统一应用模板背景",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0637",
+        "quote": "章节背景、蓝色标题区及正文角标均直接放在页面中，\n未按要求编辑章节和正文母版。",
+        "start": 28,
+        "end": 67,
+        "source_model": "GPT",
+        "source_local_id": "I2",
+        "observation_knowledge": "章节背景设置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0686",
+        "quote": "6-2 第3、4页及结束页的背景、蓝色标题区和正文角标直接放在页面中，未保存到对应母版。",
+        "start": 38,
+        "end": 82,
+        "source_model": "GPT",
+        "source_local_id": "I2",
+        "observation_knowledge": "背景保存到对应母版",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P019",
+    "name": "幻灯片切换效果",
+    "examples": [
+      {
+        "record_id": "R0630",
+        "quote": "也未统一设置淡出切换。",
+        "start": 179,
+        "end": 190,
+        "source_model": "DeepSeek",
+        "source_local_id": "I12",
+        "observation_knowledge": "淡出切换统一设置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0652",
+        "quote": "全稿未统一设置淡出切换",
+        "start": 198,
+        "end": 209,
+        "source_model": "DeepSeek",
+        "source_local_id": "I9",
+        "observation_knowledge": "统一应用淡出切换",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0665",
+        "quote": "未统一应用模板背景和淡出切换",
+        "start": 273,
+        "end": 287,
+        "source_model": "DeepSeek",
+        "source_local_id": "I15",
+        "observation_knowledge": "统一应用淡出切换",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P020",
+    "name": "图表坐标轴范围与刻度",
+    "examples": [
+      {
+        "record_id": "R0703",
+        "quote": "横坐标仅为“票数”。",
+        "start": 50,
+        "end": 60,
+        "source_model": "DeepSeek",
+        "source_local_id": "I4",
+        "observation_knowledge": "坐标轴设置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0652",
+        "quote": "次纵坐标未固定0～30%及5%主要单位",
+        "start": 135,
+        "end": 154,
+        "source_model": "DeepSeek",
+        "source_local_id": "I6",
+        "observation_knowledge": "次纵坐标轴最大最小值及主要单位设置",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0619",
+        "quote": "第9页纵坐标未固定为0～25、主要单位5",
+        "start": 86,
+        "end": 106,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "纵坐标轴刻度",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P021",
+    "name": "图表中的空白与零值",
+    "examples": [
+      {
+        "record_id": "R0665",
+        "quote": "交易规模表把2019年增长率填为“空白”，折线图又将其设为0，应真正留空",
+        "start": 179,
+        "end": 215,
+        "source_model": "DeepSeek",
+        "source_local_id": "I10",
+        "observation_knowledge": "缺失数据应真正留空",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0637",
+        "quote": "但全部使用Blank版式",
+        "start": 15,
+        "end": 27,
+        "source_model": "Gemini",
+        "source_local_id": "I1",
+        "observation_knowledge": "版式应用",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P022",
+    "name": "文字换行与可读性",
+    "examples": [
+      {
+        "record_id": "R0639",
+        "quote": "封面英文断行。",
+        "start": 119,
+        "end": 126,
+        "source_model": "DeepSeek",
+        "source_local_id": "I5",
+        "observation_knowledge": "断行控制",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0619",
+        "quote": "封面长标题末字单独换行",
+        "start": 108,
+        "end": 119,
+        "source_model": "DeepSeek",
+        "source_local_id": "I4",
+        "observation_knowledge": "换行",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0622",
+        "quote": "目录编号与条目文字重叠",
+        "start": 94,
+        "end": 105,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "文字重叠",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P023",
+    "name": "形状拆分与数量",
+    "examples": [
+      {
+        "record_id": "R0667",
+        "quote": "封面主讲人和部门写在同一圆角矩形中，应按要求分成两个",
+        "start": 89,
+        "end": 115,
+        "source_model": "DeepSeek",
+        "source_local_id": "I5",
+        "observation_knowledge": "分成两个圆角矩形",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0626",
+        "quote": "封面英文合并为同一文本框",
+        "start": 93,
+        "end": 105,
+        "source_model": "GPT",
+        "source_local_id": "I3",
+        "observation_knowledge": "文本框拆分",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P024",
+    "name": "段落对齐与多余空格",
+    "examples": [
+      {
+        "record_id": "R0654",
+        "quote": "封面PROFILE内部有多余空格",
+        "start": 36,
+        "end": 52,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "英文单词内多余空格",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0698",
+        "quote": "封面PROFILE内部有多余空格。",
+        "start": 34,
+        "end": 51,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "英文文字中的多余空格",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0657",
+        "quote": "章节页和结束页标题前保留多个空格，影响居中位置",
+        "start": 17,
+        "end": 40,
+        "source_model": "GPT",
+        "source_local_id": "I2",
+        "observation_knowledge": "标题前空格与居中对齐",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P025",
+    "name": "超链接与返回目录",
+    "examples": [
+      {
+        "record_id": "R0630",
+        "quote": "第3～9页缺返回目录链接",
+        "start": 166,
+        "end": 178,
+        "source_model": "DeepSeek",
+        "source_local_id": "I11",
+        "observation_knowledge": "返回目录链接",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0652",
+        "quote": "第3页直接显示了较长的网址，可改为简短的超链接文字",
+        "start": 19,
+        "end": 44,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "将长网址改为简短超链接文字",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P026",
+    "name": "图表插入与类型选择",
+    "examples": [
+      {
+        "record_id": "R0680",
+        "quote": "未包含年代顺序图",
+        "start": 27,
+        "end": 35,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "图表或图示插入",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0626",
+        "quote": "未包含文物评选表、投票图表和年代顺序图",
+        "start": 8,
+        "end": 27,
+        "source_model": "Gemini",
+        "source_local_id": "I2",
+        "observation_knowledge": "内容完整与图表插入",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0696",
+        "quote": "未包含年代顺序图。",
+        "start": 52,
+        "end": 61,
+        "source_model": "DeepSeek",
+        "source_local_id": "I3",
+        "observation_knowledge": "按内容要求插入年代顺序图",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P027",
+    "name": "图表数据系列的颜色与填充",
+    "examples": [
+      {
+        "record_id": "R0652",
+        "quote": "第9页预测柱形为黄色且无数值标签，应为RGB(0,112,96)并显示两位小数标签",
+        "start": 156,
+        "end": 197,
+        "source_model": "DeepSeek",
+        "source_local_id": "I7",
+        "observation_knowledge": "数据系列填充颜色设置",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P028",
+    "name": "表格创建与内容填写",
+    "examples": [
+      {
+        "record_id": "R0662",
+        "quote": "评选页缺表格和标题",
+        "start": 44,
+        "end": 53,
+        "source_model": "GPT",
+        "source_local_id": "I4",
+        "observation_knowledge": "表格内容完整性",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0629",
+        "quote": "第5页只有评选标题，缺表格和图表",
+        "start": 13,
+        "end": 29,
+        "source_model": "GPT",
+        "source_local_id": "I2",
+        "observation_knowledge": "表格添加",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0686",
+        "quote": "评选表以图片保存，建议保留可编辑表格",
+        "start": 18,
+        "end": 36,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "可编辑表格",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P029",
+    "name": "图表数值的准确与对应",
+    "examples": [
+      {
+        "record_id": "R0662",
+        "quote": "该文物票数录为3.5，应为20",
+        "start": 28,
+        "end": 43,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "录入正确文物票数",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0634",
+        "quote": "图表第三个类别写成“金瓯永固杯20”，把票数混进名称。",
+        "start": 19,
+        "end": 46,
+        "source_model": "DeepSeek",
+        "source_local_id": "I2",
+        "observation_knowledge": "类别名称与票数分离",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0693",
+        "quote": "图表类别写成“千里江山图45”“曾侯乙编钟35”，把票数混进名称，应把名称与数值分开",
+        "start": 4,
+        "end": 46,
+        "source_model": "DeepSeek",
+        "source_local_id": "I1",
+        "observation_knowledge": "类别名称与数值分离",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P030",
+    "name": "图表数据标签",
+    "examples": [
+      {
+        "record_id": "R0652",
+        "quote": "第9页预测柱形为黄色且无数值标签，应为RGB(0,112,96)并显示两位小数标签",
+        "start": 156,
+        "end": 197,
+        "source_model": "DeepSeek",
+        "source_local_id": "I8",
+        "observation_knowledge": "数据标签显示及小数位数设置",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  },
+  {
+    "id": "P031",
+    "name": "幻灯片版式与占位符",
+    "examples": [
+      {
+        "record_id": "R0655",
+        "quote": "结束页用了正文版式",
+        "start": 46,
+        "end": 55,
+        "source_model": "DeepSeek",
+        "source_local_id": "I4",
+        "observation_knowledge": "结束页使用指定版式",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0637",
+        "quote": "但全部使用Blank版式",
+        "start": 15,
+        "end": 27,
+        "source_model": "Gemini",
+        "source_local_id": "I1",
+        "observation_knowledge": "版式应用",
+        "review": "检索候选，待研究者逐项确认"
+      },
+      {
+        "record_id": "R0622",
+        "quote": "章节页和结束页用了封面版式",
+        "start": 46,
+        "end": 59,
+        "source_model": "GPT",
+        "source_local_id": "I2",
+        "observation_knowledge": "版式应用",
+        "review": "检索候选，待研究者逐项确认"
+      }
+    ]
+  }
+]

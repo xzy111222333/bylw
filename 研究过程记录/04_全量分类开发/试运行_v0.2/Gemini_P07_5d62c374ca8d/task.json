@@ -1,0 +1,15 @@
+{
+  "label": "Gemini",
+  "batch_id": "P07",
+  "requested_model": "gemini-4-neon",
+  "payload_sha256": "5d62c374ca8dfbc3b38c75c3148eaef0a0a9d2523d6268edc0b030b5b0272953",
+  "dataset_sha256": "9af730d86a67c8d6a1bc219265858c796273692edfa7236ac6393e2171e94658",
+  "record_ids": [
+    "R0601",
+    "R0553",
+    "R0562"
+  ],
+  "scope": "pilot",
+  "prompt_sha256": "ba0eee3057bbc52e12cfc321c7d8d1013b2fa51cfc6ba37579e5b9dd28ed3ec8",
+  "max_attempts": 2
+}

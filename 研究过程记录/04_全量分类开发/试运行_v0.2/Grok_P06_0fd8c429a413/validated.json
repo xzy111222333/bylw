@@ -1,0 +1,915 @@
+{
+  "schema_version": "discovery-0.1",
+  "records": [
+    {
+      "record_id": "R0463",
+      "items": [
+        {
+          "local_id": "I01",
+          "status": "明确错误",
+          "object": "成绩邮件合并完成后.docx的成绩单标题",
+          "evidence": [
+            {
+              "quote": "成绩单标题文字未按“体能测试成绩报告单”设置",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/邮件合并/成绩单标题文字",
+          "manifestation": "成绩单标题文字未写成“体能测试成绩报告单”",
+          "actual": null,
+          "expected": "体能测试成绩报告单",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [
+            "D01"
+          ],
+          "brief_reason": "评语明确指出成绩单标题文字未按指定名称设置。"
+        },
+        {
+          "local_id": "I02",
+          "status": "明确错误",
+          "object": "3.2表格计算.docx的正文",
+          "evidence": [
+            {
+              "quote": "正文未统一设置1.2倍行距",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/段落格式/正文行距",
+          "manifestation": "正文行距没有统一设为1.2倍",
+          "actual": null,
+          "expected": "1.2倍行距",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [
+            "D02"
+          ],
+          "brief_reason": "评语明确指出正文未统一设置1.2倍行距。"
+        },
+        {
+          "local_id": "I03",
+          "status": "明确错误",
+          "object": "3.2表格计算.docx的表格",
+          "evidence": [
+            {
+              "quote": "表格未居中",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/表格排版/表格居中",
+          "manifestation": "表格未居中",
+          "actual": null,
+          "expected": "居中",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [
+            "D02"
+          ],
+          "brief_reason": "评语明确指出该文件表格未居中。"
+        },
+        {
+          "local_id": "I04",
+          "status": "复合不符合",
+          "object": "古诗词-实验2.docx的词标题",
+          "evidence": [
+            {
+              "quote": "词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式/词标题",
+          "manifestation": "词标题未全部同时符合标题2及所列字号、对齐、段间距和行距",
+          "actual": null,
+          "expected": "标题2、15磅、居中、段前48磅、段后18磅、2倍行距",
+          "quantity": null,
+          "uncertainty": "未说明哪些词标题或哪些格式参数不符",
+          "deduction_group_ids": [
+            "D03"
+          ],
+          "brief_reason": "多项格式要求被一并指出未全部设置，不能拆成各自独立错误。"
+        },
+        {
+          "local_id": "I05",
+          "status": "复合不符合",
+          "object": "古诗词-实验2.docx的作者",
+          "evidence": [
+            {
+              "quote": "作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式/作者标题",
+          "manifestation": "作者未全部同时符合标题3及所列字号、对齐、段间距和行距",
+          "actual": null,
+          "expected": "标题3、12磅、居中、段前24磅、段后12磅、单倍行距",
+          "quantity": null,
+          "uncertainty": "未说明哪些作者或哪些格式参数不符",
+          "deduction_group_ids": [
+            "D03"
+          ],
+          "brief_reason": "作者格式的多项要求只被整体判定为未全部设置。"
+        },
+        {
+          "local_id": "I06",
+          "status": "明确错误",
+          "object": "古诗词-实验2.docx的封面竖排文本框",
+          "evidence": [
+            {
+              "quote": "封面竖排文本框未置于页面顶端居中",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/文本框/竖排位置",
+          "manifestation": "封面竖排文本框不在页面顶端居中",
+          "actual": null,
+          "expected": "页面顶端居中",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [
+            "D03"
+          ],
+          "brief_reason": "评语明确指出封面竖排文本框未放到页面顶端居中。"
+        },
+        {
+          "local_id": "I07",
+          "status": "明确错误",
+          "object": "古诗词-实验2.docx的封面文本框",
+          "evidence": [
+            {
+              "quote": "封面文本框未设置宽下对角线图案填充",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/文本框/图案填充",
+          "manifestation": "封面文本框没有宽下对角线图案填充",
+          "actual": null,
+          "expected": "宽下对角线图案填充",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [
+            "D03"
+          ],
+          "brief_reason": "评语明确指出封面文本框缺少指定图案填充。"
+        },
+        {
+          "local_id": "I08",
+          "status": "复合不符合",
+          "object": "古诗词-实验3.docx的词标题",
+          "evidence": [
+            {
+              "quote": "词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置",
+              "occurrence": 2
+            }
+          ],
+          "knowledge": "Word/样式/词标题",
+          "manifestation": "词标题未全部同时符合标题2及所列字号、对齐、段间距和行距",
+          "actual": null,
+          "expected": "标题2、15磅、居中、段前48磅、段后18磅、2倍行距",
+          "quantity": null,
+          "uncertainty": "未说明哪些词标题或哪些格式参数不符",
+          "deduction_group_ids": [
+            "D04"
+          ],
+          "brief_reason": "实验3的词标题同样只被整体指出未全部符合所列格式。"
+        },
+        {
+          "local_id": "I09",
+          "status": "复合不符合",
+          "object": "古诗词-实验3.docx的作者",
+          "evidence": [
+            {
+              "quote": "作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置",
+              "occurrence": 2
+            }
+          ],
+          "knowledge": "Word/样式/作者标题",
+          "manifestation": "作者未全部同时符合标题3及所列字号、对齐、段间距和行距",
+          "actual": null,
+          "expected": "标题3、12磅、居中、段前24磅、段后12磅、单倍行距",
+          "quantity": null,
+          "uncertainty": "未说明哪些作者或哪些格式参数不符",
+          "deduction_group_ids": [
+            "D04"
+          ],
+          "brief_reason": "实验3的作者格式只被整体判定为未全部设置。"
+        },
+        {
+          "local_id": "I10",
+          "status": "明确错误",
+          "object": "古诗词-实验3.docx的封面艺术字",
+          "evidence": [
+            {
+              "quote": "封面艺术字文字未全部按要求写为“唐宋诗词欣赏”",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/封面/指定文字",
+          "manifestation": "封面艺术字文字未全部写成“唐宋诗词欣赏”",
+          "actual": null,
+          "expected": "唐宋诗词欣赏",
+          "quantity": null,
+          "uncertainty": "未说明哪些艺术字文字不符",
+          "deduction_group_ids": [
+            "D04"
+          ],
+          "brief_reason": "评语明确指出艺术字文字未全部写成指定语句。"
+        },
+        {
+          "local_id": "I11",
+          "status": "明确错误",
+          "object": "古诗词-实验3.docx的正文蝴蝶背景",
+          "evidence": [
+            {
+              "quote": "正文蝴蝶背景插在页眉，未按要求放在页脚",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/页面背景/页眉页脚",
+          "manifestation": "蝴蝶背景插在页眉，没有放在页脚",
+          "actual": "页眉",
+          "expected": "页脚",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [
+            "D04"
+          ],
+          "brief_reason": "评语明确给出背景的实际位置和要求位置。"
+        }
+      ],
+      "deduction_groups": [
+        {
+          "group_id": "D01",
+          "evidence": [
+            {
+              "quote": "成绩邮件合并完成后.docx：",
+              "occurrence": 1
+            },
+            {
+              "quote": "少量错误，不扣分。",
+              "occurrence": 1
+            }
+          ],
+          "amount": 0,
+          "status": "不扣分",
+          "item_ids": [
+            "I01"
+          ],
+          "scope": "成绩邮件合并完成后.docx中已列明的少量错误",
+          "scope_known": true
+        },
+        {
+          "group_id": "D02",
+          "evidence": [
+            {
+              "quote": "3.2表格计算.docx：",
+              "occurrence": 1
+            },
+            {
+              "quote": "少量错误，不扣分。",
+              "occurrence": 2
+            }
+          ],
+          "amount": 0,
+          "status": "不扣分",
+          "item_ids": [
+            "I02",
+            "I03"
+          ],
+          "scope": "3.2表格计算.docx中已列明的少量错误",
+          "scope_known": true
+        },
+        {
+          "group_id": "D03",
+          "evidence": [
+            {
+              "quote": "古诗词-实验2.docx：",
+              "occurrence": 1
+            },
+            {
+              "quote": "该项错误较多，合计扣1分。",
+              "occurrence": 1
+            }
+          ],
+          "amount": 1,
+          "status": "扣分",
+          "item_ids": [
+            "I04",
+            "I05",
+            "I06",
+            "I07"
+          ],
+          "scope": "古诗词-实验2.docx的该项错误",
+          "scope_known": true
+        },
+        {
+          "group_id": "D04",
+          "evidence": [
+            {
+              "quote": "古诗词-实验3.docx：",
+              "occurrence": 1
+            },
+            {
+              "quote": "该项错误较多，合计扣1分。",
+              "occurrence": 2
+            }
+          ],
+          "amount": 1,
+          "status": "扣分",
+          "item_ids": [
+            "I08",
+            "I09",
+            "I10",
+            "I11"
+          ],
+          "scope": "古诗词-实验3.docx的该项错误",
+          "scope_known": true
+        }
+      ],
+      "record_states": [],
+      "unresolved": []
+    },
+    {
+      "record_id": "R0447",
+      "items": [
+        {
+          "local_id": "I01",
+          "status": "明确错误",
+          "object": "表格计算.docx的正文",
+          "evidence": [
+            {
+              "quote": "正文未统一设置1.2倍行距",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/段落格式/正文行距",
+          "manifestation": "正文行距没有统一设为1.2倍",
+          "actual": null,
+          "expected": "1.2倍行距",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [
+            "D01"
+          ],
+          "brief_reason": "评语明确指出正文未统一设置1.2倍行距。"
+        },
+        {
+          "local_id": "I02",
+          "status": "明确错误",
+          "object": "表格计算.docx的表格",
+          "evidence": [
+            {
+              "quote": "表格未居中",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/表格排版/表格居中",
+          "manifestation": "表格未居中",
+          "actual": null,
+          "expected": "居中",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [
+            "D01"
+          ],
+          "brief_reason": "评语明确指出表格未居中。"
+        },
+        {
+          "local_id": "I03",
+          "status": "复合不符合",
+          "object": "表格计算.docx的表格外边框",
+          "evidence": [
+            {
+              "quote": "表格外边框未统一设置红色双线1.5磅",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/表格排版/外边框",
+          "manifestation": "表格外边框未统一设为红色双线1.5磅",
+          "actual": null,
+          "expected": "红色双线1.5磅",
+          "quantity": null,
+          "uncertainty": "未分别说明颜色、线型、磅值哪一项不符",
+          "deduction_group_ids": [
+            "D01"
+          ],
+          "brief_reason": "外边框的颜色、线型和磅值只被整体指出未统一设置。"
+        },
+        {
+          "local_id": "I04",
+          "status": "复合不符合",
+          "object": "表格计算.docx的标题行内部竖边框",
+          "evidence": [
+            {
+              "quote": "标题行内部竖边框未统一设为红色双线1.5磅",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/表格排版/标题行内部竖边框",
+          "manifestation": "标题行内部竖边框未统一设为红色双线1.5磅",
+          "actual": null,
+          "expected": "红色双线1.5磅",
+          "quantity": null,
+          "uncertainty": "未分别说明颜色、线型、磅值哪一项不符",
+          "deduction_group_ids": [
+            "D01"
+          ],
+          "brief_reason": "标题行内部竖边框规格只被整体指出未统一设置。"
+        },
+        {
+          "local_id": "I05",
+          "status": "复合不符合",
+          "object": "古诗词实验2.docx的作者",
+          "evidence": [
+            {
+              "quote": "作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式/作者标题",
+          "manifestation": "作者未全部同时符合标题3及所列字号、对齐、段间距和行距",
+          "actual": null,
+          "expected": "标题3、12磅、居中、段前24磅、段后12磅、单倍行距",
+          "quantity": null,
+          "uncertainty": "未说明哪些作者或哪些格式参数不符",
+          "deduction_group_ids": [
+            "D02"
+          ],
+          "brief_reason": "实验2作者的多项格式只被整体判定为未全部设置。"
+        },
+        {
+          "local_id": "I06",
+          "status": "明确错误",
+          "object": "古诗词实验2.docx的封面竖排文本框",
+          "evidence": [
+            {
+              "quote": "封面竖排文本框未置于页面顶端居中",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/文本框/竖排位置",
+          "manifestation": "封面竖排文本框不在页面顶端居中",
+          "actual": null,
+          "expected": "页面顶端居中",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [
+            "D02"
+          ],
+          "brief_reason": "评语明确指出封面竖排文本框未放到页面顶端居中。"
+        },
+        {
+          "local_id": "I07",
+          "status": "复合不符合",
+          "object": "古诗词实验3.docx的作者",
+          "evidence": [
+            {
+              "quote": "作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置",
+              "occurrence": 2
+            }
+          ],
+          "knowledge": "Word/样式/作者标题",
+          "manifestation": "作者未全部同时符合标题3及所列字号、对齐、段间距和行距",
+          "actual": null,
+          "expected": "标题3、12磅、居中、段前24磅、段后12磅、单倍行距",
+          "quantity": null,
+          "uncertainty": "未说明哪些作者或哪些格式参数不符",
+          "deduction_group_ids": [
+            "D03"
+          ],
+          "brief_reason": "实验3作者的多项格式只被整体判定为未全部设置。"
+        }
+      ],
+      "deduction_groups": [
+        {
+          "group_id": "D01",
+          "evidence": [
+            {
+              "quote": "表格计算.docx：",
+              "occurrence": 1
+            },
+            {
+              "quote": "该项错误较多，合计扣1分。",
+              "occurrence": 1
+            }
+          ],
+          "amount": 1,
+          "status": "扣分",
+          "item_ids": [
+            "I01",
+            "I02",
+            "I03",
+            "I04"
+          ],
+          "scope": "表格计算.docx的该项错误",
+          "scope_known": true
+        },
+        {
+          "group_id": "D02",
+          "evidence": [
+            {
+              "quote": "古诗词实验2.docx：",
+              "occurrence": 1
+            },
+            {
+              "quote": "少量错误，不扣分。",
+              "occurrence": 1
+            }
+          ],
+          "amount": 0,
+          "status": "不扣分",
+          "item_ids": [
+            "I05",
+            "I06"
+          ],
+          "scope": "古诗词实验2.docx中已列明的少量错误",
+          "scope_known": true
+        },
+        {
+          "group_id": "D03",
+          "evidence": [
+            {
+              "quote": "古诗词实验3.docx：",
+              "occurrence": 1
+            },
+            {
+              "quote": "少量错误，不扣分。",
+              "occurrence": 2
+            }
+          ],
+          "amount": 0,
+          "status": "不扣分",
+          "item_ids": [
+            "I07"
+          ],
+          "scope": "古诗词实验3.docx中已列明的少量错误",
+          "scope_known": true
+        }
+      ],
+      "record_states": [],
+      "unresolved": []
+    },
+    {
+      "record_id": "R0489",
+      "items": [
+        {
+          "local_id": "I01",
+          "status": "明确错误",
+          "object": "3.2表格排版作业.docx的第2、3段",
+          "evidence": [
+            {
+              "quote": "第2、3段未统一设置首行缩进2字符",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/段落格式/首行缩进",
+          "manifestation": "第2、3段首行缩进未统一设为2字符",
+          "actual": null,
+          "expected": "首行缩进2字符",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [
+            "D01"
+          ],
+          "brief_reason": "评语把第2、3段首行缩进作为同一处未统一设置。"
+        },
+        {
+          "local_id": "I02",
+          "status": "明确错误",
+          "object": "3.2表格排版作业.docx的表格",
+          "evidence": [
+            {
+              "quote": "表格未居中",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/表格排版/表格居中",
+          "manifestation": "表格未居中",
+          "actual": null,
+          "expected": "居中",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [
+            "D01"
+          ],
+          "brief_reason": "评语明确指出表格未居中。"
+        },
+        {
+          "local_id": "I03",
+          "status": "复合不符合",
+          "object": "3.2表格排版作业.docx的标题行内部竖边框",
+          "evidence": [
+            {
+              "quote": "标题行内部竖边框未统一设为红色双线1.5磅",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/表格排版/标题行内部竖边框",
+          "manifestation": "标题行内部竖边框未统一设为红色双线1.5磅",
+          "actual": null,
+          "expected": "红色双线1.5磅",
+          "quantity": null,
+          "uncertainty": "未分别说明颜色、线型、磅值哪一项不符",
+          "deduction_group_ids": [
+            "D01"
+          ],
+          "brief_reason": "标题行内部竖边框规格只被整体指出未统一设置。"
+        },
+        {
+          "local_id": "I04",
+          "status": "复合不符合",
+          "object": "古诗实验2.docx的词标题",
+          "evidence": [
+            {
+              "quote": "词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式/词标题",
+          "manifestation": "词标题未全部同时符合标题2及所列字号、对齐、段间距和行距",
+          "actual": null,
+          "expected": "标题2、15磅、居中、段前48磅、段后18磅、2倍行距",
+          "quantity": null,
+          "uncertainty": "未说明哪些词标题或哪些格式参数不符",
+          "deduction_group_ids": [
+            "D02"
+          ],
+          "brief_reason": "词标题的多项格式只被整体判定为未全部设置。"
+        },
+        {
+          "local_id": "I05",
+          "status": "明确错误",
+          "object": "古诗实验2.docx的封面标题文字",
+          "evidence": [
+            {
+              "quote": "封面标题文字未按要求写为“唐宋诗词欣赏”",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/封面/指定文字",
+          "manifestation": "封面标题文字未写成“唐宋诗词欣赏”",
+          "actual": null,
+          "expected": "唐宋诗词欣赏",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [
+            "D02"
+          ],
+          "brief_reason": "评语明确指出封面标题文字未写成指定语句。"
+        },
+        {
+          "local_id": "I06",
+          "status": "明确错误",
+          "object": "古诗实验2.docx的封面竖排文本框",
+          "evidence": [
+            {
+              "quote": "封面竖排文本框未置于页面顶端居中",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/文本框/竖排位置",
+          "manifestation": "封面竖排文本框不在页面顶端居中",
+          "actual": null,
+          "expected": "页面顶端居中",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [
+            "D02"
+          ],
+          "brief_reason": "评语明确指出封面竖排文本框未放到页面顶端居中。"
+        }
+      ],
+      "deduction_groups": [
+        {
+          "group_id": "D01",
+          "evidence": [
+            {
+              "quote": "3.2表格排版作业.docx：",
+              "occurrence": 1
+            },
+            {
+              "quote": "该项错误较多，合计扣1分。",
+              "occurrence": 1
+            }
+          ],
+          "amount": 1,
+          "status": "扣分",
+          "item_ids": [
+            "I01",
+            "I02",
+            "I03"
+          ],
+          "scope": "3.2表格排版作业.docx的该项错误",
+          "scope_known": true
+        },
+        {
+          "group_id": "D02",
+          "evidence": [
+            {
+              "quote": "古诗实验2.docx：",
+              "occurrence": 1
+            },
+            {
+              "quote": "该项错误较多，合计扣1分。",
+              "occurrence": 2
+            }
+          ],
+          "amount": 1,
+          "status": "扣分",
+          "item_ids": [
+            "I04",
+            "I05",
+            "I06"
+          ],
+          "scope": "古诗实验2.docx的该项错误",
+          "scope_known": true
+        },
+        {
+          "group_id": "D03",
+          "evidence": [
+            {
+              "quote": "古诗词实验3.docx：未提交，扣10分。",
+              "occurrence": 1
+            }
+          ],
+          "amount": 10,
+          "status": "扣分",
+          "item_ids": [
+            "S01"
+          ],
+          "scope": "古诗词实验3.docx未提交",
+          "scope_known": true
+        }
+      ],
+      "record_states": [
+        {
+          "local_id": "S01",
+          "state": "未提交",
+          "object": "古诗词实验3.docx",
+          "evidence": [
+            {
+              "quote": "古诗词实验3.docx：未提交，扣10分。",
+              "occurrence": 1
+            }
+          ]
+        }
+      ],
+      "unresolved": []
+    }
+  ],
+  "proposed_categories": [
+    {
+      "knowledge": "Word/邮件合并/成绩单标题文字",
+      "definition": "成绩单标题文字应写成评语指定的名称。",
+      "boundary": "只核标题文字内容，不包含合并域、条件规则和装饰。",
+      "support": [
+        {
+          "record_id": "R0463",
+          "quote": "成绩单标题文字未按“体能测试成绩报告单”设置",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word/段落格式/正文行距",
+      "definition": "正文应统一设为评语要求的倍数行距。",
+      "boundary": "不包括首行缩进、段间距和标题样式中的行距。",
+      "support": [
+        {
+          "record_id": "R0463",
+          "quote": "正文未统一设置1.2倍行距",
+          "occurrence": 1
+        },
+        {
+          "record_id": "R0447",
+          "quote": "正文未统一设置1.2倍行距",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word/段落格式/首行缩进",
+      "definition": "指定段落应统一设置评语要求的首行缩进。",
+      "boundary": "不包括行距、段间距和标题样式。",
+      "support": [
+        {
+          "record_id": "R0489",
+          "quote": "第2、3段未统一设置首行缩进2字符",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word/表格排版/表格居中",
+      "definition": "表格应位于评语要求的居中位置。",
+      "boundary": "不包括单元格对齐、边框和表格公式。",
+      "support": [
+        {
+          "record_id": "R0463",
+          "quote": "表格未居中",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word/表格排版/外边框",
+      "definition": "表格外边框应统一设为评语指定的颜色、线型和磅值。",
+      "boundary": "只指外边界，不包括标题行内部竖边框及其他内边框。",
+      "support": [
+        {
+          "record_id": "R0447",
+          "quote": "表格外边框未统一设置红色双线1.5磅",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word/表格排版/标题行内部竖边框",
+      "definition": "标题行内部竖线应统一设为评语指定的颜色、线型和磅值。",
+      "boundary": "不包括外边框、横边框和非标题行边框。",
+      "support": [
+        {
+          "record_id": "R0447",
+          "quote": "标题行内部竖边框未统一设为红色双线1.5磅",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word/样式/词标题",
+      "definition": "词标题应全部使用标题2并同时满足指定字号、对齐、段间距和行距。",
+      "boundary": "多项参数未全部满足时记一个复合偏差，不包含作者的标题3。",
+      "support": [
+        {
+          "record_id": "R0463",
+          "quote": "词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word/样式/作者标题",
+      "definition": "作者应全部使用标题3并同时满足指定字号、对齐、段间距和行距。",
+      "boundary": "与词标题的标题2分开，多项参数不拆成多个错误。",
+      "support": [
+        {
+          "record_id": "R0463",
+          "quote": "作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word/文本框/竖排位置",
+      "definition": "封面竖排文本框应置于页面顶端居中。",
+      "boundary": "不包括文本框填充、文字内容和尺寸。",
+      "support": [
+        {
+          "record_id": "R0463",
+          "quote": "封面竖排文本框未置于页面顶端居中",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word/文本框/图案填充",
+      "definition": "封面文本框应使用评语指定的图案填充。",
+      "boundary": "不包括文本框位置、字体和文字内容。",
+      "support": [
+        {
+          "record_id": "R0463",
+          "quote": "封面文本框未设置宽下对角线图案填充",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word/封面/指定文字",
+      "definition": "封面标题或艺术字应写成评语指定的文字。",
+      "boundary": "只核文字内容；艺术字与普通封面标题按对象分别记录。",
+      "support": [
+        {
+          "record_id": "R0463",
+          "quote": "封面艺术字文字未全部按要求写为“唐宋诗词欣赏”",
+          "occurrence": 1
+        },
+        {
+          "record_id": "R0489",
+          "quote": "封面标题文字未按要求写为“唐宋诗词欣赏”",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word/页面背景/页眉页脚",
+      "definition": "指定背景图应放在要求的页脚而不是页眉。",
+      "boundary": "不包括页码、页眉页脚链接和分节。",
+      "support": [
+        {
+          "record_id": "R0463",
+          "quote": "正文蝴蝶背景插在页眉，未按要求放在页脚",
+          "occurrence": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "records": [
+    {
+      "record_id": "R0059",
+      "items": [
+        {
+          "id": "I1",
+          "object": "首页页眉",
+          "knowledge": [
+            "Word",
+            "页眉和页脚",
+            "首页不同页眉内容"
+          ],
+          "behavior": "首页页眉文字设置为“宋词三百首”，未按要求设置为“小山文选”",
+          "evidence": [
+            "首页页眉为“宋词三百首”，要求为“小山文选”"
+          ],
+          "quantity": null
+        },
+        {
+          "id": "I2",
+          "object": "偶数页页眉",
+          "knowledge": [
+            "Word",
+            "页眉和页脚",
+            "奇偶页不同页眉内容"
+          ],
+          "behavior": "偶数页页眉未设置要求的内容“唐宋诗词欣赏”",
+          "evidence": [
+            "偶数页页眉未设置“唐宋诗词欣赏”"
+          ],
+          "quantity": null
+        },
+        {
+          "id": "I3",
+          "object": "奇数页页眉",
+          "knowledge": [
+            "Word",
+            "页眉和页脚",
+            "奇偶页不同页眉内容"
+          ],
+          "behavior": "奇数页页眉未设置要求的内容“宋词三百首”",
+          "evidence": [
+            "奇数页页眉未设置“宋词三百首”"
+          ],
+          "quantity": null
+        },
+        {
+          "id": "I4",
+          "object": "偶数页页码",
+          "knowledge": [
+            "Word",
+            "页眉和页脚",
+            "奇偶页页码插入"
+          ],
+          "behavior": "偶数页未插入页码",
+          "evidence": [
+            "偶数页未插入页码"
+          ],
+          "quantity": null
+        },
+        {
+          "id": "I5",
+          "object": "页眉日期",
+          "knowledge": [
+            "Word",
+            "页眉和页脚",
+            "自动更新日期域"
+          ],
+          "behavior": "页眉中的日期未设置为自动更新的日期域",
+          "evidence": [
+            "页眉日期未设置为自动更新的日期域"
+          ],
+          "quantity": null
+        }
+      ],
+      "states": [],
+      "deductions": [
+        {
+          "amount": 1,
+          "evidence": [
+            "错误较多，合计扣1分。"
+          ],
+          "item_ids": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "scope": "古诗词-实验1-2.docx中的首页页眉、奇偶页页眉及偶数页页码错误合计"
+        },
+        {
+          "amount": 0,
+          "evidence": [
+            "少量错误，不扣分。"
+          ],
+          "item_ids": [
+            "I5"
+          ],
+          "scope": "新闻图文混排.docx中的页眉日期域错误"
+        }
+      ],
+      "uncertain": []
+    },
+    {
+      "record_id": "R0264",
+      "items": [
+        {
+          "id": "I1",
+          "object": "库存情况内容",
+          "knowledge": [
+            "Excel",
+            "数据录入与编辑",
+            "单元格数据完整填写"
+          ],
+          "behavior": "库存情况未填写完整",
+          "evidence": [
+            "库存情况未完整填写"
+          ],
+          "quantity": null
+        }
+      ],
+      "states": [],
+      "deductions": [
+        {
+          "amount": 1,
+          "evidence": [
+            "库存情况未完整填写，-1"
+          ],
+          "item_ids": [
+            "I1"
+          ],
+          "scope": "库存情况未完整填写"
+        }
+      ],
+      "uncertain": [
+        "原文未说明库存情况具体缺失的单元格位置、数量或填写方式"
+      ]
+    },
+    {
+      "record_id": "R0663",
+      "items": [
+        {
+          "id": "I1",
+          "object": "封面“万事通”标题字号",
+          "knowledge": [
+            "PPT",
+            "字体格式",
+            "字号设置"
+          ],
+          "behavior": "封面“万事通”标题字号设为66.65磅，未按要求设为60磅",
+          "evidence": [
+            "封面“万事通”标题字号为66.65磅，应为60磅。"
+          ],
+          "quantity": null
+        }
+      ],
+      "states": [
+        {
+          "status": "表扬",
+          "evidence": [
+            "指定页面内容齐全。"
+          ]
+        }
+      ],
+      "deductions": [
+        {
+          "amount": 0,
+          "evidence": [
+            "少量格式问题不扣分。"
+          ],
+          "item_ids": [
+            "I1"
+          ],
+          "scope": "封面“万事通”标题字号格式问题"
+        }
+      ],
+      "uncertain": []
+    }
+  ]
+}

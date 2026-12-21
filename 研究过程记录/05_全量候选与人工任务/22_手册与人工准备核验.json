@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-14T02:24:03.767901+08:00",
+  "categories": 104,
+  "zero_support_ids": [
+    "E014"
+  ],
+  "raw_paths": 4379,
+  "raw_paths_without_options": 195,
+  "raw_paths_with_multiple_options": 1984,
+  "semantic_decisions_pending": 4379,
+  "semantic_merge_complete": false,
+  "human_validation_complete": false,
+  "assignment_counts": {
+    "practice": 12,
+    "round1": 40,
+    "round2": 40,
+    "remaining": 558,
+    "extra_presentations": 4
+  }
+}

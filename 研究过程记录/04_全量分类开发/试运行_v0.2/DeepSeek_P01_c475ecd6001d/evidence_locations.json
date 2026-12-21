@@ -1,0 +1,170 @@
+[
+  {
+    "record_id": "R0066",
+    "path": "R0066.state",
+    "quote": "word2上课练习.docx：未提交，扣10分。",
+    "occurrence": 1,
+    "start": 0,
+    "end": 24
+  },
+  {
+    "record_id": "R0066",
+    "path": "R0066.state",
+    "quote": "邀请函邮件合并完成后.docx：未提交，扣10分。",
+    "occurrence": 1,
+    "start": 25,
+    "end": 50
+  },
+  {
+    "record_id": "R0066",
+    "path": "R0066.state",
+    "quote": "古诗词-实验1-2.docx：未提交，扣10分。",
+    "occurrence": 1,
+    "start": 51,
+    "end": 75
+  },
+  {
+    "record_id": "R0066",
+    "path": "R0066D01",
+    "quote": "word2上课练习.docx：未提交，扣10分。",
+    "occurrence": 1,
+    "start": 0,
+    "end": 24
+  },
+  {
+    "record_id": "R0066",
+    "path": "R0066D02",
+    "quote": "邀请函邮件合并完成后.docx：未提交，扣10分。",
+    "occurrence": 1,
+    "start": 25,
+    "end": 50
+  },
+  {
+    "record_id": "R0066",
+    "path": "R0066D03",
+    "quote": "古诗词-实验1-2.docx：未提交，扣10分。",
+    "occurrence": 1,
+    "start": 51,
+    "end": 75
+  },
+  {
+    "record_id": "R0059",
+    "path": "R0059I01",
+    "quote": "首页页眉为“宋词三百首”，要求为“小山文选”",
+    "occurrence": 1,
+    "start": 15,
+    "end": 37
+  },
+  {
+    "record_id": "R0059",
+    "path": "R0059I02",
+    "quote": "偶数页页眉未设置“唐宋诗词欣赏”",
+    "occurrence": 1,
+    "start": 38,
+    "end": 54
+  },
+  {
+    "record_id": "R0059",
+    "path": "R0059I03",
+    "quote": "奇数页页眉未设置“宋词三百首”",
+    "occurrence": 1,
+    "start": 55,
+    "end": 70
+  },
+  {
+    "record_id": "R0059",
+    "path": "R0059I04",
+    "quote": "偶数页未插入页码",
+    "occurrence": 1,
+    "start": 71,
+    "end": 79
+  },
+  {
+    "record_id": "R0059",
+    "path": "R0059I05",
+    "quote": "页眉日期未设置为自动更新的日期域",
+    "occurrence": 1,
+    "start": 104,
+    "end": 120
+  },
+  {
+    "record_id": "R0059",
+    "path": "R0059D01",
+    "quote": "古诗词-实验1-2.docx：首页页眉为“宋词三百首”，要求为“小山文选”；偶数页页眉未设置“唐宋诗词欣赏”；奇数页页眉未设置“宋词三百首”；偶数页未插入页码。",
+    "occurrence": 1,
+    "start": 0,
+    "end": 80
+  },
+  {
+    "record_id": "R0059",
+    "path": "R0059D01",
+    "quote": "错误较多，合计扣1分。",
+    "occurrence": 1,
+    "start": 80,
+    "end": 91
+  },
+  {
+    "record_id": "R0059",
+    "path": "R0059D02",
+    "quote": "新闻图文混排.docx：页眉日期未设置为自动更新的日期域。",
+    "occurrence": 1,
+    "start": 92,
+    "end": 121
+  },
+  {
+    "record_id": "R0059",
+    "path": "R0059D02",
+    "quote": "少量错误，不扣分。",
+    "occurrence": 1,
+    "start": 121,
+    "end": 130
+  },
+  {
+    "record_id": "R0060",
+    "path": "R0060.state",
+    "quote": "六项作业均已提交，未发现需要扣分的问题。",
+    "occurrence": 1,
+    "start": 0,
+    "end": 20
+  },
+  {
+    "record_id": "R0059",
+    "path": "category.support",
+    "quote": "首页页眉为“宋词三百首”，要求为“小山文选”",
+    "occurrence": 1,
+    "start": 15,
+    "end": 37
+  },
+  {
+    "record_id": "R0059",
+    "path": "category.support",
+    "quote": "偶数页页眉未设置“唐宋诗词欣赏”",
+    "occurrence": 1,
+    "start": 38,
+    "end": 54
+  },
+  {
+    "record_id": "R0059",
+    "path": "category.support",
+    "quote": "奇数页页眉未设置“宋词三百首”",
+    "occurrence": 1,
+    "start": 55,
+    "end": 70
+  },
+  {
+    "record_id": "R0059",
+    "path": "category.support",
+    "quote": "偶数页未插入页码",
+    "occurrence": 1,
+    "start": 71,
+    "end": 79
+  },
+  {
+    "record_id": "R0059",
+    "path": "category.support",
+    "quote": "页眉日期未设置为自动更新的日期域",
+    "occurrence": 1,
+    "start": 104,
+    "end": 120
+  }
+]

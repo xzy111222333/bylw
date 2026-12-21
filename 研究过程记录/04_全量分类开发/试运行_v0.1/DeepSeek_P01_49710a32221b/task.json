@@ -1,0 +1,15 @@
+{
+  "label": "DeepSeek",
+  "batch_id": "P01",
+  "requested_model": "deepseek-v4.1-flash",
+  "payload_sha256": "49710a32221b1830e7a1e591d072b27d49a32bbe7baaae9e29f6c1db43c6a485",
+  "dataset_sha256": "9af730d86a67c8d6a1bc219265858c796273692edfa7236ac6393e2171e94658",
+  "record_ids": [
+    "R0066",
+    "R0059",
+    "R0060"
+  ],
+  "scope": "pilot",
+  "prompt_sha256": "b35f1dedea571929ab6372dc4ea55150885dee53e03a757e2614c787e2485811",
+  "max_attempts": 2
+}

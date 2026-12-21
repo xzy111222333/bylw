@@ -1,0 +1,165 @@
+{
+  "release_hash": "66d92a4bb67f8b72b00db9f4144005cc9418855b5aaa1366e85119a4e19ef05b",
+  "mapping": {
+    "T0001": {
+      "record_ids": "R0551",
+      "sha256": "2821fe972b1c348b7df9593330d85630885f2418d38e6c1ff5a16d975e73138d"
+    },
+    "T0002": {
+      "record_ids": "R0213",
+      "sha256": "545d220580f3ee0c365d5641d5f3ef620761b8d3323d05334c2ea0232d93050a"
+    },
+    "T0003": {
+      "record_ids": "R0494",
+      "sha256": "cd9a55462af040c60929ba362fb00e19b7856a847e0ede58611479605ce1a073"
+    },
+    "T0004": {
+      "record_ids": "R0186",
+      "sha256": "6f6288a4c9a7f209e8c40a02a192de74c04311db5a4968bafaf2b3e6c3e60c66"
+    },
+    "T0005": {
+      "record_ids": "R0091",
+      "sha256": "9ea555eeda74d9b5711b66e06607c3b77600470a7307d052036ab958614bd211"
+    },
+    "T0006": {
+      "record_ids": "R0189",
+      "sha256": "4c8d1314c5f3f1a21c2a3ad9bc408e0324a8da316a481dae07b0e8a76a72b9e5"
+    },
+    "T0007": {
+      "record_ids": "R0146",
+      "sha256": "a100e9586ecd9a61a6c0e123d8a9ab7df76b23722c05cbea2ba4807f60d3884a"
+    },
+    "T0008": {
+      "record_ids": "R0495",
+      "sha256": "e09198736199dbcb988c05dcedfc6a2d9a96de7e4e60fecece33bfb8eda08bb7"
+    },
+    "T0009": {
+      "record_ids": "R0014",
+      "sha256": "ccd13ed90153e71821705a117bd07a4846274ae01dfef0a85f42683b9a230aaa"
+    },
+    "T0010": {
+      "record_ids": "R0220",
+      "sha256": "cc2dec2527d43cd5b2332d2166e8cc3cb9158f6f6cbcd5c9093603c575e46905"
+    },
+    "T0011": {
+      "record_ids": "R0234",
+      "sha256": "a65000abd7f60c485343049c0610d6a31539afba9c4a31db29b360f2235a018c"
+    },
+    "T0012": {
+      "record_ids": "R0172",
+      "sha256": "cc86a4c181dc67dfeb7c132c73d6ee2d4ab4fe9a0087f54738cb3263175bf792"
+    },
+    "T0013": {
+      "record_ids": "R0142",
+      "sha256": "2c04df445f45cb78804d107ee7f5095021df1ccefa0cb47daa427da5855875c2"
+    },
+    "T0014": {
+      "record_ids": "R0027",
+      "sha256": "b45e7f7be6c14911b9e276ec6f24f4e306d111dbf3f95f075a05defd91e2ebd0"
+    },
+    "T0015": {
+      "record_ids": "R0224",
+      "sha256": "e6cac79a1ef5438757cd5c675fa8e77ffee6495a34fc5eb203e8e44b2a02bf19"
+    },
+    "T0016": {
+      "record_ids": "R0553",
+      "sha256": "8142e8103f7d8268623096455dee2b561bba901bf54547aa5b06213a38afeeb1"
+    },
+    "T0017": {
+      "record_ids": "R0560",
+      "sha256": "386ddd3faaf8bcaf8209538b30db61bdf3b23734d03fa7a68be4ff75fb99374b"
+    },
+    "T0018": {
+      "record_ids": "R0438",
+      "sha256": "1ce202eb5e82e89177e309faf487a44cad0b4b4aa44f7b2c596508b02884d35b"
+    },
+    "T0019": {
+      "record_ids": "R0084",
+      "sha256": "053b0ee0c8dfdfcee9264e190780a51c370771a00d0ea3ed8bc4601413232b95"
+    },
+    "T0020": {
+      "record_ids": "R0100",
+      "sha256": "ceae86ab26e5d046ce4db31555abc81e857083cc8a3c296011b062e9f1529360"
+    },
+    "T0021": {
+      "record_ids": "R0477",
+      "sha256": "7b0729bb1a3586216439c8513c4cbab5805c9ca382064cc352db0c783a0cab5c"
+    },
+    "T0022": {
+      "record_ids": "R0242",
+      "sha256": "248f1a0dcbd0f2250ba7fabb8a357acd467c7c74b9027fd6e59a614b25e24d5c"
+    },
+    "T0023": {
+      "record_ids": "R0131",
+      "sha256": "f4502e342e59a3ee819d555274ed87a565adbb3b53d4edfcdacd141b5262bf4b"
+    },
+    "T0024": {
+      "record_ids": "R0200",
+      "sha256": "dd863bd4f27c3a689118529ac9d7f9051a1aaa4a2a79a2f6b3bce642b5f7d928"
+    },
+    "T0025": {
+      "record_ids": "R0076",
+      "sha256": "6c8116dcc63254ca7d8aa91c233ea9b135086a4b50bcd723100c6379ed2725d6"
+    },
+    "T0026": {
+      "record_ids": "R0298",
+      "sha256": "2da6ea7c323726811aa155e0ed35e9b2f420625c159e8fe0f22213fb14881836"
+    },
+    "T0027": {
+      "record_ids": "R0275",
+      "sha256": "41d5f786834ade9adfa09e84e94a3eca5a7ee7b3c80bba908c64efdf7a4138f7"
+    },
+    "T0028": {
+      "record_ids": "R0348",
+      "sha256": "a5faccc4cf7f6fe57096ffd308be76bf7d7582170ab25820cc375061df38f328"
+    },
+    "T0029": {
+      "record_ids": "R0286",
+      "sha256": "bb2ff7923f82b32e2df9a1fc61635bb45628447eaf3e05c6e125087f9d0c2f8c"
+    },
+    "T0030": {
+      "record_ids": "R0334",
+      "sha256": "992f0bd76d18e866987ed7cf25c4ea894c8d5d95abae1ffcfcf6b1c9641f5cbe"
+    },
+    "T0031": {
+      "record_ids": "R0421",
+      "sha256": "0a41ae2f7b0d2002f5efffb4ef7e3c3549f76a242739c1c37be3250c85f70293"
+    },
+    "T0032": {
+      "record_ids": "R0388",
+      "sha256": "d1e0e7c2e03c062c260ece8c3ca43e3d00a229269ac26c6347ae77aeb379a19a"
+    },
+    "T0033": {
+      "record_ids": "R0376|R0403",
+      "sha256": "267ecde8f0e0f112eae273efd3c10d18126377b80240e7c621649d7a484bcc57"
+    },
+    "T0034": {
+      "record_ids": "R0262",
+      "sha256": "f9a8b6f142fcedf093c129c7b64887418a5838f91165399e6f5a30f6d268978c"
+    },
+    "T0035": {
+      "record_ids": "R0294|R0308",
+      "sha256": "c860af1362a3c280559b26a49449625cbc2142c495200991f971d8acdd047ae6"
+    },
+    "T0036": {
+      "record_ids": "R0375",
+      "sha256": "4e250456177cb01a0bf4dee6aed956630b94d5e9c89f0023a1c4d92ae620a5e7"
+    },
+    "T0037": {
+      "record_ids": "R0652",
+      "sha256": "af2fe8f24e6c16c6a71eae3d431a44eb5be33a3a319ca21020ccf303d400b819"
+    },
+    "T0038": {
+      "record_ids": "R0631",
+      "sha256": "3db2ac3dfacfa11e38708ca28e1798533ddd44f57c0851a4a87f4497526e2c58"
+    },
+    "T0039": {
+      "record_ids": "R0629",
+      "sha256": "21a6191b46b8ef01d1f54e03f47c8c03c3f511d634cb3bb30920dbc6db06a48b"
+    },
+    "T0040": {
+      "record_ids": "R0657",
+      "sha256": "b38e93c8ff99c4bab55cf3ca446d69a4d61279c260a378698a52f4ae891de4d5"
+    }
+  }
+}

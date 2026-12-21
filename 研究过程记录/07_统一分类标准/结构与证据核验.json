@@ -1,0 +1,12 @@
+{
+  "status": "仅结构、来源和手工选取引文核验",
+  "input_records": 650,
+  "observations": 13354,
+  "model_cards": 219,
+  "old_categories": 104,
+  "categories": 117,
+  "with_comment_examples": 111,
+  "deferred": 6,
+  "human_validated": false,
+  "paid_api_calls_in_this_stage": 0
+}

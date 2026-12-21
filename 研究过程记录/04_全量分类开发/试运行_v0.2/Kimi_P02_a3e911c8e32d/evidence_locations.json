@@ -1,0 +1,418 @@
+[
+  {
+    "record_id": "R0147",
+    "path": "R0147I01",
+    "quote": "表格外边框未统一设置红色双线1.5磅",
+    "occurrence": 1,
+    "start": 10,
+    "end": 28
+  },
+  {
+    "record_id": "R0147",
+    "path": "R0147I02",
+    "quote": "标题行内部竖边框未统一设为红色双线1.5磅",
+    "occurrence": 1,
+    "start": 29,
+    "end": 50
+  },
+  {
+    "record_id": "R0147",
+    "path": "R0147I03",
+    "quote": "蝴蝶背景插在页眉，未按要求插在第2、3节页脚",
+    "occurrence": 1,
+    "start": 73,
+    "end": 95
+  },
+  {
+    "record_id": "R0147",
+    "path": "R0147I04",
+    "quote": "正文页眉仍链接前一节",
+    "occurrence": 1,
+    "start": 96,
+    "end": 106
+  },
+  {
+    "record_id": "R0147",
+    "path": "R0147D01",
+    "quote": "少量错误，不扣分",
+    "occurrence": 1,
+    "start": 51,
+    "end": 59
+  },
+  {
+    "record_id": "R0147",
+    "path": "R0147D01",
+    "quote": "少量错误，不扣分",
+    "occurrence": 2,
+    "start": 107,
+    "end": 115
+  },
+  {
+    "record_id": "R0171",
+    "path": "R0171I01",
+    "quote": "表格未居中",
+    "occurrence": 1,
+    "start": 10,
+    "end": 15
+  },
+  {
+    "record_id": "R0171",
+    "path": "R0171I02",
+    "quote": "标题行内部竖边框未统一设为红色双线1.5磅",
+    "occurrence": 1,
+    "start": 16,
+    "end": 37
+  },
+  {
+    "record_id": "R0171",
+    "path": "R0171I03",
+    "quote": "封面艺术字文字未全部按要求写为“唐宋诗词欣赏”",
+    "occurrence": 1,
+    "start": 60,
+    "end": 83
+  },
+  {
+    "record_id": "R0171",
+    "path": "R0171I04",
+    "quote": "蝴蝶背景插在页眉，未按要求插在第2、3节页脚",
+    "occurrence": 1,
+    "start": 84,
+    "end": 106
+  },
+  {
+    "record_id": "R0171",
+    "path": "R0171D01",
+    "quote": "少量错误，不扣分",
+    "occurrence": 1,
+    "start": 38,
+    "end": 46
+  },
+  {
+    "record_id": "R0171",
+    "path": "R0171D01",
+    "quote": "少量错误，不扣分",
+    "occurrence": 2,
+    "start": 107,
+    "end": 115
+  },
+  {
+    "record_id": "R0132",
+    "path": "R0132I01",
+    "quote": "成绩单标题文字未按“体能测试成绩报告单”设置",
+    "occurrence": 1,
+    "start": 17,
+    "end": 39
+  },
+  {
+    "record_id": "R0132",
+    "path": "R0132I02",
+    "quote": "表格未居中",
+    "occurrence": 1,
+    "start": 65,
+    "end": 70
+  },
+  {
+    "record_id": "R0132",
+    "path": "R0132I03",
+    "quote": "标题行内部竖边框未统一设为红色双线1.5磅",
+    "occurrence": 1,
+    "start": 71,
+    "end": 92
+  },
+  {
+    "record_id": "R0132",
+    "path": "R0132I04",
+    "quote": "词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置",
+    "occurrence": 1,
+    "start": 118,
+    "end": 153
+  },
+  {
+    "record_id": "R0132",
+    "path": "R0132I05",
+    "quote": "作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置",
+    "occurrence": 1,
+    "start": 154,
+    "end": 188
+  },
+  {
+    "record_id": "R0132",
+    "path": "R0132I06",
+    "quote": "目录与正文之间未插入下一页分节符，未独立分节",
+    "occurrence": 1,
+    "start": 189,
+    "end": 211
+  },
+  {
+    "record_id": "R0132",
+    "path": "R0132I07",
+    "quote": "目录页码未设置为大写罗马数字",
+    "occurrence": 1,
+    "start": 212,
+    "end": 226
+  },
+  {
+    "record_id": "R0132",
+    "path": "R0132I08",
+    "quote": "封面与目录未分为独立节",
+    "occurrence": 1,
+    "start": 227,
+    "end": 238
+  },
+  {
+    "record_id": "R0132",
+    "path": "R0132I09",
+    "quote": "目录页码未独立从I开始",
+    "occurrence": 1,
+    "start": 239,
+    "end": 250
+  },
+  {
+    "record_id": "R0132",
+    "path": "R0132I10",
+    "quote": "封面未按实验2要求保留单个竖排文本框，仍有多个标题对象",
+    "occurrence": 1,
+    "start": 251,
+    "end": 278
+  },
+  {
+    "record_id": "R0132",
+    "path": "R0132I11",
+    "quote": "封面文本框未设置竖排文字",
+    "occurrence": 1,
+    "start": 279,
+    "end": 291
+  },
+  {
+    "record_id": "R0132",
+    "path": "R0132I12",
+    "quote": "封面文本框未设置宽下对角线图案填充",
+    "occurrence": 1,
+    "start": 292,
+    "end": 309
+  },
+  {
+    "record_id": "R0132",
+    "path": "R0132I13",
+    "quote": "词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置",
+    "occurrence": 2,
+    "start": 339,
+    "end": 374
+  },
+  {
+    "record_id": "R0132",
+    "path": "R0132I14",
+    "quote": "作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置",
+    "occurrence": 2,
+    "start": 375,
+    "end": 409
+  },
+  {
+    "record_id": "R0132",
+    "path": "R0132I15",
+    "quote": "目录与正文之间未插入下一页分节符，未独立分节",
+    "occurrence": 2,
+    "start": 410,
+    "end": 432
+  },
+  {
+    "record_id": "R0132",
+    "path": "R0132I16",
+    "quote": "目录页码未设置为大写罗马数字",
+    "occurrence": 2,
+    "start": 433,
+    "end": 447
+  },
+  {
+    "record_id": "R0132",
+    "path": "R0132I17",
+    "quote": "封面与目录未分为独立节",
+    "occurrence": 2,
+    "start": 448,
+    "end": 459
+  },
+  {
+    "record_id": "R0132",
+    "path": "R0132I18",
+    "quote": "目录页码未独立从I开始",
+    "occurrence": 2,
+    "start": 460,
+    "end": 471
+  },
+  {
+    "record_id": "R0132",
+    "path": "R0132I19",
+    "quote": "4个艺术字未设置为2个横排、2个竖排",
+    "occurrence": 1,
+    "start": 472,
+    "end": 490
+  },
+  {
+    "record_id": "R0132",
+    "path": "R0132I20",
+    "quote": "蝴蝶背景插在正文，未按要求通过第2、3节页脚设置",
+    "occurrence": 1,
+    "start": 491,
+    "end": 515
+  },
+  {
+    "record_id": "R0132",
+    "path": "R0132D01",
+    "quote": "体能成绩邮件合并完成后.docx：成绩单标题文字未按“体能测试成绩报告单”设置。少量错误，不扣分",
+    "occurrence": 1,
+    "start": 0,
+    "end": 48
+  },
+  {
+    "record_id": "R0132",
+    "path": "R0132D02",
+    "quote": "3.2表格排版完成.docx：表格未居中；标题行内部竖边框未统一设为红色双线1.5磅。少量错误，不扣分",
+    "occurrence": 1,
+    "start": 50,
+    "end": 101
+  },
+  {
+    "record_id": "R0132",
+    "path": "R0132D03",
+    "quote": "该项错误较多，合计扣1分",
+    "occurrence": 1,
+    "start": 310,
+    "end": 322
+  },
+  {
+    "record_id": "R0132",
+    "path": "R0132D04",
+    "quote": "该项错误较多，合计扣1分",
+    "occurrence": 2,
+    "start": 516,
+    "end": 528
+  },
+  {
+    "record_id": "R0171",
+    "path": "category.support",
+    "quote": "表格未居中",
+    "occurrence": 1,
+    "start": 10,
+    "end": 15
+  },
+  {
+    "record_id": "R0147",
+    "path": "category.support",
+    "quote": "表格外边框未统一设置红色双线1.5磅",
+    "occurrence": 1,
+    "start": 10,
+    "end": 28
+  },
+  {
+    "record_id": "R0147",
+    "path": "category.support",
+    "quote": "蝴蝶背景插在页眉，未按要求插在第2、3节页脚",
+    "occurrence": 1,
+    "start": 73,
+    "end": 95
+  },
+  {
+    "record_id": "R0147",
+    "path": "category.support",
+    "quote": "正文页眉仍链接前一节",
+    "occurrence": 1,
+    "start": 96,
+    "end": 106
+  },
+  {
+    "record_id": "R0171",
+    "path": "category.support",
+    "quote": "封面艺术字文字未全部按要求写为“唐宋诗词欣赏”",
+    "occurrence": 1,
+    "start": 60,
+    "end": 83
+  },
+  {
+    "record_id": "R0132",
+    "path": "category.support",
+    "quote": "成绩单标题文字未按“体能测试成绩报告单”设置",
+    "occurrence": 1,
+    "start": 17,
+    "end": 39
+  },
+  {
+    "record_id": "R0132",
+    "path": "category.support",
+    "quote": "词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置",
+    "occurrence": 1,
+    "start": 118,
+    "end": 153
+  },
+  {
+    "record_id": "R0132",
+    "path": "category.support",
+    "quote": "作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置",
+    "occurrence": 1,
+    "start": 154,
+    "end": 188
+  },
+  {
+    "record_id": "R0132",
+    "path": "category.support",
+    "quote": "目录与正文之间未插入下一页分节符，未独立分节",
+    "occurrence": 1,
+    "start": 189,
+    "end": 211
+  },
+  {
+    "record_id": "R0132",
+    "path": "category.support",
+    "quote": "目录页码未设置为大写罗马数字",
+    "occurrence": 1,
+    "start": 212,
+    "end": 226
+  },
+  {
+    "record_id": "R0132",
+    "path": "category.support",
+    "quote": "封面与目录未分为独立节",
+    "occurrence": 1,
+    "start": 227,
+    "end": 238
+  },
+  {
+    "record_id": "R0132",
+    "path": "category.support",
+    "quote": "目录页码未独立从I开始",
+    "occurrence": 1,
+    "start": 239,
+    "end": 250
+  },
+  {
+    "record_id": "R0132",
+    "path": "category.support",
+    "quote": "封面未按实验2要求保留单个竖排文本框，仍有多个标题对象",
+    "occurrence": 1,
+    "start": 251,
+    "end": 278
+  },
+  {
+    "record_id": "R0132",
+    "path": "category.support",
+    "quote": "封面文本框未设置竖排文字",
+    "occurrence": 1,
+    "start": 279,
+    "end": 291
+  },
+  {
+    "record_id": "R0132",
+    "path": "category.support",
+    "quote": "封面文本框未设置宽下对角线图案填充",
+    "occurrence": 1,
+    "start": 292,
+    "end": 309
+  },
+  {
+    "record_id": "R0132",
+    "path": "category.support",
+    "quote": "4个艺术字未设置为2个横排、2个竖排",
+    "occurrence": 1,
+    "start": 472,
+    "end": 490
+  }
+]

@@ -1,0 +1,683 @@
+{
+  "schema_version": "discovery-0.1",
+  "records": [
+    {
+      "record_id": "R0601",
+      "items": [
+        {
+          "local_id": "I01",
+          "status": "明确错误",
+          "object": "4.1长文档素材-样式应用后.docx - 目录",
+          "evidence": [
+            {
+              "quote": "目录中的部分章页码与正文不一致，未更新目录",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式、目录与长文档/自动正文目录",
+          "manifestation": "目录中部分章页码与正文不一致且未更新目录",
+          "actual": "部分章页码与正文不一致，未更新目录",
+          "expected": "目录页码与正文一致",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出目录部分章页码与正文不符且未更新。"
+        },
+        {
+          "local_id": "I02",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx - 正文目录",
+          "evidence": [
+            {
+              "quote": "未生成自动正文目录",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式、目录与长文档/自动正文目录",
+          "manifestation": "未生成自动正文目录",
+          "actual": "未生成自动正文目录",
+          "expected": "生成自动正文目录",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出未生成自动正文目录。"
+        },
+        {
+          "local_id": "I03",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx - 图目录",
+          "evidence": [
+            {
+              "quote": "未生成自动图目录",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式、目录与长文档/图表目录",
+          "manifestation": "未生成自动图目录",
+          "actual": "未生成自动图目录",
+          "expected": "生成自动图目录",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出未生成自动图目录。"
+        },
+        {
+          "local_id": "I04",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx - 表目录",
+          "evidence": [
+            {
+              "quote": "未生成自动表目录",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式、目录与长文档/图表目录",
+          "manifestation": "未生成自动表目录",
+          "actual": "未生成自动表目录",
+          "expected": "生成自动表目录",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出未生成自动表目录。"
+        },
+        {
+          "local_id": "I05",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx - 图题注说明文字",
+          "evidence": [
+            {
+              "quote": "图题注说明文字未全部设为小四",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式、目录与长文档/题注格式",
+          "manifestation": "图题注说明文字未全部设为小四字号",
+          "actual": "未全部设为小四",
+          "expected": "小四",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出图题注说明文字字号未全部设为小四。"
+        },
+        {
+          "local_id": "I06",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx - 表题注",
+          "evidence": [
+            {
+              "quote": "表题注未全部居中",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式、目录与长文档/题注格式",
+          "manifestation": "表题注未全部居中对齐",
+          "actual": "未全部居中",
+          "expected": "居中",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出表题注对齐方式未全部居中。"
+        },
+        {
+          "local_id": "I07",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx - 表题注说明文字",
+          "evidence": [
+            {
+              "quote": "表题注说明文字未全部设为小四",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式、目录与长文档/题注格式",
+          "manifestation": "表题注说明文字未全部设为小四字号",
+          "actual": "未全部设为小四",
+          "expected": "小四",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出表题注说明文字字号未全部设为小四。"
+        },
+        {
+          "local_id": "I08",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx - 目录、图目录、表目录及正文各章",
+          "evidence": [
+            {
+              "quote": "目录、图目录、表目录及正文各章未完整分节",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式、目录与长文档/分节设置",
+          "manifestation": "目录、图目录、表目录及正文各章未完整分节",
+          "actual": "未完整分节",
+          "expected": "完整分节",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出目录、图表目录及正文各章分节不完整。"
+        },
+        {
+          "local_id": "I09",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx - 页码",
+          "evidence": [
+            {
+              "quote": "未用页码域设置连续页码",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式、目录与长文档/页码域与连续页码",
+          "manifestation": "未用页码域设置连续页码",
+          "actual": "未用页码域设置连续页码",
+          "expected": "用页码域设置连续页码",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出未通过页码域实现连续页码。"
+        },
+        {
+          "local_id": "I10",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx - 正文页眉",
+          "evidence": [
+            {
+              "quote": "正文页眉未用域引用奇数页章名和偶数页节名",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式、目录与长文档/页眉域引用",
+          "manifestation": "正文页眉未用域引用奇数页章名和偶数页节名",
+          "actual": "未用域引用奇数页章名和偶数页节名",
+          "expected": "用域引用奇数页章名和偶数页节名",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出正文页眉未使用域引用奇偶页章名与节名。"
+        },
+        {
+          "local_id": "I11",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx - 正文奇偶页页脚",
+          "evidence": [
+            {
+              "quote": "正文多页未显示页码，奇偶页页脚设置不完整",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式、目录与长文档/奇偶页页脚设置",
+          "manifestation": "奇偶页页脚设置不完整导致正文多页未显示页码",
+          "actual": "正文多页未显示页码，奇偶页页脚设置不完整",
+          "expected": "完整设置奇偶页页脚并正常显示页码",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出奇偶页页脚设置不完整且正文多页缺页码。"
+        },
+        {
+          "local_id": "I12",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx - 正文目录",
+          "evidence": [
+            {
+              "quote": "正文目录中缺少“图目录”和“表目录”条目",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式、目录与长文档/自动正文目录",
+          "manifestation": "正文目录缺少“图目录”和“表目录”条目",
+          "actual": "缺少“图目录”和“表目录”条目",
+          "expected": "包含“图目录”和“表目录”条目",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出正文目录遗漏图目录与表目录条目。"
+        }
+      ],
+      "deduction_groups": [],
+      "record_states": [],
+      "unresolved": []
+    },
+    {
+      "record_id": "R0553",
+      "items": [
+        {
+          "local_id": "I01",
+          "status": "明确错误",
+          "object": "4.1长文档素材-样式应用后.docx - 表目录页页眉",
+          "evidence": [
+            {
+              "quote": "表目录页有页眉，未与正文页眉断开",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式、目录与长文档/页眉分节与链接控制",
+          "manifestation": "表目录页存在页眉且未与正文页眉断开",
+          "actual": "表目录页有页眉，未与正文页眉断开",
+          "expected": "表目录页无页眉且与正文页眉断开",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出表目录页页眉未与正文页眉断开。"
+        },
+        {
+          "local_id": "I02",
+          "status": "明确错误",
+          "object": "4.1长文档素材-样式应用后.docx - 第4节奇数页和偶数页页眉",
+          "evidence": [
+            {
+              "quote": "第4节的奇数页、偶数页页眉仍链接到第3节，未取消“同前节”",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式、目录与长文档/页眉分节与链接控制",
+          "manifestation": "第4节奇偶页页眉仍链接到第3节且未取消“同前节”",
+          "actual": "仍链接到第3节，未取消“同前节”",
+          "expected": "取消“同前节”以断开与第3节页眉的链接",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出第4节奇偶页页眉未取消同前节链接。"
+        },
+        {
+          "local_id": "I03",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx - 目录、图目录、表目录及正文各章",
+          "evidence": [
+            {
+              "quote": "目录、图目录、表目录及正文各章未完整分节",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式、目录与长文档/分节设置",
+          "manifestation": "目录、图目录、表目录及正文各章未完整分节",
+          "actual": "未完整分节",
+          "expected": "完整分节",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出目录、图表目录及正文各章分节不完整。"
+        },
+        {
+          "local_id": "I04",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx - 页码",
+          "evidence": [
+            {
+              "quote": "未用页码域设置连续页码",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式、目录与长文档/页码域与连续页码",
+          "manifestation": "未用页码域设置连续页码",
+          "actual": "未用页码域设置连续页码",
+          "expected": "用页码域设置连续页码",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出未通过页码域设置连续页码。"
+        },
+        {
+          "local_id": "I05",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx - 正文页眉",
+          "evidence": [
+            {
+              "quote": "正文页眉未用域引用奇数页章名和偶数页节名",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式、目录与长文档/页眉域引用",
+          "manifestation": "正文页眉未用域引用奇数页章名和偶数页节名",
+          "actual": "未用域引用奇数页章名和偶数页节名",
+          "expected": "用域引用奇数页章名和偶数页节名",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出正文页眉未使用域引用奇偶页章名与节名。"
+        },
+        {
+          "local_id": "I06",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx - 正文奇偶页页脚",
+          "evidence": [
+            {
+              "quote": "正文多页未显示页码，奇偶页页脚设置不完整",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式、目录与长文档/奇偶页页脚设置",
+          "manifestation": "奇偶页页脚设置不完整导致正文多页未显示页码",
+          "actual": "正文多页未显示页码，奇偶页页脚设置不完整",
+          "expected": "完整设置奇偶页页脚并正常显示页码",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出奇偶页页脚设置不完整且正文多页缺页码。"
+        },
+        {
+          "local_id": "I07",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx - 第4节奇数页和偶数页页眉",
+          "evidence": [
+            {
+              "quote": "第4节的奇数页、偶数页页眉仍链接到第3节，未取消“同前节”",
+              "occurrence": 2
+            }
+          ],
+          "knowledge": "Word/样式、目录与长文档/页眉分节与链接控制",
+          "manifestation": "第4节奇偶页页眉仍链接到第3节且未取消“同前节”",
+          "actual": "仍链接到第3节，未取消“同前节”",
+          "expected": "取消“同前节”以断开与第3节页眉的链接",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出第4节奇偶页页眉未取消同前节链接。"
+        },
+        {
+          "local_id": "I08",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx - 正文目录",
+          "evidence": [
+            {
+              "quote": "正文目录中缺少“图目录”和“表目录”条目",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式、目录与长文档/自动正文目录",
+          "manifestation": "正文目录缺少“图目录”和“表目录”条目",
+          "actual": "缺少“图目录”和“表目录”条目",
+          "expected": "包含“图目录”和“表目录”条目",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出正文目录遗漏图目录与表目录条目。"
+        }
+      ],
+      "deduction_groups": [],
+      "record_states": [],
+      "unresolved": []
+    },
+    {
+      "record_id": "R0562",
+      "items": [
+        {
+          "local_id": "I01",
+          "status": "明确错误",
+          "object": "4.1长文档素材-样式应用后.docx - 正文各章",
+          "evidence": [
+            {
+              "quote": "正文各章未全部分成独立节",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式、目录与长文档/分节设置",
+          "manifestation": "正文各章未全部分成独立节",
+          "actual": "未全部分成独立节",
+          "expected": "正文各章全部分成独立节",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出正文各章未全部分成独立节。"
+        },
+        {
+          "local_id": "I02",
+          "status": "明确错误",
+          "object": "4.1长文档素材-样式应用后.docx - 目录、图目录、表目录页页眉",
+          "evidence": [
+            {
+              "quote": "目录、图目录、表目录页有页眉，未与正文页眉断开",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式、目录与长文档/页眉分节与链接控制",
+          "manifestation": "目录、图目录、表目录页存在页眉且未与正文页眉断开",
+          "actual": "有页眉，未与正文页眉断开",
+          "expected": "与正文页眉断开且无页眉",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出目录与图表目录页页眉未与正文页眉断开。"
+        },
+        {
+          "local_id": "I03",
+          "status": "复合不符合",
+          "object": "4.2毕业论文素材.docx - “正文 毕业论文”样式段间距",
+          "evidence": [
+            {
+              "quote": "“正文 毕业论文”样式段前、段后未均设为0.5行",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式、目录与长文档/样式段落格式",
+          "manifestation": "“正文 毕业论文”样式段前和段后未全部设为0.5行",
+          "actual": "段前、段后未均设为0.5行",
+          "expected": "段前0.5行、段后0.5行",
+          "quantity": null,
+          "uncertainty": "原文仅说明段前、段后未均设为0.5行，未指明具体哪一项不符",
+          "deduction_group_ids": [],
+          "brief_reason": "原文合并指出段前段后未全部达到0.5行，记为复合不符合。"
+        },
+        {
+          "local_id": "I04",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx - “正文 毕业论文”样式首行缩进",
+          "evidence": [
+            {
+              "quote": "“正文 毕业论文”样式段前、段后未均设为0.5行、首行缩进未设为2字符",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式、目录与长文档/样式段落格式",
+          "manifestation": "“正文 毕业论文”样式首行缩进未设为2字符",
+          "actual": "首行缩进未设为2字符",
+          "expected": "首行缩进2字符",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出该样式首行缩进未设为2字符。"
+        },
+        {
+          "local_id": "I05",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx - “正文 毕业论文”样式左缩进",
+          "evidence": [
+            {
+              "quote": "“正文 毕业论文”样式段前、段后未均设为0.5行、首行缩进未设为2字符、另设了左缩进，正文整体右移",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/样式、目录与长文档/样式段落格式",
+          "manifestation": "“正文 毕业论文”样式另设了左缩进导致正文整体右移",
+          "actual": "另设了左缩进，正文整体右移",
+          "expected": "不另设左缩进",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出该样式额外设置了左缩进并导致正文整体右移。"
+        },
+        {
+          "local_id": "I06",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx - 目录、图目录、表目录页页眉",
+          "evidence": [
+            {
+              "quote": "目录、图目录、表目录页有页眉，未与正文页眉断开",
+              "occurrence": 2
+            }
+          ],
+          "knowledge": "Word/样式、目录与长文档/页眉分节与链接控制",
+          "manifestation": "目录、图目录、表目录页存在页眉且未与正文页眉断开",
+          "actual": "有页眉，未与正文页眉断开",
+          "expected": "与正文页眉断开且无页眉",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出目录与图表目录页页眉未与正文页眉断开。"
+        }
+      ],
+      "deduction_groups": [],
+      "record_states": [],
+      "unresolved": []
+    }
+  ],
+  "proposed_categories": [
+    {
+      "knowledge": "Word/样式、目录与长文档/自动正文目录",
+      "definition": "自动生成正文目录、纳入应包含的目录条目并及时更新目录页码。",
+      "boundary": "仅指正文目录的自动生成、条目完整性与更新维护，不包含基于题注生成的图目录和表目录。",
+      "support": [
+        {
+          "record_id": "R0601",
+          "quote": "目录中的部分章页码与正文不一致，未更新目录",
+          "occurrence": 1
+        },
+        {
+          "record_id": "R0601",
+          "quote": "未生成自动正文目录",
+          "occurrence": 1
+        },
+        {
+          "record_id": "R0553",
+          "quote": "正文目录中缺少“图目录”和“表目录”条目",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word/样式、目录与长文档/图表目录",
+      "definition": "基于文档中的图题注和表题注自动生成图目录与表目录。",
+      "boundary": "仅指独立图目录和表目录的自动生成，不包含正文目录及题注自身的格式设置。",
+      "support": [
+        {
+          "record_id": "R0601",
+          "quote": "未生成自动图目录",
+          "occurrence": 1
+        },
+        {
+          "record_id": "R0601",
+          "quote": "未生成自动表目录",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word/样式、目录与长文档/题注格式",
+      "definition": "设置图题注与表题注的字号、对齐方式等文字和段落格式。",
+      "boundary": "仅指图、表题注本身的格式规范，不包含正文样式设置或图表目录生成。",
+      "support": [
+        {
+          "record_id": "R0601",
+          "quote": "图题注说明文字未全部设为小四",
+          "occurrence": 1
+        },
+        {
+          "record_id": "R0601",
+          "quote": "表题注未全部居中",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word/样式、目录与长文档/分节设置",
+      "definition": "按目录、图表目录及正文各章等结构单元插入分节符划分独立节。",
+      "boundary": "仅指文档节结构的完整划分，不包含分节后的页眉链接控制或页码编排。",
+      "support": [
+        {
+          "record_id": "R0601",
+          "quote": "目录、图目录、表目录及正文各章未完整分节",
+          "occurrence": 1
+        },
+        {
+          "record_id": "R0562",
+          "quote": "正文各章未全部分成独立节",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word/样式、目录与长文档/页眉分节与链接控制",
+      "definition": "通过取消“同前节”断开相邻节页眉链接并隔离不应出现页眉的区域。",
+      "boundary": "仅指跨节页眉断开与页眉有无的隔离控制，不包含页眉内使用域引用章名或节名。",
+      "support": [
+        {
+          "record_id": "R0553",
+          "quote": "表目录页有页眉，未与正文页眉断开",
+          "occurrence": 1
+        },
+        {
+          "record_id": "R0553",
+          "quote": "第4节的奇数页、偶数页页眉仍链接到第3节，未取消“同前节”",
+          "occurrence": 1
+        },
+        {
+          "record_id": "R0562",
+          "quote": "目录、图目录、表目录页有页眉，未与正文页眉断开",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word/样式、目录与长文档/页眉域引用",
+      "definition": "在奇偶页页眉中使用域动态引用当前章名或节名。",
+      "boundary": "仅指页眉内容通过域自动获取标题文本，不包含节间页眉断开或页脚页码设置。",
+      "support": [
+        {
+          "record_id": "R0601",
+          "quote": "正文页眉未用域引用奇数页章名和偶数页节名",
+          "occurrence": 1
+        },
+        {
+          "record_id": "R0553",
+          "quote": "正文页眉未用域引用奇数页章名和偶数页节名",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word/样式、目录与长文档/页码域与连续页码",
+      "definition": "使用页码域实现文档页码的自动连续编排。",
+      "boundary": "仅指页码域的使用与连续编号机制，不包含因奇偶页页脚未完整配置导致的缺页码问题。",
+      "support": [
+        {
+          "record_id": "R0601",
+          "quote": "未用页码域设置连续页码",
+          "occurrence": 1
+        },
+        {
+          "record_id": "R0553",
+          "quote": "未用页码域设置连续页码",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word/样式、目录与长文档/奇偶页页脚设置",
+      "definition": "在奇偶页不同模式下完整配置奇数页与偶数页页脚以正常显示页码。",
+      "boundary": "仅指奇偶页页脚配置的完整性与页码显示覆盖，不包含页码域类型或页眉设置。",
+      "support": [
+        {
+          "record_id": "R0601",
+          "quote": "正文多页未显示页码，奇偶页页脚设置不完整",
+          "occurrence": 1
+        },
+        {
+          "record_id": "R0553",
+          "quote": "正文多页未显示页码，奇偶页页脚设置不完整",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word/样式、目录与长文档/样式段落格式",
+      "definition": "通过修改样式的段前段后间距、首行缩进与左缩进等参数控制正文段落排版。",
+      "boundary": "仅指样式中段落间距与缩进参数的定义，不包含题注格式或分节页眉页脚设置。",
+      "support": [
+        {
+          "record_id": "R0562",
+          "quote": "“正文 毕业论文”样式段前、段后未均设为0.5行、首行缩进未设为2字符、另设了左缩进，正文整体右移",
+          "occurrence": 1
+        }
+      ]
+    }
+  ]
+}

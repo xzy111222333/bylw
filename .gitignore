@@ -1,0 +1,30 @@
+.venv/
+__pycache__/
+*.py[cod]
+prototype/data/*.db
+prototype/data/*.db-shm
+prototype/data/*.db-wal
+prototype/frontend/node_modules/
+prototype/frontend/dist/
+prototype/data/semantic/
+
+# 原始学生作业与未脱敏批改表（含个人信息，见 00_文件导引.md）
+周四-word3-样式-目录(word)/
+周四-word3-样式-目录(word).zip
+word3作业(4)/
+word3作业(4).rar
+作业(1)/
+作业(1).rar
+excel1-基本输入-公式-周四.xlsx
+excel3-查找-排序-筛选-周四.xlsx
+周四-word2-图文混排-邮件合并_全班批改.xlsx
+周四-word3_全班批改.xlsx
+周四_长文档排版_全班批改.xlsx
+
+# 模型调用流式日志、单条原答缓存与运行锁
+研究过程记录/**/events_*.jsonl
+研究过程记录/**/stream_events_*.jsonl
+研究过程记录/**/执行锁/
+研究过程记录/**/locks/
+研究过程记录/05_全量候选与人工任务/独立原答_v0.3/
+研究过程记录/06_三模型分类归纳/v1_1/outputs/

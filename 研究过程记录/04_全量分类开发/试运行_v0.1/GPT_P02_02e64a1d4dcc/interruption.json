@@ -1,0 +1,7 @@
+{
+  "reason": "发现Claude输出usage超出请求上限且截断，协调者停止在途客户端以核查",
+  "unknown_response_attempt": 2,
+  "response_received": false,
+  "billing_unknown": true,
+  "warning": "客户端中断不能证明上游取消或未计费，不自动重发"
+}

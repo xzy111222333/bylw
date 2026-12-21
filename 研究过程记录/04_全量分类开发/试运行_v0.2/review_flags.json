@@ -1,0 +1,870 @@
+{
+  "updated_at": "2026-12-13T16:03:31.563124+08:00",
+  "flags": [
+    {
+      "label": "DeepSeek",
+      "record_id": "R0059",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "错误较多，合计扣1分",
+      "start": 80,
+      "end": 90,
+      "status": "待语义核查"
+    },
+    {
+      "label": "DeepSeek",
+      "record_id": "R0059",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 121,
+      "end": 129,
+      "status": "待语义核查"
+    },
+    {
+      "label": "DeepSeek",
+      "record_id": "R0147",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 51,
+      "end": 59,
+      "status": "待语义核查"
+    },
+    {
+      "label": "DeepSeek",
+      "record_id": "R0147",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 107,
+      "end": 115,
+      "status": "待语义核查"
+    },
+    {
+      "label": "DeepSeek",
+      "record_id": "R0171",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 38,
+      "end": 46,
+      "status": "待语义核查"
+    },
+    {
+      "label": "DeepSeek",
+      "record_id": "R0171",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 107,
+      "end": 115,
+      "status": "待语义核查"
+    },
+    {
+      "label": "DeepSeek",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 40,
+      "end": 48,
+      "status": "待语义核查"
+    },
+    {
+      "label": "DeepSeek",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 93,
+      "end": 101,
+      "status": "待语义核查"
+    },
+    {
+      "label": "DeepSeek",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 310,
+      "end": 322,
+      "status": "待语义核查"
+    },
+    {
+      "label": "DeepSeek",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "古诗词-实验3完成.docx：词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置",
+      "start": 324,
+      "end": 374,
+      "status": "待语义核查"
+    },
+    {
+      "label": "DeepSeek",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置",
+      "start": 375,
+      "end": 409,
+      "status": "待语义核查"
+    },
+    {
+      "label": "DeepSeek",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "目录与正文之间未插入下一页分节符，未独立分节",
+      "start": 410,
+      "end": 432,
+      "status": "待语义核查"
+    },
+    {
+      "label": "DeepSeek",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "目录页码未设置为大写罗马数字",
+      "start": 433,
+      "end": 447,
+      "status": "待语义核查"
+    },
+    {
+      "label": "DeepSeek",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "封面与目录未分为独立节，目录页码未独立从I开始",
+      "start": 448,
+      "end": 471,
+      "status": "待语义核查"
+    },
+    {
+      "label": "DeepSeek",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 516,
+      "end": 528,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Gemini",
+      "record_id": "R0059",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "错误较多，合计扣1分",
+      "start": 80,
+      "end": 90,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Gemini",
+      "record_id": "R0059",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 121,
+      "end": 129,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Gemini",
+      "record_id": "R0147",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 51,
+      "end": 59,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Gemini",
+      "record_id": "R0147",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 107,
+      "end": 115,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Gemini",
+      "record_id": "R0171",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 38,
+      "end": 46,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Gemini",
+      "record_id": "R0171",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 107,
+      "end": 115,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Gemini",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 40,
+      "end": 48,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Gemini",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 93,
+      "end": 101,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Gemini",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 310,
+      "end": 322,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Gemini",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 516,
+      "end": 528,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Gemini",
+      "record_id": "R0463",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 38,
+      "end": 46,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Gemini",
+      "record_id": "R0463",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 81,
+      "end": 89,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Gemini",
+      "record_id": "R0463",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 210,
+      "end": 222,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Gemini",
+      "record_id": "R0463",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 352,
+      "end": 364,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Gemini",
+      "record_id": "R0447",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 71,
+      "end": 83,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Gemini",
+      "record_id": "R0447",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 149,
+      "end": 157,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Gemini",
+      "record_id": "R0447",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 206,
+      "end": 214,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Gemini",
+      "record_id": "R0489",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 61,
+      "end": 73,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Gemini",
+      "record_id": "R0489",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 160,
+      "end": 172,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Gemini",
+      "record_id": "R0694",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "多项错误，扣1分",
+      "start": 125,
+      "end": 133,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Gemini",
+      "record_id": "R0658",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量格式设置问题不扣分",
+      "start": 102,
+      "end": 113,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GLM",
+      "record_id": "R0059",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "错误较多，合计扣1分",
+      "start": 80,
+      "end": 90,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GLM",
+      "record_id": "R0059",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 121,
+      "end": 129,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GLM",
+      "record_id": "R0147",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 51,
+      "end": 59,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GLM",
+      "record_id": "R0147",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 107,
+      "end": 115,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GLM",
+      "record_id": "R0171",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 38,
+      "end": 46,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GLM",
+      "record_id": "R0171",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 107,
+      "end": 115,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GLM",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 40,
+      "end": 48,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GLM",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 93,
+      "end": 101,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GLM",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 310,
+      "end": 322,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GLM",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 516,
+      "end": 528,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GLM",
+      "record_id": "R0463",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 38,
+      "end": 46,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GLM",
+      "record_id": "R0463",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 81,
+      "end": 89,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GLM",
+      "record_id": "R0463",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 210,
+      "end": 222,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GLM",
+      "record_id": "R0463",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 352,
+      "end": 364,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GLM",
+      "record_id": "R0447",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 71,
+      "end": 83,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GLM",
+      "record_id": "R0447",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 149,
+      "end": 157,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GLM",
+      "record_id": "R0447",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 206,
+      "end": 214,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GLM",
+      "record_id": "R0489",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 61,
+      "end": 73,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GLM",
+      "record_id": "R0489",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 160,
+      "end": 172,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GPT",
+      "record_id": "R0059",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "错误较多，合计扣1分",
+      "start": 80,
+      "end": 90,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GPT",
+      "record_id": "R0059",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 121,
+      "end": 129,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GPT",
+      "record_id": "R0147",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 51,
+      "end": 59,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GPT",
+      "record_id": "R0147",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 107,
+      "end": 115,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GPT",
+      "record_id": "R0171",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 38,
+      "end": 46,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GPT",
+      "record_id": "R0171",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 107,
+      "end": 115,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GPT",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 40,
+      "end": 48,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GPT",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 93,
+      "end": 101,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GPT",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 310,
+      "end": 322,
+      "status": "待语义核查"
+    },
+    {
+      "label": "GPT",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 516,
+      "end": 528,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Grok",
+      "record_id": "R0059",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "错误较多，合计扣1分",
+      "start": 80,
+      "end": 90,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Grok",
+      "record_id": "R0059",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 121,
+      "end": 129,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Grok",
+      "record_id": "R0147",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 51,
+      "end": 59,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Grok",
+      "record_id": "R0147",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 107,
+      "end": 115,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Grok",
+      "record_id": "R0171",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 38,
+      "end": 46,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Grok",
+      "record_id": "R0171",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 107,
+      "end": 115,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Grok",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 40,
+      "end": 48,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Grok",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 93,
+      "end": 101,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Grok",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 310,
+      "end": 322,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Grok",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 516,
+      "end": 528,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Grok",
+      "record_id": "R0463",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 38,
+      "end": 46,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Grok",
+      "record_id": "R0463",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 81,
+      "end": 89,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Grok",
+      "record_id": "R0463",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 210,
+      "end": 222,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Grok",
+      "record_id": "R0463",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 352,
+      "end": 364,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Grok",
+      "record_id": "R0447",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 71,
+      "end": 83,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Grok",
+      "record_id": "R0447",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 149,
+      "end": 157,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Grok",
+      "record_id": "R0447",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 206,
+      "end": 214,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Grok",
+      "record_id": "R0489",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 61,
+      "end": 73,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Grok",
+      "record_id": "R0489",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 160,
+      "end": 172,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Kimi",
+      "record_id": "R0059",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "错误较多，合计扣1分",
+      "start": 80,
+      "end": 90,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Kimi",
+      "record_id": "R0059",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 121,
+      "end": 129,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Kimi",
+      "record_id": "R0147",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 51,
+      "end": 59,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Kimi",
+      "record_id": "R0147",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 107,
+      "end": 115,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Kimi",
+      "record_id": "R0171",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 38,
+      "end": 46,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Kimi",
+      "record_id": "R0171",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 107,
+      "end": 115,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Kimi",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 40,
+      "end": 48,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Kimi",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量错误，不扣分",
+      "start": 93,
+      "end": 101,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Kimi",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 310,
+      "end": 322,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Kimi",
+      "record_id": "R0132",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "该项错误较多，合计扣1分",
+      "start": 516,
+      "end": 528,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Kimi",
+      "record_id": "R0694",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "多项错误，扣1分",
+      "start": 125,
+      "end": 133,
+      "status": "待语义核查"
+    },
+    {
+      "label": "Kimi",
+      "record_id": "R0658",
+      "kind": "未被事项或状态证据引用的疑似问题片段",
+      "quote": "少量格式设置问题不扣分",
+      "start": 102,
+      "end": 113,
+      "status": "待语义核查"
+    }
+  ],
+  "interpretation": "仅供审查线索，可能包含误报与漏报。字符覆盖不能证明完整抽取，不自动修改结果。"
+}

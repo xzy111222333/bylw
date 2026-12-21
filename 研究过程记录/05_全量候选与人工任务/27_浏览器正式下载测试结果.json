@@ -1,0 +1,28 @@
+{
+  "target": "C:\\Users\\Lenovo\\Desktop\\毕业论文\\研究过程记录\\05_全量候选与人工任务\\人工包_协调端待审\\第一轮_乙.html",
+  "tests": [
+    {
+      "name": "invalid single record is rejected",
+      "pass": true
+    },
+    {
+      "name": "formal download completed",
+      "pass": true
+    },
+    {
+      "name": "download contains all records",
+      "pass": true
+    },
+    {
+      "name": "all records complete",
+      "pass": true
+    },
+    {
+      "name": "no script errors",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "output": "C:\\Users\\Lenovo\\Desktop\\毕业论文\\研究过程记录\\05_全量候选与人工任务\\测试资料\\浏览器正式下载测试提交.json",
+  "run_at": "2026-12-13T19:09:59.129Z"
+}

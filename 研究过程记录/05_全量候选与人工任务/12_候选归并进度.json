@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-14T02:24:02.264566+08:00",
+  "records_with_any_valid_model": 247,
+  "model_record_results": 1210,
+  "raw_item_rows": 8182,
+  "raw_knowledge_paths": 4379,
+  "raw_manifestation_texts": 3048,
+  "records_with_count_difference": 101,
+  "known_boundary_flags": 531,
+  "boundary": "此处是候选整理，不是正式分类表、错误频率或准确率"
+}

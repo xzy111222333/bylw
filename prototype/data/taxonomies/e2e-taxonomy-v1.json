@@ -1,0 +1,12 @@
+{
+  "version": "e2e-taxonomy-v1",
+  "approved": false,
+  "categories": [
+    {
+      "id": "K_PAGE"
+    },
+    {
+      "id": "K_ALIGN"
+    }
+  ]
+}

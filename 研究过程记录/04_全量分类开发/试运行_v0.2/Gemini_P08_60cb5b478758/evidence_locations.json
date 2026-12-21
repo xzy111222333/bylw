@@ -1,0 +1,258 @@
+[
+  {
+    "record_id": "R0694",
+    "path": "R0694I01",
+    "quote": "6-1 旧版《文物赏析.ppt》中把“国泰民安”写成“国泰明安”。",
+    "occurrence": 1,
+    "start": 0,
+    "end": 33
+  },
+  {
+    "record_id": "R0694",
+    "path": "R0694I02",
+    "quote": "第3、4页及结束页装饰直接放在页面中，未完成章节和正文母版编辑。",
+    "occurrence": 1,
+    "start": 55,
+    "end": 87
+  },
+  {
+    "record_id": "R0694",
+    "path": "R0694I03",
+    "quote": "封面英文统一为60磅，应分别为88、72磅",
+    "occurrence": 1,
+    "start": 88,
+    "end": 109
+  },
+  {
+    "record_id": "R0694",
+    "path": "R0694I04",
+    "quote": "第3、4页第一条说明缺左引号。",
+    "occurrence": 1,
+    "start": 110,
+    "end": 125
+  },
+  {
+    "record_id": "R0694",
+    "path": "R0694.state",
+    "quote": "6-2 指定页面及“感谢观看”结束页已交。",
+    "occurrence": 1,
+    "start": 34,
+    "end": 55
+  },
+  {
+    "record_id": "R0694",
+    "path": "R0694D01",
+    "quote": "多项错误，扣1分。",
+    "occurrence": 1,
+    "start": 125,
+    "end": 134
+  },
+  {
+    "record_id": "R0658",
+    "path": "R0658I01",
+    "quote": "6-1 第2页标题漏“北宋”。",
+    "occurrence": 1,
+    "start": 0,
+    "end": 15
+  },
+  {
+    "record_id": "R0658",
+    "path": "R0658I02",
+    "quote": "第5页缺课堂模拟数据说明。",
+    "occurrence": 1,
+    "start": 15,
+    "end": 28
+  },
+  {
+    "record_id": "R0658",
+    "path": "R0658I03",
+    "quote": "6-2 章节母版标题为44磅、说明为18磅，应分别为60磅、20磅。",
+    "occurrence": 1,
+    "start": 29,
+    "end": 63
+  },
+  {
+    "record_id": "R0658",
+    "path": "R0658I04",
+    "quote": "6-2 章节母版标题为44磅、说明为18磅，应分别为60磅、20磅。",
+    "occurrence": 1,
+    "start": 29,
+    "end": 63
+  },
+  {
+    "record_id": "R0658",
+    "path": "R0658I05",
+    "quote": "蓝色标题区约15.85×3.86厘米，\n应按要求设为21.61×6.42厘米。",
+    "occurrence": 1,
+    "start": 63,
+    "end": 102
+  },
+  {
+    "record_id": "R0658",
+    "path": "R0658D01",
+    "quote": "少量格式设置问题不扣分。",
+    "occurrence": 1,
+    "start": 102,
+    "end": 114
+  },
+  {
+    "record_id": "R0622",
+    "path": "R0622I01",
+    "quote": "6-1 第6页年代图多处文物名称在词内断行，可加宽节点。",
+    "occurrence": 1,
+    "start": 0,
+    "end": 28
+  },
+  {
+    "record_id": "R0622",
+    "path": "R0622I02",
+    "quote": "章节页和结束页用了封面版式",
+    "occurrence": 1,
+    "start": 46,
+    "end": 59
+  },
+  {
+    "record_id": "R0622",
+    "path": "R0622I03",
+    "quote": "正文角标直接放在页面上，\n未按要求编辑“节标题”和“仅标题”版式。",
+    "occurrence": 1,
+    "start": 60,
+    "end": 93
+  },
+  {
+    "record_id": "R0622",
+    "path": "R0622I04",
+    "quote": "目录编号与条目文字重叠",
+    "occurrence": 1,
+    "start": 94,
+    "end": 105
+  },
+  {
+    "record_id": "R0622",
+    "path": "R0622I05",
+    "quote": "封面 COMPANY 断行。",
+    "occurrence": 1,
+    "start": 106,
+    "end": 120
+  },
+  {
+    "record_id": "R0622",
+    "path": "R0622.state",
+    "quote": "6-2 第1～4页及结束页已提交。",
+    "occurrence": 1,
+    "start": 29,
+    "end": 46
+  },
+  {
+    "record_id": "R0622",
+    "path": "R0622D01",
+    "quote": "母版及多页排版存在多项问题，扣1分。",
+    "occurrence": 1,
+    "start": 120,
+    "end": 138
+  },
+  {
+    "record_id": "R0694",
+    "path": "category.support",
+    "quote": "6-1 旧版《文物赏析.ppt》中把“国泰民安”写成“国泰明安”。",
+    "occurrence": 1,
+    "start": 0,
+    "end": 33
+  },
+  {
+    "record_id": "R0694",
+    "path": "category.support",
+    "quote": "第3、4页第一条说明缺左引号。",
+    "occurrence": 1,
+    "start": 110,
+    "end": 125
+  },
+  {
+    "record_id": "R0658",
+    "path": "category.support",
+    "quote": "6-1 第2页标题漏“北宋”。",
+    "occurrence": 1,
+    "start": 0,
+    "end": 15
+  },
+  {
+    "record_id": "R0658",
+    "path": "category.support",
+    "quote": "第5页缺课堂模拟数据说明。",
+    "occurrence": 1,
+    "start": 15,
+    "end": 28
+  },
+  {
+    "record_id": "R0694",
+    "path": "category.support",
+    "quote": "封面英文统一为60磅，应分别为88、72磅",
+    "occurrence": 1,
+    "start": 88,
+    "end": 109
+  },
+  {
+    "record_id": "R0658",
+    "path": "category.support",
+    "quote": "6-2 章节母版标题为44磅、说明为18磅，应分别为60磅、20磅。",
+    "occurrence": 1,
+    "start": 29,
+    "end": 63
+  },
+  {
+    "record_id": "R0694",
+    "path": "category.support",
+    "quote": "第3、4页及结束页装饰直接放在页面中，未完成章节和正文母版编辑。",
+    "occurrence": 1,
+    "start": 55,
+    "end": 87
+  },
+  {
+    "record_id": "R0622",
+    "path": "category.support",
+    "quote": "正文角标直接放在页面上，\n未按要求编辑“节标题”和“仅标题”版式。",
+    "occurrence": 1,
+    "start": 60,
+    "end": 93
+  },
+  {
+    "record_id": "R0622",
+    "path": "category.support",
+    "quote": "章节页和结束页用了封面版式",
+    "occurrence": 1,
+    "start": 46,
+    "end": 59
+  },
+  {
+    "record_id": "R0658",
+    "path": "category.support",
+    "quote": "蓝色标题区约15.85×3.86厘米，\n应按要求设为21.61×6.42厘米。",
+    "occurrence": 1,
+    "start": 63,
+    "end": 102
+  },
+  {
+    "record_id": "R0622",
+    "path": "category.support",
+    "quote": "6-1 第6页年代图多处文物名称在词内断行，可加宽节点。",
+    "occurrence": 1,
+    "start": 0,
+    "end": 28
+  },
+  {
+    "record_id": "R0622",
+    "path": "category.support",
+    "quote": "封面 COMPANY 断行。",
+    "occurrence": 1,
+    "start": 106,
+    "end": 120
+  },
+  {
+    "record_id": "R0622",
+    "path": "category.support",
+    "quote": "目录编号与条目文字重叠",
+    "occurrence": 1,
+    "start": 94,
+    "end": 105
+  }
+]

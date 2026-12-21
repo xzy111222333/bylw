@@ -1,0 +1,2195 @@
+{
+  "generated_at": "2026-12-14T02:24:03.608263+08:00",
+  "source": "20_知识点语义归并提案.json",
+  "source_proposals": 4379,
+  "exact_normalized_group_count": 83,
+  "duplicate_proposal_count": 93,
+  "groups": [
+    {
+      "group_id": "EX0001",
+      "module": "Word",
+      "normalized_path": "交叉引用/参考文献编号引用域",
+      "raw_ids": [
+        "KC0974898A0F0",
+        "KEAFAD3EA4B2A"
+      ],
+      "raw_paths": [
+        "Word/交叉引用/参考文献编号引用域",
+        "Word交叉引用/参考文献编号引用域"
+      ],
+      "support_record_ids": [
+        "R0186",
+        "R0213"
+      ],
+      "candidate_option_ids": [
+        "W048",
+        "W055"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0002",
+      "module": "Word",
+      "normalized_path": "分节/插入下一页分节符",
+      "raw_ids": [
+        "KED96B2077E1A",
+        "K600B6E9E216A"
+      ],
+      "raw_paths": [
+        "Word/分节/插入下一页分节符",
+        "Word分节/插入下一页分节符"
+      ],
+      "support_record_ids": [
+        "R0132",
+        "R0134",
+        "R0145",
+        "R0153",
+        "R0154"
+      ],
+      "candidate_option_ids": [
+        "W013"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0003",
+      "module": "Word",
+      "normalized_path": "分节页眉链接设置",
+      "raw_ids": [
+        "K7FF049EB54C2",
+        "K3A8338D52048"
+      ],
+      "raw_paths": [
+        "Word/分节页眉链接设置",
+        "Word分节页眉链接设置"
+      ],
+      "support_record_ids": [
+        "R0148",
+        "R0167"
+      ],
+      "candidate_option_ids": [
+        "W013",
+        "W016"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0004",
+      "module": "Word",
+      "normalized_path": "字体格式/正文字号设置",
+      "raw_ids": [
+        "KC6EF5293C4BC",
+        "KA74B4EC9D763"
+      ],
+      "raw_paths": [
+        "Word/字体格式/正文字号设置",
+        "Word字体格式/正文字号设置"
+      ],
+      "support_record_ids": [
+        "R0065"
+      ],
+      "candidate_option_ids": [
+        "W001",
+        "W002",
+        "W003"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0005",
+      "module": "Word",
+      "normalized_path": "字体格式/设置新闻标题字号颜色加粗",
+      "raw_ids": [
+        "KC23C4EB1CD63",
+        "K124BA3502CD4"
+      ],
+      "raw_paths": [
+        "Word/字体格式/设置新闻标题字号、颜色、加粗",
+        "Word/字体格式/设置新闻标题字号颜色加粗"
+      ],
+      "support_record_ids": [
+        "R0003",
+        "R0014"
+      ],
+      "candidate_option_ids": [
+        "W002",
+        "W003",
+        "W004"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0006",
+      "module": "Word",
+      "normalized_path": "封面/标题文字",
+      "raw_ids": [
+        "KDA0A68334B8C",
+        "K25604633A3F7"
+      ],
+      "raw_paths": [
+        "Word/封面/标题文字",
+        "Word封面/标题文字"
+      ],
+      "support_record_ids": [
+        "R0108",
+        "R0127",
+        "R0134",
+        "R0162"
+      ],
+      "candidate_option_ids": [
+        "W001"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0007",
+      "module": "Word",
+      "normalized_path": "封面文字内容设置",
+      "raw_ids": [
+        "K0B103FEC403B",
+        "K08E8F54F381D"
+      ],
+      "raw_paths": [
+        "Word/封面文字内容设置",
+        "Word封面文字内容设置"
+      ],
+      "support_record_ids": [
+        "R0095",
+        "R0167"
+      ],
+      "candidate_option_ids": [
+        "W001"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0008",
+      "module": "Word",
+      "normalized_path": "封面标题文字内容",
+      "raw_ids": [
+        "KC600A4636373",
+        "KABF1F0EC17EF"
+      ],
+      "raw_paths": [
+        "Word/封面标题文字内容",
+        "封面标题文字内容"
+      ],
+      "support_record_ids": [
+        "R0117",
+        "R0130"
+      ],
+      "candidate_option_ids": [
+        "W001"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0009",
+      "module": "Word",
+      "normalized_path": "文本框位置设置",
+      "raw_ids": [
+        "K668BF8B1FBB3",
+        "K5B395524DC31",
+        "K0EA52EE31C92",
+        "K3CD1BE447898"
+      ],
+      "raw_paths": [
+        "Word/文本框位置设置",
+        "Word文本框位置设置",
+        "Word：文本框位置设置",
+        "文本框位置设置"
+      ],
+      "support_record_ids": [
+        "R0095",
+        "R0105",
+        "R0116",
+        "R0123",
+        "R0135",
+        "R0139",
+        "R0155",
+        "R0156",
+        "R0162",
+        "R0164"
+      ],
+      "candidate_option_ids": [
+        "W026",
+        "W027"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0010",
+      "module": "Word",
+      "normalized_path": "文本框位置封面竖排文本框置于页面顶端居中",
+      "raw_ids": [
+        "K0277112543CF",
+        "K95260AF5F774"
+      ],
+      "raw_paths": [
+        "Word/文本框位置：封面竖排文本框置于页面顶端居中",
+        "Word文本框位置：封面竖排文本框置于页面顶端居中"
+      ],
+      "support_record_ids": [
+        "R0094",
+        "R0099"
+      ],
+      "candidate_option_ids": [
+        "W026",
+        "W027"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0011",
+      "module": "Word",
+      "normalized_path": "文本框填充图案设置",
+      "raw_ids": [
+        "KB18F34BC3E7E",
+        "K09C03A60B94B"
+      ],
+      "raw_paths": [
+        "Word/文本框填充图案设置",
+        "Word：文本框填充图案设置"
+      ],
+      "support_record_ids": [
+        "R0105",
+        "R0135"
+      ],
+      "candidate_option_ids": [
+        "W026",
+        "W028"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0012",
+      "module": "Word",
+      "normalized_path": "文档刊名文字内容",
+      "raw_ids": [
+        "K2BF7C3588054",
+        "K0991733949E1"
+      ],
+      "raw_paths": [
+        "Word/文档刊名文字内容",
+        "Word文档刊名文字内容"
+      ],
+      "support_record_ids": [
+        "R0025",
+        "R0056"
+      ],
+      "candidate_option_ids": [
+        "W001"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0013",
+      "module": "Word",
+      "normalized_path": "文档封面标题文字内容设置",
+      "raw_ids": [
+        "K5EBC08493162",
+        "K71B8DBACBD0B"
+      ],
+      "raw_paths": [
+        "Word/文档封面标题文字内容设置",
+        "Word文档封面标题文字内容设置"
+      ],
+      "support_record_ids": [
+        "R0131",
+        "R0144",
+        "R0162"
+      ],
+      "candidate_option_ids": [
+        "W001"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0014",
+      "module": "Word",
+      "normalized_path": "文档提交",
+      "raw_ids": [
+        "KEF33BBDF5DD9",
+        "KCADC4DB90541"
+      ],
+      "raw_paths": [
+        "Word/文档提交",
+        "Word文档提交"
+      ],
+      "support_record_ids": [
+        "R0029",
+        "R0149"
+      ],
+      "candidate_option_ids": [],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0015",
+      "module": "Word",
+      "normalized_path": "文档标题文字设置",
+      "raw_ids": [
+        "K972420F44FEB",
+        "K86B1D691E5C8",
+        "K0814ECF7DE00"
+      ],
+      "raw_paths": [
+        "Word/文档标题文字设置",
+        "Word文档标题文字设置",
+        "文档标题文字设置"
+      ],
+      "support_record_ids": [
+        "R0116",
+        "R0135",
+        "R0137",
+        "R0155"
+      ],
+      "candidate_option_ids": [
+        "W001"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0016",
+      "module": "Word",
+      "normalized_path": "样式/为3级标题应用标题3样式",
+      "raw_ids": [
+        "KE9D878643180",
+        "K80ECAF8D77A5"
+      ],
+      "raw_paths": [
+        "Word/样式/为3级标题应用“标题3”样式",
+        "Word/样式/为3级标题应用标题3样式"
+      ],
+      "support_record_ids": [
+        "R0194",
+        "R0200",
+        "R0206",
+        "R0211",
+        "R0225"
+      ],
+      "candidate_option_ids": [
+        "W039"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0017",
+      "module": "Word",
+      "normalized_path": "样式与段落格式/将作者全部设置为标题312磅居中段前24磅段后12磅及单倍行距",
+      "raw_ids": [
+        "K2622CE615B1C",
+        "K5AD1255DB362"
+      ],
+      "raw_paths": [
+        "Word/样式与段落格式/将作者全部设置为标题3、12磅、居中、段前24磅、段后12磅及单倍行距",
+        "Word/样式与段落格式/将作者全部设置为标题3、12磅、居中、段前24磅段后12磅及单倍行距"
+      ],
+      "support_record_ids": [
+        "R0109",
+        "R0119",
+        "R0131"
+      ],
+      "candidate_option_ids": [
+        "W005",
+        "W007",
+        "W008",
+        "W039",
+        "W040"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0018",
+      "module": "Word",
+      "normalized_path": "样式与段落格式/将词标题全部设置为标题215磅居中段前48磅段后18磅及2倍行距",
+      "raw_ids": [
+        "KB0D167BB9E8F",
+        "KDBEEFD2A45B7"
+      ],
+      "raw_paths": [
+        "Word/样式与段落格式/将词标题全部设置为标题2、15磅、居中、段前48磅、段后18磅及2倍行距",
+        "Word/样式与段落格式/将词标题全部设置为标题2、15磅、居中、段前48磅段后18磅及2倍行距"
+      ],
+      "support_record_ids": [
+        "R0109",
+        "R0119",
+        "R0131"
+      ],
+      "candidate_option_ids": [
+        "W005",
+        "W007",
+        "W008",
+        "W039",
+        "W040"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0019",
+      "module": "Word",
+      "normalized_path": "段落格式/首行缩进设置",
+      "raw_ids": [
+        "KE72E5180F842",
+        "K6D5E3F9FB5D8"
+      ],
+      "raw_paths": [
+        "Word/段落格式/首行缩进设置",
+        "Word段落格式/首行缩进设置"
+      ],
+      "support_record_ids": [
+        "R0008",
+        "R0025",
+        "R0026",
+        "R0027",
+        "R0040",
+        "R0052",
+        "R0078",
+        "R0118",
+        "R0489"
+      ],
+      "candidate_option_ids": [
+        "W006"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0020",
+      "module": "Word",
+      "normalized_path": "目录/在正文目录中包含表目录条目",
+      "raw_ids": [
+        "KE5528A022210",
+        "K20A14D8A2E09"
+      ],
+      "raw_paths": [
+        "Word/目录/在正文目录中包含“表目录”条目",
+        "Word/目录/在正文目录中包含表目录条目"
+      ],
+      "support_record_ids": [
+        "R0175",
+        "R0180",
+        "R0202",
+        "R0210"
+      ],
+      "candidate_option_ids": [
+        "W043",
+        "W045"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0021",
+      "module": "Word",
+      "normalized_path": "目录/将图目录条目纳入正文目录",
+      "raw_ids": [
+        "KC2A7D1F1D824",
+        "K9EC389C689F6"
+      ],
+      "raw_paths": [
+        "Word/目录/将“图目录”条目纳入正文目录",
+        "Word/目录/将图目录条目纳入正文目录"
+      ],
+      "support_record_ids": [
+        "R0176",
+        "R0178",
+        "R0190",
+        "R0196",
+        "R0205"
+      ],
+      "candidate_option_ids": [
+        "W043",
+        "W044"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0022",
+      "module": "Word",
+      "normalized_path": "目录/将表目录条目纳入正文目录",
+      "raw_ids": [
+        "K6A2D4AA7CC1A",
+        "KE6E32B461067"
+      ],
+      "raw_paths": [
+        "Word/目录/将“表目录”条目纳入正文目录",
+        "Word/目录/将表目录条目纳入正文目录"
+      ],
+      "support_record_ids": [
+        "R0176",
+        "R0178",
+        "R0190",
+        "R0196",
+        "R0205",
+        "R0210"
+      ],
+      "candidate_option_ids": [
+        "W043",
+        "W045"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0023",
+      "module": "Word",
+      "normalized_path": "目录/正文目录包含图目录表目录条目",
+      "raw_ids": [
+        "KF0685BFB53E6",
+        "K8C602EECF16C"
+      ],
+      "raw_paths": [
+        "Word/目录/正文目录包含图目录、表目录条目",
+        "Word/目录/正文目录包含图目录表目录条目"
+      ],
+      "support_record_ids": [
+        "R0185",
+        "R0205"
+      ],
+      "candidate_option_ids": [
+        "W043",
+        "W044",
+        "W045"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0024",
+      "module": "Word",
+      "normalized_path": "自动目录插入",
+      "raw_ids": [
+        "K9BA74EA736B8",
+        "KA13BCE3C16C4",
+        "K30310D1DCFB5"
+      ],
+      "raw_paths": [
+        "Word/自动目录插入",
+        "Word自动目录插入",
+        "Word：自动目录插入"
+      ],
+      "support_record_ids": [
+        "R0105",
+        "R0123",
+        "R0130"
+      ],
+      "candidate_option_ids": [
+        "W043"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0025",
+      "module": "Word",
+      "normalized_path": "艺术字/数量设置",
+      "raw_ids": [
+        "KF9BC6597867C",
+        "KF848D82BAEF2"
+      ],
+      "raw_paths": [
+        "Word/艺术字/数量设置",
+        "Word艺术字/数量设置"
+      ],
+      "support_record_ids": [
+        "R0093",
+        "R0106",
+        "R0107",
+        "R0108",
+        "R0114",
+        "R0156",
+        "R0158",
+        "R0159"
+      ],
+      "candidate_option_ids": [
+        "W030"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0026",
+      "module": "Word",
+      "normalized_path": "艺术字/文字内容输入",
+      "raw_ids": [
+        "KA40790580A73",
+        "K452C5FB3E5C1"
+      ],
+      "raw_paths": [
+        "Word/艺术字/文字内容输入",
+        "Word艺术字/文字内容输入"
+      ],
+      "support_record_ids": [
+        "R0017",
+        "R0019",
+        "R0027",
+        "R0038",
+        "R0040",
+        "R0051"
+      ],
+      "candidate_option_ids": [
+        "W001",
+        "W029",
+        "W030"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0027",
+      "module": "Word",
+      "normalized_path": "艺术字/文本效果转换设置",
+      "raw_ids": [
+        "K1CACA59B910C",
+        "KF4314C3C55D2"
+      ],
+      "raw_paths": [
+        "Word/艺术字/文本效果转换设置",
+        "Word艺术字/文本效果转换设置"
+      ],
+      "support_record_ids": [
+        "R0027",
+        "R0033",
+        "R0064"
+      ],
+      "candidate_option_ids": [
+        "W030"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0028",
+      "module": "Word",
+      "normalized_path": "艺术字内容设置",
+      "raw_ids": [
+        "KAEDC01344885",
+        "K2804B0876D0A"
+      ],
+      "raw_paths": [
+        "Word/艺术字内容设置",
+        "Word艺术字内容设置"
+      ],
+      "support_record_ids": [
+        "R0095",
+        "R0097"
+      ],
+      "candidate_option_ids": [
+        "W029",
+        "W030"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0029",
+      "module": "Word",
+      "normalized_path": "艺术字数量设置",
+      "raw_ids": [
+        "KFDD3A1793ACA",
+        "K7B28ACD635A7",
+        "K3D769C8923C2",
+        "KA1AD18C16C07"
+      ],
+      "raw_paths": [
+        "Word/艺术字数量设置",
+        "Word艺术字数量设置",
+        "Word艺术字：数量设置",
+        "艺术字数量设置"
+      ],
+      "support_record_ids": [
+        "R0117",
+        "R0130",
+        "R0156",
+        "R0165"
+      ],
+      "candidate_option_ids": [
+        "W030"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0030",
+      "module": "Word",
+      "normalized_path": "艺术字文字内容",
+      "raw_ids": [
+        "K49A171512EC9",
+        "K4A96E1DDBD32"
+      ],
+      "raw_paths": [
+        "Word/艺术字文字内容",
+        "Word艺术字文字内容"
+      ],
+      "support_record_ids": [
+        "R0019",
+        "R0025",
+        "R0160"
+      ],
+      "candidate_option_ids": [
+        "W001",
+        "W029",
+        "W030"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0031",
+      "module": "Word",
+      "normalized_path": "艺术字文字内容设置",
+      "raw_ids": [
+        "KFCC8CEA99CD0",
+        "K5C9ED1E66543",
+        "K2EEF1E8FFF5A"
+      ],
+      "raw_paths": [
+        "Word/艺术字文字内容设置",
+        "Word艺术字文字内容设置",
+        "Word：艺术字文字内容设置"
+      ],
+      "support_record_ids": [
+        "R0038",
+        "R0068",
+        "R0074",
+        "R0105",
+        "R0129",
+        "R0144",
+        "R0154",
+        "R0162",
+        "R0167",
+        "R0171",
+        "R0463"
+      ],
+      "candidate_option_ids": [
+        "W001",
+        "W029",
+        "W030"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0032",
+      "module": "Word",
+      "normalized_path": "艺术字文字内容封面艺术字全部写为唐宋诗词欣赏",
+      "raw_ids": [
+        "KF570F76A2A6D",
+        "K762E6247E3B3"
+      ],
+      "raw_paths": [
+        "Word/艺术字文字内容：封面艺术字全部写为“唐宋诗词欣赏”",
+        "Word艺术字文字内容：封面艺术字全部写为“唐宋诗词欣赏”"
+      ],
+      "support_record_ids": [
+        "R0090",
+        "R0094"
+      ],
+      "candidate_option_ids": [
+        "W001",
+        "W029",
+        "W030"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0033",
+      "module": "Word",
+      "normalized_path": "表格/增加合计行",
+      "raw_ids": [
+        "KA8050E0A1E53",
+        "KEE5B60343BA0",
+        "K550C57FBF3F1"
+      ],
+      "raw_paths": [
+        "Word/表格/增加“合计”行",
+        "Word/表格/增加合计行",
+        "Word表格/增加合计行"
+      ],
+      "support_record_ids": [
+        "R0134"
+      ],
+      "candidate_option_ids": [
+        "W031"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0034",
+      "module": "Word",
+      "normalized_path": "表格/求和公式",
+      "raw_ids": [
+        "KEF5655C49143",
+        "KA9C7F062C41A"
+      ],
+      "raw_paths": [
+        "Word/表格/求和公式",
+        "Word表格/求和公式"
+      ],
+      "support_record_ids": [
+        "R0108",
+        "R0134",
+        "R0157"
+      ],
+      "candidate_option_ids": [
+        "W034"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0035",
+      "module": "Word",
+      "normalized_path": "表格/边框设置",
+      "raw_ids": [
+        "K49209C9AB823",
+        "KB21F77BB7199"
+      ],
+      "raw_paths": [
+        "Word/表格/边框设置",
+        "Word表格/边框设置"
+      ],
+      "support_record_ids": [
+        "R0088",
+        "R0089",
+        "R0090",
+        "R0094",
+        "R0095",
+        "R0102",
+        "R0104",
+        "R0105",
+        "R0106",
+        "R0107",
+        "R0108",
+        "R0113",
+        "R0114",
+        "R0117",
+        "R0123",
+        "R0125",
+        "R0126",
+        "R0128",
+        "R0130",
+        "R0134",
+        "R0137",
+        "R0140",
+        "R0143",
+        "R0145",
+        "R0148",
+        "R0149",
+        "R0150",
+        "R0152",
+        "R0153",
+        "R0154",
+        "R0158",
+        "R0162",
+        "R0164",
+        "R0166",
+        "R0168",
+        "R0170",
+        "R0447",
+        "R0489"
+      ],
+      "candidate_option_ids": [
+        "W033"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0036",
+      "module": "Word",
+      "normalized_path": "表格对齐方式设置",
+      "raw_ids": [
+        "KC24DF38F36A7",
+        "KB683A6526F76"
+      ],
+      "raw_paths": [
+        "Word/表格对齐方式设置",
+        "Word表格对齐方式设置"
+      ],
+      "support_record_ids": [
+        "R0113",
+        "R0124",
+        "R0126",
+        "R0129",
+        "R0132",
+        "R0162",
+        "R0164",
+        "R0447"
+      ],
+      "candidate_option_ids": [
+        "W032"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0037",
+      "module": "Word",
+      "normalized_path": "表格标题行内部竖边框样式设置",
+      "raw_ids": [
+        "K1D1C89459C25",
+        "KC1CC8B2E9ECB"
+      ],
+      "raw_paths": [
+        "Word/表格标题行内部竖边框样式设置",
+        "Word表格：标题行内部竖边框样式设置"
+      ],
+      "support_record_ids": [
+        "R0105",
+        "R0148"
+      ],
+      "candidate_option_ids": [
+        "W031",
+        "W033"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0038",
+      "module": "Word",
+      "normalized_path": "表格格式/边框颜色线型与宽度设置",
+      "raw_ids": [
+        "K5CBAEBF53DB2",
+        "K245E129C29EC"
+      ],
+      "raw_paths": [
+        "Word/表格格式/边框颜色、线型与宽度设置",
+        "Word/表格格式/边框颜色线型与宽度设置"
+      ],
+      "support_record_ids": [
+        "R0121",
+        "R0122"
+      ],
+      "candidate_option_ids": [
+        "W033"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0039",
+      "module": "Word",
+      "normalized_path": "表格边框/将标题行内部竖边框统一设置为红色双线1.5磅",
+      "raw_ids": [
+        "KE15436B01570",
+        "K2688F61861A5"
+      ],
+      "raw_paths": [
+        "Word/表格边框/将标题行内部竖边框统一设置为红色双线1.5磅",
+        "Word/表格边框/将标题行内部竖边框统一设置为红色双线、1.5磅"
+      ],
+      "support_record_ids": [
+        "R0098",
+        "R0131",
+        "R0139",
+        "R0147",
+        "R0160",
+        "R0167",
+        "R0169"
+      ],
+      "candidate_option_ids": [
+        "W031",
+        "W033"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0040",
+      "module": "Word",
+      "normalized_path": "表格边框/将表格外边框统一设置为红色双线1.5磅",
+      "raw_ids": [
+        "K699B792DD7D8",
+        "KCA014FFCA851"
+      ],
+      "raw_paths": [
+        "Word/表格边框/将表格外边框统一设置为红色双线1.5磅",
+        "Word/表格边框/将表格外边框统一设置为红色双线、1.5磅"
+      ],
+      "support_record_ids": [
+        "R0139",
+        "R0147",
+        "R0167",
+        "R0169"
+      ],
+      "candidate_option_ids": [
+        "W033"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0041",
+      "module": "Word",
+      "normalized_path": "表格边框/设置标题行内部竖边框颜色线型和宽度",
+      "raw_ids": [
+        "K8A707D42DBDC",
+        "K9436573CC75A"
+      ],
+      "raw_paths": [
+        "Word/表格边框/设置标题行内部竖边框颜色、线型和宽度",
+        "Word/表格边框/设置标题行内部竖边框颜色线型和宽度"
+      ],
+      "support_record_ids": [
+        "R0088",
+        "R0092",
+        "R0104",
+        "R0116",
+        "R0133",
+        "R0168",
+        "R0170",
+        "R0447",
+        "R0489"
+      ],
+      "candidate_option_ids": [
+        "W031",
+        "W033"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0042",
+      "module": "Word",
+      "normalized_path": "表格边框格式设置",
+      "raw_ids": [
+        "KF757B92BCF3C",
+        "K9038C5709A43"
+      ],
+      "raw_paths": [
+        "Word/表格边框格式设置",
+        "表格边框格式设置"
+      ],
+      "support_record_ids": [
+        "R0095",
+        "R0155"
+      ],
+      "candidate_option_ids": [
+        "W033"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0043",
+      "module": "Word",
+      "normalized_path": "表格边框设置",
+      "raw_ids": [
+        "K50C3799CAF39",
+        "K45F40F9A10F2"
+      ],
+      "raw_paths": [
+        "Word/表格边框设置",
+        "Word表格边框设置"
+      ],
+      "support_record_ids": [
+        "R0116",
+        "R0139",
+        "R0156",
+        "R0160",
+        "R0163"
+      ],
+      "candidate_option_ids": [
+        "W033"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0044",
+      "module": "Word",
+      "normalized_path": "表格边框设置标题行内部竖边框设为红色双线1.5磅",
+      "raw_ids": [
+        "K79DA45E6A39E",
+        "KD5B6C7501620"
+      ],
+      "raw_paths": [
+        "Word/表格边框设置：标题行内部竖边框设为红色双线1.5磅",
+        "Word表格边框设置：标题行内部竖边框设为红色双线1.5磅"
+      ],
+      "support_record_ids": [
+        "R0089",
+        "R0094",
+        "R0144",
+        "R0168"
+      ],
+      "candidate_option_ids": [
+        "W031",
+        "W033"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0045",
+      "module": "Word",
+      "normalized_path": "邮件合并/完成合并输出",
+      "raw_ids": [
+        "K751BBF13EE3D",
+        "K99E1C3450365"
+      ],
+      "raw_paths": [
+        "Word/邮件合并/完成合并输出",
+        "Word邮件合并/完成合并输出"
+      ],
+      "support_record_ids": [
+        "R0057",
+        "R0090"
+      ],
+      "candidate_option_ids": [],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0046",
+      "module": "Word",
+      "normalized_path": "邮件合并/完成合并输出结果",
+      "raw_ids": [
+        "K2E3D9C14BD4F",
+        "KB4F1FA4922CD"
+      ],
+      "raw_paths": [
+        "Word/邮件合并/完成合并输出结果",
+        "邮件合并/完成合并输出结果"
+      ],
+      "support_record_ids": [
+        "R0003",
+        "R0127",
+        "R0159"
+      ],
+      "candidate_option_ids": [],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0047",
+      "module": "Word",
+      "normalized_path": "邮件合并文档标题文字设置",
+      "raw_ids": [
+        "K0EE6A8D537F7",
+        "K7C76CF1DB0B8"
+      ],
+      "raw_paths": [
+        "Word/邮件合并文档标题文字设置",
+        "Word邮件合并文档标题文字设置"
+      ],
+      "support_record_ids": [
+        "R0113",
+        "R0121",
+        "R0129"
+      ],
+      "candidate_option_ids": [
+        "W001"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0048",
+      "module": "Word",
+      "normalized_path": "邮件合并完成合并并输出合并结果",
+      "raw_ids": [
+        "K6687A68504D2",
+        "K4D130849B0B5"
+      ],
+      "raw_paths": [
+        "Word/邮件合并：完成合并并输出合并结果",
+        "Word邮件合并：完成合并并输出合并结果"
+      ],
+      "support_record_ids": [
+        "R0090",
+        "R0118",
+        "R0142"
+      ],
+      "candidate_option_ids": [
+        "W038"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0049",
+      "module": "Word",
+      "normalized_path": "长文档排版/分节设置",
+      "raw_ids": [
+        "K40A2E7650000",
+        "K8597D067A73F"
+      ],
+      "raw_paths": [
+        "Word/长文档排版/分节设置",
+        "Word长文档排版/分节设置"
+      ],
+      "support_record_ids": [
+        "R0191",
+        "R0195"
+      ],
+      "candidate_option_ids": [
+        "W013"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0050",
+      "module": "Word",
+      "normalized_path": "页眉/取消链接到前一节",
+      "raw_ids": [
+        "K3A7725ECABF4",
+        "K35AE73DCF172"
+      ],
+      "raw_paths": [
+        "Word/页眉/取消“链接到前一节”",
+        "Word/页眉/取消链接到前一节"
+      ],
+      "support_record_ids": [
+        "R0176",
+        "R0180",
+        "R0185",
+        "R0187",
+        "R0199",
+        "R0201",
+        "R0204",
+        "R0225"
+      ],
+      "candidate_option_ids": [
+        "W016",
+        "W018"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0051",
+      "module": "Word",
+      "normalized_path": "页眉/日期域设置",
+      "raw_ids": [
+        "K5C10C5B1FFD2",
+        "K942AB6B21ECA"
+      ],
+      "raw_paths": [
+        "Word/页眉/日期域设置",
+        "Word页眉/日期域设置"
+      ],
+      "support_record_ids": [
+        "R0051",
+        "R0065"
+      ],
+      "candidate_option_ids": [
+        "W016",
+        "W049"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0052",
+      "module": "Word",
+      "normalized_path": "页眉和页脚/取消链接到前一节",
+      "raw_ids": [
+        "K99E260998F16",
+        "KBFA464599F14"
+      ],
+      "raw_paths": [
+        "Word/页眉和页脚/取消“链接到前一节”",
+        "Word/页眉和页脚/取消链接到前一节"
+      ],
+      "support_record_ids": [
+        "R0090",
+        "R0095",
+        "R0100",
+        "R0131",
+        "R0149",
+        "R0162",
+        "R0164",
+        "R0166",
+        "R0167",
+        "R0173",
+        "R0175",
+        "R0177",
+        "R0180",
+        "R0181",
+        "R0183",
+        "R0184",
+        "R0185",
+        "R0187",
+        "R0190",
+        "R0193",
+        "R0196",
+        "R0197",
+        "R0198",
+        "R0199",
+        "R0200",
+        "R0201",
+        "R0202",
+        "R0204",
+        "R0206",
+        "R0211",
+        "R0212",
+        "R0215",
+        "R0216",
+        "R0218",
+        "R0221",
+        "R0222",
+        "R0223",
+        "R0225",
+        "R0227",
+        "R0231",
+        "R0233",
+        "R0234"
+      ],
+      "candidate_option_ids": [
+        "W016",
+        "W018"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0053",
+      "module": "Word",
+      "normalized_path": "页眉和页脚/取消偶数页页眉的链接到前一节",
+      "raw_ids": [
+        "K1B209BC886ED",
+        "K2438A616C4D9"
+      ],
+      "raw_paths": [
+        "Word/页眉和页脚/取消偶数页页眉的“链接到前一节”",
+        "Word/页眉和页脚/取消偶数页页眉的链接到前一节"
+      ],
+      "support_record_ids": [
+        "R0176",
+        "R0199",
+        "R0200",
+        "R0210"
+      ],
+      "candidate_option_ids": [
+        "W016",
+        "W018"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0054",
+      "module": "Word",
+      "normalized_path": "页眉和页脚/取消页眉链接到前一节",
+      "raw_ids": [
+        "K96F5951D4B09",
+        "KE49FA4FDE8CE"
+      ],
+      "raw_paths": [
+        "Word/页眉和页脚/取消页眉“链接到前一节”",
+        "Word/页眉和页脚/取消页眉链接到前一节"
+      ],
+      "support_record_ids": [
+        "R0172",
+        "R0188",
+        "R0193"
+      ],
+      "candidate_option_ids": [
+        "W016",
+        "W018"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0055",
+      "module": "Word",
+      "normalized_path": "页眉和页脚/设置页眉页脚位置",
+      "raw_ids": [
+        "KD93EA8AEA6B6",
+        "KFC6A083C70EE"
+      ],
+      "raw_paths": [
+        "Word/页眉和页脚/设置页眉、页脚位置",
+        "Word/页眉和页脚/设置页眉页脚位置"
+      ],
+      "support_record_ids": [
+        "R0012",
+        "R0045",
+        "R0046",
+        "R0052"
+      ],
+      "candidate_option_ids": [
+        "W016"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0056",
+      "module": "Word",
+      "normalized_path": "页眉设置/取消偶数页页眉的链接到前一节",
+      "raw_ids": [
+        "KD10C4486DB41",
+        "K22DFAF5035D9"
+      ],
+      "raw_paths": [
+        "Word/页眉设置/取消偶数页页眉的“链接到前一节”",
+        "Word/页眉设置/取消偶数页页眉的链接到前一节"
+      ],
+      "support_record_ids": [
+        "R0185",
+        "R0193",
+        "R0201"
+      ],
+      "candidate_option_ids": [
+        "W016",
+        "W018"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0057",
+      "module": "Word",
+      "normalized_path": "页眉链接/取消偶数页页眉的链接到前一节",
+      "raw_ids": [
+        "KCFAAEE8FC86D",
+        "K1AFBFCCCD2F9"
+      ],
+      "raw_paths": [
+        "Word/页眉链接/取消偶数页页眉的“链接到前一节”",
+        "Word/页眉链接/取消偶数页页眉的链接到前一节"
+      ],
+      "support_record_ids": [
+        "R0204"
+      ],
+      "candidate_option_ids": [
+        "W016",
+        "W018"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0058",
+      "module": "Word",
+      "normalized_path": "页眉链接/取消正文起始节偶数页页眉的链接到前一节",
+      "raw_ids": [
+        "K9A14BBBE7F6A",
+        "K6B9794EAFCAF"
+      ],
+      "raw_paths": [
+        "Word/页眉链接/取消正文起始节偶数页页眉的“链接到前一节”",
+        "Word/页眉链接/取消正文起始节偶数页页眉的链接到前一节"
+      ],
+      "support_record_ids": [
+        "R0204"
+      ],
+      "candidate_option_ids": [
+        "W016",
+        "W018"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0059",
+      "module": "Word",
+      "normalized_path": "页眉页脚/链接到前一节设置",
+      "raw_ids": [
+        "K5F9182EB2F85",
+        "K51DD8075AA9D"
+      ],
+      "raw_paths": [
+        "Word/页眉页脚/“链接到前一节”设置",
+        "Word/页眉页脚/链接到前一节设置"
+      ],
+      "support_record_ids": [
+        "R0095",
+        "R0106",
+        "R0147",
+        "R0155",
+        "R0166",
+        "R0199"
+      ],
+      "candidate_option_ids": [
+        "W013",
+        "W016",
+        "W018"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0060",
+      "module": "Word",
+      "normalized_path": "页眉页脚/取消链接到前一节",
+      "raw_ids": [
+        "KC9EEB3C129BF",
+        "K6E41BE73927C"
+      ],
+      "raw_paths": [
+        "Word/页眉页脚/取消“链接到前一节”",
+        "Word/页眉页脚/取消链接到前一节"
+      ],
+      "support_record_ids": [
+        "R0120",
+        "R0141",
+        "R0142",
+        "R0147",
+        "R0148",
+        "R0151",
+        "R0155",
+        "R0176",
+        "R0177",
+        "R0180",
+        "R0181",
+        "R0183",
+        "R0185",
+        "R0187",
+        "R0188",
+        "R0190",
+        "R0193",
+        "R0196",
+        "R0197",
+        "R0200",
+        "R0201",
+        "R0209",
+        "R0212",
+        "R0224"
+      ],
+      "candidate_option_ids": [
+        "W016",
+        "W018"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0061",
+      "module": "Word",
+      "normalized_path": "页眉页脚/取消偶数页页眉的链接到前一节",
+      "raw_ids": [
+        "KE30D1B25A971",
+        "K11E6EABDD669"
+      ],
+      "raw_paths": [
+        "Word/页眉页脚/取消偶数页页眉的“链接到前一节”",
+        "Word/页眉页脚/取消偶数页页眉的链接到前一节"
+      ],
+      "support_record_ids": [
+        "R0188",
+        "R0190",
+        "R0197",
+        "R0198"
+      ],
+      "candidate_option_ids": [
+        "W016",
+        "W018"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0062",
+      "module": "Word",
+      "normalized_path": "页码/分节页码设置",
+      "raw_ids": [
+        "K7EE3A07B0530",
+        "KA0D7D3071889"
+      ],
+      "raw_paths": [
+        "Word/页码/分节页码设置",
+        "Word页码/分节页码设置"
+      ],
+      "support_record_ids": [
+        "R0125",
+        "R0148",
+        "R0157"
+      ],
+      "candidate_option_ids": [
+        "W013"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0063",
+      "module": "Word",
+      "normalized_path": "页码格式设置",
+      "raw_ids": [
+        "K4C5A2318831C",
+        "K9DA8DFC13387"
+      ],
+      "raw_paths": [
+        "Word/页码格式设置",
+        "Word页码格式设置"
+      ],
+      "support_record_ids": [
+        "R0113",
+        "R0139",
+        "R0160",
+        "R0163",
+        "R0167"
+      ],
+      "candidate_option_ids": [
+        "W022"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0064",
+      "module": "Word",
+      "normalized_path": "页码格式目录页码设置为大写罗马数字",
+      "raw_ids": [
+        "K3DBB3E0ECB1C",
+        "K88C7E39ACE97"
+      ],
+      "raw_paths": [
+        "Word/页码格式：目录页码设置为大写罗马数字",
+        "Word页码格式：目录页码设置为大写罗马数字"
+      ],
+      "support_record_ids": [
+        "R0099",
+        "R0144",
+        "R0174"
+      ],
+      "candidate_option_ids": [
+        "W022"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0065",
+      "module": "Word",
+      "normalized_path": "页码编号格式设置",
+      "raw_ids": [
+        "KC3CB5F4DAC94",
+        "KA02BBACDB687"
+      ],
+      "raw_paths": [
+        "Word/页码编号格式设置",
+        "Word页码编号格式设置"
+      ],
+      "support_record_ids": [
+        "R0121",
+        "R0124",
+        "R0132"
+      ],
+      "candidate_option_ids": [
+        "W022"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0066",
+      "module": "Word",
+      "normalized_path": "页脚背景设置",
+      "raw_ids": [
+        "K2B6FA7864B60",
+        "K1FE89744C40F"
+      ],
+      "raw_paths": [
+        "Word/页脚背景设置",
+        "Word页脚背景设置"
+      ],
+      "support_record_ids": [
+        "R0123",
+        "R0139"
+      ],
+      "candidate_option_ids": [],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0067",
+      "module": "Word",
+      "normalized_path": "页面设置/装订线",
+      "raw_ids": [
+        "KDBC5E95E94F1",
+        "K605AA57F6B94"
+      ],
+      "raw_paths": [
+        "Word/页面设置/装订线",
+        "Word页面设置/装订线"
+      ],
+      "support_record_ids": [
+        "R0179",
+        "R0190",
+        "R0195",
+        "R0201",
+        "R0207",
+        "R0209",
+        "R0213"
+      ],
+      "candidate_option_ids": [
+        "W011"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0068",
+      "module": "Word",
+      "normalized_path": "页面设置/装订线设置",
+      "raw_ids": [
+        "K77E341C2F378",
+        "KACFB33DFDA1C"
+      ],
+      "raw_paths": [
+        "Word/页面设置/装订线设置",
+        "Word页面设置/装订线设置"
+      ],
+      "support_record_ids": [
+        "R0177",
+        "R0183",
+        "R0184",
+        "R0185",
+        "R0186",
+        "R0192",
+        "R0193",
+        "R0194",
+        "R0195",
+        "R0196",
+        "R0197",
+        "R0198",
+        "R0199",
+        "R0200",
+        "R0201",
+        "R0202",
+        "R0203",
+        "R0208",
+        "R0209",
+        "R0213",
+        "R0216",
+        "R0217",
+        "R0218",
+        "R0219",
+        "R0222",
+        "R0224",
+        "R0225",
+        "R0230",
+        "R0231",
+        "R0232",
+        "R0233",
+        "R0234"
+      ],
+      "candidate_option_ids": [
+        "W011"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0069",
+      "module": "Word",
+      "normalized_path": "页面设置/设置上下左右页边距",
+      "raw_ids": [
+        "K0C43BCAD334A",
+        "K942401E7F5B6"
+      ],
+      "raw_paths": [
+        "Word/页面设置/设置上、下、左、右页边距",
+        "Word/页面设置/设置上下左右页边距"
+      ],
+      "support_record_ids": [
+        "R0002",
+        "R0050",
+        "R0074"
+      ],
+      "candidate_option_ids": [
+        "W010"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0070",
+      "module": "Word",
+      "normalized_path": "页面设置/页眉页脚位置设置",
+      "raw_ids": [
+        "K923C94D53F53",
+        "K60DE97430EF4"
+      ],
+      "raw_paths": [
+        "Word/页面设置/页眉、页脚位置设置",
+        "Word/页面设置/页眉页脚位置设置"
+      ],
+      "support_record_ids": [
+        "R0044",
+        "R0046",
+        "R0052"
+      ],
+      "candidate_option_ids": [
+        "W016"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0071",
+      "module": "Word",
+      "normalized_path": "页面设置/页眉页脚位置",
+      "raw_ids": [
+        "K7DFBCC551E1D",
+        "KFC3BFA82BA0C"
+      ],
+      "raw_paths": [
+        "Word/页面设置/页眉页脚位置",
+        "Word页面设置/页眉页脚位置"
+      ],
+      "support_record_ids": [
+        "R0047",
+        "R0057"
+      ],
+      "candidate_option_ids": [
+        "W016"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0072",
+      "module": "Word",
+      "normalized_path": "页面设置/页边距",
+      "raw_ids": [
+        "K7AB97CD9E1EC",
+        "KB0FF21042481"
+      ],
+      "raw_paths": [
+        "Word/页面设置/页边距",
+        "Word页面设置/页边距"
+      ],
+      "support_record_ids": [
+        "R0002",
+        "R0035",
+        "R0050",
+        "R0179",
+        "R0190",
+        "R0195",
+        "R0201",
+        "R0207",
+        "R0213"
+      ],
+      "candidate_option_ids": [
+        "W010"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0073",
+      "module": "Word",
+      "normalized_path": "页面设置/页边距设置",
+      "raw_ids": [
+        "KCD19C26691AB",
+        "K83C2583F59EA"
+      ],
+      "raw_paths": [
+        "Word/页面设置/页边距设置",
+        "Word页面设置/页边距设置"
+      ],
+      "support_record_ids": [
+        "R0002",
+        "R0035",
+        "R0074",
+        "R0177",
+        "R0183",
+        "R0184",
+        "R0185",
+        "R0186",
+        "R0192",
+        "R0193",
+        "R0194",
+        "R0195",
+        "R0196",
+        "R0197",
+        "R0198",
+        "R0199",
+        "R0200",
+        "R0201",
+        "R0202",
+        "R0203",
+        "R0208",
+        "R0209",
+        "R0213",
+        "R0216",
+        "R0217",
+        "R0218",
+        "R0219",
+        "R0222",
+        "R0224",
+        "R0225",
+        "R0230",
+        "R0231",
+        "R0232",
+        "R0233",
+        "R0234"
+      ],
+      "candidate_option_ids": [
+        "W010"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0074",
+      "module": "Word",
+      "normalized_path": "页面设置页边距与装订线",
+      "raw_ids": [
+        "K7DF6FBFD9156",
+        "K5EDB991C6EE6"
+      ],
+      "raw_paths": [
+        "Word/页面设置：页边距与装订线",
+        "Word页面设置：页边距与装订线"
+      ],
+      "support_record_ids": [
+        "R0193",
+        "R0196"
+      ],
+      "candidate_option_ids": [
+        "W010",
+        "W011"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0075",
+      "module": "Word",
+      "normalized_path": "页面边框/设置蓝色双线1.5磅边框",
+      "raw_ids": [
+        "K0F07E402B567",
+        "K56361A547CAC"
+      ],
+      "raw_paths": [
+        "Word/页面边框/设置蓝色双线1.5磅边框",
+        "Word/页面边框/设置蓝色双线、1.5磅边框"
+      ],
+      "support_record_ids": [
+        "R0028",
+        "R0031"
+      ],
+      "candidate_option_ids": [
+        "W033"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0076",
+      "module": "Word",
+      "normalized_path": "页面边框/设置蓝色双线1.5磅页面边框",
+      "raw_ids": [
+        "KA4BA65E8A5FD",
+        "K11F4EA557CA9"
+      ],
+      "raw_paths": [
+        "Word/页面边框/设置蓝色双线1.5磅页面边框",
+        "Word/页面边框/设置蓝色双线、1.5磅页面边框"
+      ],
+      "support_record_ids": [
+        "R0014",
+        "R0023",
+        "R0028",
+        "R0031"
+      ],
+      "candidate_option_ids": [
+        "W033"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0077",
+      "module": "Word",
+      "normalized_path": "页面边框/设置边框颜色线型与宽度",
+      "raw_ids": [
+        "K42E89A36A9E9",
+        "KD5049FC04B92"
+      ],
+      "raw_paths": [
+        "Word/页面边框/设置边框颜色、线型与宽度",
+        "Word/页面边框/设置边框颜色线型与宽度"
+      ],
+      "support_record_ids": [
+        "R0014",
+        "R0048",
+        "R0052",
+        "R0058"
+      ],
+      "candidate_option_ids": [
+        "W033"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0078",
+      "module": "Word",
+      "normalized_path": "页面边框/颜色线型与宽度设置",
+      "raw_ids": [
+        "KE32C31AF2ADB",
+        "KFA05E6A03D71"
+      ],
+      "raw_paths": [
+        "Word/页面边框/颜色、线型与宽度设置",
+        "Word/页面边框/颜色线型与宽度设置"
+      ],
+      "support_record_ids": [
+        "R0046",
+        "R0052",
+        "R0064"
+      ],
+      "candidate_option_ids": [
+        "W033"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0079",
+      "module": "Word",
+      "normalized_path": "封面标题文字设置",
+      "raw_ids": [
+        "KCF4538945FFB",
+        "K37F5F418AC8E"
+      ],
+      "raw_paths": [
+        "Word封面标题文字设置",
+        "封面标题文字设置"
+      ],
+      "support_record_ids": [
+        "R0116",
+        "R0155"
+      ],
+      "candidate_option_ids": [
+        "W001"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0080",
+      "module": "Word",
+      "normalized_path": "文本框位置设置页面顶端居中",
+      "raw_ids": [
+        "K57D7340762EB",
+        "KB3E946C87184",
+        "KAD98B3590D79"
+      ],
+      "raw_paths": [
+        "Word文本框位置设置（页面顶端居中）",
+        "Word文本框位置设置：页面顶端居中",
+        "Word文本框：位置设置（页面顶端居中）"
+      ],
+      "support_record_ids": [
+        "R0106",
+        "R0117",
+        "R0126",
+        "R0137",
+        "R0142"
+      ],
+      "candidate_option_ids": [
+        "W026",
+        "W027"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0081",
+      "module": "Word",
+      "normalized_path": "艺术字文字设置",
+      "raw_ids": [
+        "KB991F27F51BD",
+        "K904848FF6CCC"
+      ],
+      "raw_paths": [
+        "Word艺术字文字设置",
+        "艺术字文字设置"
+      ],
+      "support_record_ids": [
+        "R0116",
+        "R0155"
+      ],
+      "candidate_option_ids": [
+        "W001",
+        "W029",
+        "W030"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0082",
+      "module": "Word",
+      "normalized_path": "表格外边框样式设置",
+      "raw_ids": [
+        "K0B482AA26D9A",
+        "K29F088A05078"
+      ],
+      "raw_paths": [
+        "Word表格外边框样式设置",
+        "Word表格：外边框样式设置"
+      ],
+      "support_record_ids": [
+        "R0105",
+        "R0139"
+      ],
+      "candidate_option_ids": [
+        "W033"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    },
+    {
+      "group_id": "EX0083",
+      "module": "Word",
+      "normalized_path": "页眉链接到前一节设置",
+      "raw_ids": [
+        "K71EEFD27A6CD",
+        "K303EF24813E6",
+        "K50231B6D0DAE"
+      ],
+      "raw_paths": [
+        "Word页眉链接到前一节设置",
+        "Word页眉：链接到前一节设置",
+        "页眉链接到前一节设置"
+      ],
+      "support_record_ids": [
+        "R0142",
+        "R0155",
+        "R0162"
+      ],
+      "candidate_option_ids": [
+        "W013",
+        "W016",
+        "W018"
+      ],
+      "decision": "人工确认是否属于同一知识点",
+      "reason": "仅依据规范化路径相同或分隔符差异，未作语义真值判断"
+    }
+  ],
+  "boundary": "这是人工审阅排序辅助，不是自动归并结果。原始路径、证据和模型来源必须保留。"
+}

@@ -1,0 +1,1483 @@
+{
+  "schema": "human-task-0.2",
+  "name": "第一轮",
+  "annotator": "甲",
+  "handbook_version": "handbook-0.2-candidate",
+  "handbook_sha256": "43856205e0187bf7dc6a9ce1071b03ac879a36a1fce99e1dd52e35edfa979eff",
+  "categories": [
+    {
+      "id": "W001",
+      "module": "Word",
+      "group": "文字与段落",
+      "name": "文字内容",
+      "inclusion": "文字抄写、拼写、标点或正文缺漏",
+      "exclusion": "艺术字或页眉的专门内容优先归对应对象；不凭文字差错推断粗心",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W002",
+      "module": "Word",
+      "group": "文字与段落",
+      "name": "字体",
+      "inclusion": "普通文字的字体族，如宋体、楷体",
+      "exclusion": "明确是在编辑样式定义时归样式属性；字号另列",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W003",
+      "module": "Word",
+      "group": "文字与段落",
+      "name": "字号",
+      "inclusion": "普通文字的磅值、几号字",
+      "exclusion": "样式定义内的字号归样式属性；图题注字号归题注格式",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W004",
+      "module": "Word",
+      "group": "文字与段落",
+      "name": "字形与修饰",
+      "inclusion": "加粗、斜体、下划线、颜色等文字属性",
+      "exclusion": "艺术字填充及效果归艺术字格式；表格线颜色归表格边框",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W005",
+      "module": "Word",
+      "group": "文字与段落",
+      "name": "段落对齐",
+      "inclusion": "普通段落的左中右、两端等对齐",
+      "exclusion": "表格整体、题注、文本框对象位置各归专门类别",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W006",
+      "module": "Word",
+      "group": "文字与段落",
+      "name": "段落缩进",
+      "inclusion": "首行、悬挂、左右缩进",
+      "exclusion": "页边距归页面设置；不从排版不齐推断缩进参数",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W007",
+      "module": "Word",
+      "group": "文字与段落",
+      "name": "段前段后间距",
+      "inclusion": "段落前后留白的数值或单位",
+      "exclusion": "行距另列；样式定义属性归样式属性",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W008",
+      "module": "Word",
+      "group": "文字与段落",
+      "name": "行距",
+      "inclusion": "单倍、多倍、固定值等行间距离",
+      "exclusion": "段间距另列；复合要求不得认定行距单独错误",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W009",
+      "module": "Word",
+      "group": "文字与段落",
+      "name": "文字段落组合要求",
+      "inclusion": "一个整体否定同时包含多种文字段落属性，具体失败项不明",
+      "exclusion": "明确逐项指出的独立偏差拆分；优先保留原文复合范围",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W010",
+      "module": "Word",
+      "group": "页面设置",
+      "name": "页边距",
+      "inclusion": "页面四侧边距",
+      "exclusion": "装订线另列；不从外观笼统推断数值",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W011",
+      "module": "Word",
+      "group": "页面设置",
+      "name": "装订线",
+      "inclusion": "装订线位置或宽度",
+      "exclusion": "不能把页边距与装订线联合否定自动拆为两个错误",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W012",
+      "module": "Word",
+      "group": "页面设置",
+      "name": "页面分栏",
+      "inclusion": "分栏数量、栏宽及分栏线",
+      "exclusion": "表格列与页面分栏不同",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W013",
+      "module": "Word",
+      "group": "页面设置",
+      "name": "分节与分页",
+      "inclusion": "分节符、分页符、独立节、符号类型及位置",
+      "exclusion": "页码起始编号另列；独立节缺失不等于页码必错",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W014",
+      "module": "Word",
+      "group": "页面设置",
+      "name": "水印与页面背景",
+      "inclusion": "文档背景图片水印等",
+      "exclusion": "通过页眉页脚放背景且位置错误归页眉页脚背景位置",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W015",
+      "module": "Word",
+      "group": "页眉页脚",
+      "name": "首页及奇偶页设置",
+      "inclusion": "首页不同、奇偶页不同开关及适用范围",
+      "exclusion": "某个页眉文字错误归页眉内容；不凭缺页码认定开关错误",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W016",
+      "module": "Word",
+      "group": "页眉页脚",
+      "name": "页眉内容",
+      "inclusion": "页眉文字、日期、字段内容及其格式",
+      "exclusion": "普通正文和页脚内容另列；页眉日期明确为域时仍保留域属性",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W017",
+      "module": "Word",
+      "group": "页眉页脚",
+      "name": "页脚内容",
+      "inclusion": "页脚文字和非页码字段",
+      "exclusion": "页码另列；页脚中的背景图片归背景位置",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W018",
+      "module": "Word",
+      "group": "页眉页脚",
+      "name": "前节链接",
+      "inclusion": "链接到前一节、继承关系",
+      "exclusion": "分节存在与链接解除是不同要求，不由其一推断另一项",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W019",
+      "module": "Word",
+      "group": "页眉页脚",
+      "name": "背景图片位置",
+      "inclusion": "通过指定节的页眉页脚布置背景图片",
+      "exclusion": "一般图片环绕另列；不把图片位置问题重复计页眉文字错误",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W020",
+      "module": "Word",
+      "group": "页码",
+      "name": "页码显示与位置",
+      "inclusion": "是否显示及顶部底部、对齐等位置",
+      "exclusion": "起始编号、数字格式、连续性分别列；奇偶页分别记对象",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W021",
+      "module": "Word",
+      "group": "页码",
+      "name": "编号起始与连续性",
+      "inclusion": "从几开始、重启编号、前后连续或重复",
+      "exclusion": "罗马或阿拉伯数字属于数字格式；不由缺分节推断编号错误",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W022",
+      "module": "Word",
+      "group": "页码",
+      "name": "页码数字格式",
+      "inclusion": "罗马、阿拉伯等页码表示形式",
+      "exclusion": "起始值另列，整体否定时保留复合",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W023",
+      "module": "Word",
+      "group": "图文排版",
+      "name": "图片插入与选材",
+      "inclusion": "图片存在性、是否选择指定图片",
+      "exclusion": "图片环绕、大小、位置分别列；无图片不能推断所有图片格式都错",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W024",
+      "module": "Word",
+      "group": "图文排版",
+      "name": "图片环绕",
+      "inclusion": "嵌入、衬于文字下方、四周等环绕方式",
+      "exclusion": "对象坐标和图片位置另列；不能从遮挡反推环绕类型",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W025",
+      "module": "Word",
+      "group": "图文排版",
+      "name": "图片尺寸与位置",
+      "inclusion": "图片宽高、比例和对象位置",
+      "exclusion": "通过页眉页脚放背景归专门类别；宽高联合要求不强拆",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W026",
+      "module": "Word",
+      "group": "图文排版",
+      "name": "文本框存在与内容范围",
+      "inclusion": "指定文字是否完整放入文本框",
+      "exclusion": "文本框自身尺寸、位置及填充另列",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W027",
+      "module": "Word",
+      "group": "图文排版",
+      "name": "文本框位置与方向",
+      "inclusion": "文本框对象位置、竖排横排及对齐",
+      "exclusion": "文本框内普通文字字号不等于对象位置",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W028",
+      "module": "Word",
+      "group": "图文排版",
+      "name": "文本框填充与轮廓",
+      "inclusion": "底纹、图案、边线等文本框外观",
+      "exclusion": "普通文字颜色另列；复合要求不拆出确定细项",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W029",
+      "module": "Word",
+      "group": "图文排版",
+      "name": "艺术字内容",
+      "inclusion": "艺术字上的文字",
+      "exclusion": "艺术字效果另列，不重复计正文错字",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W030",
+      "module": "Word",
+      "group": "图文排版",
+      "name": "艺术字格式",
+      "inclusion": "艺术字大小、形状、填充、效果或位置",
+      "exclusion": "仅文字内容归艺术字内容",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W031",
+      "module": "Word",
+      "group": "表格",
+      "name": "表格结构与数据",
+      "inclusion": "表格行列、合并拆分、单元格内容",
+      "exclusion": "表格公式及边框另列",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W032",
+      "module": "Word",
+      "group": "表格",
+      "name": "表格对齐",
+      "inclusion": "整个表格相对页面或文字的对齐",
+      "exclusion": "单元格内段落对齐须明确对象后登记",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W033",
+      "module": "Word",
+      "group": "表格",
+      "name": "表格边框",
+      "inclusion": "线型、线宽、颜色和适用边界",
+      "exclusion": "外框、标题栏和内部线按对象保留；整体否定不把每项都判错",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W034",
+      "module": "Word",
+      "group": "表格",
+      "name": "表格公式",
+      "inclusion": "Word表格求和等公式存在和结果",
+      "exclusion": "Excel公式归Excel；缺公式不推断函数知识不会",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W035",
+      "module": "Word",
+      "group": "邮件合并",
+      "name": "收件人筛选",
+      "inclusion": "合并对象的性别、条件和记录范围",
+      "exclusion": "输出不完整但原因不明归合并输出范围；不反推筛选错误",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W036",
+      "module": "Word",
+      "group": "邮件合并",
+      "name": "合并字段与数据",
+      "inclusion": "姓名地址等是否插入正确字段、映射和数据",
+      "exclusion": "仅结果数量不足归输出范围；条件文字另列",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W037",
+      "module": "Word",
+      "group": "邮件合并",
+      "name": "条件规则",
+      "inclusion": "如果那么否则、补考提示等条件性合并规则",
+      "exclusion": "没有操作过程时不由最终文字猜规则实现",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W038",
+      "module": "Word",
+      "group": "邮件合并",
+      "name": "合并输出范围",
+      "inclusion": "完成合并最后一步、输出人数及完整性",
+      "exclusion": "原文明确筛选条件错误时归筛选；同时有独立输出错误可另记",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W039",
+      "module": "Word",
+      "group": "样式与编号",
+      "name": "标题样式应用",
+      "inclusion": "标题1等样式是否用于对应标题",
+      "exclusion": "样式自身字号行距归样式属性；手工编号归多级编号",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W040",
+      "module": "Word",
+      "group": "样式与编号",
+      "name": "样式属性",
+      "inclusion": "明确指向样式定义的字体、字号、行距、间距等属性",
+      "exclusion": "普通文字直接格式另列；未全部满足组合属性保留复合",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W041",
+      "module": "Word",
+      "group": "样式与编号",
+      "name": "正文样式与大纲级别",
+      "inclusion": "正文样式应用、正文误设标题大纲级别",
+      "exclusion": "目录错误条目若明确由大纲设置引起，保留原因证据但不重复计一次偏差",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W042",
+      "module": "Word",
+      "group": "样式与编号",
+      "name": "自动多级编号",
+      "inclusion": "标题与编号链接、自动编号、重复手工编号",
+      "exclusion": "页码和题注章序号分别列",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W043",
+      "module": "Word",
+      "group": "目录与引用",
+      "name": "正文自动目录",
+      "inclusion": "正文目录的自动生成、更新及条目内容",
+      "exclusion": "图目录、表目录另列；目录页码属于页码",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W044",
+      "module": "Word",
+      "group": "目录与引用",
+      "name": "图目录",
+      "inclusion": "图目录生成与更新",
+      "exclusion": "表目录和正文目录另列",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W045",
+      "module": "Word",
+      "group": "目录与引用",
+      "name": "表目录",
+      "inclusion": "表目录生成与更新",
+      "exclusion": "图目录和正文目录另列",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W046",
+      "module": "Word",
+      "group": "目录与引用",
+      "name": "自动题注编号",
+      "inclusion": "图表题注存在性、自动编号及包含章序号",
+      "exclusion": "题注字体对齐另列；图表引用归交叉引用",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W047",
+      "module": "Word",
+      "group": "目录与引用",
+      "name": "题注格式",
+      "inclusion": "题注的对齐、字号等视觉格式",
+      "exclusion": "自动编号另列，图题注与表题注分对象",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W048",
+      "module": "Word",
+      "group": "目录与引用",
+      "name": "交叉引用",
+      "inclusion": "图表或文献编号的交叉引用域",
+      "exclusion": "普通手工文字不等于存在域；文献引用与图表引用分对象",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W049",
+      "module": "Word",
+      "group": "目录与引用",
+      "name": "日期域",
+      "inclusion": "自动日期域及其格式",
+      "exclusion": "页眉日期保留页眉对象；域更新不能从显示值猜实现",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "E001",
+      "module": "Excel",
+      "group": "输入与格式",
+      "name": "数据输入与完整性",
+      "inclusion": "库存、标题、单元格文字或数值填写",
+      "exclusion": "公式输出数值优先归计算结果；筛选结果缺漏归筛选",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "E002",
+      "module": "Excel",
+      "group": "输入与格式",
+      "name": "单元格字体与格式",
+      "inclusion": "字体、加粗、字号、对齐及数字显示格式",
+      "exclusion": "条件格式、表样式、边框分别列",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "E003",
+      "module": "Excel",
+      "group": "输入与格式",
+      "name": "单元格边框",
+      "inclusion": "单元格区域内外框的颜色粗细线型",
+      "exclusion": "表样式另列",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "E004",
+      "module": "Excel",
+      "group": "输入与格式",
+      "name": "表样式",
+      "inclusion": "内置蓝色浅色9等表格样式",
+      "exclusion": "普通填充和边框不等于内置表样式",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "E005",
+      "module": "Excel",
+      "group": "输入与格式",
+      "name": "自定义序列填充",
+      "inclusion": "类别序列顺序及自动填充",
+      "exclusion": "普通数据漏填不自动归此类",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "E006",
+      "module": "Excel",
+      "group": "输入与格式",
+      "name": "数据验证",
+      "inclusion": "验证规则、适用区域、错误提示标题与样式",
+      "exclusion": "错误提示与验证范围按对象和明确属性拆分",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "E007",
+      "module": "Excel",
+      "group": "公式与函数",
+      "name": "公式存在与表达",
+      "inclusion": "明确说缺少公式、公式错误或引用写法错误",
+      "exclusion": "只报告结果错误时归计算结果，不能反推具体公式错误",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "E008",
+      "module": "Excel",
+      "group": "公式与函数",
+      "name": "统计函数",
+      "inclusion": "COUNT计数及MAX、MIN、AVERAGE等明确函数或统计要求",
+      "exclusion": "只出现期望要求而没有实际情况时标待确认；不猜已用错函数",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "E009",
+      "module": "Excel",
+      "group": "公式与函数",
+      "name": "条件判断与嵌套函数",
+      "inclusion": "明确的IF条件逻辑或实现方式",
+      "exclusion": "文件名含嵌套IF只作上下文，不能据此认定具体公式写错",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "E010",
+      "module": "Excel",
+      "group": "公式与函数",
+      "name": "取整计算结果",
+      "inclusion": "取整后工资等结果偏差",
+      "exclusion": "没有公式证据时不标INT或ROUND使用错误",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "E011",
+      "module": "Excel",
+      "group": "公式与函数",
+      "name": "条件计算结果",
+      "inclusion": "奖品、油费、补贴、工资层次、停车金额等结果",
+      "exclusion": "按任务和输出对象记录，不从结果倒推错误原因",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "E012",
+      "module": "Excel",
+      "group": "公式与函数",
+      "name": "合计与金额计算结果",
+      "inclusion": "合计、总价、总额、调价金额、补贴后工资等数值",
+      "exclusion": "明确缺公式可标公式存在；不因结果错同时计公式错",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "E013",
+      "module": "Excel",
+      "group": "条件格式",
+      "name": "条件格式规则与范围",
+      "inclusion": "触发阈值、颜色、加粗及作用区域",
+      "exclusion": "缺失规则不等于实际数值错误",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "E014",
+      "module": "Excel",
+      "group": "排序筛选",
+      "name": "排序字段与顺序",
+      "inclusion": "排序关键字、升降序、多级排序及结果顺序",
+      "exclusion": "原文未说排序不能由筛选数量猜排序错误",
+      "selectable": false,
+      "selection_note": "待原文证据确认，当前不能作为正式知识点选项"
+    },
+    {
+      "id": "E015",
+      "module": "Excel",
+      "group": "排序筛选",
+      "name": "筛选结果范围",
+      "inclusion": "多保留、漏保留、不及格名单及条件筛选范围",
+      "exclusion": "单元格原值改动另列；记录数量保留为quantity",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "E016",
+      "module": "Excel",
+      "group": "排序筛选",
+      "name": "筛选输出位置与字段",
+      "inclusion": "Sheet2标题行、结果目标区域和字段列",
+      "exclusion": "结果缺漏归筛选结果；缺总分或新单价列归行列结构",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "E017",
+      "module": "Excel",
+      "group": "结构与编辑",
+      "name": "行列增删与插入",
+      "inclusion": "插入指定记录、删除行、新增总分新单价列",
+      "exclusion": "筛选造成结果多留行归筛选；缺列不等于其公式已错",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "E018",
+      "module": "Excel",
+      "group": "结构与编辑",
+      "name": "原数据保持",
+      "inclusion": "要求保留原值时擅自改动数据",
+      "exclusion": "筛选结果或新计算列不归此类",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "E019",
+      "module": "Excel",
+      "group": "图表",
+      "name": "图表创建与类型",
+      "inclusion": "是否创建柱形图、饼图等指定图表",
+      "exclusion": "已有图表的数据源、坐标轴另列",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "E020",
+      "module": "Excel",
+      "group": "图表",
+      "name": "图表数据源",
+      "inclusion": "所用数据区域、系列和分类",
+      "exclusion": "计算源数据错误与选错区域不同，不重复归因",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "E021",
+      "module": "Excel",
+      "group": "图表",
+      "name": "坐标轴与标题",
+      "inclusion": "轴刻度、轴标题、图表标题、图例等",
+      "exclusion": "图表类型另列",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "P001",
+      "module": "PPT",
+      "group": "文字与内容",
+      "name": "文字与标点",
+      "inclusion": "错别字、拼写、引号、书名号和多余字符",
+      "exclusion": "整页或整段缺失归内容完整性；不能归因粗心",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "P002",
+      "module": "PPT",
+      "group": "文字与内容",
+      "name": "内容完整性",
+      "inclusion": "标题、副标题、说明、目录条目等应有内容缺失",
+      "exclusion": "整份未提交归状态；整页缺失归页面完整性",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "P003",
+      "module": "PPT",
+      "group": "文字与内容",
+      "name": "数据准确与一致性",
+      "inclusion": "票数、合计和图表数据之间的明确差异",
+      "exclusion": "数据系列结构另列；不猜计算过程",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "P004",
+      "module": "PPT",
+      "group": "页面与版式",
+      "name": "页面完整性",
+      "inclusion": "指定页、结束页等未制作或缺失",
+      "exclusion": "整份文件未交归状态，不推每页都错",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "P005",
+      "module": "PPT",
+      "group": "页面与版式",
+      "name": "母版编辑与应用",
+      "inclusion": "应放母版的对象却直接置于幻灯片、未定制母版或未应用",
+      "exclusion": "普通对象视觉属性另列；有无母版不能仅凭外观猜测",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "P006",
+      "module": "PPT",
+      "group": "页面与版式",
+      "name": "版式与对象位置",
+      "inclusion": "布局、对象坐标、对齐及页面适配",
+      "exclusion": "母版实现明确时优先归母版；图片选材另列",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "P007",
+      "module": "PPT",
+      "group": "对象与格式",
+      "name": "字体",
+      "inclusion": "微软雅黑、Calibri Light等字体族",
+      "exclusion": "字号独立列；只能从评语明确文字判断",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "P008",
+      "module": "PPT",
+      "group": "对象与格式",
+      "name": "字号",
+      "inclusion": "明确的文字字号及实际与要求值",
+      "exclusion": "不能把标题“偏小”猜为具体数值",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "P009",
+      "module": "PPT",
+      "group": "对象与格式",
+      "name": "对象尺寸",
+      "inclusion": "形状或图片的宽高与尺寸",
+      "exclusion": "两维联合否定保留组合，不强拆宽高为两个确定错误",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "P010",
+      "module": "PPT",
+      "group": "对象与格式",
+      "name": "填充轮廓与效果",
+      "inclusion": "颜色、发光、阴影和边框等视觉属性",
+      "exclusion": "文字内容和对象尺寸另列",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "P011",
+      "module": "PPT",
+      "group": "对象与格式",
+      "name": "图片选材与插入",
+      "inclusion": "是否选择指定照片或配图、是否缺图片",
+      "exclusion": "现有图片大小归对象尺寸",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "P012",
+      "module": "PPT",
+      "group": "图表与结构",
+      "name": "图表系列与类别",
+      "inclusion": "默认示例系列、分类轴、系列组织结构",
+      "exclusion": "图表标题和票数正确性分别列",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "P013",
+      "module": "PPT",
+      "group": "图表与结构",
+      "name": "图表标题与标签",
+      "inclusion": "图表题名、数据标签和图例文字",
+      "exclusion": "数据值与系列结构另列",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "P014",
+      "module": "PPT",
+      "group": "图表与结构",
+      "name": "年代顺序图",
+      "inclusion": "年代顺序图的存在、节点文字、连线和可读性",
+      "exclusion": "缺整图与节点断行分对象；建议加宽不等于明确错误",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "P015",
+      "module": "PPT",
+      "group": "图表与结构",
+      "name": "表格可编辑性",
+      "inclusion": "以图片替代表格等编辑实现",
+      "exclusion": "只有建议保留编辑能力时标建议，不强认错误",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "P016",
+      "module": "PPT",
+      "group": "媒体",
+      "name": "音频插入",
+      "inclusion": "指定页面附加音频",
+      "exclusion": "没音频不推断媒体操作知识不会",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W050",
+      "module": "Word",
+      "group": "文字与段落",
+      "name": "首字下沉",
+      "inclusion": "段首字符的下沉设置",
+      "exclusion": "不从段落外观猜是否使用该功能",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W051",
+      "module": "Word",
+      "group": "文字与段落",
+      "name": "脚注",
+      "inclusion": "作者简介等脚注的插入、完整性和内容",
+      "exclusion": "未加脚注不推断正文信息本身错误",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W052",
+      "module": "Word",
+      "group": "页面设置",
+      "name": "纸张大小与方向",
+      "inclusion": "A4或自定义宽高纸张、横纵方向",
+      "exclusion": "对象尺寸及页边距另列",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W053",
+      "module": "Word",
+      "group": "页面设置",
+      "name": "章节起始页",
+      "inclusion": "各章另起页、从奇数页开始等分页要求",
+      "exclusion": "分节符类型另列，不凭同页结果推断具体符号",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W054",
+      "module": "Word",
+      "group": "目录与引用",
+      "name": "目录更新与页码一致性",
+      "inclusion": "目录页码和正文一致、生成后更新",
+      "exclusion": "正文页码起算错误另列；只说不一致不猜原因",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W055",
+      "module": "Word",
+      "group": "目录与引用",
+      "name": "参考文献编号",
+      "inclusion": "参考文献条目的方括号编号及编号格式",
+      "exclusion": "引用这些编号的交叉引用域另列",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "W056",
+      "module": "Word",
+      "group": "表格",
+      "name": "表格数值与显示",
+      "inclusion": "Word表格计算结果及小数位显示",
+      "exclusion": "公式存在与否另列，不由数值偏差反推公式",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "E022",
+      "module": "Excel",
+      "group": "输入与格式",
+      "name": "日期序列",
+      "inclusion": "日期序列值、原日期保持及序列填充",
+      "exclusion": "日期显示为序列号归数字显示，不能推断底层日期错误",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "E023",
+      "module": "Excel",
+      "group": "输入与格式",
+      "name": "数字与日期显示",
+      "inclusion": "货币、小数位、日期显示形式",
+      "exclusion": "实际数值偏差另列，不能由显示序列号断言数值错",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "E024",
+      "module": "Excel",
+      "group": "输入与格式",
+      "name": "选择性粘贴",
+      "inclusion": "数值或日期序列的粘贴完成及类型",
+      "exclusion": "原文明说粘贴时才归此类，不从结果猜操作过程",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "E025",
+      "module": "Excel",
+      "group": "结构与编辑",
+      "name": "行高列宽与合并区域",
+      "inclusion": "行高、列宽、合并区域",
+      "exclusion": "标题文字和合并区域联合否定需保留复合，不能认定都错",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "P017",
+      "module": "PPT",
+      "group": "页面与版式",
+      "name": "幻灯片顺序",
+      "inclusion": "指定页面前后次序",
+      "exclusion": "缺页和对象位置另列",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "P018",
+      "module": "PPT",
+      "group": "页面与版式",
+      "name": "背景与模板应用",
+      "inclusion": "整稿统一模板和背景",
+      "exclusion": "母版实现明确时优先归母版；切换效果另列",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "P019",
+      "module": "PPT",
+      "group": "页面与版式",
+      "name": "幻灯片切换",
+      "inclusion": "淡出等切换效果及应用范围",
+      "exclusion": "对象动画另列，二者不混用",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "P020",
+      "module": "PPT",
+      "group": "图表与结构",
+      "name": "图表坐标轴",
+      "inclusion": "主次轴范围、单位和刻度",
+      "exclusion": "系列结构、标题和数值正确性分别列",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "P021",
+      "module": "PPT",
+      "group": "图表与结构",
+      "name": "图表空值处理",
+      "inclusion": "空白与0的处理及其呈现",
+      "exclusion": "只根据空值结果不反推具体软件设置",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "P022",
+      "module": "PPT",
+      "group": "文字与内容",
+      "name": "文字换行与可读性",
+      "inclusion": "词内断行、重叠及过窄导致不可辨认",
+      "exclusion": "原文仅给建议时保留建议，不推断字号错误",
+      "selectable": true,
+      "selection_note": ""
+    },
+    {
+      "id": "P023",
+      "module": "PPT",
+      "group": "对象与格式",
+      "name": "形状结构",
+      "inclusion": "应分成多个形状、对象数量与类型",
+      "exclusion": "形状宽高另列，整合设计建议不自动计错误",
+      "selectable": true,
+      "selection_note": ""
+    }
+  ],
+  "candidate_only_ids": [
+    "E014"
+  ],
+  "boundary_notes": [
+    {
+      "module": "Word",
+      "left_id": "W044",
+      "left_name": "图目录",
+      "right_id": "W045",
+      "right_name": "表目录",
+      "decision": "保留为两个并列类别",
+      "boundary": "目录对象是图还是表。图目录登记图题、插图等图对象的目录问题，表目录登记表题、表格等表对象的目录问题。一个评语同时明确两者时拆成两条。",
+      "co_occurrence": "可以同一条评语同时出现，但不是同一个问题。",
+      "action": "为两类各增加互斥例句，保留对象词作为判断依据。"
+    },
+    {
+      "module": "PPT",
+      "left_id": "P006",
+      "left_name": "版式与对象位置",
+      "right_id": "P018",
+      "right_name": "背景与模板应用",
+      "decision": "保留为两个并列类别",
+      "boundary": "P006处理单页或局部对象的布局、坐标、对齐和位置。P018处理整套幻灯片统一使用的模板或背景。明确提到母版时再按母版相关规则判断。",
+      "co_occurrence": "可以同时出现，分别记录页面布局和整稿模板问题。",
+      "action": "增加“整稿统一背景”与“单页对象位置”的正反例。"
+    },
+    {
+      "module": "Excel",
+      "left_id": "E010",
+      "left_name": "取整计算结果",
+      "right_id": "E011",
+      "right_name": "条件计算结果",
+      "decision": "保留为两个并列类别",
+      "boundary": "E010只处理取整、保留小数位等数值舍入要求。E011处理由条件、筛选条件或分类条件决定的计算结果。一个公式同时包含两种问题时，只有评语分别给出证据才拆分。",
+      "co_occurrence": "可以同一评语同时出现。",
+      "action": "增加“结果错但原因不明时不能反推公式”的例句。"
+    },
+    {
+      "module": "Word",
+      "left_id": "W001",
+      "left_name": "文字内容",
+      "right_id": "W029",
+      "right_name": "艺术字内容",
+      "decision": "保留为两个并列类别",
+      "boundary": "W001是普通文字内容，W029是艺术字对象中的文字内容。评语明确写“艺术字”时优先W029，只有普通正文或普通标题文字时用W001。",
+      "co_occurrence": "同一文字对象不同时登记两类。",
+      "action": "增加普通标题与艺术字标题的对照例句。"
+    },
+    {
+      "module": "PPT",
+      "left_id": "P003",
+      "left_name": "数据准确与一致性",
+      "right_id": "P013",
+      "right_name": "图表标题与标签",
+      "decision": "保留为两个并列类别",
+      "boundary": "P003处理图表数值、数据一致性或数据正确性。P013处理图表标题、数据标签、图例等文字标识。",
+      "co_occurrence": "可以同时出现，数值错和标签错分开登记。",
+      "action": "增加“标题错但数值对”和“数值错但标题对”的例句。"
+    },
+    {
+      "module": "PPT",
+      "left_id": "P012",
+      "left_name": "图表系列与类别",
+      "right_id": "P020",
+      "right_name": "图表坐标轴",
+      "decision": "保留为两个并列类别",
+      "boundary": "P012处理图表系列、分类项和系列组织结构。P020处理坐标轴范围、单位、刻度和主次轴设置。",
+      "co_occurrence": "可以同时出现，按评语明确指出的结构分别登记。",
+      "action": "增加系列/类别与坐标轴的对照例句。"
+    },
+    {
+      "module": "PPT",
+      "left_id": "P002",
+      "left_name": "内容完整性",
+      "right_id": "P004",
+      "right_name": "页面完整性",
+      "decision": "保留为上下相邻但可执行的两个类别",
+      "boundary": "P004处理应存在的幻灯片或页面本身缺失、页数不对。P002处理已有页面内部要求的文字、图表、音频或其他内容缺失。整页缺失优先P004，页面存在但内容缺失优先P002。",
+      "co_occurrence": "同一评语只有在同时明确整页缺失和其他页面内容缺失时才分别登记。",
+      "action": "补充“缺页”和“页内缺内容”的成对例句。"
+    },
+    {
+      "module": "PPT",
+      "left_id": "P017",
+      "left_name": "幻灯片顺序",
+      "right_id": "P019",
+      "right_name": "幻灯片切换",
+      "decision": "保留为两个并列类别",
+      "boundary": "P017处理幻灯片前后顺序。P019处理幻灯片切换效果及其应用范围。",
+      "co_occurrence": "可以同时出现。",
+      "action": "增加“顺序颠倒”和“未设置淡出”的独立例句。"
+    },
+    {
+      "module": "Word",
+      "left_id": "W029",
+      "left_name": "艺术字内容",
+      "right_id": "W030",
+      "right_name": "艺术字格式",
+      "decision": "保留为两个并列类别",
+      "boundary": "W029处理艺术字中的文字内容。W030处理艺术字的字体、颜色、填充、轮廓、变形、效果等格式。",
+      "co_occurrence": "可以同时出现，内容和格式分开登记。",
+      "action": "明确同一艺术字可产生两条事项，但同一属性不能重复登记。"
+    },
+    {
+      "module": "Excel",
+      "left_id": "E010",
+      "left_name": "取整计算结果",
+      "right_id": "E012",
+      "right_name": "合计与金额计算结果",
+      "decision": "保留为两个并列类别",
+      "boundary": "E010处理舍入或取整。E012处理合计、金额汇总或总额计算结果。若总额错误的具体原因未知，不因“合计”一词推断舍入错误。",
+      "co_occurrence": "仅在评语分别明确取整和合计问题时同时登记。",
+      "action": "增加“合计错误但原因不明”的待确认例句。"
+    },
+    {
+      "module": "Excel",
+      "left_id": "E011",
+      "left_name": "条件计算结果",
+      "right_id": "E012",
+      "right_name": "合计与金额计算结果",
+      "decision": "保留为两个并列类别",
+      "boundary": "E011处理条件判断导致的结果。E012处理合计、金额汇总或总额计算结果。公式同时包含条件和汇总时，不凭公式结构自行拆分，依据评语明确指出的错误登记。",
+      "co_occurrence": "可以同时出现，但需要分别有原文证据。",
+      "action": "增加“条件结果错”和“总额错”的区分例句。"
+    },
+    {
+      "module": "Word",
+      "left_id": "W022",
+      "left_name": "页码数字格式",
+      "right_id": "W030",
+      "right_name": "艺术字格式",
+      "decision": "保留为两个并列类别",
+      "boundary": "W022只处理页码数字的格式、显示或编号表现。W030只处理艺术字对象的格式。共同出现“格式”一词不构成重叠。",
+      "co_occurrence": "一般不共用同一对象，若评语同时涉及两者可分开登记。",
+      "action": "增加“页码格式”和“艺术字格式”的排除例句。"
+    },
+    {
+      "module": "Word",
+      "left_id": "W002",
+      "left_name": "字体",
+      "right_id": "W007",
+      "right_name": "段前段后间距",
+      "decision": "保留为两个并列类别",
+      "boundary": "W002处理字体族，如宋体、楷体。W007处理段前、段后及相关段落间距。",
+      "co_occurrence": "同一段落可以同时出现字体和间距问题，分开登记。",
+      "action": "增加字体、字号、间距三者的区分例句。"
+    },
+    {
+      "module": "Word",
+      "left_id": "W034",
+      "left_name": "表格公式",
+      "right_id": "W056",
+      "right_name": "表格数值与显示",
+      "decision": "保留为两个并列类别",
+      "boundary": "W034处理表格公式是否存在、公式内容是否按要求实现。W056处理计算结果的数值或小数位显示。只说结果错不能反推公式错，只有明确证据才登记W034。",
+      "co_occurrence": "可以同时出现，但必须有分别的证据。",
+      "action": "增加“无公式证据”和“显示位数不符”的对照例句。"
+    }
+  ],
+  "manifestations": [
+    {
+      "id": "M01",
+      "name": "未设置或缺失",
+      "inclusion": "原文明说未插入、未做、缺少。",
+      "exclusion": "没有提供实际情况的要求句不得归缺失。"
+    },
+    {
+      "id": "M02",
+      "name": "内容或取值不符",
+      "inclusion": "原文明确指出实际文字或值与要求不同。",
+      "exclusion": "不能由结果不符反推公式或心理原因。"
+    },
+    {
+      "id": "M03",
+      "name": "对象范围或位置不符",
+      "inclusion": "明确说错页、错节、错区域、错对象位置。",
+      "exclusion": "只说未全部满足多个要求时用复合不符合。"
+    },
+    {
+      "id": "M04",
+      "name": "数量不足或遗漏",
+      "inclusion": "明确指出少了记录、内容或输出对象。",
+      "exclusion": "未提交在状态中登记；示例数量不扩展为完整清单。"
+    },
+    {
+      "id": "M05",
+      "name": "数量多余或重复",
+      "inclusion": "明确指出多出记录、示例系列或重复编号。",
+      "exclusion": "不能把同一错误的多种说法重复登记。"
+    },
+    {
+      "id": "M06",
+      "name": "实现方法不符",
+      "inclusion": "原文能证明用了手工替代自动、直接页面替代母版或未用指定函数。",
+      "exclusion": "只有结果值或文件名不能证明实现方法。"
+    },
+    {
+      "id": "M07",
+      "name": "复合不符合",
+      "inclusion": "原文整体否定多个要求，不能判断各属性是否分别出错。",
+      "exclusion": "能分别证明的独立偏差应拆开记录。"
+    },
+    {
+      "id": "M08",
+      "name": "偏差表现不明",
+      "inclusion": "能确定有问题，但没有足够信息区分上述表现。",
+      "exclusion": "不能为了填表猜一个更具体表现。"
+    },
+    {
+      "id": "M09",
+      "name": "尚不能认定错误",
+      "inclusion": "只有要求、建议或原文矛盾，没有充分错误证据。",
+      "exclusion": "状态也必须对应待确认、建议或矛盾，不计确定错误。"
+    }
+  ],
+  "item_status": [
+    "明确错误",
+    "复合不符合",
+    "待确认",
+    "建议",
+    "矛盾"
+  ],
+  "record_status": [
+    "未提交",
+    "未找到",
+    "表扬",
+    "无明确错误",
+    "矛盾",
+    "其他状态"
+  ],
+  "records": [
+    {
+      "presentation_id": "T0001",
+      "module": "Word",
+      "text": "4.1长文档素材-样式应用后.docx：图目录页有页眉，未与正文页眉断开；第4节的偶数页页眉仍链接到第3节，未取消“同前节”。\n\n4.2毕业论文排版（完成）.docx：正文目录中缺少“图目录”和“表目录”条目。"
+    },
+    {
+      "presentation_id": "T0002",
+      "module": "Word",
+      "text": "古诗词-实验1-2.docx：奇数页页眉为“宋词三百篇”，要求为“宋词三百首”。少量错误，不扣分。\n新闻图文混排.docx：页眉、页脚位置未按1.75厘米和1.5厘米设置。少量错误，不扣分。"
+    },
+    {
+      "presentation_id": "T0003",
+      "module": "Word",
+      "text": "六项作业均已提交，未发现需要扣分的问题。"
+    },
+    {
+      "presentation_id": "T0004",
+      "module": "Word",
+      "text": "4.1长文档素材-样式应用后.docx：正文页码确有重复或重新起算，例如文档第6页标为2，之后第7页又标为1。\n\n4.2毕业论文素材.docx：标题1样式行距未设为2倍；标题2样式段前段后未均设为12磅、行距未设为1.5倍、未左对齐；标题3样式字号未设为四号、段前段后未均设为6磅、行距未设为1.5倍、未左对齐；正文页码确有重复或重新起算，例如文档第6页标为3，之后第7页又标为1；第4节的偶数页页眉仍链接到第3节，未取消“同前节”。"
+    },
+    {
+      "presentation_id": "T0005",
+      "module": "Word",
+      "text": "表格计算.docx：未提交，扣10分。\n古诗词-实验2.docx：词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置；封面文本框未设置竖排文字；封面竖排文本框未置于页面顶端居中；封面文本框未设置宽下对角线图案填充。该项错误较多，合计扣1分。\n古诗词-实验3.docx：词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置；封面“唐宋诗词欣赏”艺术字为5个，未按要求设置4个；正文蝴蝶背景插在页眉，未按要求放在页脚。该项错误较多，合计扣1分。"
+    },
+    {
+      "presentation_id": "T0006",
+      "module": "Excel",
+      "text": "excel1-1作业.xlsx：表头未统一设置楷体加粗；商品类别自定义序列未正确填充，-1\nexcel1-2作业.xlsx：库存情况未完整填写，-1\n5excel1综合练习题.xlsx：成绩单标题格式未按要求设置；不及格门数公式缺失或错误；学生成绩图表数据源错误；采购表未正确删除指定行；采购表未使用蓝色表样式浅色9，-1"
+    },
+    {
+      "presentation_id": "T0007",
+      "module": "Word",
+      "text": "成绩单-邮件合并完成后.docx：文档仍保留邮件合并域，未输出完整的合并结果。需要完成最后一步！！！；成绩单标题文字未按“体能测试成绩报告单”设置。扣1分。\n3.2表格排版-素材.docx：正文未统一设置1.2倍行距；第2、3段未统一设置首行缩进2字符；表格未居中；表格未按要求设置红色外框及标题栏双线、内部单线边框。该项错误较多，合计扣1分。\n古诗词实验2.docx：作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置；封面竖排文本框未置于页面顶端居中。少量错误，不扣分。\n古诗词实验3.docx：作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置。少量错误，不扣分。"
+    },
+    {
+      "presentation_id": "T0008",
+      "module": "Word",
+      "text": "信函1邮件合并完成后.docx：29位收件人的地址未出现在合并结果中。扣1分。\n信函2邮件合并完成后.docx：13位收件人的地址未出现在合并结果中。扣1分。\n新闻图文混排.docx.docx：页眉、页脚位置未按1.75厘米和1.5厘米设置；页眉日期未设置为自动更新的日期域；新闻标题未全部按小三、绿色、加粗设置；新闻正文未统一设置为小四号字。错误较多，合计扣1分。"
+    },
+    {
+      "presentation_id": "T0009",
+      "module": "Word",
+      "text": "4.1长文档素材-样式应用后[S009][姓名已脱敏].docx：正文各章未全部分成独立节。\n4.2毕业论文[S009][姓名已脱敏].docx：页边距未全部设为2.54厘米、装订线未设为1厘米；正文目录中缺少“图目录”、“表目录”条目。"
+    },
+    {
+      "presentation_id": "T0010",
+      "module": "Word",
+      "text": "4.1长文档素材-样式应用后.docx：正文各章未全部分成独立节；未设置随章节变化的页眉域；正文起始的第3节的奇数页和偶数页页眉仍链接到第2节，未取消“链接到前一节”；目录、图目录、表目录未分别独立分节。\n4.2毕业论文素材(1).docx：页边距未全部设为2.54厘米、装订线未设为1厘米；部分3级标题未使用标题3样式（如“协同过滤技术”）；第4节的奇数页和偶数页页眉仍链接到第3节，未取消“链接到前一节”；目录、图目录、表目录页有页眉，未与正文页眉断开；正文多页未显示页码，奇偶页页脚设置不完整；奇数页页眉仅显示章名，缺少章编号；二、三级小节未关联自动多级编号。"
+    },
+    {
+      "presentation_id": "T0011",
+      "module": "Excel",
+      "text": "棒"
+    },
+    {
+      "presentation_id": "T0012",
+      "module": "PPT",
+      "text": "6-1 编钟说明末尾“最高成就”写成“最高技术”。“感谢观看”排在评选及年代图之前，应移到最后。\n6-2 目录“近年业绩”写成“今年业绩”，第4页“主要业务”写成“主要事务”。\n封面主讲人和部门写在同一圆角矩形中，应按要求分成两个。少量错误不扣分。"
+    },
+    {
+      "presentation_id": "T0013",
+      "module": "Word",
+      "text": "古诗词-实验1-2.docx：艺术字文字为“唐诗宋词欣赏”，要求为“唐宋诗词欣赏”；偶数页页眉为“唐诗宋词欣赏”，要求为“唐宋诗词欣赏”。少量错误，不扣分。\n新闻图文混排.docx：页眉、页脚位置未按1.75厘米和1.5厘米设置。少量错误，不扣分。"
+    },
+    {
+      "presentation_id": "T0014",
+      "module": "Word",
+      "text": "成绩单-邮件合并完成后.docx：未提交，扣10分。\n[姓名已脱敏].docx：正文未统一设置1.2倍行距；表格未居中；合计未统一保留2位小数；表格外边框未统一设置红色双线1.5磅；标题行内部竖边框未统一设为红色双线1.5磅。该项错误较多，合计扣1分。\n古诗词实验2.docx：未提交，扣10分。\n古诗词实验3.docx：未提交，扣10分。"
+    },
+    {
+      "presentation_id": "T0015",
+      "module": "Word",
+      "text": "4.1长文档素材-样式应用后.docx：正文各章未全部分成独立节。\n4.2毕业论文素材.docx：未生成自动图目录；未生成自动表目录；页边距未全部设为2.54厘米、装订线未设为1厘米；“正文 毕业论文”样式段前、段后未均设为0.5行；目录、表目录页有页眉，未与正文页眉断开；正文页码重复或重新起算：文档第9页为3，之后第11页又为1；奇数页页眉仅显示章名，缺少章编号。"
+    },
+    {
+      "presentation_id": "T0016",
+      "module": "Excel",
+      "text": "excel1-1基本操作.xlsx：商品类别自定义序列未正确填充；表格未设置黑色粗外边框，-1\n1IF函数.xlsx：IF业绩评价公式缺失或错误，-1"
+    },
+    {
+      "presentation_id": "T0017",
+      "module": "Word",
+      "text": "表格计算.docx：标题行内部竖边框未统一设为红色双线1.5磅。少量错误，不扣分。\n古诗词实验2.docx：目录与正文之间未插入下一页分节符，未独立分节；目录页码未设置为大写罗马数字；封面标题文字未按要求写为“唐宋诗词欣赏”。该项错误较多，合计扣1分。\n古诗词实验3.docx：目录与正文之间未插入下一页分节符，未独立分节；目录页码未设置为大写罗马数字；封面艺术字文字未全部按要求写为“唐宋诗词欣赏”；未设置目录、正文的蝴蝶背景。该项错误较多，合计扣1分。"
+    },
+    {
+      "presentation_id": "T0018",
+      "module": "Word",
+      "text": "表格计算.docx：标题行内部竖边框未统一设为红色双线1.5磅。少量错误，不扣分。\n古诗词-实验2.docx：封面竖排文本框未置于页面顶端居中。少量错误，不扣分。\n古诗词-实验3.docx：封面艺术字文字未全部按要求写为“唐宋诗词欣赏”；蝴蝶背景插在页眉，未按要求插在第2、3节页脚。少量错误，不扣分。"
+    },
+    {
+      "presentation_id": "T0019",
+      "module": "Word",
+      "text": "4.1长文档素材-样式应用后.docx：图目录页有页眉，未与正文页眉断开；第4节的偶数页页眉仍链接到第3节，未取消“同前节”。\n\n4.2毕业论文素材.docx：正文页眉未用域引用奇数页章名和偶数页节名；正文多页未显示页码，奇偶页页脚设置不完整；第4节的奇数页、偶数页页眉仍链接到第3节，未取消“同前节”。"
+    },
+    {
+      "presentation_id": "T0020",
+      "module": "PPT",
+      "text": "6-1 第4页“国泰民安”写成“国泰明安”。\n6-2 第3页两组业务名称引号不完整，第4页第一条缺左引号、第二条末尾多右引号。少量文字错误不扣分。"
+    },
+    {
+      "presentation_id": "T0021",
+      "module": "Word",
+      "text": "3.2表格排版-已完成.docx：标题行内部竖边框未统一设为红色双线1.5磅。少量错误，不扣分。\n古诗词-实验2.docx：目录页码未设置为大写罗马数字；封面未按实验2要求保留单个竖排文本框，仍有多个标题对象；封面竖排文本框未置于页面顶端居中；封面文本框未设置宽下对角线图案填充。该项错误较多，合计扣1分。\n古诗词-实验3.docx：目录页码未设置为大写罗马数字；蝴蝶背景未同时应用于目录和正文。少量错误，不扣分。"
+    },
+    {
+      "presentation_id": "T0022",
+      "module": "Word",
+      "text": "成绩单-邮件合并完成后.docx：文档仍保留邮件合并域，未输出完整的合并结果。需要完成最后一步！！！扣1分。\n表格计算.docx++[姓名已脱敏].docx：文章标题未全部按红色、单波浪下划线、仿宋、二号设置；表格未居中；标题行内部竖边框未统一设为红色双线1.5磅。该项错误较多，合计扣1分。\n古诗词实验2.docx+++[姓名已脱敏].docx：封面竖排文本框未置于页面顶端居中。少量错误，不扣分。\n古诗词实验3.docx+++[姓名已脱敏].docx：封面“唐宋诗词欣赏”艺术字为6个，未按要求设置4个；正文蝴蝶背景插在页眉，未按要求放在页脚。少量错误，不扣分。"
+    },
+    {
+      "presentation_id": "T0023",
+      "module": "PPT",
+      "text": "6-1 第5页图表的三个类别均写成“票数”，应分别为三件文物的名称。未包含年代顺序图。\n6-2 仅完成封面、目录及业务章节页，缺第4页两栏业务内容和第11页结束页。章节页说明多处缺左引号，\n封面“部门：宣传部”后多右引号。多项缺漏，扣1分。"
+    },
+    {
+      "presentation_id": "T0024",
+      "module": "Word",
+      "text": "信函2邮件合并完成后.docx：未按要求仅筛选女士，多出15位男士。扣1分。\n古诗词-实验1-2.docx：艺术字文字为“唐诗宋词欣赏”，要求为“唐宋诗词欣赏”。少量错误，不扣分。"
+    },
+    {
+      "presentation_id": "T0025",
+      "module": "Excel",
+      "text": "excel1-1.xlsx：标题文字或合并区域错误；类别数据验证缺失或范围错误；验证出错标题或样式错误；商品类别自定义序列未正确填充；表格未设置黑色粗外边框，-1\n2单元格格式和条件格式.xlsx：平均分公式缺失或错误；平均分未保留两位小数；成绩>=85的粗体双下划线条件格式未正确设置，-1"
+    },
+    {
+      "presentation_id": "T0026",
+      "module": "Word",
+      "text": "表格计算.docx：表格未居中；标题行内部竖边框未统一设为红色双线1.5磅。少量错误，不扣分。\n古诗词训练3.docx：封面艺术字文字未全部按要求写为“唐宋诗词欣赏”；蝴蝶背景插在页眉，未按要求插在第2、3节页脚。少量错误，不扣分。"
+    },
+    {
+      "presentation_id": "T0027",
+      "module": "Excel",
+      "text": "1抽奖油品计算-嵌套if-2题.xlsx：“年会抽奖”D3等11格未用IF公式。“油品价格计算”B8等4格未用IF公式。2工资-嵌套if.xlsx：J4等8格缺少题目要求的工资层次公式。工资层次有2处错误，如J5填了高，应为中。3停车场-嵌套if.xlsx：C3等31格的单价未使用题目要求的公式。H3等31格的实付金额（条件2）未使用题目要求的嵌套IF公式。5多条件筛选-水果.xlsx：误删2条应保留记录，如1级桂圆（单价30元）。6筛选-补贴.xlsx：补贴（仅高工加50元）有6处错误，如G6填了200，应为150。工资总额有6处错误，如H6填了830，应为780。"
+    },
+    {
+      "presentation_id": "T0028",
+      "module": "Word",
+      "text": "表格计算.docx：文章标题未全部按红色、单波浪下划线、仿宋、二号设置；第1段未设置首字下沉；正文未统一设置1.2倍行距；表格未居中；合计栏未在两列均插入求和公式；合计未统一保留2位小数；表格外边框未统一设置红色双线1.5磅；标题行内部竖边框未统一设为红色双线1.5磅。该项错误较多，合计扣1分。\n古诗词-实验2参考.docx：词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置；封面标题文字未按要求写为“唐宋诗词欣赏”；封面文本框未设置宽下对角线图案填充。该项错误较多，合计扣1分。\n古诗词-实验3参考.docx：词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置；封面标题以图片或普通文字呈现，未保留4个可编辑艺术字对象；月图片未设置衬于文字下方。该项错误较多，合计扣1分。"
+    },
+    {
+      "presentation_id": "T0029",
+      "module": "Word",
+      "text": "2607[姓名已脱敏]3.2表格排版-素材.docx：第1段未设置首字下沉；第2、3段未统一设置首行缩进2字符；标题行内部竖边框未统一设为红色双线1.5磅。该项错误较多，合计扣1分。\n古诗词实验22607[姓名已脱敏].docx：词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置；作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置；封面竖排文本框未置于页面顶端居中。该项错误较多，合计扣1分。\n2607[姓名已脱敏]古诗词实验3.docx：词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置；作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置；正文蝴蝶背景插在页眉，未按要求放在页脚。该项错误较多，合计扣1分。"
+    },
+    {
+      "presentation_id": "T0030",
+      "module": "Excel",
+      "text": "excel1-1基本操作.xlsx：表头未统一设置楷体加粗；验证出错标题或样式错误；商品类别自定义序列未正确填充，-1\nexcel1-2小张网店.xlsx：库存情况未完整填写，-1\nexcel1-5柱形图.xlsx：合计公式缺失或错误；纵轴最大刻度未设置为1400，-1\n5excel1综合练习题.xlsx：成绩单标题格式未按要求设置；通过判定公式缺失或错误；采购表未使用蓝色表样式浅色9，-1"
+    },
+    {
+      "presentation_id": "T0031",
+      "module": "Word",
+      "text": "六项作业均已提交，未发现需要扣分的问题。"
+    },
+    {
+      "presentation_id": "T0032",
+      "module": "Excel",
+      "text": "2工资-嵌套if.xlsx：取整后工资缺少“低于2000元填黄色”的条件格式。5多条件筛选-水果.xlsx：一级水果调价后的金额有9处错误，如H3填了200，应为237。7高级筛选-成绩.xlsx：Sheet2字段标题在第5行，应在第1行。"
+    },
+    {
+      "presentation_id": "T0033",
+      "module": "Word",
+      "text": "表格计算.docx：标题行内部竖边框未统一设为红色双线1.5磅。少量错误，不扣分。\n古诗词实验2.docx：目录与正文之间未插入下一页分节符，未独立分节；目录页码未设置为大写罗马数字；封面竖排文本框未置于页面顶端居中。该项错误较多，合计扣1分。\n古诗词实验3.docx：目录与正文之间未插入下一页分节符，未独立分节；目录页码未设置为大写罗马数字；蝴蝶背景插在页眉，未按要求插在第2、3节页脚。该项错误较多，合计扣1分。"
+    },
+    {
+      "presentation_id": "T0034",
+      "module": "Excel",
+      "text": "棒"
+    },
+    {
+      "presentation_id": "T0035",
+      "module": "PPT",
+      "text": "6-1 投票图仍保留两个无数据的额外系列，可删除。\n6-2 第4页两条业务说明末尾各多一个右引号。少量文字错误不扣分。"
+    },
+    {
+      "presentation_id": "T0036",
+      "module": "Excel",
+      "text": "1抽奖油品计算-嵌套if-2题完成.xlsx：“年会抽奖”奖品有1处错误，如D10为空，应为福字。2工资-嵌套if完成.xlsx：员工人数未用COUNT统计。取整后工资缺少“低于2000元填黄色”的条件格式。3停车场-嵌套if完成.xlsx：单价有11处错误，如C5填了10，应为8。应付金额（条件1）有16处错误，如G5填了70，应为48。实付金额（条件2）有11处错误，如H5填了60，应为48。4多条件筛选-成绩完成.xlsx：成绩表漏了2条，如张红。成绩表多保留2条，如张林艳。5多条件筛选-水果完成.xlsx：一级水果调价后的金额有9处错误，如H3填了200，应为237。6筛选-补贴完成.xlsx：补贴（仅高工加50元）有5处错误，如G6填了200，应为150。工资总额有5处错误，如H6填了830，应为780。7高级筛选-成绩完成.xlsx：Sheet2字段标题在第2行，应在第1行。"
+    },
+    {
+      "presentation_id": "T0037",
+      "module": "Excel",
+      "text": "excel1-1基本操作.xlsx：进货日期显示为序列号；商品类别自定义序列未正确填充，-1\nexcel1-2小张网店.xlsx：库存情况未完整填写，-1"
+    },
+    {
+      "presentation_id": "T0038",
+      "module": "Word",
+      "text": "体能测试报告成绩单完成.docx：成绩单标题文字未按“体能测试成绩报告单”设置。少量错误，不扣分。\n3.2表格排版-素材完成.docx：标题行内部竖边框未统一设为红色双线1.5磅。少量错误，不扣分。\n古诗词-实验2素材完成.docx：作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置；封面未按实验2要求保留单个竖排文本框，仍有多个标题对象；封面标题文字未按要求写为“唐宋诗词欣赏”；封面竖排文本框未置于页面顶端居中；封面文本框未设置宽下对角线图案填充。该项错误较多，合计扣1分。\n古诗词-实验3素材完成.docx：作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置；封面艺术字文字未全部按要求写为“唐宋诗词欣赏”；正文蝴蝶背景设置在页眉，未按要求放在页脚。该项错误较多，合计扣1分。"
+    },
+    {
+      "presentation_id": "T0039",
+      "module": "Word",
+      "text": "成绩单-邮件合并完成后.docx”（包括所有同学的成绩单）。.docx：成绩单姓名与score.xlsx不一致，存在重复或遗漏的同学。扣1分。\n3.2表格排版-素材.docx：第2、3段未统一设置首行缩进2字符；表格未居中；合计栏未在两列均插入求和公式；表格外边框未统一设置红色双线1.5磅。该项错误较多，合计扣1分。\n古诗词实验2.docx：未提交，扣10分。\n古诗词实验3.docx：词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置；正文蝴蝶背景插在页眉，未按要求放在页脚。少量错误，不扣分。"
+    },
+    {
+      "presentation_id": "T0040",
+      "module": "Excel",
+      "text": "excel1-1基本操作.xlsx：进货日期显示为序列号；验证出错标题或样式错误；商品类别自定义序列未正确填充；表格未设置黑色粗外边框，-1\nexcel1-2小张网店.xlsx：库存情况未完整填写，-1\n1IF函数.xlsx：IF业绩评价公式缺失或错误，-1"
+    }
+  ],
+  "status": "协调端预审草案，待人工独立试标验证后才能正式冻结",
+  "release_hash": "764d68a3503d833ec51272fedfa0fcd2dcbbff3d6cb33f929750161f681e9bf6"
+}

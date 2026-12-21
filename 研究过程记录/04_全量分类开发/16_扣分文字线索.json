@@ -1,0 +1,5810 @@
+{
+  "dataset_sha256": "9af730d86a67c8d6a1bc219265858c796273692edfa7236ac6393e2171e94658",
+  "records_checked": 650,
+  "mentions": [
+    {
+      "record_id": "R0001",
+      "quote": "扣1分",
+      "start": 34,
+      "end": 37,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0001",
+      "quote": "不扣分",
+      "start": 69,
+      "end": 72,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0001",
+      "quote": "扣1分",
+      "start": 165,
+      "end": 168,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0002",
+      "quote": "不扣分",
+      "start": 42,
+      "end": 45,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0003",
+      "quote": "扣1分",
+      "start": 44,
+      "end": 47,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0003",
+      "quote": "扣1分",
+      "start": 148,
+      "end": 151,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0003",
+      "quote": "扣1分",
+      "start": 229,
+      "end": 232,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0004",
+      "quote": "不扣分",
+      "start": 38,
+      "end": 41,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0006",
+      "quote": "扣1分",
+      "start": 34,
+      "end": 37,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0007",
+      "quote": "扣1分",
+      "start": 34,
+      "end": 37,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0007",
+      "quote": "扣1分",
+      "start": 117,
+      "end": 120,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0008",
+      "quote": "扣10分",
+      "start": 20,
+      "end": 24,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0008",
+      "quote": "扣10分",
+      "start": 46,
+      "end": 50,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0008",
+      "quote": "扣1分",
+      "start": 177,
+      "end": 180,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0009",
+      "quote": "不扣分",
+      "start": 41,
+      "end": 44,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0010",
+      "quote": "不扣分",
+      "start": 77,
+      "end": 80,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0011",
+      "quote": "不扣分",
+      "start": 45,
+      "end": 48,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0011",
+      "quote": "不扣分",
+      "start": 91,
+      "end": 94,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0012",
+      "quote": "不扣分",
+      "start": 74,
+      "end": 77,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0012",
+      "quote": "不扣分",
+      "start": 118,
+      "end": 121,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0013",
+      "quote": "扣1分",
+      "start": 49,
+      "end": 52,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0013",
+      "quote": "扣1分",
+      "start": 103,
+      "end": 106,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0013",
+      "quote": "扣10分",
+      "start": 124,
+      "end": 128,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0014",
+      "quote": "不扣分",
+      "start": 75,
+      "end": 78,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0014",
+      "quote": "扣1分",
+      "start": 221,
+      "end": 224,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0015",
+      "quote": "扣1分",
+      "start": 51,
+      "end": 54,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0015",
+      "quote": "扣1分",
+      "start": 99,
+      "end": 102,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0015",
+      "quote": "不扣分",
+      "start": 142,
+      "end": 145,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0015",
+      "quote": "不扣分",
+      "start": 189,
+      "end": 192,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0016",
+      "quote": "不扣分",
+      "start": 47,
+      "end": 50,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0016",
+      "quote": "不扣分",
+      "start": 87,
+      "end": 90,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0017",
+      "quote": "不扣分",
+      "start": 74,
+      "end": 77,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0017",
+      "quote": "不扣分",
+      "start": 120,
+      "end": 123,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0018",
+      "quote": "扣1分",
+      "start": 34,
+      "end": 37,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0018",
+      "quote": "不扣分",
+      "start": 91,
+      "end": 94,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0018",
+      "quote": "不扣分",
+      "start": 133,
+      "end": 136,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0019",
+      "quote": "扣1分",
+      "start": 49,
+      "end": 52,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0019",
+      "quote": "不扣分",
+      "start": 145,
+      "end": 148,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0019",
+      "quote": "不扣分",
+      "start": 201,
+      "end": 204,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0020",
+      "quote": "扣1分",
+      "start": 34,
+      "end": 37,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0020",
+      "quote": "不扣分",
+      "start": 87,
+      "end": 90,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0020",
+      "quote": "不扣分",
+      "start": 151,
+      "end": 154,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0021",
+      "quote": "扣10分",
+      "start": 20,
+      "end": 24,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0021",
+      "quote": "不扣分",
+      "start": 90,
+      "end": 93,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0021",
+      "quote": "扣1分",
+      "start": 167,
+      "end": 170,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0022",
+      "quote": "扣10分",
+      "start": 19,
+      "end": 23,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0022",
+      "quote": "扣1分",
+      "start": 54,
+      "end": 57,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0022",
+      "quote": "不扣分",
+      "start": 126,
+      "end": 129,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0022",
+      "quote": "不扣分",
+      "start": 169,
+      "end": 172,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0023",
+      "quote": "不扣分",
+      "start": 35,
+      "end": 38,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0024",
+      "quote": "扣1分",
+      "start": 56,
+      "end": 59,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0024",
+      "quote": "扣1分",
+      "start": 100,
+      "end": 103,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0024",
+      "quote": "扣1分",
+      "start": 167,
+      "end": 170,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0024",
+      "quote": "不扣分",
+      "start": 246,
+      "end": 249,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0024",
+      "quote": "扣10分",
+      "start": 285,
+      "end": 289,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0025",
+      "quote": "扣1分",
+      "start": 114,
+      "end": 117,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0025",
+      "quote": "扣1分",
+      "start": 216,
+      "end": 219,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0026",
+      "quote": "不扣分",
+      "start": 45,
+      "end": 48,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0026",
+      "quote": "扣1分",
+      "start": 136,
+      "end": 139,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0027",
+      "quote": "扣1分",
+      "start": 35,
+      "end": 38,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0027",
+      "quote": "扣1分",
+      "start": 75,
+      "end": 78,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0027",
+      "quote": "不扣分",
+      "start": 127,
+      "end": 130,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0027",
+      "quote": "不扣分",
+      "start": 181,
+      "end": 184,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0028",
+      "quote": "扣10分",
+      "start": 19,
+      "end": 23,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0028",
+      "quote": "扣1分",
+      "start": 108,
+      "end": 111,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0028",
+      "quote": "扣1分",
+      "start": 148,
+      "end": 151,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0028",
+      "quote": "不扣分",
+      "start": 202,
+      "end": 205,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0029",
+      "quote": "扣10分",
+      "start": 19,
+      "end": 23,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0029",
+      "quote": "扣10分",
+      "start": 45,
+      "end": 49,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0029",
+      "quote": "不扣分",
+      "start": 107,
+      "end": 110,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0030",
+      "quote": "扣1分",
+      "start": 34,
+      "end": 37,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0030",
+      "quote": "不扣分",
+      "start": 85,
+      "end": 88,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0031",
+      "quote": "不扣分",
+      "start": 47,
+      "end": 50,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0032",
+      "quote": "扣1分",
+      "start": 34,
+      "end": 37,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0032",
+      "quote": "不扣分",
+      "start": 86,
+      "end": 89,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0033",
+      "quote": "不扣分",
+      "start": 50,
+      "end": 53,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0034",
+      "quote": "扣1分",
+      "start": 39,
+      "end": 42,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0034",
+      "quote": "不扣分",
+      "start": 79,
+      "end": 82,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0035",
+      "quote": "不扣分",
+      "start": 42,
+      "end": 45,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0036",
+      "quote": "扣1分",
+      "start": 80,
+      "end": 83,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0036",
+      "quote": "扣1分",
+      "start": 161,
+      "end": 164,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0036",
+      "quote": "不扣分",
+      "start": 242,
+      "end": 245,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0036",
+      "quote": "扣1分",
+      "start": 315,
+      "end": 318,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0038",
+      "quote": "扣10分",
+      "start": 19,
+      "end": 23,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0038",
+      "quote": "扣1分",
+      "start": 90,
+      "end": 93,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0038",
+      "quote": "不扣分",
+      "start": 144,
+      "end": 147,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0038",
+      "quote": "不扣分",
+      "start": 195,
+      "end": 198,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0039",
+      "quote": "扣1分",
+      "start": 65,
+      "end": 68,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0039",
+      "quote": "不扣分",
+      "start": 145,
+      "end": 148,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0039",
+      "quote": "不扣分",
+      "start": 185,
+      "end": 188,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0040",
+      "quote": "扣1分",
+      "start": 65,
+      "end": 68,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0040",
+      "quote": "不扣分",
+      "start": 117,
+      "end": 120,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0040",
+      "quote": "不扣分",
+      "start": 156,
+      "end": 159,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0041",
+      "quote": "不扣分",
+      "start": 48,
+      "end": 51,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0041",
+      "quote": "扣1分",
+      "start": 130,
+      "end": 133,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0042",
+      "quote": "不扣分",
+      "start": 41,
+      "end": 44,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0043",
+      "quote": "不扣分",
+      "start": 75,
+      "end": 78,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0043",
+      "quote": "不扣分",
+      "start": 110,
+      "end": 113,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0044",
+      "quote": "不扣分",
+      "start": 45,
+      "end": 48,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0044",
+      "quote": "不扣分",
+      "start": 91,
+      "end": 94,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0045",
+      "quote": "扣1分",
+      "start": 31,
+      "end": 34,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0045",
+      "quote": "扣10分",
+      "start": 55,
+      "end": 59,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0045",
+      "quote": "不扣分",
+      "start": 123,
+      "end": 126,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0046",
+      "quote": "扣1分",
+      "start": 96,
+      "end": 99,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0047",
+      "quote": "扣1分",
+      "start": 34,
+      "end": 37,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0047",
+      "quote": "扣10分",
+      "start": 58,
+      "end": 62,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0047",
+      "quote": "扣1分",
+      "start": 223,
+      "end": 226,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0048",
+      "quote": "扣1分",
+      "start": 39,
+      "end": 42,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0048",
+      "quote": "扣1分",
+      "start": 79,
+      "end": 82,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0048",
+      "quote": "不扣分",
+      "start": 151,
+      "end": 154,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0048",
+      "quote": "不扣分",
+      "start": 191,
+      "end": 194,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0049",
+      "quote": "不扣分",
+      "start": 56,
+      "end": 59,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0050",
+      "quote": "扣1分",
+      "start": 39,
+      "end": 42,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0050",
+      "quote": "不扣分",
+      "start": 104,
+      "end": 107,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0051",
+      "quote": "扣1分",
+      "start": 49,
+      "end": 52,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0051",
+      "quote": "扣1分",
+      "start": 103,
+      "end": 106,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0051",
+      "quote": "扣1分",
+      "start": 157,
+      "end": 160,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0051",
+      "quote": "不扣分",
+      "start": 238,
+      "end": 241,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0051",
+      "quote": "不扣分",
+      "start": 290,
+      "end": 293,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0052",
+      "quote": "扣1分",
+      "start": 124,
+      "end": 127,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0053",
+      "quote": "不扣分",
+      "start": 35,
+      "end": 38,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0054",
+      "quote": "不扣分",
+      "start": 74,
+      "end": 77,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0054",
+      "quote": "不扣分",
+      "start": 114,
+      "end": 117,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0055",
+      "quote": "扣10分",
+      "start": 19,
+      "end": 23,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0055",
+      "quote": "扣10分",
+      "start": 45,
+      "end": 49,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0055",
+      "quote": "不扣分",
+      "start": 130,
+      "end": 133,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0055",
+      "quote": "扣10分",
+      "start": 151,
+      "end": 155,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0056",
+      "quote": "扣10分",
+      "start": 19,
+      "end": 23,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0056",
+      "quote": "扣10分",
+      "start": 45,
+      "end": 49,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0056",
+      "quote": "不扣分",
+      "start": 107,
+      "end": 110,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0057",
+      "quote": "扣1分",
+      "start": 90,
+      "end": 93,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0057",
+      "quote": "扣1分",
+      "start": 130,
+      "end": 133,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0057",
+      "quote": "不扣分",
+      "start": 208,
+      "end": 211,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0057",
+      "quote": "不扣分",
+      "start": 272,
+      "end": 275,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0058",
+      "quote": "扣1分",
+      "start": 49,
+      "end": 52,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0058",
+      "quote": "扣1分",
+      "start": 103,
+      "end": 106,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0058",
+      "quote": "扣1分",
+      "start": 215,
+      "end": 218,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0059",
+      "quote": "扣1分",
+      "start": 87,
+      "end": 90,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0059",
+      "quote": "不扣分",
+      "start": 126,
+      "end": 129,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0061",
+      "quote": "不扣分",
+      "start": 42,
+      "end": 45,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0061",
+      "quote": "不扣分",
+      "start": 82,
+      "end": 85,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0062",
+      "quote": "不扣分",
+      "start": 38,
+      "end": 41,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0064",
+      "quote": "扣1分",
+      "start": 39,
+      "end": 42,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0064",
+      "quote": "扣1分",
+      "start": 83,
+      "end": 86,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0064",
+      "quote": "不扣分",
+      "start": 135,
+      "end": 138,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0064",
+      "quote": "扣1分",
+      "start": 216,
+      "end": 219,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0065",
+      "quote": "扣1分",
+      "start": 35,
+      "end": 38,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0065",
+      "quote": "扣1分",
+      "start": 75,
+      "end": 78,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0065",
+      "quote": "扣1分",
+      "start": 179,
+      "end": 182,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0066",
+      "quote": "扣10分",
+      "start": 19,
+      "end": 23,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0066",
+      "quote": "扣10分",
+      "start": 45,
+      "end": 49,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0066",
+      "quote": "扣10分",
+      "start": 70,
+      "end": 74,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0067",
+      "quote": "扣1分",
+      "start": 35,
+      "end": 38,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0067",
+      "quote": "扣1分",
+      "start": 75,
+      "end": 78,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0067",
+      "quote": "不扣分",
+      "start": 127,
+      "end": 130,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0068",
+      "quote": "扣10分",
+      "start": 20,
+      "end": 24,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0068",
+      "quote": "扣1分",
+      "start": 127,
+      "end": 130,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0068",
+      "quote": "不扣分",
+      "start": 189,
+      "end": 192,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0069",
+      "quote": "不扣分",
+      "start": 59,
+      "end": 62,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0070",
+      "quote": "扣1分",
+      "start": 65,
+      "end": 68,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0070",
+      "quote": "扣1分",
+      "start": 169,
+      "end": 172,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0072",
+      "quote": "不扣分",
+      "start": 59,
+      "end": 62,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0073",
+      "quote": "扣1分",
+      "start": 35,
+      "end": 38,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0073",
+      "quote": "扣1分",
+      "start": 75,
+      "end": 78,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0073",
+      "quote": "不扣分",
+      "start": 118,
+      "end": 121,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0074",
+      "quote": "不扣分",
+      "start": 77,
+      "end": 80,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0074",
+      "quote": "不扣分",
+      "start": 122,
+      "end": 125,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0075",
+      "quote": "不扣分",
+      "start": 35,
+      "end": 38,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0076",
+      "quote": "扣10分",
+      "start": 19,
+      "end": 23,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0076",
+      "quote": "扣10分",
+      "start": 45,
+      "end": 49,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0076",
+      "quote": "扣1分",
+      "start": 86,
+      "end": 89,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0076",
+      "quote": "不扣分",
+      "start": 138,
+      "end": 141,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0076",
+      "quote": "扣1分",
+      "start": 211,
+      "end": 214,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0077",
+      "quote": "不扣分",
+      "start": 79,
+      "end": 82,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0077",
+      "quote": "扣10分",
+      "start": 118,
+      "end": 122,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0078",
+      "quote": "扣1分",
+      "start": 49,
+      "end": 52,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0078",
+      "quote": "扣1分",
+      "start": 103,
+      "end": 106,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0078",
+      "quote": "扣1分",
+      "start": 157,
+      "end": 160,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0078",
+      "quote": "不扣分",
+      "start": 237,
+      "end": 240,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0078",
+      "quote": "扣1分",
+      "start": 317,
+      "end": 320,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0079",
+      "quote": "不扣分",
+      "start": 91,
+      "end": 94,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0081",
+      "quote": "不扣分",
+      "start": 73,
+      "end": 76,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0081",
+      "quote": "不扣分",
+      "start": 137,
+      "end": 140,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0083",
+      "quote": "不扣分",
+      "start": 49,
+      "end": 52,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0084",
+      "quote": "扣1分",
+      "start": 70,
+      "end": 73,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0084",
+      "quote": "不扣分",
+      "start": 113,
+      "end": 116,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0085",
+      "quote": "扣1分",
+      "start": 32,
+      "end": 35,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0085",
+      "quote": "不扣分",
+      "start": 81,
+      "end": 84,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0085",
+      "quote": "不扣分",
+      "start": 142,
+      "end": 145,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0086",
+      "quote": "不扣分",
+      "start": 54,
+      "end": 57,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0087",
+      "quote": "不扣分",
+      "start": 53,
+      "end": 56,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0088",
+      "quote": "不扣分",
+      "start": 62,
+      "end": 65,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0088",
+      "quote": "扣1分",
+      "start": 178,
+      "end": 181,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0088",
+      "quote": "扣1分",
+      "start": 324,
+      "end": 327,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0089",
+      "quote": "不扣分",
+      "start": 37,
+      "end": 40,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0089",
+      "quote": "扣1分",
+      "start": 158,
+      "end": 161,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0089",
+      "quote": "扣1分",
+      "start": 304,
+      "end": 307,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0090",
+      "quote": "扣1分",
+      "start": 50,
+      "end": 53,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0090",
+      "quote": "不扣分",
+      "start": 89,
+      "end": 92,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0090",
+      "quote": "扣1分",
+      "start": 174,
+      "end": 177,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0091",
+      "quote": "扣1分",
+      "start": 50,
+      "end": 53,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0091",
+      "quote": "不扣分",
+      "start": 103,
+      "end": 106,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0091",
+      "quote": "不扣分",
+      "start": 201,
+      "end": 204,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0091",
+      "quote": "扣1分",
+      "start": 337,
+      "end": 340,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0092",
+      "quote": "扣1分",
+      "start": 75,
+      "end": 78,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0092",
+      "quote": "扣1分",
+      "start": 247,
+      "end": 250,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0092",
+      "quote": "扣10分",
+      "start": 268,
+      "end": 272,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0093",
+      "quote": "不扣分",
+      "start": 66,
+      "end": 69,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0094",
+      "quote": "不扣分",
+      "start": 37,
+      "end": 40,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0094",
+      "quote": "不扣分",
+      "start": 77,
+      "end": 80,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0094",
+      "quote": "不扣分",
+      "start": 147,
+      "end": 150,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0095",
+      "quote": "不扣分",
+      "start": 37,
+      "end": 40,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0095",
+      "quote": "不扣分",
+      "start": 97,
+      "end": 100,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0095",
+      "quote": "扣1分",
+      "start": 181,
+      "end": 184,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0096",
+      "quote": "扣1分",
+      "start": 50,
+      "end": 53,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0096",
+      "quote": "扣1分",
+      "start": 121,
+      "end": 124,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0096",
+      "quote": "不扣分",
+      "start": 178,
+      "end": 181,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0096",
+      "quote": "扣1分",
+      "start": 288,
+      "end": 291,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0097",
+      "quote": "不扣分",
+      "start": 55,
+      "end": 58,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0097",
+      "quote": "不扣分",
+      "start": 145,
+      "end": 148,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0097",
+      "quote": "扣1分",
+      "start": 290,
+      "end": 293,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0098",
+      "quote": "不扣分",
+      "start": 37,
+      "end": 40,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0098",
+      "quote": "扣1分",
+      "start": 123,
+      "end": 126,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0098",
+      "quote": "扣1分",
+      "start": 225,
+      "end": 228,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0099",
+      "quote": "不扣分",
+      "start": 37,
+      "end": 40,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0099",
+      "quote": "扣1分",
+      "start": 118,
+      "end": 121,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0099",
+      "quote": "扣1分",
+      "start": 205,
+      "end": 208,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0100",
+      "quote": "不扣分",
+      "start": 37,
+      "end": 40,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0100",
+      "quote": "扣1分",
+      "start": 172,
+      "end": 175,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0100",
+      "quote": "扣1分",
+      "start": 327,
+      "end": 330,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0101",
+      "quote": "扣10分",
+      "start": 14,
+      "end": 18,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0101",
+      "quote": "扣10分",
+      "start": 36,
+      "end": 40,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0101",
+      "quote": "扣10分",
+      "start": 58,
+      "end": 62,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0102",
+      "quote": "不扣分",
+      "start": 41,
+      "end": 44,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0102",
+      "quote": "扣1分",
+      "start": 165,
+      "end": 168,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0102",
+      "quote": "扣1分",
+      "start": 290,
+      "end": 293,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0103",
+      "quote": "不扣分",
+      "start": 57,
+      "end": 60,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0103",
+      "quote": "扣1分",
+      "start": 174,
+      "end": 177,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0103",
+      "quote": "扣1分",
+      "start": 322,
+      "end": 325,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0104",
+      "quote": "不扣分",
+      "start": 67,
+      "end": 70,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0104",
+      "quote": "扣1分",
+      "start": 172,
+      "end": 175,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0104",
+      "quote": "扣1分",
+      "start": 274,
+      "end": 277,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0105",
+      "quote": "扣1分",
+      "start": 81,
+      "end": 84,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0105",
+      "quote": "扣1分",
+      "start": 243,
+      "end": 246,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0105",
+      "quote": "不扣分",
+      "start": 312,
+      "end": 315,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0106",
+      "quote": "不扣分",
+      "start": 44,
+      "end": 47,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0106",
+      "quote": "不扣分",
+      "start": 118,
+      "end": 121,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0106",
+      "quote": "扣1分",
+      "start": 239,
+      "end": 242,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0107",
+      "quote": "不扣分",
+      "start": 41,
+      "end": 44,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0107",
+      "quote": "不扣分",
+      "start": 105,
+      "end": 108,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0108",
+      "quote": "扣1分",
+      "start": 69,
+      "end": 72,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0108",
+      "quote": "扣1分",
+      "start": 212,
+      "end": 215,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0108",
+      "quote": "扣1分",
+      "start": 366,
+      "end": 369,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0109",
+      "quote": "不扣分",
+      "start": 62,
+      "end": 65,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0109",
+      "quote": "扣1分",
+      "start": 220,
+      "end": 223,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0109",
+      "quote": "扣10分",
+      "start": 241,
+      "end": 245,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0110",
+      "quote": "不扣分",
+      "start": 64,
+      "end": 67,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0110",
+      "quote": "不扣分",
+      "start": 112,
+      "end": 115,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0110",
+      "quote": "扣1分",
+      "start": 228,
+      "end": 231,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0110",
+      "quote": "扣1分",
+      "start": 341,
+      "end": 344,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0111",
+      "quote": "不扣分",
+      "start": 48,
+      "end": 51,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0111",
+      "quote": "扣10分",
+      "start": 67,
+      "end": 71,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0111",
+      "quote": "扣1分",
+      "start": 173,
+      "end": 176,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0111",
+      "quote": "扣1分",
+      "start": 310,
+      "end": 313,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0112",
+      "quote": "不扣分",
+      "start": 44,
+      "end": 47,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0112",
+      "quote": "扣1分",
+      "start": 149,
+      "end": 152,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0112",
+      "quote": "不扣分",
+      "start": 203,
+      "end": 206,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0113",
+      "quote": "不扣分",
+      "start": 45,
+      "end": 48,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0113",
+      "quote": "扣1分",
+      "start": 116,
+      "end": 119,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0113",
+      "quote": "不扣分",
+      "start": 176,
+      "end": 179,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0113",
+      "quote": "扣1分",
+      "start": 254,
+      "end": 257,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0114",
+      "quote": "不扣分",
+      "start": 37,
+      "end": 40,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0114",
+      "quote": "扣1分",
+      "start": 136,
+      "end": 139,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0114",
+      "quote": "扣1分",
+      "start": 252,
+      "end": 255,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0115",
+      "quote": "扣1分",
+      "start": 72,
+      "end": 75,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0115",
+      "quote": "扣1分",
+      "start": 228,
+      "end": 231,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0115",
+      "quote": "扣1分",
+      "start": 410,
+      "end": 413,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0116",
+      "quote": "不扣分",
+      "start": 47,
+      "end": 50,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0116",
+      "quote": "扣1分",
+      "start": 117,
+      "end": 120,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0116",
+      "quote": "扣1分",
+      "start": 262,
+      "end": 265,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0116",
+      "quote": "扣1分",
+      "start": 416,
+      "end": 419,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0117",
+      "quote": "不扣分",
+      "start": 44,
+      "end": 47,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0117",
+      "quote": "扣1分",
+      "start": 143,
+      "end": 146,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0117",
+      "quote": "扣1分",
+      "start": 259,
+      "end": 262,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0118",
+      "quote": "扣1分",
+      "start": 74,
+      "end": 77,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0118",
+      "quote": "扣1分",
+      "start": 168,
+      "end": 171,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0118",
+      "quote": "不扣分",
+      "start": 242,
+      "end": 245,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0118",
+      "quote": "不扣分",
+      "start": 299,
+      "end": 302,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0119",
+      "quote": "扣1分",
+      "start": 57,
+      "end": 60,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0119",
+      "quote": "不扣分",
+      "start": 102,
+      "end": 105,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0119",
+      "quote": "扣1分",
+      "start": 246,
+      "end": 249,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0119",
+      "quote": "扣10分",
+      "start": 267,
+      "end": 271,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0120",
+      "quote": "扣1分",
+      "start": 80,
+      "end": 83,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0120",
+      "quote": "扣10分",
+      "start": 101,
+      "end": 105,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0120",
+      "quote": "扣1分",
+      "start": 253,
+      "end": 256,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0121",
+      "quote": "不扣分",
+      "start": 45,
+      "end": 48,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0121",
+      "quote": "不扣分",
+      "start": 113,
+      "end": 116,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0121",
+      "quote": "扣1分",
+      "start": 212,
+      "end": 215,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0121",
+      "quote": "扣1分",
+      "start": 325,
+      "end": 328,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0122",
+      "quote": "扣10分",
+      "start": 21,
+      "end": 25,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0122",
+      "quote": "不扣分",
+      "start": 75,
+      "end": 78,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0122",
+      "quote": "扣10分",
+      "start": 96,
+      "end": 100,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0122",
+      "quote": "扣1分",
+      "start": 281,
+      "end": 284,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0123",
+      "quote": "扣1分",
+      "start": 62,
+      "end": 65,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0123",
+      "quote": "扣1分",
+      "start": 181,
+      "end": 184,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0123",
+      "quote": "扣1分",
+      "start": 334,
+      "end": 337,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0124",
+      "quote": "扣1分",
+      "start": 81,
+      "end": 84,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0124",
+      "quote": "扣1分",
+      "start": 273,
+      "end": 276,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0124",
+      "quote": "扣1分",
+      "start": 501,
+      "end": 504,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0125",
+      "quote": "不扣分",
+      "start": 56,
+      "end": 59,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0125",
+      "quote": "不扣分",
+      "start": 112,
+      "end": 115,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0125",
+      "quote": "扣1分",
+      "start": 197,
+      "end": 200,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0126",
+      "quote": "扣1分",
+      "start": 66,
+      "end": 69,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0126",
+      "quote": "不扣分",
+      "start": 105,
+      "end": 108,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0126",
+      "quote": "不扣分",
+      "start": 161,
+      "end": 164,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0127",
+      "quote": "扣1分",
+      "start": 76,
+      "end": 79,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0127",
+      "quote": "不扣分",
+      "start": 117,
+      "end": 120,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0127",
+      "quote": "扣1分",
+      "start": 260,
+      "end": 263,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0127",
+      "quote": "扣1分",
+      "start": 414,
+      "end": 417,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0128",
+      "quote": "不扣分",
+      "start": 43,
+      "end": 46,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0128",
+      "quote": "不扣分",
+      "start": 122,
+      "end": 125,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0128",
+      "quote": "扣1分",
+      "start": 242,
+      "end": 245,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0129",
+      "quote": "不扣分",
+      "start": 45,
+      "end": 48,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0129",
+      "quote": "扣1分",
+      "start": 130,
+      "end": 133,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0129",
+      "quote": "不扣分",
+      "start": 173,
+      "end": 176,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0129",
+      "quote": "不扣分",
+      "start": 235,
+      "end": 238,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0130",
+      "quote": "不扣分",
+      "start": 41,
+      "end": 44,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0130",
+      "quote": "扣1分",
+      "start": 179,
+      "end": 182,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0130",
+      "quote": "扣1分",
+      "start": 333,
+      "end": 336,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0131",
+      "quote": "不扣分",
+      "start": 37,
+      "end": 40,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0131",
+      "quote": "扣1分",
+      "start": 155,
+      "end": 158,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0131",
+      "quote": "扣1分",
+      "start": 310,
+      "end": 313,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0132",
+      "quote": "不扣分",
+      "start": 45,
+      "end": 48,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0132",
+      "quote": "不扣分",
+      "start": 98,
+      "end": 101,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0132",
+      "quote": "扣1分",
+      "start": 319,
+      "end": 322,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0132",
+      "quote": "扣1分",
+      "start": 525,
+      "end": 528,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0133",
+      "quote": "扣1分",
+      "start": 69,
+      "end": 72,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0133",
+      "quote": "扣1分",
+      "start": 228,
+      "end": 231,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0133",
+      "quote": "扣1分",
+      "start": 339,
+      "end": 342,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0134",
+      "quote": "不扣分",
+      "start": 57,
+      "end": 60,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0134",
+      "quote": "扣1分",
+      "start": 159,
+      "end": 162,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0134",
+      "quote": "扣1分",
+      "start": 272,
+      "end": 275,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0135",
+      "quote": "不扣分",
+      "start": 43,
+      "end": 46,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0135",
+      "quote": "不扣分",
+      "start": 105,
+      "end": 108,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0135",
+      "quote": "扣1分",
+      "start": 270,
+      "end": 273,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0135",
+      "quote": "扣10分",
+      "start": 291,
+      "end": 295,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0136",
+      "quote": "扣1分",
+      "start": 37,
+      "end": 40,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0136",
+      "quote": "不扣分",
+      "start": 98,
+      "end": 101,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0136",
+      "quote": "不扣分",
+      "start": 192,
+      "end": 195,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0136",
+      "quote": "扣1分",
+      "start": 313,
+      "end": 316,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0137",
+      "quote": "不扣分",
+      "start": 45,
+      "end": 48,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0137",
+      "quote": "不扣分",
+      "start": 91,
+      "end": 94,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0137",
+      "quote": "扣1分",
+      "start": 207,
+      "end": 210,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0137",
+      "quote": "扣1分",
+      "start": 329,
+      "end": 332,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0138",
+      "quote": "不扣分",
+      "start": 53,
+      "end": 56,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0138",
+      "quote": "不扣分",
+      "start": 102,
+      "end": 105,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0139",
+      "quote": "不扣分",
+      "start": 56,
+      "end": 59,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0139",
+      "quote": "扣1分",
+      "start": 137,
+      "end": 140,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0139",
+      "quote": "扣1分",
+      "start": 226,
+      "end": 229,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0140",
+      "quote": "扣1分",
+      "start": 50,
+      "end": 53,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0140",
+      "quote": "不扣分",
+      "start": 102,
+      "end": 105,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0140",
+      "quote": "不扣分",
+      "start": 176,
+      "end": 179,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0140",
+      "quote": "扣1分",
+      "start": 271,
+      "end": 274,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0141",
+      "quote": "不扣分",
+      "start": 50,
+      "end": 53,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0141",
+      "quote": "扣1分",
+      "start": 178,
+      "end": 181,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0141",
+      "quote": "扣1分",
+      "start": 324,
+      "end": 327,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0142",
+      "quote": "扣1分",
+      "start": 50,
+      "end": 53,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0142",
+      "quote": "不扣分",
+      "start": 98,
+      "end": 101,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0142",
+      "quote": "不扣分",
+      "start": 156,
+      "end": 159,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0142",
+      "quote": "扣1分",
+      "start": 254,
+      "end": 257,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0143",
+      "quote": "不扣分",
+      "start": 58,
+      "end": 61,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0143",
+      "quote": "不扣分",
+      "start": 113,
+      "end": 116,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0143",
+      "quote": "不扣分",
+      "start": 174,
+      "end": 177,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0143",
+      "quote": "不扣分",
+      "start": 258,
+      "end": 261,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0144",
+      "quote": "不扣分",
+      "start": 43,
+      "end": 46,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0144",
+      "quote": "扣1分",
+      "start": 128,
+      "end": 131,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0144",
+      "quote": "扣1分",
+      "start": 249,
+      "end": 252,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0145",
+      "quote": "不扣分",
+      "start": 37,
+      "end": 40,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0145",
+      "quote": "扣1分",
+      "start": 124,
+      "end": 127,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0146",
+      "quote": "不扣分",
+      "start": 37,
+      "end": 40,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0146",
+      "quote": "不扣分",
+      "start": 97,
+      "end": 100,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0146",
+      "quote": "不扣分",
+      "start": 144,
+      "end": 147,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0147",
+      "quote": "不扣分",
+      "start": 56,
+      "end": 59,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0147",
+      "quote": "不扣分",
+      "start": 112,
+      "end": 115,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0148",
+      "quote": "不扣分",
+      "start": 37,
+      "end": 40,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0148",
+      "quote": "不扣分",
+      "start": 94,
+      "end": 97,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0148",
+      "quote": "扣1分",
+      "start": 211,
+      "end": 214,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0148",
+      "quote": "扣1分",
+      "start": 345,
+      "end": 348,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0149",
+      "quote": "扣10分",
+      "start": 21,
+      "end": 25,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0149",
+      "quote": "不扣分",
+      "start": 70,
+      "end": 73,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0149",
+      "quote": "不扣分",
+      "start": 126,
+      "end": 129,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0150",
+      "quote": "不扣分",
+      "start": 42,
+      "end": 45,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0150",
+      "quote": "扣1分",
+      "start": 141,
+      "end": 144,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0150",
+      "quote": "扣1分",
+      "start": 245,
+      "end": 248,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0151",
+      "quote": "不扣分",
+      "start": 56,
+      "end": 59,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0151",
+      "quote": "不扣分",
+      "start": 112,
+      "end": 115,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0152",
+      "quote": "不扣分",
+      "start": 56,
+      "end": 59,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0152",
+      "quote": "不扣分",
+      "start": 117,
+      "end": 120,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0152",
+      "quote": "扣1分",
+      "start": 305,
+      "end": 308,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0152",
+      "quote": "扣1分",
+      "start": 526,
+      "end": 529,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0153",
+      "quote": "不扣分",
+      "start": 41,
+      "end": 44,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0153",
+      "quote": "扣1分",
+      "start": 145,
+      "end": 148,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0153",
+      "quote": "扣1分",
+      "start": 285,
+      "end": 288,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0154",
+      "quote": "不扣分",
+      "start": 45,
+      "end": 48,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0154",
+      "quote": "不扣分",
+      "start": 102,
+      "end": 105,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0154",
+      "quote": "扣1分",
+      "start": 183,
+      "end": 186,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0154",
+      "quote": "扣1分",
+      "start": 296,
+      "end": 299,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0155",
+      "quote": "扣1分",
+      "start": 67,
+      "end": 70,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0155",
+      "quote": "不扣分",
+      "start": 109,
+      "end": 112,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0155",
+      "quote": "不扣分",
+      "start": 169,
+      "end": 172,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0155",
+      "quote": "扣1分",
+      "start": 253,
+      "end": 256,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0156",
+      "quote": "不扣分",
+      "start": 38,
+      "end": 41,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0156",
+      "quote": "不扣分",
+      "start": 77,
+      "end": 80,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0156",
+      "quote": "不扣分",
+      "start": 148,
+      "end": 151,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0157",
+      "quote": "扣1分",
+      "start": 62,
+      "end": 65,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0157",
+      "quote": "扣1分",
+      "start": 181,
+      "end": 184,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0157",
+      "quote": "扣1分",
+      "start": 334,
+      "end": 337,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0158",
+      "quote": "不扣分",
+      "start": 45,
+      "end": 48,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0158",
+      "quote": "不扣分",
+      "start": 91,
+      "end": 94,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0158",
+      "quote": "不扣分",
+      "start": 151,
+      "end": 154,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0158",
+      "quote": "扣1分",
+      "start": 266,
+      "end": 269,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0159",
+      "quote": "扣1分",
+      "start": 74,
+      "end": 77,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0159",
+      "quote": "不扣分",
+      "start": 128,
+      "end": 131,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0159",
+      "quote": "不扣分",
+      "start": 186,
+      "end": 189,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0159",
+      "quote": "不扣分",
+      "start": 262,
+      "end": 265,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0160",
+      "quote": "不扣分",
+      "start": 37,
+      "end": 40,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0160",
+      "quote": "扣1分",
+      "start": 122,
+      "end": 125,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0160",
+      "quote": "扣1分",
+      "start": 224,
+      "end": 227,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0161",
+      "quote": "不扣分",
+      "start": 63,
+      "end": 66,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0161",
+      "quote": "不扣分",
+      "start": 123,
+      "end": 126,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0161",
+      "quote": "不扣分",
+      "start": 192,
+      "end": 195,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0162",
+      "quote": "扣1分",
+      "start": 61,
+      "end": 64,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0162",
+      "quote": "不扣分",
+      "start": 121,
+      "end": 124,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0162",
+      "quote": "扣1分",
+      "start": 205,
+      "end": 208,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0163",
+      "quote": "不扣分",
+      "start": 56,
+      "end": 59,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0163",
+      "quote": "扣1分",
+      "start": 142,
+      "end": 145,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0163",
+      "quote": "扣1分",
+      "start": 244,
+      "end": 247,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0164",
+      "quote": "扣1分",
+      "start": 66,
+      "end": 69,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0164",
+      "quote": "扣1分",
+      "start": 180,
+      "end": 183,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0164",
+      "quote": "扣1分",
+      "start": 311,
+      "end": 314,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0165",
+      "quote": "扣1分",
+      "start": 37,
+      "end": 40,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0165",
+      "quote": "不扣分",
+      "start": 86,
+      "end": 89,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0165",
+      "quote": "扣1分",
+      "start": 241,
+      "end": 244,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0165",
+      "quote": "扣1分",
+      "start": 416,
+      "end": 419,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0166",
+      "quote": "不扣分",
+      "start": 45,
+      "end": 48,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0166",
+      "quote": "不扣分",
+      "start": 97,
+      "end": 100,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0166",
+      "quote": "不扣分",
+      "start": 154,
+      "end": 157,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0167",
+      "quote": "不扣分",
+      "start": 56,
+      "end": 59,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0167",
+      "quote": "扣1分",
+      "start": 208,
+      "end": 211,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0167",
+      "quote": "扣1分",
+      "start": 397,
+      "end": 400,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0168",
+      "quote": "不扣分",
+      "start": 52,
+      "end": 55,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0168",
+      "quote": "不扣分",
+      "start": 126,
+      "end": 129,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0168",
+      "quote": "扣1分",
+      "start": 221,
+      "end": 224,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0169",
+      "quote": "不扣分",
+      "start": 59,
+      "end": 62,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0169",
+      "quote": "不扣分",
+      "start": 120,
+      "end": 123,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0169",
+      "quote": "扣1分",
+      "start": 227,
+      "end": 230,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0170",
+      "quote": "不扣分",
+      "start": 43,
+      "end": 46,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0170",
+      "quote": "扣1分",
+      "start": 124,
+      "end": 127,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0170",
+      "quote": "扣1分",
+      "start": 235,
+      "end": 238,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0171",
+      "quote": "不扣分",
+      "start": 43,
+      "end": 46,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0171",
+      "quote": "不扣分",
+      "start": 112,
+      "end": 115,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0172",
+      "quote": "扣1分",
+      "start": 62,
+      "end": 65,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0172",
+      "quote": "扣1分",
+      "start": 176,
+      "end": 179,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0172",
+      "quote": "扣1分",
+      "start": 307,
+      "end": 310,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0173",
+      "quote": "不扣分",
+      "start": 41,
+      "end": 44,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0173",
+      "quote": "扣10分",
+      "start": 62,
+      "end": 66,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0173",
+      "quote": "扣1分",
+      "start": 159,
+      "end": 162,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0174",
+      "quote": "不扣分",
+      "start": 37,
+      "end": 40,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0174",
+      "quote": "扣1分",
+      "start": 118,
+      "end": 121,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0174",
+      "quote": "扣1分",
+      "start": 215,
+      "end": 218,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0267",
+      "quote": "不扣分",
+      "start": 26,
+      "end": 29,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0267",
+      "quote": "不扣分",
+      "start": 57,
+      "end": 60,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0267",
+      "quote": "不扣分",
+      "start": 91,
+      "end": 94,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0267",
+      "quote": "不扣分",
+      "start": 131,
+      "end": 134,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0267",
+      "quote": "不扣分",
+      "start": 161,
+      "end": 164,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0275",
+      "quote": "不扣分",
+      "start": 133,
+      "end": 136,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0285",
+      "quote": "不扣分",
+      "start": 116,
+      "end": 119,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0288",
+      "quote": "不扣分",
+      "start": 65,
+      "end": 68,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0290",
+      "quote": "不扣分",
+      "start": 231,
+      "end": 234,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0293",
+      "quote": "不扣分",
+      "start": 86,
+      "end": 89,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0311",
+      "quote": "不扣分",
+      "start": 26,
+      "end": 29,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0314",
+      "quote": "不扣分",
+      "start": 26,
+      "end": 29,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0314",
+      "quote": "不扣分",
+      "start": 57,
+      "end": 60,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0314",
+      "quote": "不扣分",
+      "start": 91,
+      "end": 94,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0314",
+      "quote": "不扣分",
+      "start": 131,
+      "end": 134,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0314",
+      "quote": "不扣分",
+      "start": 161,
+      "end": 164,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0318",
+      "quote": "不扣分",
+      "start": 139,
+      "end": 142,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0331",
+      "quote": "不扣分",
+      "start": 73,
+      "end": 76,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0347",
+      "quote": "不扣分",
+      "start": 26,
+      "end": 29,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0347",
+      "quote": "不扣分",
+      "start": 57,
+      "end": 60,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0347",
+      "quote": "不扣分",
+      "start": 91,
+      "end": 94,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0347",
+      "quote": "不扣分",
+      "start": 131,
+      "end": 134,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0347",
+      "quote": "不扣分",
+      "start": 161,
+      "end": 164,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0435",
+      "quote": "扣1分",
+      "start": 89,
+      "end": 92,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0435",
+      "quote": "扣10分",
+      "start": 110,
+      "end": 114,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0435",
+      "quote": "扣1分",
+      "start": 185,
+      "end": 188,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0436",
+      "quote": "不扣分",
+      "start": 42,
+      "end": 45,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0436",
+      "quote": "扣1分",
+      "start": 125,
+      "end": 128,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0436",
+      "quote": "扣10分",
+      "start": 146,
+      "end": 150,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0436",
+      "quote": "扣10分",
+      "start": 168,
+      "end": 172,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0438",
+      "quote": "不扣分",
+      "start": 45,
+      "end": 48,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0438",
+      "quote": "不扣分",
+      "start": 113,
+      "end": 116,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0438",
+      "quote": "不扣分",
+      "start": 152,
+      "end": 155,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0438",
+      "quote": "不扣分",
+      "start": 195,
+      "end": 198,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0439",
+      "quote": "扣1分",
+      "start": 74,
+      "end": 77,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0439",
+      "quote": "不扣分",
+      "start": 116,
+      "end": 119,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0439",
+      "quote": "扣1分",
+      "start": 230,
+      "end": 233,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0439",
+      "quote": "扣1分",
+      "start": 371,
+      "end": 374,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0440",
+      "quote": "不扣分",
+      "start": 43,
+      "end": 46,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0440",
+      "quote": "不扣分",
+      "start": 85,
+      "end": 88,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0440",
+      "quote": "扣10分",
+      "start": 106,
+      "end": 110,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0441",
+      "quote": "不扣分",
+      "start": 44,
+      "end": 47,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0441",
+      "quote": "不扣分",
+      "start": 92,
+      "end": 95,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0441",
+      "quote": "不扣分",
+      "start": 152,
+      "end": 155,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0441",
+      "quote": "不扣分",
+      "start": 198,
+      "end": 201,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0442",
+      "quote": "不扣分",
+      "start": 50,
+      "end": 53,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0442",
+      "quote": "扣1分",
+      "start": 190,
+      "end": 193,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0442",
+      "quote": "扣1分",
+      "start": 359,
+      "end": 362,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0443",
+      "quote": "不扣分",
+      "start": 69,
+      "end": 72,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0443",
+      "quote": "不扣分",
+      "start": 108,
+      "end": 111,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0444",
+      "quote": "不扣分",
+      "start": 40,
+      "end": 43,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0444",
+      "quote": "不扣分",
+      "start": 89,
+      "end": 92,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0445",
+      "quote": "不扣分",
+      "start": 49,
+      "end": 52,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0445",
+      "quote": "不扣分",
+      "start": 124,
+      "end": 127,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0445",
+      "quote": "扣1分",
+      "start": 235,
+      "end": 238,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0446",
+      "quote": "不扣分",
+      "start": 43,
+      "end": 46,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0446",
+      "quote": "不扣分",
+      "start": 103,
+      "end": 106,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0446",
+      "quote": "不扣分",
+      "start": 164,
+      "end": 167,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0447",
+      "quote": "扣1分",
+      "start": 80,
+      "end": 83,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0447",
+      "quote": "不扣分",
+      "start": 154,
+      "end": 157,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0447",
+      "quote": "不扣分",
+      "start": 211,
+      "end": 214,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0448",
+      "quote": "不扣分",
+      "start": 43,
+      "end": 46,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0448",
+      "quote": "不扣分",
+      "start": 103,
+      "end": 106,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0448",
+      "quote": "不扣分",
+      "start": 149,
+      "end": 152,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0449",
+      "quote": "不扣分",
+      "start": 55,
+      "end": 58,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0449",
+      "quote": "扣10分",
+      "start": 76,
+      "end": 80,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0449",
+      "quote": "扣10分",
+      "start": 98,
+      "end": 102,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0450",
+      "quote": "扣1分",
+      "start": 75,
+      "end": 78,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0450",
+      "quote": "不扣分",
+      "start": 118,
+      "end": 121,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0450",
+      "quote": "不扣分",
+      "start": 164,
+      "end": 167,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0451",
+      "quote": "扣1分",
+      "start": 77,
+      "end": 80,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0451",
+      "quote": "扣1分",
+      "start": 159,
+      "end": 162,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0451",
+      "quote": "不扣分",
+      "start": 230,
+      "end": 233,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0451",
+      "quote": "扣1分",
+      "start": 343,
+      "end": 346,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0452",
+      "quote": "不扣分",
+      "start": 44,
+      "end": 47,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0452",
+      "quote": "不扣分",
+      "start": 92,
+      "end": 95,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0452",
+      "quote": "不扣分",
+      "start": 152,
+      "end": 155,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0452",
+      "quote": "不扣分",
+      "start": 198,
+      "end": 201,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0453",
+      "quote": "不扣分",
+      "start": 58,
+      "end": 61,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0453",
+      "quote": "扣1分",
+      "start": 196,
+      "end": 199,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0453",
+      "quote": "扣1分",
+      "start": 361,
+      "end": 364,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0454",
+      "quote": "不扣分",
+      "start": 45,
+      "end": 48,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0454",
+      "quote": "不扣分",
+      "start": 95,
+      "end": 98,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0454",
+      "quote": "扣1分",
+      "start": 245,
+      "end": 248,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0454",
+      "quote": "扣1分",
+      "start": 356,
+      "end": 359,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0455",
+      "quote": "扣1分",
+      "start": 89,
+      "end": 92,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0455",
+      "quote": "不扣分",
+      "start": 128,
+      "end": 131,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0456",
+      "quote": "扣1分",
+      "start": 102,
+      "end": 105,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0456",
+      "quote": "不扣分",
+      "start": 142,
+      "end": 145,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0456",
+      "quote": "不扣分",
+      "start": 209,
+      "end": 212,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0457",
+      "quote": "扣1分",
+      "start": 89,
+      "end": 92,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0457",
+      "quote": "不扣分",
+      "start": 128,
+      "end": 131,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0458",
+      "quote": "不扣分",
+      "start": 39,
+      "end": 42,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0458",
+      "quote": "不扣分",
+      "start": 78,
+      "end": 81,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0458",
+      "quote": "不扣分",
+      "start": 120,
+      "end": 123,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0459",
+      "quote": "不扣分",
+      "start": 45,
+      "end": 48,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0459",
+      "quote": "扣1分",
+      "start": 123,
+      "end": 126,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0459",
+      "quote": "扣1分",
+      "start": 238,
+      "end": 241,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0459",
+      "quote": "扣1分",
+      "start": 356,
+      "end": 359,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0460",
+      "quote": "扣10分",
+      "start": 21,
+      "end": 25,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0460",
+      "quote": "扣1分",
+      "start": 148,
+      "end": 151,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0460",
+      "quote": "扣10分",
+      "start": 169,
+      "end": 173,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0460",
+      "quote": "扣10分",
+      "start": 191,
+      "end": 195,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0461",
+      "quote": "不扣分",
+      "start": 37,
+      "end": 40,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0461",
+      "quote": "不扣分",
+      "start": 97,
+      "end": 100,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0461",
+      "quote": "不扣分",
+      "start": 143,
+      "end": 146,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0462",
+      "quote": "不扣分",
+      "start": 37,
+      "end": 40,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0462",
+      "quote": "扣1分",
+      "start": 150,
+      "end": 153,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0462",
+      "quote": "扣1分",
+      "start": 271,
+      "end": 274,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0463",
+      "quote": "不扣分",
+      "start": 43,
+      "end": 46,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0463",
+      "quote": "不扣分",
+      "start": 86,
+      "end": 89,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0463",
+      "quote": "扣1分",
+      "start": 219,
+      "end": 222,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0463",
+      "quote": "扣1分",
+      "start": 361,
+      "end": 364,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0464",
+      "quote": "不扣分",
+      "start": 49,
+      "end": 52,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0464",
+      "quote": "不扣分",
+      "start": 106,
+      "end": 109,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0464",
+      "quote": "不扣分",
+      "start": 167,
+      "end": 170,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0465",
+      "quote": "扣10分",
+      "start": 16,
+      "end": 20,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0465",
+      "quote": "不扣分",
+      "start": 84,
+      "end": 87,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0466",
+      "quote": "不扣分",
+      "start": 37,
+      "end": 40,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0466",
+      "quote": "不扣分",
+      "start": 78,
+      "end": 81,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0466",
+      "quote": "不扣分",
+      "start": 120,
+      "end": 123,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0467",
+      "quote": "不扣分",
+      "start": 45,
+      "end": 48,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0467",
+      "quote": "扣1分",
+      "start": 132,
+      "end": 135,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0467",
+      "quote": "不扣分",
+      "start": 171,
+      "end": 174,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0467",
+      "quote": "不扣分",
+      "start": 239,
+      "end": 242,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0470",
+      "quote": "扣1分",
+      "start": 47,
+      "end": 50,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0470",
+      "quote": "不扣分",
+      "start": 92,
+      "end": 95,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0470",
+      "quote": "扣1分",
+      "start": 192,
+      "end": 195,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0470",
+      "quote": "不扣分",
+      "start": 234,
+      "end": 237,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0471",
+      "quote": "不扣分",
+      "start": 40,
+      "end": 43,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0471",
+      "quote": "扣1分",
+      "start": 172,
+      "end": 175,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0471",
+      "quote": "扣1分",
+      "start": 313,
+      "end": 316,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0472",
+      "quote": "扣1分",
+      "start": 59,
+      "end": 62,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0472",
+      "quote": "不扣分",
+      "start": 99,
+      "end": 102,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0472",
+      "quote": "不扣分",
+      "start": 141,
+      "end": 144,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0473",
+      "quote": "扣10分",
+      "start": 21,
+      "end": 25,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0473",
+      "quote": "扣1分",
+      "start": 122,
+      "end": 125,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0473",
+      "quote": "扣10分",
+      "start": 143,
+      "end": 147,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0473",
+      "quote": "扣10分",
+      "start": 165,
+      "end": 169,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0474",
+      "quote": "不扣分",
+      "start": 36,
+      "end": 39,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0474",
+      "quote": "不扣分",
+      "start": 76,
+      "end": 79,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0474",
+      "quote": "不扣分",
+      "start": 138,
+      "end": 141,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0475",
+      "quote": "不扣分",
+      "start": 53,
+      "end": 56,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0475",
+      "quote": "扣1分",
+      "start": 167,
+      "end": 170,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0475",
+      "quote": "扣1分",
+      "start": 305,
+      "end": 308,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0476",
+      "quote": "不扣分",
+      "start": 37,
+      "end": 40,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0476",
+      "quote": "不扣分",
+      "start": 135,
+      "end": 138,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0476",
+      "quote": "扣1分",
+      "start": 300,
+      "end": 303,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0477",
+      "quote": "不扣分",
+      "start": 63,
+      "end": 66,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0477",
+      "quote": "不扣分",
+      "start": 138,
+      "end": 141,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0477",
+      "quote": "不扣分",
+      "start": 216,
+      "end": 219,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0478",
+      "quote": "不扣分",
+      "start": 49,
+      "end": 52,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0478",
+      "quote": "不扣分",
+      "start": 88,
+      "end": 91,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0478",
+      "quote": "不扣分",
+      "start": 131,
+      "end": 134,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0479",
+      "quote": "不扣分",
+      "start": 43,
+      "end": 46,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0479",
+      "quote": "不扣分",
+      "start": 82,
+      "end": 85,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0479",
+      "quote": "不扣分",
+      "start": 148,
+      "end": 151,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0480",
+      "quote": "不扣分",
+      "start": 37,
+      "end": 40,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0480",
+      "quote": "不扣分",
+      "start": 83,
+      "end": 86,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0481",
+      "quote": "不扣分",
+      "start": 43,
+      "end": 46,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0481",
+      "quote": "不扣分",
+      "start": 117,
+      "end": 120,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0481",
+      "quote": "扣1分",
+      "start": 218,
+      "end": 221,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0482",
+      "quote": "扣10分",
+      "start": 21,
+      "end": 25,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0482",
+      "quote": "扣1分",
+      "start": 112,
+      "end": 115,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0482",
+      "quote": "扣1分",
+      "start": 264,
+      "end": 267,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0482",
+      "quote": "不扣分",
+      "start": 307,
+      "end": 310,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0483",
+      "quote": "扣1分",
+      "start": 86,
+      "end": 89,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0483",
+      "quote": "不扣分",
+      "start": 161,
+      "end": 164,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0483",
+      "quote": "不扣分",
+      "start": 219,
+      "end": 222,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0484",
+      "quote": "不扣分",
+      "start": 21,
+      "end": 24,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0484",
+      "quote": "扣1分",
+      "start": 135,
+      "end": 138,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0484",
+      "quote": "扣1分",
+      "start": 252,
+      "end": 255,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0485",
+      "quote": "扣1分",
+      "start": 67,
+      "end": 70,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0485",
+      "quote": "不扣分",
+      "start": 115,
+      "end": 118,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0485",
+      "quote": "不扣分",
+      "start": 189,
+      "end": 192,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0485",
+      "quote": "扣1分",
+      "start": 289,
+      "end": 292,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0486",
+      "quote": "扣1分",
+      "start": 81,
+      "end": 84,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0486",
+      "quote": "扣1分",
+      "start": 180,
+      "end": 183,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0486",
+      "quote": "扣1分",
+      "start": 309,
+      "end": 312,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0487",
+      "quote": "不扣分",
+      "start": 45,
+      "end": 48,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0487",
+      "quote": "不扣分",
+      "start": 93,
+      "end": 96,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0487",
+      "quote": "不扣分",
+      "start": 168,
+      "end": 171,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0487",
+      "quote": "不扣分",
+      "start": 243,
+      "end": 246,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0488",
+      "quote": "不扣分",
+      "start": 62,
+      "end": 65,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0488",
+      "quote": "不扣分",
+      "start": 102,
+      "end": 105,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0488",
+      "quote": "不扣分",
+      "start": 145,
+      "end": 148,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0489",
+      "quote": "扣1分",
+      "start": 70,
+      "end": 73,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0489",
+      "quote": "扣1分",
+      "start": 169,
+      "end": 172,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0489",
+      "quote": "扣10分",
+      "start": 190,
+      "end": 194,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0491",
+      "quote": "不扣分",
+      "start": 45,
+      "end": 48,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0491",
+      "quote": "不扣分",
+      "start": 87,
+      "end": 90,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0491",
+      "quote": "扣1分",
+      "start": 201,
+      "end": 204,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0491",
+      "quote": "扣1分",
+      "start": 318,
+      "end": 321,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0492",
+      "quote": "扣1分",
+      "start": 92,
+      "end": 95,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0492",
+      "quote": "扣10分",
+      "start": 113,
+      "end": 117,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0492",
+      "quote": "扣10分",
+      "start": 135,
+      "end": 139,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0494",
+      "quote": "不扣分",
+      "start": 45,
+      "end": 48,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0494",
+      "quote": "不扣分",
+      "start": 87,
+      "end": 90,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0494",
+      "quote": "不扣分",
+      "start": 147,
+      "end": 150,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0494",
+      "quote": "扣1分",
+      "start": 236,
+      "end": 239,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0495",
+      "quote": "扣1分",
+      "start": 50,
+      "end": 53,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0495",
+      "quote": "不扣分",
+      "start": 98,
+      "end": 101,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0495",
+      "quote": "不扣分",
+      "start": 172,
+      "end": 175,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0495",
+      "quote": "不扣分",
+      "start": 249,
+      "end": 252,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0496",
+      "quote": "扣1分",
+      "start": 84,
+      "end": 87,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0496",
+      "quote": "不扣分",
+      "start": 141,
+      "end": 144,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0496",
+      "quote": "扣1分",
+      "start": 226,
+      "end": 229,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0497",
+      "quote": "扣1分",
+      "start": 74,
+      "end": 77,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0497",
+      "quote": "不扣分",
+      "start": 116,
+      "end": 119,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0497",
+      "quote": "不扣分",
+      "start": 191,
+      "end": 194,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0497",
+      "quote": "扣1分",
+      "start": 292,
+      "end": 295,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0498",
+      "quote": "扣1分",
+      "start": 144,
+      "end": 147,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0498",
+      "quote": "扣1分",
+      "start": 248,
+      "end": 251,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0498",
+      "quote": "扣1分",
+      "start": 355,
+      "end": 358,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0499",
+      "quote": "不扣分",
+      "start": 37,
+      "end": 40,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0499",
+      "quote": "不扣分",
+      "start": 76,
+      "end": 79,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0499",
+      "quote": "扣1分",
+      "start": 172,
+      "end": 175,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0500",
+      "quote": "扣1分",
+      "start": 87,
+      "end": 90,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0500",
+      "quote": "扣1分",
+      "start": 212,
+      "end": 215,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0500",
+      "quote": "扣1分",
+      "start": 340,
+      "end": 343,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0501",
+      "quote": "扣1分",
+      "start": 83,
+      "end": 86,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0501",
+      "quote": "扣1分",
+      "start": 197,
+      "end": 200,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0501",
+      "quote": "扣1分",
+      "start": 314,
+      "end": 317,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0502",
+      "quote": "扣1分",
+      "start": 144,
+      "end": 147,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0502",
+      "quote": "扣1分",
+      "start": 248,
+      "end": 251,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0502",
+      "quote": "扣1分",
+      "start": 355,
+      "end": 358,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0503",
+      "quote": "不扣分",
+      "start": 43,
+      "end": 46,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0503",
+      "quote": "不扣分",
+      "start": 89,
+      "end": 92,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0503",
+      "quote": "不扣分",
+      "start": 134,
+      "end": 137,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0504",
+      "quote": "扣1分",
+      "start": 50,
+      "end": 53,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0504",
+      "quote": "不扣分",
+      "start": 98,
+      "end": 101,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0504",
+      "quote": "扣10分",
+      "start": 119,
+      "end": 123,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0504",
+      "quote": "扣10分",
+      "start": 141,
+      "end": 145,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0505",
+      "quote": "扣1分",
+      "start": 144,
+      "end": 147,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0505",
+      "quote": "扣1分",
+      "start": 248,
+      "end": 251,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0505",
+      "quote": "扣1分",
+      "start": 355,
+      "end": 358,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0506",
+      "quote": "不扣分",
+      "start": 43,
+      "end": 46,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0506",
+      "quote": "不扣分",
+      "start": 85,
+      "end": 88,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0506",
+      "quote": "不扣分",
+      "start": 130,
+      "end": 133,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0508",
+      "quote": "不扣分",
+      "start": 43,
+      "end": 46,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0508",
+      "quote": "不扣分",
+      "start": 86,
+      "end": 89,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0508",
+      "quote": "扣1分",
+      "start": 201,
+      "end": 204,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0508",
+      "quote": "不扣分",
+      "start": 279,
+      "end": 282,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0509",
+      "quote": "扣1分",
+      "start": 92,
+      "end": 95,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0509",
+      "quote": "不扣分",
+      "start": 150,
+      "end": 153,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0509",
+      "quote": "不扣分",
+      "start": 237,
+      "end": 240,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0510",
+      "quote": "扣1分",
+      "start": 67,
+      "end": 70,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0510",
+      "quote": "扣1分",
+      "start": 155,
+      "end": 158,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0510",
+      "quote": "扣10分",
+      "start": 176,
+      "end": 180,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0510",
+      "quote": "不扣分",
+      "start": 255,
+      "end": 258,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0511",
+      "quote": "扣1分",
+      "start": 50,
+      "end": 53,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0511",
+      "quote": "扣1分",
+      "start": 142,
+      "end": 145,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0511",
+      "quote": "不扣分",
+      "start": 196,
+      "end": 199,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0511",
+      "quote": "不扣分",
+      "start": 279,
+      "end": 282,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0512",
+      "quote": "扣10分",
+      "start": 14,
+      "end": 18,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0512",
+      "quote": "扣1分",
+      "start": 126,
+      "end": 129,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0512",
+      "quote": "扣1分",
+      "start": 235,
+      "end": 238,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0513",
+      "quote": "不扣分",
+      "start": 41,
+      "end": 44,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0513",
+      "quote": "不扣分",
+      "start": 83,
+      "end": 86,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0513",
+      "quote": "扣1分",
+      "start": 183,
+      "end": 186,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0513",
+      "quote": "扣1分",
+      "start": 289,
+      "end": 292,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0514",
+      "quote": "不扣分",
+      "start": 46,
+      "end": 49,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0514",
+      "quote": "扣1分",
+      "start": 148,
+      "end": 151,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0514",
+      "quote": "不扣分",
+      "start": 187,
+      "end": 190,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0515",
+      "quote": "不扣分",
+      "start": 37,
+      "end": 40,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0515",
+      "quote": "不扣分",
+      "start": 76,
+      "end": 79,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0515",
+      "quote": "不扣分",
+      "start": 134,
+      "end": 137,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0516",
+      "quote": "扣1分",
+      "start": 73,
+      "end": 76,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0516",
+      "quote": "扣1分",
+      "start": 157,
+      "end": 160,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0516",
+      "quote": "扣1分",
+      "start": 287,
+      "end": 290,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0516",
+      "quote": "扣10分",
+      "start": 308,
+      "end": 312,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0517",
+      "quote": "扣1分",
+      "start": 65,
+      "end": 68,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0517",
+      "quote": "扣1分",
+      "start": 171,
+      "end": 174,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0517",
+      "quote": "扣1分",
+      "start": 254,
+      "end": 257,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0517",
+      "quote": "不扣分",
+      "start": 318,
+      "end": 321,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0518",
+      "quote": "不扣分",
+      "start": 36,
+      "end": 39,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0518",
+      "quote": "不扣分",
+      "start": 76,
+      "end": 79,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0518",
+      "quote": "不扣分",
+      "start": 135,
+      "end": 138,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0519",
+      "quote": "不扣分",
+      "start": 62,
+      "end": 65,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0519",
+      "quote": "不扣分",
+      "start": 113,
+      "end": 116,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0519",
+      "quote": "不扣分",
+      "start": 153,
+      "end": 156,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0519",
+      "quote": "扣1分",
+      "start": 229,
+      "end": 232,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0520",
+      "quote": "不扣分",
+      "start": 45,
+      "end": 48,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0520",
+      "quote": "不扣分",
+      "start": 109,
+      "end": 112,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0520",
+      "quote": "扣1分",
+      "start": 245,
+      "end": 248,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0520",
+      "quote": "扣1分",
+      "start": 406,
+      "end": 409,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0521",
+      "quote": "不扣分",
+      "start": 59,
+      "end": 62,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0521",
+      "quote": "扣1分",
+      "start": 142,
+      "end": 145,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0521",
+      "quote": "不扣分",
+      "start": 218,
+      "end": 221,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0521",
+      "quote": "不扣分",
+      "start": 296,
+      "end": 299,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0522",
+      "quote": "扣1分",
+      "start": 72,
+      "end": 75,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0522",
+      "quote": "不扣分",
+      "start": 139,
+      "end": 142,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0522",
+      "quote": "扣1分",
+      "start": 241,
+      "end": 244,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0522",
+      "quote": "扣1分",
+      "start": 346,
+      "end": 349,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0523",
+      "quote": "不扣分",
+      "start": 59,
+      "end": 62,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0523",
+      "quote": "扣1分",
+      "start": 146,
+      "end": 149,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0523",
+      "quote": "扣10分",
+      "start": 167,
+      "end": 171,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0524",
+      "quote": "不扣分",
+      "start": 37,
+      "end": 40,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0524",
+      "quote": "不扣分",
+      "start": 76,
+      "end": 79,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0524",
+      "quote": "不扣分",
+      "start": 138,
+      "end": 141,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0618",
+      "quote": "不扣分",
+      "start": 102,
+      "end": 105,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0619",
+      "quote": "不扣分",
+      "start": 50,
+      "end": 53,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0619",
+      "quote": "不扣分",
+      "start": 122,
+      "end": 125,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0620",
+      "quote": "不扣分",
+      "start": 96,
+      "end": 99,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0622",
+      "quote": "扣1分",
+      "start": 134,
+      "end": 137,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0623",
+      "quote": "不扣分",
+      "start": 40,
+      "end": 43,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0625",
+      "quote": "不扣分",
+      "start": 106,
+      "end": 109,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0626",
+      "quote": "不扣分",
+      "start": 152,
+      "end": 155,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0627",
+      "quote": "扣1分",
+      "start": 139,
+      "end": 142,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0629",
+      "quote": "扣10分",
+      "start": 79,
+      "end": 83,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0630",
+      "quote": "扣1分",
+      "start": 132,
+      "end": 135,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0630",
+      "quote": "不扣分",
+      "start": 193,
+      "end": 196,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0631",
+      "quote": "扣1分",
+      "start": 121,
+      "end": 124,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0633",
+      "quote": "扣1分",
+      "start": 166,
+      "end": 169,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0634",
+      "quote": "不扣分",
+      "start": 135,
+      "end": 138,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0636",
+      "quote": "扣1分",
+      "start": 116,
+      "end": 119,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0637",
+      "quote": "扣1分",
+      "start": 98,
+      "end": 101,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0637",
+      "quote": "不扣分",
+      "start": 161,
+      "end": 164,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0639",
+      "quote": "扣1分",
+      "start": 133,
+      "end": 136,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0641",
+      "quote": "不扣分",
+      "start": 103,
+      "end": 106,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0642",
+      "quote": "不扣分",
+      "start": 76,
+      "end": 79,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0643",
+      "quote": "扣1分",
+      "start": 121,
+      "end": 124,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0644",
+      "quote": "不扣分",
+      "start": 15,
+      "end": 18,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0644",
+      "quote": "不扣分",
+      "start": 90,
+      "end": 93,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0645",
+      "quote": "不扣分",
+      "start": 78,
+      "end": 81,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0650",
+      "quote": "不扣分",
+      "start": 86,
+      "end": 89,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0652",
+      "quote": "不扣分",
+      "start": 110,
+      "end": 113,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0652",
+      "quote": "不扣分",
+      "start": 213,
+      "end": 216,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0654",
+      "quote": "不扣分",
+      "start": 80,
+      "end": 83,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0655",
+      "quote": "扣1分",
+      "start": 81,
+      "end": 84,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0656",
+      "quote": "不扣分",
+      "start": 63,
+      "end": 66,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0657",
+      "quote": "不扣分",
+      "start": 60,
+      "end": 63,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0658",
+      "quote": "不扣分",
+      "start": 110,
+      "end": 113,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0662",
+      "quote": "扣10分",
+      "start": 87,
+      "end": 91,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0663",
+      "quote": "不扣分",
+      "start": 44,
+      "end": 47,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0665",
+      "quote": "扣1分",
+      "start": 160,
+      "end": 163,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0665",
+      "quote": "不扣分",
+      "start": 290,
+      "end": 293,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0666",
+      "quote": "扣1分",
+      "start": 117,
+      "end": 120,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0667",
+      "quote": "不扣分",
+      "start": 120,
+      "end": 123,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0671",
+      "quote": "不扣分",
+      "start": 67,
+      "end": 70,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0672",
+      "quote": "扣1分",
+      "start": 127,
+      "end": 130,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0675",
+      "quote": "扣1分",
+      "start": 122,
+      "end": 125,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0676",
+      "quote": "扣1分",
+      "start": 146,
+      "end": 149,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0678",
+      "quote": "不扣分",
+      "start": 84,
+      "end": 87,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0679",
+      "quote": "不扣分",
+      "start": 35,
+      "end": 38,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0680",
+      "quote": "扣10分",
+      "start": 80,
+      "end": 84,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0685",
+      "quote": "不扣分",
+      "start": 84,
+      "end": 87,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0686",
+      "quote": "扣1分",
+      "start": 114,
+      "end": 117,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0688",
+      "quote": "不扣分",
+      "start": 55,
+      "end": 58,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0689",
+      "quote": "不扣分",
+      "start": 96,
+      "end": 99,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0693",
+      "quote": "不扣分",
+      "start": 81,
+      "end": 84,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0694",
+      "quote": "扣1分",
+      "start": 130,
+      "end": 133,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0695",
+      "quote": "不扣分",
+      "start": 65,
+      "end": 68,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0696",
+      "quote": "扣1分",
+      "start": 131,
+      "end": 134,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0698",
+      "quote": "不扣分",
+      "start": 78,
+      "end": 81,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0700",
+      "quote": "不扣分",
+      "start": 60,
+      "end": 63,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0701",
+      "quote": "扣1分",
+      "start": 123,
+      "end": 126,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0702",
+      "quote": "不扣分",
+      "start": 69,
+      "end": 72,
+      "status": "文字线索，范围和金额须核查"
+    },
+    {
+      "record_id": "R0703",
+      "quote": "扣1分",
+      "start": 176,
+      "end": 179,
+      "status": "文字线索，范围和金额须核查"
+    }
+  ],
+  "boundary": "正则仅定位文字，可能漏写法，不能充当人工答案，不能将提到分数直接累加为扣分总数。"
+}

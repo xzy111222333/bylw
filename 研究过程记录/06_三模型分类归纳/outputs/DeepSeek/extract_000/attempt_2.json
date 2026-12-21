@@ -1,0 +1,43 @@
+{
+  "requested_model": "deepseek-v4.1-flash",
+  "prompt_sha256": "008485def17cf3671b6bf50483a7bdebc56ab7a11d071587ea3d7e02d45c199b",
+  "result": {
+    "http_status": 200,
+    "seconds": 29.532,
+    "body": {
+      "id": "chatcmpl-3ad772cdf2c44e488de5271c4ecae80e",
+      "model": "deepseek-v4.1-flash",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"records\":[{\"record_id\":\"R0059\",\"items\":[{\"id\":\"I1\",\"object\":\"首页页眉\",\"knowledge\":[\"Word\",\"页眉和页脚\",\"首页页眉文字内容\"],\"behavior\":\"首页页眉写成了“宋词三百首”，要求是“小山文选”\",\"evidence\":[\"首页页眉为“宋词三百首”，要求为“小山文选”\"],\"quantity\":null},{\"id\":\"I2\",\"object\":\"偶数页页眉\",\"knowledge\":[\"Word\",\"页眉和页脚\",\"偶数页页眉文字内容\"],\"behavior\":\"偶数页页眉没有设置“唐宋诗词欣赏”\",\"evidence\":[\"偶数页页眉未设置“唐宋诗词欣赏”\"],\"quantity\":null},{\"id\":\"I3\",\"object\":\"奇数页页眉\",\"knowledge\":[\"Word\",\"页眉和页脚\",\"奇数页页眉文字内容\"],\"behavior\":\"奇数页页眉没有设置“宋词三百首”\",\"evidence\":[\"奇数页页眉未设置“宋词三百首”\"],\"quantity\":null},{\"id\":\"I4\",\"object\":\"偶数页页码\",\"knowledge\":[\"Word\",\"页眉和页脚\",\"偶数页插入页码\"],\"behavior\":\"偶数页没有插入页码\",\"evidence\":[\"偶数页未插入页码\"],\"quantity\":null},{\"id\":\"I5\",\"object\":\"页眉日期\",\"knowledge\":[\"Word\",\"页眉和页脚\",\"日期域自动更新\"],\"behavior\":\"页眉中的日期没有设置为自动更新的日期域\",\"evidence\":[\"页眉日期未设置为自动更新的日期域\"],\"quantity\":null}],\"states\":[{\"status\":\"建议待确认\",\"evidence\":[\"错误较多，合计扣1分。\"]},{\"status\":\"无明确错误\",\"evidence\":[\"少量错误，不扣分。\"]}],\"deductions\":[{\"amount\":1,\"evidence\":[\"错误较多，合计扣1分。\"],\"item_ids\":[\"I1\",\"I2\",\"I3\",\"I4\"],\"scope\":\"古诗词-实验1-2.docx中页眉和页码的多处错误\"}],\"uncertain\":[\"未说明新闻图文混排.docx中“少量错误”具体指什么操作，也未说明页眉日期未设为自动更新日期域是否计入扣分\"]},{\"record_id\":\"R0264\",\"items\":[{\"id\":\"I1\",\"object\":\"库存情况\",\"knowledge\":[\"Excel\",\"数据录入\",\"库存信息填写完整\"],\"behavior\":\"库存情况没有完整填写\",\"evidence\":[\"库存情况未完整填写\"],\"quantity\":null}],\"states\":[],\"deductions\":[{\"amount\":1,\"evidence\":[\"库存情况未完整填写，-1\"],\"item_ids\":[\"I1\"],\"scope\":\"excel1-2小张网店.xlsx中的库存情况填写\"}],\"uncertain\":[\"未说明库存情况具体哪些单元格或哪些数据未填写\"]},{\"record_id\":\"R0663\",\"items\":[{\"id\":\"I1\",\"object\":\"封面标题“万事通”\",\"knowledge\":[\"PPT\",\"文本格式\",\"字号设置\"],\"behavior\":\"封面“万事通”标题字号设成了66.65磅，应为60磅\",\"evidence\":[\"封面“万事通”标题字号为66.65磅，应为60磅\"],\"quantity\":null}],\"states\":[{\"status\":\"无明确错误\",\"evidence\":[\"6-2 指定页面内容齐全。\"]},{\"status\":\"无明确错误\",\"evidence\":[\"少量格式问题不扣分。\"]}],\"deductions\":[],\"uncertain\":[]}]}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "completion_tokens": 729,
+        "prompt_tokens": 668,
+        "total_tokens": 1397,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "text_tokens": 729
+        },
+        "prompt_tokens_details": {}
+      }
+    },
+    "headers": {
+      "Content-Type": "text/event-stream",
+      "x-request-id": "ce5e74d8-e94e-458b-8c51-4c1b15c2f3ae",
+      "CF-RAY": "a6cd2463bb22fe04-SIN"
+    },
+    "stream_complete": true,
+    "first_event_seconds": 11.391,
+    "stream_events": 175,
+    "stream_error": null,
+    "events_file": "C:\\Users\\Lenovo\\Desktop\\毕业论文\\研究过程记录\\06_三模型分类归纳\\outputs\\DeepSeek\\extract_000\\events_2.jsonl"
+  },
+  "validation_error": ""
+}

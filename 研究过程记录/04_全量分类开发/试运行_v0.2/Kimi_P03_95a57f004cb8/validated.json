@@ -1,0 +1,812 @@
+{
+  "schema_version": "discovery-0.1",
+  "records": [
+    {
+      "record_id": "R0207",
+      "items": [
+        {
+          "local_id": "I01",
+          "status": "明确错误",
+          "object": "4.1长文档素材-样式应用后.docx／正文各章",
+          "evidence": [
+            {
+              "quote": "正文各章未全部分成独立节",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／长文档／分节",
+          "manifestation": "正文各章未全部独立成节。",
+          "actual": "各章未全部分成独立节",
+          "expected": "正文各章分别独立成节",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "评语明确指出正文章节分节不完整。"
+        },
+        {
+          "local_id": "I02",
+          "status": "明确错误",
+          "object": "毕业论文排版.docx／页边距",
+          "evidence": [
+            {
+              "quote": "页边距未全部设为2.54厘米",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／页面设置／页边距",
+          "manifestation": "部分页边距不是要求的2.54厘米。",
+          "actual": "页边距未全部为2.54厘米",
+          "expected": "2.54厘米",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "页边距设置未全部达到指定值。"
+        },
+        {
+          "local_id": "I03",
+          "status": "明确错误",
+          "object": "毕业论文排版.docx／装订线",
+          "evidence": [
+            {
+              "quote": "装订线未设为1厘米",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／页面设置／装订线",
+          "manifestation": "装订线宽度不符合指定值。",
+          "actual": "未设为1厘米",
+          "expected": "1厘米",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "装订线未按1厘米设置。"
+        },
+        {
+          "local_id": "I04",
+          "status": "明确错误",
+          "object": "毕业论文排版.docx／标题编号",
+          "evidence": [
+            {
+              "quote": "标题保留手工章或节编号，叠加自动编号，出现重复",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／样式与自动编号／多级编号",
+          "manifestation": "手工编号与自动编号叠加，标题编号重复。",
+          "actual": "手工编号和自动编号同时存在",
+          "expected": null,
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "标题编号出现可观察的重复。"
+        },
+        {
+          "local_id": "I05",
+          "status": "明确错误",
+          "object": "毕业论文排版.docx／部分1级标题",
+          "evidence": [
+            {
+              "quote": "部分1级标题未使用标题1样式（如“系统分析”）",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／样式与长文档／标题样式",
+          "manifestation": "部分1级标题未应用标题1样式。",
+          "actual": "部分1级标题未使用标题1样式",
+          "expected": "使用标题1样式",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "“系统分析”等标题的样式应用不符。"
+        },
+        {
+          "local_id": "I06",
+          "status": "明确错误",
+          "object": "毕业论文排版.docx／1级标题自动编号",
+          "evidence": [
+            {
+              "quote": "1级标题未关联自动多级编号（如“系统分析”）",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／样式与自动编号／多级编号",
+          "manifestation": "1级标题未与自动多级编号关联。",
+          "actual": "未关联自动多级编号",
+          "expected": "关联自动多级编号",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "1级标题的自动编号关联缺失。"
+        },
+        {
+          "local_id": "I07",
+          "status": "明确错误",
+          "object": "毕业论文排版.docx／正文段落大纲级别",
+          "evidence": [
+            {
+              "quote": "正文段落被设为标题大纲级别，误入目录（如“随着Internet和电子商务的迅速”）",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／目录与长文档／大纲级别",
+          "manifestation": "正文段落被设为标题大纲级别并进入目录。",
+          "actual": "正文段落误入目录",
+          "expected": "正文段落不以标题身份进入目录",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "正文的大纲级别导致目录收录错误。"
+        },
+        {
+          "local_id": "I08",
+          "status": "明确错误",
+          "object": "毕业论文排版.docx／正文第一段参考文献引用",
+          "evidence": [
+            {
+              "quote": "正文第一段未插入参考文献编号的交叉引用域",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／引用／交叉引用域",
+          "manifestation": "正文第一段缺少参考文献编号交叉引用域。",
+          "actual": "未插入交叉引用域",
+          "expected": "插入参考文献编号的交叉引用域",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "指定位置的参考文献交叉引用缺失。"
+        },
+        {
+          "local_id": "I09",
+          "status": "明确错误",
+          "object": "毕业论文排版.docx／目录及正文章节",
+          "evidence": [
+            {
+              "quote": "目录、图目录、表目录及正文各章未完整分节",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／长文档／分节",
+          "manifestation": "目录、图目录、表目录和正文各章的分节不完整。",
+          "actual": "未完整分节",
+          "expected": "各部分完整分节",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "前置目录与正文章节均存在分节缺失。"
+        },
+        {
+          "local_id": "I10",
+          "status": "明确错误",
+          "object": "毕业论文排版.docx／正文页码序列",
+          "evidence": [
+            {
+              "quote": "正文页码重复或重新起算：文档第7页为3，之后第9页又为1",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／页眉页脚／页码连续编排",
+          "manifestation": "正文页码从3再次变为1，出现重新起算。",
+          "actual": "文档第7页为3，第9页又为1",
+          "expected": null,
+          "quantity": null,
+          "uncertainty": "原文以“重复或重新起算”描述，具体成因未定。",
+          "deduction_group_ids": [],
+          "brief_reason": "给出的页码实例证明正文页码序列异常。"
+        },
+        {
+          "local_id": "I11",
+          "status": "明确错误",
+          "object": "毕业论文排版.docx／正文页码显示",
+          "evidence": [
+            {
+              "quote": "正文多页未显示页码",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／页眉页脚／页码显示",
+          "manifestation": "正文多页没有显示页码。",
+          "actual": "多页未显示页码",
+          "expected": "正文各页显示页码",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "正文页码显示存在缺页。"
+        },
+        {
+          "local_id": "I12",
+          "status": "明确错误",
+          "object": "毕业论文排版.docx／奇偶页页脚",
+          "evidence": [
+            {
+              "quote": "奇偶页页脚设置不完整",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／页眉页脚／奇偶页页脚",
+          "manifestation": "奇数页和偶数页的页脚设置不完整。",
+          "actual": "奇偶页页脚设置不完整",
+          "expected": null,
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "评语直接指出奇偶页页脚设置不完整。"
+        },
+        {
+          "local_id": "I13",
+          "status": "明确错误",
+          "object": "毕业论文排版.docx／正文表格",
+          "evidence": [
+            {
+              "quote": "正文表格未全部设置为居中对齐",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／表格／对齐方式",
+          "manifestation": "部分正文表格未居中对齐。",
+          "actual": "未全部居中对齐",
+          "expected": "居中对齐",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "正文表格对齐未全部符合要求。"
+        },
+        {
+          "local_id": "I14",
+          "status": "明确错误",
+          "object": "毕业论文排版.docx／二、三级小节编号",
+          "evidence": [
+            {
+              "quote": "二、三级小节未关联自动多级编号",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／样式与自动编号／多级编号",
+          "manifestation": "二、三级小节未与自动多级编号关联。",
+          "actual": "未关联自动多级编号",
+          "expected": "关联自动多级编号",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "二、三级小节的自动编号关联缺失。"
+        }
+      ],
+      "deduction_groups": [],
+      "record_states": [],
+      "unresolved": []
+    },
+    {
+      "record_id": "R0192",
+      "items": [
+        {
+          "local_id": "I01",
+          "status": "明确错误",
+          "object": "4.1长文档素材-样式应用后.docx／表目录",
+          "evidence": [
+            {
+              "quote": "未生成自动表目录",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／目录与长文档／自动表目录",
+          "manifestation": "文档没有生成自动表目录。",
+          "actual": "未生成自动表目录",
+          "expected": "生成自动表目录",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "自动表目录生成结果缺失。"
+        },
+        {
+          "local_id": "I02",
+          "status": "明确错误",
+          "object": "4.1长文档素材-样式应用后.docx／正文各章",
+          "evidence": [
+            {
+              "quote": "正文各章未全部分成独立节",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／长文档／分节",
+          "manifestation": "正文各章未全部独立成节。",
+          "actual": "各章未全部分成独立节",
+          "expected": "正文各章分别独立成节",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "正文章节分节不完整。"
+        },
+        {
+          "local_id": "I03",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx／页边距",
+          "evidence": [
+            {
+              "quote": "页边距未全部设为2.54厘米",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／页面设置／页边距",
+          "manifestation": "部分页边距不是要求的2.54厘米。",
+          "actual": "页边距未全部为2.54厘米",
+          "expected": "2.54厘米",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "页边距设置未全部达到指定值。"
+        },
+        {
+          "local_id": "I04",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx／装订线",
+          "evidence": [
+            {
+              "quote": "装订线未设为1厘米",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／页面设置／装订线",
+          "manifestation": "装订线宽度不符合指定值。",
+          "actual": "未设为1厘米",
+          "expected": "1厘米",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "装订线未按1厘米设置。"
+        },
+        {
+          "local_id": "I05",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx／目录及正文章节",
+          "evidence": [
+            {
+              "quote": "目录、图目录、表目录及正文各章未完整分节",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／长文档／分节",
+          "manifestation": "目录、图目录、表目录和正文各章的分节不完整。",
+          "actual": "未完整分节",
+          "expected": "各部分完整分节",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "前置目录与正文章节均存在分节缺失。"
+        },
+        {
+          "local_id": "I06",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx／第2、4章章首页",
+          "evidence": [
+            {
+              "quote": "第2、4章章首页页码为偶数，未从奇数页开始",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／长文档／章首页奇数页起始",
+          "manifestation": "第2章和第4章均从偶数页开始。",
+          "actual": "第2、4章章首页页码为偶数",
+          "expected": "各章从奇数页开始",
+          "quantity": 2,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "两章的章首页均未满足奇数页起始。"
+        }
+      ],
+      "deduction_groups": [],
+      "record_states": [],
+      "unresolved": []
+    },
+    {
+      "record_id": "R0225",
+      "items": [
+        {
+          "local_id": "I01",
+          "status": "明确错误",
+          "object": "毕业论文长文档排版.docx／正文各章",
+          "evidence": [
+            {
+              "quote": "正文各章未全部分成独立节",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／长文档／分节",
+          "manifestation": "正文各章未全部独立成节。",
+          "actual": "各章未全部分成独立节",
+          "expected": "正文各章分别独立成节",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "正文章节分节不完整。"
+        },
+        {
+          "local_id": "I02",
+          "status": "明确错误",
+          "object": "毕业论文长文档排版.docx／第4节偶数页页眉",
+          "evidence": [
+            {
+              "quote": "第4节的偶数页页眉仍链接到第3节，未取消“链接到前一节”",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／页眉页脚／分节链接",
+          "manifestation": "第4节偶数页页眉仍与第3节链接。",
+          "actual": "仍链接到第3节",
+          "expected": "取消“链接到前一节”",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "指定节的页眉未与前一节断开。"
+        },
+        {
+          "local_id": "I03",
+          "status": "明确错误",
+          "object": "毕业论文长文档排版.docx／图目录页页眉",
+          "evidence": [
+            {
+              "quote": "图目录页有页眉，未与正文页眉断开",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／页眉页脚／分节链接",
+          "manifestation": "图目录页保留页眉，且未与正文页眉断开。",
+          "actual": "图目录页有页眉且仍与正文页眉连接",
+          "expected": "与正文页眉断开",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "图目录与正文之间的页眉链接未正确处理。"
+        },
+        {
+          "local_id": "I04",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx／页边距",
+          "evidence": [
+            {
+              "quote": "页边距未全部设为2.54厘米",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／页面设置／页边距",
+          "manifestation": "部分页边距不是要求的2.54厘米。",
+          "actual": "页边距未全部为2.54厘米",
+          "expected": "2.54厘米",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "页边距设置未全部达到指定值。"
+        },
+        {
+          "local_id": "I05",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx／装订线",
+          "evidence": [
+            {
+              "quote": "装订线未设为1厘米",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／页面设置／装订线",
+          "manifestation": "装订线宽度不符合指定值。",
+          "actual": "未设为1厘米",
+          "expected": "1厘米",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "装订线未按1厘米设置。"
+        },
+        {
+          "local_id": "I06",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx／1级标题自动编号",
+          "evidence": [
+            {
+              "quote": "1级标题未关联自动多级编号（如“绪论”）",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／样式与自动编号／多级编号",
+          "manifestation": "1级标题未与自动多级编号关联。",
+          "actual": "未关联自动多级编号",
+          "expected": "关联自动多级编号",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "“绪论”等1级标题缺少自动编号关联。"
+        },
+        {
+          "local_id": "I07",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx／标题编号",
+          "evidence": [
+            {
+              "quote": "标题保留手工章或节编号，叠加自动编号，出现重复",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／样式与自动编号／多级编号",
+          "manifestation": "手工编号与自动编号叠加，标题编号重复。",
+          "actual": "手工编号和自动编号同时存在",
+          "expected": null,
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "标题编号出现可观察的重复。"
+        },
+        {
+          "local_id": "I08",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx／部分3级标题",
+          "evidence": [
+            {
+              "quote": "部分3级标题未使用标题3样式（如“购物流程”）",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／样式与长文档／标题样式",
+          "manifestation": "部分3级标题未应用标题3样式。",
+          "actual": "部分3级标题未使用标题3样式",
+          "expected": "使用标题3样式",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "“购物流程”等标题的样式应用不符。"
+        },
+        {
+          "local_id": "I09",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx／目录及正文章节",
+          "evidence": [
+            {
+              "quote": "目录、图目录、表目录及正文各章未完整分节",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／长文档／分节",
+          "manifestation": "目录、图目录、表目录和正文各章的分节不完整。",
+          "actual": "未完整分节",
+          "expected": "各部分完整分节",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "前置目录与正文章节均存在分节缺失。"
+        },
+        {
+          "local_id": "I10",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx／正文首页页码",
+          "evidence": [
+            {
+              "quote": "正文首页页码仍为罗马数字i，未从阿拉伯数字1开始",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／页眉页脚／页码格式与起始值",
+          "manifestation": "正文首页使用罗马数字i，而非阿拉伯数字1。",
+          "actual": "罗马数字i",
+          "expected": "阿拉伯数字1",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "正文首页页码格式和起始值均不符合要求。"
+        },
+        {
+          "local_id": "I11",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx／正文页码显示",
+          "evidence": [
+            {
+              "quote": "正文多页未显示页码",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／页眉页脚／页码显示",
+          "manifestation": "正文多页没有显示页码。",
+          "actual": "多页未显示页码",
+          "expected": "正文各页显示页码",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "正文页码显示存在缺页。"
+        },
+        {
+          "local_id": "I12",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx／奇偶页页脚",
+          "evidence": [
+            {
+              "quote": "奇偶页页脚设置不完整",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／页眉页脚／奇偶页页脚",
+          "manifestation": "奇数页和偶数页的页脚设置不完整。",
+          "actual": "奇偶页页脚设置不完整",
+          "expected": null,
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "评语直接指出奇偶页页脚设置不完整。"
+        },
+        {
+          "local_id": "I13",
+          "status": "明确错误",
+          "object": "4.2毕业论文素材.docx／二、三级小节编号",
+          "evidence": [
+            {
+              "quote": "二、三级小节未关联自动多级编号",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word／样式与自动编号／多级编号",
+          "manifestation": "二、三级小节未与自动多级编号关联。",
+          "actual": "未关联自动多级编号",
+          "expected": "关联自动多级编号",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "二、三级小节的自动编号关联缺失。"
+        }
+      ],
+      "deduction_groups": [],
+      "record_states": [],
+      "unresolved": []
+    }
+  ],
+  "proposed_categories": [
+    {
+      "knowledge": "Word／长文档／分节",
+      "definition": "检查正文各章及目录、图目录、表目录等部分是否按要求独立、完整分节。",
+      "boundary": "仅记录分节结果，不把页眉链接或奇数页起始问题并入。",
+      "support": [
+        {
+          "record_id": "R0207",
+          "quote": "目录、图目录、表目录及正文各章未完整分节",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word／页面设置／页边距与装订线",
+      "definition": "检查页边距和装订线是否达到评语明确给出的尺寸。",
+      "boundary": "只记录页面尺寸参数，不据此推断其他版式错误。",
+      "support": [
+        {
+          "record_id": "R0192",
+          "quote": "页边距未全部设为2.54厘米、装订线未设为1厘米",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word／样式与长文档／标题样式",
+      "definition": "检查相应级别标题是否实际应用标题1、标题3等指定样式。",
+      "boundary": "标题样式缺失与自动多级编号未关联分别记录。",
+      "support": [
+        {
+          "record_id": "R0225",
+          "quote": "部分3级标题未使用标题3样式（如“购物流程”）",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word／样式与自动编号／多级编号",
+      "definition": "检查各级标题是否关联自动多级编号，以及手工编号与自动编号是否叠加重复。",
+      "boundary": "不代替标题样式检查，也不把不同级别的编号偏差合并为同一事项。",
+      "support": [
+        {
+          "record_id": "R0207",
+          "quote": "标题保留手工章或节编号，叠加自动编号，出现重复",
+          "occurrence": 1
+        },
+        {
+          "record_id": "R0225",
+          "quote": "二、三级小节未关联自动多级编号",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word／目录与长文档／大纲级别",
+      "definition": "检查正文段落是否被错误设为标题大纲级别并因此进入目录。",
+      "boundary": "仅针对正文误入目录，不包括自动表目录未生成。",
+      "support": [
+        {
+          "record_id": "R0207",
+          "quote": "正文段落被设为标题大纲级别，误入目录",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word／目录与长文档／自动表目录",
+      "definition": "检查文档是否生成自动表目录。",
+      "boundary": "只记录表目录生成结果，不推断题注或分节操作。",
+      "support": [
+        {
+          "record_id": "R0192",
+          "quote": "未生成自动表目录",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word／引用／交叉引用域",
+      "definition": "检查指定正文位置是否插入参考文献编号的交叉引用域。",
+      "boundary": "仅依据明确缺失记录，不扩展到其他参考文献格式。",
+      "support": [
+        {
+          "record_id": "R0207",
+          "quote": "正文第一段未插入参考文献编号的交叉引用域",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word／页眉页脚／页码显示与编排",
+      "definition": "检查正文页码是否显示，以及格式、起始值和连续序列是否符合要求。",
+      "boundary": "不涵盖奇偶页页脚完整性或章首页必须位于奇数页。",
+      "support": [
+        {
+          "record_id": "R0207",
+          "quote": "正文页码重复或重新起算：文档第7页为3，之后第9页又为1",
+          "occurrence": 1
+        },
+        {
+          "record_id": "R0225",
+          "quote": "正文首页页码仍为罗马数字i，未从阿拉伯数字1开始",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word／页眉页脚／奇偶页页脚",
+      "definition": "检查奇数页和偶数页的页脚设置是否完整。",
+      "boundary": "页码序列异常与页脚设置不完整分别记录。",
+      "support": [
+        {
+          "record_id": "R0207",
+          "quote": "奇偶页页脚设置不完整",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word／页眉页脚／分节链接",
+      "definition": "检查不同节或目录与正文之间的页眉是否仍链接到前一节。",
+      "boundary": "页眉链接偏差不等同于未创建独立节。",
+      "support": [
+        {
+          "record_id": "R0225",
+          "quote": "第4节的偶数页页眉仍链接到第3节，未取消“链接到前一节”",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word／表格／对齐方式",
+      "definition": "检查正文表格是否按要求设置为居中对齐。",
+      "boundary": "仅记录表格对齐，不扩展到表格尺寸或边框。",
+      "support": [
+        {
+          "record_id": "R0207",
+          "quote": "正文表格未全部设置为居中对齐",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word／长文档／章首页奇数页起始",
+      "definition": "检查各章章首页是否从奇数页开始。",
+      "boundary": "仅记录章首页所在页的奇偶性，不泛化为所有页码错误。",
+      "support": [
+        {
+          "record_id": "R0192",
+          "quote": "第2、4章章首页页码为偶数，未从奇数页开始",
+          "occurrence": 1
+        }
+      ]
+    }
+  ]
+}

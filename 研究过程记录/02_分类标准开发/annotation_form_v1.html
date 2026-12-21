@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>作业评语独立标注</title>
+<style>
+body{font-family:"Microsoft YaHei",sans-serif;background:#f4f6f8;color:#1f2937;margin:0;line-height:1.65}
+header{background:#17324d;color:white;padding:16px 24px;position:sticky;top:0;z-index:2}
+main{max-width:1080px;margin:20px auto;padding:0 16px}.record{background:white;border-radius:10px;padding:22px;margin:18px 0;box-shadow:0 2px 8px #0001}.text{white-space:pre-wrap;background:#f8fafc;border:1px solid #d9e2ec;padding:14px;border-radius:6px;user-select:text}.item,.state,.deduction{border:1px solid #d9e2ec;border-radius:8px;padding:14px;margin:12px 0;background:#fbfdff}
+label{display:block;font-size:14px;color:#374151;margin:8px 0 4px}input:not([type=checkbox]),textarea,select{width:100%;box-sizing:border-box;border:1px solid #9aaabd;border-radius:5px;padding:9px;font:inherit;background:white}textarea{min-height:64px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wide{grid-column:1/-1}button,.file-button{border:0;border-radius:5px;padding:9px 13px;margin:6px 6px 0 0;cursor:pointer;background:#2563eb;color:white;font:inherit;display:inline-block}button.secondary,.file-button{background:#526478}button.warn{background:#9a3412}.small,.hint{font-size:13px;color:#52606d}.hint{min-height:24px;white-space:pre-wrap}.toolbar{display:flex;align-items:center;flex-wrap:wrap}.notice{background:#fff7ed;border-left:4px solid #f59e0b;padding:12px;margin:12px 0}.message{white-space:pre-wrap;padding:12px;background:#eff6ff;border-radius:6px;overflow-wrap:anywhere}.error{background:#fef2f2;color:#991b1b}.completion{padding:10px 0}details{margin:12px 0}summary{cursor:pointer;font-weight:bold}.record h2{font-size:20px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #d9e2ec;padding:8px;text-align:left;vertical-align:top}a{color:#1d4ed8}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}header{position:static}main{padding:0 10px}.record{padding:14px}}
+</style>
+</head>
+<body>
+<header><strong>作业评语独立标注</strong><div id="progress"></div></header>
+<main>
+<div class="notice">候选分类尚待试标和教师审核。先读完整评语，再选择原文能支持的问题；共享扣分只记一次。完成说明和“已完整检查”勾选只在整条核对后填写。第二轮及正式样本需等手册修订后重新生成再发放。</div>
+<div class="toolbar">
+<button type="button" onclick="saveDraft()">保存本地草稿</button>
+<button type="button" class="secondary" onclick="exportDraft()">导出当前草稿</button>
+<label class="file-button" for="import-file">导入草稿</label><input id="import-file" type="file" accept=".json,application/json" hidden onchange="importFile(this)">
+<button type="button" onclick="downloadResult()">检查并下载首次提交</button>
+<button type="button" class="warn" onclick="clearDraft()">清除本页草稿</button>
+</div>
+<p class="small">本地保存会在相同浏览器、相同地址重新打开时恢复。换浏览器或移动文件前请导出草稿。原文多次出现相同证据时，请在“不确定说明”注明对象和出现位置。</p>
+<div id="message" class="message" role="status" aria-live="polite">正在载入材料；若一直停在这里，请保留页面文件并报告问题。</div>
+<details><summary>查看候选知识点与表现说明</summary><div id="handbook"></div></details>
+<div id="app"></div>
+</main>
+<script>
+'use strict';
+const TASK=__TASK_DATA__;
+const KEY='label-1.1-'+TASK.release_hash;
+const STATUSES=['明确错误','复合不符合','待确认','建议','矛盾'];
+const RECORD_STATES=['未提交','未找到','表扬','无明确错误','矛盾','其他状态'];
+let sequence=0;
+let autoSaveTimer;
+function esc(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function valueOrNull(value){return value.trim()?value:null;}
+function showMessage(text,error=false){const el=document.getElementById('message');el.textContent=text;el.className='message'+(error?' error':'');}
+function allowedCategories(record){return TASK.categories.filter(cat=>cat.modules.includes(record.module));}
+function options(values,empty){return '<option value="">'+esc(empty)+'</option>'+values.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.id+' '+x.name)+'</option>').join('');}
+function field(name,label,kind='input',extra=''){
+ const id='field-'+(++sequence);
+ return '<div><label for="'+id+'">'+esc(label)+'</label><'+kind+' id="'+id+'" class="'+name+'" '+extra+'>'+ (kind==='textarea'?'': '')+(kind==='textarea'?'</textarea>':kind==='select'?'</select>':'')+'</div>';
+}
+function recordTemplate(record,index){return '<section class="record" data-index="'+index+'" data-pid="'+esc(record.presentation_id)+'"><h2>'+esc(record.presentation_id)+' <span class="small">'+esc(record.module+' / '+record.assignment)+'</span></h2><div class="text">'+esc(record.text)+'</div><div class="items"></div><div class="states"></div><div class="deductions"></div><button type="button" onclick="addItem(this)">新增问题事项</button><button type="button" class="secondary" onclick="addState(this)">新增记录状态</button><button type="button" class="secondary" onclick="addDeduction(this)">新增扣分组</button>'+field('complete-note','整条评语完成说明（无事项时请说明判断依据）','textarea')+'<div class="completion"><label><input type="checkbox" class="complete"> 已完整检查本条的所有文件、问题、状态和扣分关系</label></div></section>';}
+function nextId(section,selector,prefix){const ids=[...section.querySelectorAll(selector)].map(x=>Number(x.value.slice(1))).filter(Number.isFinite);return prefix+(Math.max(0,...ids)+1);}
+function addItem(button,initial=null){
+ const section=button.closest('.record');const record=TASK.records[Number(section.dataset.index)];
+ const block=document.createElement('div');block.className='item';
+ block.innerHTML='<h3>问题事项</h3><div class="grid">'+field('item-id','事项编号')+field('object','问题对象或文件范围')+field('status','判断状态','select')+field('knowledge','知识点','select')+'<div class="wide hint knowledge-hint"></div>'+field('manifestation','可观察表现','select')+field('quantity','明确数量（未知留空）','input','type="number" min="1" step="1"')+'<div class="wide hint manifestation-hint"></div>'+field('actual','实际值（未知留空）')+field('expected','要求值（未知留空）')+'<div class="wide">'+field('evidence','原文证据（逐字填写，多段用换行分隔）','textarea')+'</div><div class="wide">'+field('uncertainty','不确定说明或新增类别建议','textarea')+'</div></div><button type="button" class="secondary" onclick="removeEntry(this)">删除此事项</button>';
+ block.querySelector('.item-id').value=nextId(section,'.item-id','I');
+ block.querySelector('.status').innerHTML=STATUSES.map(s=>'<option>'+esc(s)+'</option>').join('');
+ block.querySelector('.knowledge').innerHTML=options(allowedCategories(record).concat([{id:'UNKNOWN',name:'信息不足，知识点未知'},{id:'NEW',name:'现有候选不适合，建议新增'}]),'请选择知识点');
+ block.querySelector('.manifestation').innerHTML=options(TASK.manifestations,'请选择表现');
+ section.querySelector('.items').append(block);
+ if(initial){const map={id:'item-id',object:'object',status:'status',knowledge_id:'knowledge',manifestation_id:'manifestation',quantity:'quantity',actual:'actual',expected:'expected',evidence:'evidence',uncertainty:'uncertainty'};for(const [key,cls]of Object.entries(map))block.querySelector('.'+cls).value=initial[key]??'';}
+ updateHints(block);return block;
+}
+function addState(button,initial=null){const section=button.closest('.record');const block=document.createElement('div');block.className='state';block.innerHTML='<h3>记录状态</h3><div class="grid">'+field('state-id','状态编号')+field('record-state','状态','select')+field('state-scope','作用文件或范围')+field('state-evidence','原文证据','textarea')+'<div class="wide">'+field('state-note','状态说明','textarea')+'</div></div><button type="button" class="secondary" onclick="removeEntry(this)">删除此状态</button>';block.querySelector('.state-id').value=nextId(section,'.state-id','S');block.querySelector('.record-state').innerHTML=RECORD_STATES.map(s=>'<option>'+esc(s)+'</option>').join('');section.querySelector('.states').append(block);if(initial){for(const [key,cls]of Object.entries({id:'state-id',state:'record-state',scope:'state-scope',evidence:'state-evidence',note:'state-note'}))block.querySelector('.'+cls).value=initial[key]??'';}return block;}
+function addDeduction(button,initial=null){const section=button.closest('.record');const block=document.createElement('div');block.className='deduction';block.innerHTML='<h3>扣分组</h3><div class="grid">'+field('deduction-id','扣分组编号')+field('deduction-status','扣分状态','select')+field('deduction-amount','扣分数值（未说明留空）','input','type="number" min="0" step="any"')+field('deduction-refs','关联事项或状态编号（用逗号分隔，例如 I1,I2）')+'<div class="wide">'+field('deduction-evidence','扣分原文证据（未说明扣分可留空）','textarea')+'</div><div class="wide">'+field('deduction-scope','扣分范围；不明确时说明','textarea')+'</div></div><button type="button" class="secondary" onclick="removeEntry(this)">删除此扣分组</button>';block.querySelector('.deduction-id').value=nextId(section,'.deduction-id','D');block.querySelector('.deduction-status').innerHTML='<option>扣分</option><option>明确不扣分</option><option>未说明</option>';section.querySelector('.deductions').append(block);if(initial){for(const [key,cls]of Object.entries({id:'deduction-id',status:'deduction-status',amount:'deduction-amount',evidence:'deduction-evidence',scope:'deduction-scope'}))block.querySelector('.'+cls).value=initial[key]??'';block.querySelector('.deduction-refs').value=(initial.entry_ids??[]).join(',');}return block;}
+function updateHints(block){const cat=TASK.categories.find(x=>x.id===block.querySelector('.knowledge').value);const manifestation=TASK.manifestations.find(x=>x.id===block.querySelector('.manifestation').value);block.querySelector('.knowledge-hint').textContent=cat?cat.definition+'；边界说明 '+cat.boundary:'';block.querySelector('.manifestation-hint').textContent=manifestation?manifestation.inclusion+'；边界说明 '+manifestation.boundary:'';}
+function removeEntry(button){if(!confirm('确认删除这条输入？关联它的扣分组需另行修改。'))return;const section=button.closest('.record');button.parentElement.remove();section.querySelector('.complete').checked=false;queueSave();}
+function collect(){
+ return {schema:'human-label-1.1',handbook_version:TASK.handbook_version,release_hash:TASK.release_hash,annotator:TASK.annotator,stage:TASK.stage,records:[...document.querySelectorAll('.record')].map(section=>({
+  presentation_id:section.dataset.pid,complete:section.querySelector('.complete').checked,complete_note:section.querySelector('.complete-note').value,
+  items:[...section.querySelectorAll('.item')].map(block=>({id:block.querySelector('.item-id').value,object:block.querySelector('.object').value,status:block.querySelector('.status').value,knowledge_id:block.querySelector('.knowledge').value,manifestation_id:block.querySelector('.manifestation').value,quantity:block.querySelector('.quantity').value===''?null:Number(block.querySelector('.quantity').value),actual:valueOrNull(block.querySelector('.actual').value),expected:valueOrNull(block.querySelector('.expected').value),evidence:block.querySelector('.evidence').value,uncertainty:block.querySelector('.uncertainty').value})),
+  states:[...section.querySelectorAll('.state')].map(block=>({id:block.querySelector('.state-id').value,state:block.querySelector('.record-state').value,scope:block.querySelector('.state-scope').value,evidence:block.querySelector('.state-evidence').value,note:block.querySelector('.state-note').value})),
+  deductions:[...section.querySelectorAll('.deduction')].map(block=>({id:block.querySelector('.deduction-id').value,status:block.querySelector('.deduction-status').value,amount:block.querySelector('.deduction-amount').value===''?null:Number(block.querySelector('.deduction-amount').value),entry_ids:block.querySelector('.deduction-refs').value.split(/[,，]/).map(x=>x.trim()).filter(Boolean),evidence:block.querySelector('.deduction-evidence').value,scope:block.querySelector('.deduction-scope').value}))
+ }))};
+}
+function validEvidence(value,text){return typeof value==='string'&&value.trim().length>0&&value.split(/\r?\n/).filter(x=>x.trim()).every(x=>text.includes(x));}
+function validateResult(data){
+ const errors=[];
+ if(data.schema!=='human-label-1.1'||data.release_hash!==TASK.release_hash||data.annotator!==TASK.annotator||data.stage!==TASK.stage||data.handbook_version!==TASK.handbook_version)return ['提交材料、人员或手册版本不符'];
+ if(!Array.isArray(data.records)||data.records.length!==TASK.records.length)return ['评语数量与任务不符'];
+ const seen=new Set();
+ for(const record of data.records){
+  const prefix=record.presentation_id+' ';const source=TASK.records.find(x=>x.presentation_id===record.presentation_id);
+  if(!source||seen.has(record.presentation_id)){errors.push(prefix+'评语编号未知或重复');continue;}seen.add(record.presentation_id);
+  if(record.complete!==true)errors.push(prefix+'尚未勾选已完整检查');
+  if(!Array.isArray(record.items)||!Array.isArray(record.states)||!Array.isArray(record.deductions)){errors.push(prefix+'事项、状态和扣分必须是数组');continue;}
+  if(!record.items.length&&!record.states.length&&!String(record.complete_note??'').trim())errors.push(prefix+'没有事项或状态，需填写完成说明');
+  const references=[];
+  for(const item of record.items){
+   references.push(item.id);
+   if(!/^I[1-9]\d*$/.test(item.id??''))errors.push(prefix+'事项编号应为I1、I2等');
+   if(!String(item.object??'').trim())errors.push(prefix+'事项缺少对象');
+   if(!STATUSES.includes(item.status))errors.push(prefix+'事项状态非法');
+   if(!allowedCategories(source).some(x=>x.id===item.knowledge_id)&&!['NEW','UNKNOWN'].includes(item.knowledge_id))errors.push(prefix+'请选择有效且属于当前软件的知识点');
+   if(!TASK.manifestations.some(x=>x.id===item.manifestation_id))errors.push(prefix+'请选择错误表现');
+   if(['NEW','UNKNOWN'].includes(item.knowledge_id)&&!String(item.uncertainty??'').trim())errors.push(prefix+'新增或未知类别需填写说明');
+   if(!validEvidence(item.evidence,source.text))errors.push(prefix+'事项证据为空或不在原文中');
+   if(item.quantity!==null&&(!Number.isInteger(item.quantity)||item.quantity<1))errors.push(prefix+'数量须为正整数或留空');
+  }
+  for(const state of record.states){references.push(state.id);if(!/^S[1-9]\d*$/.test(state.id??'')||!RECORD_STATES.includes(state.state))errors.push(prefix+'状态编号或状态非法');if(!String(state.scope??'').trim()||!validEvidence(state.evidence,source.text))errors.push(prefix+'状态需有作用范围及原文证据');}
+  if(new Set(references).size!==references.length)errors.push(prefix+'事项或状态编号重复');
+  const deductionIds=[];
+  for(const group of record.deductions){
+   deductionIds.push(group.id);
+   if(!/^D[1-9]\d*$/.test(group.id??''))errors.push(prefix+'扣分编号应为D1、D2等');
+   if(!['扣分','明确不扣分','未说明'].includes(group.status))errors.push(prefix+'扣分状态非法');
+   if(group.status==='扣分'&&!(Number.isFinite(group.amount)&&group.amount>0))errors.push(prefix+'明确扣分须填写正数');
+   if(group.status==='明确不扣分'&&group.amount!==0)errors.push(prefix+'明确不扣分须填写0');
+   if(group.status==='未说明'&&group.amount!==null)errors.push(prefix+'未说明扣分须保持数值为空');
+   if(group.status!=='未说明'&&!validEvidence(group.evidence,source.text))errors.push(prefix+'扣分证据为空或不在原文中');
+   if(!Array.isArray(group.entry_ids)||new Set(group.entry_ids).size!==group.entry_ids.length||!group.entry_ids.length||group.entry_ids.some(x=>!references.includes(x)))errors.push(prefix+'扣分关联必须指向本条已有事项或状态且不能重复');
+   if(!String(group.scope??'').trim())errors.push(prefix+'请填写扣分范围');
+  }
+  if(new Set(deductionIds).size!==deductionIds.length)errors.push(prefix+'扣分编号重复');
+ }
+ return errors;
+}
+function applyDraft(data){
+ if(!data||data.release_hash!==TASK.release_hash||data.annotator!==TASK.annotator||data.stage!==TASK.stage||!Array.isArray(data.records))throw new Error('草稿不属于当前材料或标注员，未覆盖当前填写');
+ if(data.records.length!==TASK.records.length||new Set(data.records.map(x=>x.presentation_id)).size!==TASK.records.length||data.records.some(x=>!TASK.records.some(r=>r.presentation_id===x.presentation_id)||!Array.isArray(x.items)||!Array.isArray(x.states)||!Array.isArray(x.deductions)))throw new Error('草稿记录结构不完整，未覆盖当前填写');
+ document.getElementById('app').innerHTML=TASK.records.map(recordTemplate).join('');
+ for(const record of data.records){
+  const section=[...document.querySelectorAll('.record')].find(x=>x.dataset.pid===record.presentation_id);
+  for(const item of record.items)addItem(section.querySelector('button'),item);
+  for(const state of record.states)addState(section.querySelector('button'),state);
+  for(const group of record.deductions)addDeduction(section.querySelector('button'),group);
+  section.querySelector('.complete-note').value=record.complete_note??'';section.querySelector('.complete').checked=record.complete===true;
+ }
+ updateProgress();
+}
+function updateProgress(){const completed=[...document.querySelectorAll('.complete')].filter(x=>x.checked).length;document.getElementById('progress').textContent=TASK.annotator+' / '+TASK.stage+'，共'+TASK.records.length+'条，已完整检查'+completed+'条';}
+function queueSave(){clearTimeout(autoSaveTimer);autoSaveTimer=setTimeout(()=>saveDraft(false),500);updateProgress();}
+function saveDraft(notify=true){try{localStorage.setItem(KEY,JSON.stringify(collect()));if(notify)showMessage('草稿已保存，重新打开本页可恢复。');return true;}catch(error){showMessage('本地保存失败，请使用“导出当前草稿”保留内容。'+error.message,true);return false;}}
+function downloadJSON(data,suffix){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download=TASK.annotator+'_'+TASK.stage+'_'+suffix+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function exportDraft(){downloadJSON(collect(),'草稿');showMessage('已发起草稿下载，未完成的内容也会保留。');}
+function downloadResult(){const data=collect();const errors=validateResult(data);if(errors.length){showMessage('尚不能正式提交，共'+errors.length+'项需检查。\n'+errors.join('\n'),true);return false;}downloadJSON(data,'首次提交');saveDraft(false);showMessage('填写完整性检查通过，已发起首次提交下载。此检查不判断分类语义是否正确。');return true;}
+async function importFile(input){try{const file=input.files[0];if(!file)return;const data=JSON.parse(await file.text());if(!confirm('导入将替换当前页面的填写内容，确认继续？'))return;applyDraft(data);saveDraft(false);showMessage('已恢复导入的草稿。');}catch(error){showMessage('导入失败。'+error.message,true);}finally{input.value='';}}
+function clearDraft(){if(!confirm('确认清除本页保存的草稿和当前填写？请先导出需要保留的内容。'))return;clearTimeout(autoSaveTimer);try{localStorage.removeItem(KEY);}catch(error){showMessage('清除失败。'+error.message,true);return;}document.getElementById('app').innerHTML=TASK.records.map(recordTemplate).join('');updateProgress();showMessage('本页草稿已清除。');}
+function init(){
+ document.getElementById('app').innerHTML=TASK.records.map(recordTemplate).join('');
+ document.getElementById('handbook').innerHTML='<table><thead><tr><th>编号及名称</th><th>定义或纳入条件</th><th>相邻边界</th></tr></thead><tbody>'+TASK.categories.concat(TASK.manifestations).map(x=>'<tr><td>'+esc(x.id+' '+x.name)+'</td><td>'+esc(x.definition??x.inclusion)+'</td><td>'+esc(x.boundary)+'</td></tr>').join('')+'</tbody></table>';
+ updateProgress();showMessage('材料已载入，可以添加问题事项或记录状态。');
+ try{const draft=localStorage.getItem(KEY);if(draft){applyDraft(JSON.parse(draft));showMessage('已恢复本地草稿。');}}catch(error){showMessage('未能恢复本地草稿，原保存内容未删除。可导入备份检查。'+error.message,true);}
+ document.getElementById('app').addEventListener('input',event=>{const section=event.target.closest('.record');if(section&&!event.target.matches('.complete'))section.querySelector('.complete').checked=false;queueSave();});
+ document.getElementById('app').addEventListener('change',event=>{const block=event.target.closest('.item');if(block&&event.target.matches('.knowledge,.manifestation'))updateHints(block);queueSave();});
+ window.addEventListener('pagehide',()=>saveDraft(false));
+}
+init();
+</script>
+</body>
+</html>

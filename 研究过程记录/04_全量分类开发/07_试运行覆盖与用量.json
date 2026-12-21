@@ -1,0 +1,243 @@
+{
+  "updated_at": "2026-12-13T16:00:21.466253+08:00",
+  "expected_tasks": 56,
+  "tasks_created": 9,
+  "tasks_with_attempts": 9,
+  "mechanically_valid_tasks": 6,
+  "coverage_records_by_model": {
+    "GPT": 3,
+    "Claude": 3,
+    "Gemini": 3,
+    "Kimi": 3,
+    "DeepSeek": 3,
+    "Grok": 0,
+    "GLM": 3
+  },
+  "items_by_model": {
+    "GPT": 4,
+    "Claude": 5,
+    "Gemini": 5,
+    "Kimi": 5,
+    "DeepSeek": 5,
+    "Grok": 0,
+    "GLM": 5
+  },
+  "reported_usage_including_retries": {
+    "prompt_tokens": 36543,
+    "completion_tokens": 180783,
+    "total_tokens": 217326
+  },
+  "actual_cost_verified": false,
+  "interrupted_tasks_with_unknown_billing": 2,
+  "usage_alert_tasks": 2,
+  "failures": [
+    {
+      "label": "Claude",
+      "batch_id": "P02",
+      "status": "客户端中断，计费未知",
+      "errors": [
+        "客户端中断，第二次响应及计费未知"
+      ]
+    },
+    {
+      "label": "GPT",
+      "batch_id": "P02",
+      "status": "客户端中断，计费未知",
+      "errors": [
+        "客户端中断，第二次响应及计费未知"
+      ]
+    },
+    {
+      "label": "Grok",
+      "batch_id": "P01",
+      "status": "两次尝试未通过",
+      "errors": [
+        "HTTP或网络失败",
+        "未正常结束 None"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "label": "Claude",
+      "batch_id": "P01",
+      "requested_model": "claude-opus-5-5",
+      "payload_sha256": "5e09e07f4dcf3e9976bfcc67daa88cc79e731ec9ca51e923bbb95aada7d80f89",
+      "dataset_sha256": "9af730d86a67c8d6a1bc219265858c796273692edfa7236ac6393e2171e94658",
+      "record_ids": [
+        "R0066",
+        "R0059",
+        "R0060"
+      ],
+      "scope": "pilot",
+      "prompt_sha256": "b35f1dedea571929ab6372dc4ea55150885dee53e03a757e2614c787e2485811",
+      "max_attempts": 2,
+      "attempts": 1,
+      "mechanically_valid": true,
+      "execution_status": "机械检查通过",
+      "item_count": 5,
+      "state_count": 5
+    },
+    {
+      "label": "Claude",
+      "batch_id": "P02",
+      "requested_model": "claude-opus-5-5",
+      "payload_sha256": "cc53698fc7e5735bbbd85e9462612182c62356fa34364895100d8567c4f6fa25",
+      "dataset_sha256": "9af730d86a67c8d6a1bc219265858c796273692edfa7236ac6393e2171e94658",
+      "record_ids": [
+        "R0147",
+        "R0171",
+        "R0132"
+      ],
+      "scope": "pilot",
+      "prompt_sha256": "b35f1dedea571929ab6372dc4ea55150885dee53e03a757e2614c787e2485811",
+      "max_attempts": 2,
+      "attempts": 1,
+      "mechanically_valid": false,
+      "execution_status": "客户端中断，计费未知",
+      "item_count": 0,
+      "state_count": 0
+    },
+    {
+      "label": "DeepSeek",
+      "batch_id": "P01",
+      "requested_model": "deepseek-v4.1-flash",
+      "payload_sha256": "49710a32221b1830e7a1e591d072b27d49a32bbe7baaae9e29f6c1db43c6a485",
+      "dataset_sha256": "9af730d86a67c8d6a1bc219265858c796273692edfa7236ac6393e2171e94658",
+      "record_ids": [
+        "R0066",
+        "R0059",
+        "R0060"
+      ],
+      "scope": "pilot",
+      "prompt_sha256": "b35f1dedea571929ab6372dc4ea55150885dee53e03a757e2614c787e2485811",
+      "max_attempts": 2,
+      "attempts": 2,
+      "mechanically_valid": true,
+      "execution_status": "机械检查通过",
+      "item_count": 5,
+      "state_count": 4
+    },
+    {
+      "label": "Gemini",
+      "batch_id": "P01",
+      "requested_model": "gemini-4-neon",
+      "payload_sha256": "8d3d15fde13e25d79cecb8660a7ca4d2437e3515b7ed7563dbb065c676e35624",
+      "dataset_sha256": "9af730d86a67c8d6a1bc219265858c796273692edfa7236ac6393e2171e94658",
+      "record_ids": [
+        "R0066",
+        "R0059",
+        "R0060"
+      ],
+      "scope": "pilot",
+      "prompt_sha256": "b35f1dedea571929ab6372dc4ea55150885dee53e03a757e2614c787e2485811",
+      "max_attempts": 2,
+      "attempts": 1,
+      "mechanically_valid": true,
+      "execution_status": "机械检查通过",
+      "item_count": 5,
+      "state_count": 4
+    },
+    {
+      "label": "GLM",
+      "batch_id": "P01",
+      "requested_model": "glm-5.3",
+      "payload_sha256": "5570e4c0952d7bdabea257a725ceda08660e8cca3e8e759f510793979e64aa2a",
+      "dataset_sha256": "9af730d86a67c8d6a1bc219265858c796273692edfa7236ac6393e2171e94658",
+      "record_ids": [
+        "R0066",
+        "R0059",
+        "R0060"
+      ],
+      "scope": "pilot",
+      "prompt_sha256": "b35f1dedea571929ab6372dc4ea55150885dee53e03a757e2614c787e2485811",
+      "max_attempts": 2,
+      "attempts": 1,
+      "mechanically_valid": true,
+      "execution_status": "机械检查通过",
+      "item_count": 5,
+      "state_count": 4
+    },
+    {
+      "label": "GPT",
+      "batch_id": "P01",
+      "requested_model": "gpt-6.3-astra",
+      "payload_sha256": "c72ac5f329e49a2e043b909c946a05642524c3e906bf398f6060d7cb95e57059",
+      "dataset_sha256": "9af730d86a67c8d6a1bc219265858c796273692edfa7236ac6393e2171e94658",
+      "record_ids": [
+        "R0066",
+        "R0059",
+        "R0060"
+      ],
+      "scope": "pilot",
+      "prompt_sha256": "b35f1dedea571929ab6372dc4ea55150885dee53e03a757e2614c787e2485811",
+      "max_attempts": 2,
+      "attempts": 2,
+      "mechanically_valid": true,
+      "execution_status": "机械检查通过",
+      "item_count": 4,
+      "state_count": 4
+    },
+    {
+      "label": "GPT",
+      "batch_id": "P02",
+      "requested_model": "gpt-6.3-astra",
+      "payload_sha256": "02e64a1d4dcc717e20d2fb8a945c60838c79727d3334148caa80477a0cf73cab",
+      "dataset_sha256": "9af730d86a67c8d6a1bc219265858c796273692edfa7236ac6393e2171e94658",
+      "record_ids": [
+        "R0147",
+        "R0171",
+        "R0132"
+      ],
+      "scope": "pilot",
+      "prompt_sha256": "b35f1dedea571929ab6372dc4ea55150885dee53e03a757e2614c787e2485811",
+      "max_attempts": 2,
+      "attempts": 1,
+      "mechanically_valid": false,
+      "execution_status": "客户端中断，计费未知",
+      "item_count": 0,
+      "state_count": 0
+    },
+    {
+      "label": "Grok",
+      "batch_id": "P01",
+      "requested_model": "grok-4.7",
+      "payload_sha256": "06ec9fc0352ec6b160f796ec117ec5dcef54741dae0cf1a9f3a9b89b25f4e5b2",
+      "dataset_sha256": "9af730d86a67c8d6a1bc219265858c796273692edfa7236ac6393e2171e94658",
+      "record_ids": [
+        "R0066",
+        "R0059",
+        "R0060"
+      ],
+      "scope": "pilot",
+      "prompt_sha256": "b35f1dedea571929ab6372dc4ea55150885dee53e03a757e2614c787e2485811",
+      "max_attempts": 2,
+      "attempts": 2,
+      "mechanically_valid": false,
+      "execution_status": "两次尝试未通过",
+      "item_count": 0,
+      "state_count": 0
+    },
+    {
+      "label": "Kimi",
+      "batch_id": "P01",
+      "requested_model": "kimi-k3.1-pro",
+      "payload_sha256": "90a8e9aa34785c7f564a831c85776c4179fec9dd72dbd03afff9aa02150fa2db",
+      "dataset_sha256": "9af730d86a67c8d6a1bc219265858c796273692edfa7236ac6393e2171e94658",
+      "record_ids": [
+        "R0066",
+        "R0059",
+        "R0060"
+      ],
+      "scope": "pilot",
+      "prompt_sha256": "b35f1dedea571929ab6372dc4ea55150885dee53e03a757e2614c787e2485811",
+      "max_attempts": 2,
+      "attempts": 1,
+      "mechanically_valid": true,
+      "execution_status": "机械检查通过",
+      "item_count": 5,
+      "state_count": 4
+    }
+  ],
+  "interpretation": "仅表示接口、格式、原文引用与关系机械核验；尚未人工验证，也未证明全部错误已抽全。"
+}

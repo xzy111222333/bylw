@@ -1,0 +1,636 @@
+{
+  "schema_version": "discovery-0.1",
+  "records": [
+    {
+      "record_id": "R0270",
+      "items": [
+        {
+          "local_id": "I01",
+          "status": "明确错误",
+          "object": "excel1-1基本操作.xlsx 的S900进货日期",
+          "evidence": [
+            {
+              "quote": "原S900进货日期被修改",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Excel/基本输入与格式/原始数据保持",
+          "manifestation": "原有进货日期数据被改动",
+          "actual": "原S900进货日期被修改",
+          "expected": null,
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [
+            "D01"
+          ],
+          "brief_reason": "评语明确指出原始单元格数据被修改。"
+        },
+        {
+          "local_id": "I02",
+          "status": "明确错误",
+          "object": "excel1-1基本操作.xlsx 的商品类别",
+          "evidence": [
+            {
+              "quote": "商品类别自定义序列未正确填充",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Excel/基本输入与格式/自定义序列填充",
+          "manifestation": "商品类别未按自定义序列正确填充",
+          "actual": "未正确填充",
+          "expected": "正确使用自定义序列填充",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [
+            "D01"
+          ],
+          "brief_reason": "自定义序列填充结果不符合要求。"
+        },
+        {
+          "local_id": "I03",
+          "status": "明确错误",
+          "object": "excel1-1基本操作.xlsx 的表格外边框",
+          "evidence": [
+            {
+              "quote": "表格未设置黑色粗外边框",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Excel/基本输入与格式/表格边框设置",
+          "manifestation": "表格外边框缺少指定的黑色粗线格式",
+          "actual": "未设置黑色粗外边框",
+          "expected": "黑色粗外边框",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [
+            "D01"
+          ],
+          "brief_reason": "表格边框格式未按要求设置。"
+        },
+        {
+          "local_id": "I04",
+          "status": "明确错误",
+          "object": "excel1-2小张网店.xlsx 的库存情况",
+          "evidence": [
+            {
+              "quote": "库存情况未完整填写",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Excel/基本输入与格式/数据完整填写",
+          "manifestation": "库存情况存在未填写完整的内容",
+          "actual": "未完整填写",
+          "expected": "完整填写库存情况",
+          "quantity": null,
+          "uncertainty": "未说明缺少的具体单元格或数量。",
+          "deduction_group_ids": [
+            "D02"
+          ],
+          "brief_reason": "库存情况填写不完整。"
+        },
+        {
+          "local_id": "I05",
+          "status": "明确错误",
+          "object": "5excel1综合练习题.xlsx 的成绩单标题",
+          "evidence": [
+            {
+              "quote": "成绩单标题格式未按要求设置",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Excel/基本输入与格式/标题格式设置",
+          "manifestation": "成绩单标题格式与要求不符",
+          "actual": "未按要求设置",
+          "expected": null,
+          "quantity": null,
+          "uncertainty": "未说明具体格式要求及错误参数。",
+          "deduction_group_ids": [
+            "D03"
+          ],
+          "brief_reason": "标题格式存在明确偏差。"
+        },
+        {
+          "local_id": "I06",
+          "status": "明确错误",
+          "object": "5excel1综合练习题.xlsx 的通过判定公式",
+          "evidence": [
+            {
+              "quote": "通过判定公式缺失或错误",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Excel/公式与函数/条件判定公式",
+          "manifestation": "通过判定所用公式缺失或内容错误",
+          "actual": "缺失或错误",
+          "expected": "存在正确的通过判定公式",
+          "quantity": null,
+          "uncertainty": "无法确定是公式缺失还是公式错误。",
+          "deduction_group_ids": [
+            "D03"
+          ],
+          "brief_reason": "评语确认判定公式有问题，但未区分缺失与错误。"
+        },
+        {
+          "local_id": "I07",
+          "status": "明确错误",
+          "object": "5excel1综合练习题.xlsx 的学生成绩图表",
+          "evidence": [
+            {
+              "quote": "学生成绩图表数据源错误",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Excel/图表/图表数据源选择",
+          "manifestation": "学生成绩图表选用了错误的数据源",
+          "actual": "数据源错误",
+          "expected": null,
+          "quantity": null,
+          "uncertainty": "未给出实际及应选的数据区域。",
+          "deduction_group_ids": [
+            "D03"
+          ],
+          "brief_reason": "图表数据源选择明确错误。"
+        }
+      ],
+      "deduction_groups": [
+        {
+          "group_id": "D01",
+          "evidence": [
+            {
+              "quote": "excel1-1基本操作.xlsx：原S900进货日期被修改；商品类别自定义序列未正确填充；表格未设置黑色粗外边框，-1",
+              "occurrence": 1
+            }
+          ],
+          "amount": 1,
+          "status": "扣分",
+          "item_ids": [
+            "I01",
+            "I02",
+            "I03"
+          ],
+          "scope": "excel1-1基本操作.xlsx中三项问题合计扣分",
+          "scope_known": true
+        },
+        {
+          "group_id": "D02",
+          "evidence": [
+            {
+              "quote": "excel1-2小张网店.xlsx：库存情况未完整填写，-1",
+              "occurrence": 1
+            }
+          ],
+          "amount": 1,
+          "status": "扣分",
+          "item_ids": [
+            "I04"
+          ],
+          "scope": "excel1-2小张网店.xlsx库存填写问题",
+          "scope_known": true
+        },
+        {
+          "group_id": "D03",
+          "evidence": [
+            {
+              "quote": "5excel1综合练习题.xlsx：成绩单标题格式未按要求设置；通过判定公式缺失或错误；学生成绩图表数据源错误，-1",
+              "occurrence": 1
+            }
+          ],
+          "amount": 1,
+          "status": "扣分",
+          "item_ids": [
+            "I05",
+            "I06",
+            "I07"
+          ],
+          "scope": "5excel1综合练习题.xlsx中三项问题合计扣分",
+          "scope_known": true
+        }
+      ],
+      "record_states": [],
+      "unresolved": []
+    },
+    {
+      "record_id": "R0317",
+      "items": [
+        {
+          "local_id": "I01",
+          "status": "明确错误",
+          "object": "excel1-2小张网店.xlsx 的库存情况",
+          "evidence": [
+            {
+              "quote": "库存情况未完整填写",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Excel/基本输入与格式/数据完整填写",
+          "manifestation": "库存情况存在未填写完整的内容",
+          "actual": "未完整填写",
+          "expected": "完整填写库存情况",
+          "quantity": null,
+          "uncertainty": "未说明缺少的具体单元格或数量。",
+          "deduction_group_ids": [
+            "D01"
+          ],
+          "brief_reason": "库存情况填写不完整。"
+        },
+        {
+          "local_id": "I02",
+          "status": "明确错误",
+          "object": "3条件格式数据验证.xlsx 的各年龄段总量公式",
+          "evidence": [
+            {
+              "quote": "各年龄段总量公式缺失或错误",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Excel/公式与函数/分类汇总公式",
+          "manifestation": "各年龄段总量公式缺失或内容错误",
+          "actual": "缺失或错误",
+          "expected": "存在正确的各年龄段总量公式",
+          "quantity": null,
+          "uncertainty": "无法确定是公式缺失还是公式错误。",
+          "deduction_group_ids": [
+            "D03"
+          ],
+          "brief_reason": "评语确认总量公式有问题，但未区分缺失与错误。"
+        },
+        {
+          "local_id": "I03",
+          "status": "明确错误",
+          "object": "3条件格式数据验证.xlsx 的饼图",
+          "evidence": [
+            {
+              "quote": "饼图未显示数据标签",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Excel/图表/数据标签显示",
+          "manifestation": "饼图没有显示数据标签",
+          "actual": "未显示数据标签",
+          "expected": "显示数据标签",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [
+            "D03"
+          ],
+          "brief_reason": "饼图数据标签未显示。"
+        },
+        {
+          "local_id": "I04",
+          "status": "复合不符合",
+          "object": "5excel1综合练习题.xlsx 的成绩统计",
+          "evidence": [
+            {
+              "quote": "最高分、最低分或平均分统计未完成或错误",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Excel/公式与函数/成绩统计",
+          "manifestation": "最高分、最低分或平均分统计存在未完成或错误",
+          "actual": "未完成或错误",
+          "expected": "完成正确的最高分、最低分和平均分统计",
+          "quantity": null,
+          "uncertainty": "未指明涉及哪项统计，也无法确定是未完成还是结果错误。",
+          "deduction_group_ids": [
+            "D04"
+          ],
+          "brief_reason": "多项统计被合并指出问题，不能拆定为每项均错。"
+        },
+        {
+          "local_id": "I05",
+          "status": "明确错误",
+          "object": "5excel1综合练习题.xlsx 的采购表",
+          "evidence": [
+            {
+              "quote": "采购表未正确删除指定行",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Excel/基本输入与格式/指定行删除",
+          "manifestation": "采购表中的指定行未被正确删除",
+          "actual": "未正确删除指定行",
+          "expected": "正确删除指定行",
+          "quantity": null,
+          "uncertainty": "未说明指定行及实际删除结果。",
+          "deduction_group_ids": [
+            "D04"
+          ],
+          "brief_reason": "指定行删除操作结果不符合要求。"
+        }
+      ],
+      "deduction_groups": [
+        {
+          "group_id": "D01",
+          "evidence": [
+            {
+              "quote": "excel1-2小张网店.xlsx：库存情况未完整填写，-1",
+              "occurrence": 1
+            }
+          ],
+          "amount": 1,
+          "status": "扣分",
+          "item_ids": [
+            "I01"
+          ],
+          "scope": "excel1-2小张网店.xlsx库存填写问题",
+          "scope_known": true
+        },
+        {
+          "group_id": "D02",
+          "evidence": [
+            {
+              "quote": "3条件格式数据验证.xlsx：未提交，-10",
+              "occurrence": 1
+            }
+          ],
+          "amount": 10,
+          "status": "扣分",
+          "item_ids": [
+            "S01"
+          ],
+          "scope": "3条件格式数据验证.xlsx未提交",
+          "scope_known": true
+        },
+        {
+          "group_id": "D03",
+          "evidence": [
+            {
+              "quote": "3条件格式数据验证.xlsx：各年龄段总量公式缺失或错误；饼图未显示数据标签，-1",
+              "occurrence": 1
+            }
+          ],
+          "amount": 1,
+          "status": "扣分",
+          "item_ids": [
+            "I02",
+            "I03"
+          ],
+          "scope": "3条件格式数据验证.xlsx中两项问题合计扣分",
+          "scope_known": true
+        },
+        {
+          "group_id": "D04",
+          "evidence": [
+            {
+              "quote": "5excel1综合练习题.xlsx：最高分、最低分或平均分统计未完成或错误；采购表未正确删除指定行，-1",
+              "occurrence": 1
+            }
+          ],
+          "amount": 1,
+          "status": "扣分",
+          "item_ids": [
+            "I04",
+            "I05"
+          ],
+          "scope": "5excel1综合练习题.xlsx中两项问题合计扣分",
+          "scope_known": true
+        }
+      ],
+      "record_states": [
+        {
+          "local_id": "S01",
+          "state": "未提交",
+          "object": "3条件格式数据验证.xlsx",
+          "evidence": [
+            {
+              "quote": "3条件格式数据验证.xlsx：未提交，-10",
+              "occurrence": 1
+            }
+          ]
+        }
+      ],
+      "unresolved": [
+        "同一文件先记为未提交，后又列出公式和饼图问题，二者关系及评语是否对应同一提交无法确定。"
+      ]
+    },
+    {
+      "record_id": "R0278",
+      "items": [
+        {
+          "local_id": "I01",
+          "status": "明确错误",
+          "object": "excel1-1基本操作.xlsx 的商品类别",
+          "evidence": [
+            {
+              "quote": "商品类别自定义序列未正确填充",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Excel/基本输入与格式/自定义序列填充",
+          "manifestation": "商品类别未按自定义序列正确填充",
+          "actual": "未正确填充",
+          "expected": "正确使用自定义序列填充",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [
+            "D01"
+          ],
+          "brief_reason": "自定义序列填充结果不符合要求。"
+        },
+        {
+          "local_id": "I02",
+          "status": "明确错误",
+          "object": "excel1-2小张网店.xlsx 的库存判断公式",
+          "evidence": [
+            {
+              "quote": "库存判断公式引用错行",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Excel/公式与函数/公式单元格引用",
+          "manifestation": "库存判断公式引用了错误行",
+          "actual": "引用错行",
+          "expected": null,
+          "quantity": null,
+          "uncertainty": "未给出实际引用行和应引用行。",
+          "deduction_group_ids": [
+            "D02"
+          ],
+          "brief_reason": "公式错误具体表现为行引用错误。"
+        }
+      ],
+      "deduction_groups": [
+        {
+          "group_id": "D01",
+          "evidence": [
+            {
+              "quote": "excel1-1基本操作.xlsx：商品类别自定义序列未正确填充，-1",
+              "occurrence": 1
+            }
+          ],
+          "amount": 1,
+          "status": "扣分",
+          "item_ids": [
+            "I01"
+          ],
+          "scope": "excel1-1基本操作.xlsx自定义序列填充问题",
+          "scope_known": true
+        },
+        {
+          "group_id": "D02",
+          "evidence": [
+            {
+              "quote": "excel1-2小张网店.xlsx：库存判断公式引用错行，-1",
+              "occurrence": 1
+            }
+          ],
+          "amount": 1,
+          "status": "扣分",
+          "item_ids": [
+            "I02"
+          ],
+          "scope": "excel1-2小张网店.xlsx库存判断公式问题",
+          "scope_known": true
+        }
+      ],
+      "record_states": [],
+      "unresolved": []
+    }
+  ],
+  "proposed_categories": [
+    {
+      "knowledge": "Excel/基本输入与格式/原始数据保持",
+      "definition": "检查不应改动的原始单元格数据是否被修改。",
+      "boundary": "区别于标题、边框等显示格式及新数据填写。",
+      "support": [
+        {
+          "record_id": "R0270",
+          "quote": "原S900进货日期被修改",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Excel/基本输入与格式/自定义序列填充",
+      "definition": "检查商品类别等内容是否按自定义序列正确填充。",
+      "boundary": "区别于普通公式计算和手工数据完整性。",
+      "support": [
+        {
+          "record_id": "R0270",
+          "quote": "商品类别自定义序列未正确填充",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Excel/基本输入与格式/表格边框设置",
+      "definition": "检查表格外边框是否采用指定线型和颜色。",
+      "boundary": "区别于标题文字或单元格的其他格式。",
+      "support": [
+        {
+          "record_id": "R0270",
+          "quote": "表格未设置黑色粗外边框",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Excel/基本输入与格式/数据完整填写",
+      "definition": "检查指定业务内容是否完整填写。",
+      "boundary": "仅依据完整性结论，不推定具体空缺位置或原因。",
+      "support": [
+        {
+          "record_id": "R0270",
+          "quote": "库存情况未完整填写",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Excel/基本输入与格式/标题格式设置",
+      "definition": "检查标题格式是否符合任务要求。",
+      "boundary": "未给出参数时不拆分为字体、字号等具体错误。",
+      "support": [
+        {
+          "record_id": "R0270",
+          "quote": "成绩单标题格式未按要求设置",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Excel/公式与函数/条件判定公式",
+      "definition": "检查通过等条件判定公式是否存在且正确。",
+      "boundary": "缺失或错误的选言表述保留，不擅自确定其中一种。",
+      "support": [
+        {
+          "record_id": "R0270",
+          "quote": "通过判定公式缺失或错误",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Excel/图表/图表数据源选择",
+      "definition": "检查图表是否选用正确的数据区域作为数据源。",
+      "boundary": "区别于图表内数据标签的显示设置。",
+      "support": [
+        {
+          "record_id": "R0270",
+          "quote": "学生成绩图表数据源错误",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Excel/公式与函数/分类汇总公式",
+      "definition": "检查按年龄段等类别计算总量的公式是否存在且正确。",
+      "boundary": "不将缺失或错误拆成两个已确认问题。",
+      "support": [
+        {
+          "record_id": "R0317",
+          "quote": "各年龄段总量公式缺失或错误",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Excel/图表/数据标签显示",
+      "definition": "检查图表是否显示所需数据标签。",
+      "boundary": "区别于图表数据源及图表类型选择。",
+      "support": [
+        {
+          "record_id": "R0317",
+          "quote": "饼图未显示数据标签",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Excel/公式与函数/成绩统计",
+      "definition": "检查最高分、最低分和平均分等统计是否完成且正确。",
+      "boundary": "合并评语不证明每项均错，也不确定未完成或错误。",
+      "support": [
+        {
+          "record_id": "R0317",
+          "quote": "最高分、最低分或平均分统计未完成或错误",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Excel/基本输入与格式/指定行删除",
+      "definition": "检查表格中指定行是否被正确删除。",
+      "boundary": "区别于公式引用错行和一般数据填写问题。",
+      "support": [
+        {
+          "record_id": "R0317",
+          "quote": "采购表未正确删除指定行",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Excel/公式与函数/公式单元格引用",
+      "definition": "检查公式引用的行或单元格是否正确。",
+      "boundary": "已明确错行时记录引用偏差，不泛化为公式整体缺失。",
+      "support": [
+        {
+          "record_id": "R0278",
+          "quote": "库存判断公式引用错行",
+          "occurrence": 1
+        }
+      ]
+    }
+  ]
+}

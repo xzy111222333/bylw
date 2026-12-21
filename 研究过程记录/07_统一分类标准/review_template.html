@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>计算机基础课程评语分类说明与核验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#223b4c;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}header,main{max-width:1050px;margin:20px auto;padding:0 18px}h1{font-size:28px}h2{font-size:22px;margin:0 0 8px}.box,article{background:white;border:1px solid #dae2e7;border-radius:12px;padding:20px;margin:14px 0}small,.muted{color:#566b7a}.warn{border-left:4px solid #b8790c;background:#fff8ea;padding:12px}.tools{position:sticky;top:0;z-index:2;background:#f3f6f8f5;padding:12px 0;display:flex;gap:8px;flex-wrap:wrap}button,input,select,textarea{font:inherit;padding:9px;border:1px solid #a4b6c0;border-radius:7px;color:inherit;background:white}button{cursor:pointer;background:#e9f4f1}input[type=search]{flex:1;min-width:180px}textarea{width:100%;min-height:62px;margin-top:8px}.quote{background:#eef5f7;padding:12px;white-space:pre-wrap}summary{cursor:pointer;color:#096e65}label{margin-right:12px;display:inline-block}.choices{display:flex;gap:8px;flex-wrap:wrap}button[aria-pressed=true]{background:#075d54;color:white}.notice{color:#086c52}#error{color:#a21616;white-space:pre-wrap}a{color:#086d64}.count{font-weight:bold}article[hidden]{display:none}
+</style></head><body>
+<header><h1>计算机基础课程评语分类说明</h1><p>先看“哪里出了问题”，再看“具体怎么错”。分类名称按实际操作描述，原文没有说明的原因不猜。</p>
+<p class="warn">本页为协调AI整理的统一草案，尚未经过独立人工验证。117项知识点中111项附有评语线索，6项暂作课程补充。例子可能是建议或复合表述，有例子不等于已经证实该学生犯错。</p>
+<details class="box"><summary>先看一个例子和使用规则</summary><p>假设评语写“字号24磅，应为28磅”，知识点是“文字字号”，表现是“内容、数值或参数不符”。如果只写“标题未按字号、居中和行距要求设置”，暂记一个复合事项，不能认定三个地方都错。</p><p>下面已经摆好候选分类及例子。审查者只判断分类是否清楚、例子是否放对。觉得不合适时再写原因，无须从117个选项里重新分类。目录、样式、母版等软件功能可点开边界解释。</p><p>先做20个重点类别熟悉规则，再审其余有线索类别。20个是先行检查任务量，650条仍全部参与分类开发。独立试标要另行安排，不能把本页“看答案核对”当作独立分类准确率。</p><a href="02_问题拆分与计分规则.md">查看完整问题拆分与统计规则</a></details>
+<details class="box" id="behavior"><summary>七种错误表现，以及不应计成错误的状态</summary><div id="behaviorList"></div></details>
+<section class="box"><h2>核验记录</h2><label>审查者代号 <input id="reviewer" placeholder="填写各自的代号" autocomplete="off"></label><button id="setReviewer">确认审查者</button><button id="export">导出核验记录</button><button id="importButton">继续已有记录</button><input id="import" type="file" accept=".json" hidden><p class="muted">不同审查者使用各自代号，首次提交前不看对方答案。记录先保存在当前浏览器，请结束时导出JSON备份。导入文件须为本页同一版本导出的记录。</p><div id="saved"></div><div id="error" role="alert"></div></section>
+</header><main><div class="tools"><select id="scope"><option value="first">首轮20个重点类别</option><option value="active">全部111个有评语线索类别</option><option value="all">全部117项（含课程补充）</option><option value="deferred">6个课程补充项</option></select><select id="module"><option value="">全部软件</option><option>Word</option><option>Excel</option><option>PPT</option></select><input id="search" type="search" placeholder="搜页码、IF、母版等"><label><input type="checkbox" id="pending">仅看未审</label><span id="count" class="count"></span></div><div id="cards"></div></main>
+<script>
+const P=__PAYLOAD__,D=P.standard,byId=new Map(D.categories.map(c=>[c.id,c])),first=new Set(P.first);
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const outcomes=['合适','名称或边界需修改','例子不合适','建议合并或拆开','无法判断'];
+let answers={},reviewer='',lastReviewer='';
+function fail(e){$('#error').textContent=String(e.message||e)}
+function storageKey(){return 'course-taxonomy-'+P.fingerprint+'-'+reviewer}
+function load(){answers={};$('#error').textContent='';try{const raw=localStorage.getItem(storageKey());if(raw){const d=JSON.parse(raw);validate(d);answers=d.answers}}catch(e){fail(e)}}
+function snapshot(){return {schema:'taxonomy-review-1',standard_version:D.version,fingerprint:P.fingerprint,reviewer,updated_at:new Date().toISOString(),answers}}
+function validate(d){
+ if(d.schema!=='taxonomy-review-1'||d.fingerprint!==P.fingerprint||d.standard_version!==D.version)throw Error('文件与当前分类版本不一致，未导入。');
+ if(typeof d.reviewer!=='string'||!d.reviewer.trim()||!d.answers||Array.isArray(d.answers)||typeof d.answers!=='object')throw Error('记录内容不完整，未导入。');
+ for(const [id,a] of Object.entries(d.answers)){
+  if(!byId.has(id)||!a||!outcomes.includes(a.result)||typeof a.note!=='string')throw Error('记录含未知类别或无效选项，未导入。');
+ }
+}
+function save(){if(!reviewer){fail('先填写代号并点击“确认审查者”，再登记判断。');return}
+ try{localStorage.setItem(storageKey(),JSON.stringify(snapshot()));$('#saved').textContent='当前代号 '+reviewer+'，已保存 '+Object.keys(answers).length+' 项';$('#error').textContent=''}catch(e){fail('本地保存失败，请立即导出记录。'+e.message)}}
+function render(){
+ let visible=D.categories.filter(c=>{
+  const scope=$('#scope').value;
+  return (scope==='all'||scope==='first'&&first.has(c.id)||scope==='active'&&c.examples.length||scope==='deferred'&&!c.examples.length)&&
+  (!$('#module').value||c.module===$('#module').value)&&(!$('#pending').checked||!answers[c.id])&&
+  [c.name,c.group,c.definition,c.exclude,...c.examples.map(e=>e.quote)].join(' ').toLowerCase().includes($('#search').value.trim().toLowerCase())
+ });
+ $('#count').textContent='显示 '+visible.length+' 项';
+ $('#cards').innerHTML=visible.map(c=>{
+  const a=answers[c.id]||{},active=c.examples.length>0;
+  return '<article data-id="'+c.id+'"><small>'+esc(c.module)+' · '+esc(c.group)+' · '+c.id+'</small><h2>'+esc(c.name)+'</h2><p>'+esc(c.definition)+'</p><details><summary>怎样和相近类别区分</summary><p>'+esc(c.exclude)+'</p></details>'+
+  c.examples.map(e=>'<p><b>原文线索 · '+e.record_id+'</b></p><div class="quote">'+esc(e.quote)+'</div><details><summary>查看完整评语和作业批次</summary><p>'+esc(e.batch)+'</p><div class="quote">'+esc(e.context)+'</div></details>').join('')+
+  '<p class="muted">'+esc(c.researcher_note)+'</p>'+
+  (!active?'<p class="warn">这项暂不开放为确定错误标签，请只审名称和课程范围。</p>':'')+
+  '<div class="choices">'+outcomes.map(o=>'<button class="choice" data-value="'+o+'" aria-pressed="'+(a.result===o)+'">'+o+'</button>').join('')+
+  '<textarea aria-label="判断理由" placeholder="选择不合适或需要修改时，写一句原因。觉得合适可不写。">'+esc(a.note||'')+'</textarea></article>'
+ }).join('');
+ for(const el of document.querySelectorAll('article')){
+  const id=el.dataset.id;
+  el.querySelectorAll('.choice').forEach(btn=>btn.onclick=()=>{
+   if(!reviewer){fail('先填写代号并点击“确认审查者”，再登记判断。');$('#reviewer').focus();return}
+   answers[id]={result:btn.dataset.value,note:el.querySelector('textarea').value,updated_at:new Date().toISOString()};
+   save();render();
+  });
+  el.querySelector('textarea').oninput=e=>{
+   if(!answers[id]){fail('先选择判断，再填写理由。');return}
+   answers[id].note=e.target.value;answers[id].updated_at=new Date().toISOString();save();
+  };
+ }
+}
+$('#setReviewer').onclick=()=>{
+ const value=$('#reviewer').value.trim();
+ if(!value){$('#reviewer').value=reviewer;fail('审查者代号不能为空。');return}
+ reviewer=value;load();$('#saved').textContent='当前代号 '+reviewer+'，已保存 '+Object.keys(answers).length+' 项';render();
+};
+for(const sel of ['#scope','#module','#search','#pending'])$(sel).addEventListener('input',render);
+$('#export').onclick=()=>{
+ if(!reviewer){fail('请先填写审查者代号。');return}
+ const missing=Object.entries(answers).filter(([id,a])=>a.result!=='合适'&&!a.note.trim());
+ if(missing.length){fail('这些项目尚缺判断理由，请先补充 '+missing.map(x=>x[0]).join('、'));return}
+ const blob=new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='分类核验_'+reviewer.replace(/[^a-zA-Z0-9_\u4e00-\u9fa5-]/g,'_')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$('#importButton').onclick=()=>$('#import').click();
+$('#import').onchange=async e=>{
+ try{
+  const f=e.target.files[0];if(!f)return;const d=JSON.parse(await f.text());validate(d);
+  if(reviewer&&reviewer!==d.reviewer)throw Error('审查者代号不同，请用自己的记录，未导入。');
+  if(Object.keys(answers).length&&!confirm('导入将替换当前页面的核验记录，请确认已导出已有内容。'))return;
+  reviewer=d.reviewer;answers=d.answers;$('#reviewer').value=reviewer;save();render();
+ }catch(e){fail(e)}finally{$('#import').value=''}
+};
+$('#behaviorList').innerHTML=D.behaviors.map(b=>'<h3>'+esc(b.name)+'</h3><p>'+esc(b.definition)+' '+esc(b.include)+'</p><p class="muted">'+esc(b.exclude)+'</p>').join('')+
+ '<h3>另外登记的状态</h3>'+D.record_states.map(s=>'<p><b>'+esc(s.name)+'</b> '+esc(s.definition)+'</p>').join('');
+render();
+</script></body></html>

@@ -1,0 +1,16 @@
+{
+  "label": "Grok",
+  "batch_id": "P05",
+  "requested_model": "grok-4.7",
+  "payload_sha256": "5312613faf9db60e090cec20defe4c7d14c1912f9a1dcb12e95b086a01903b5b",
+  "dataset_sha256": "9af730d86a67c8d6a1bc219265858c796273692edfa7236ac6393e2171e94658",
+  "record_ids": [
+    "R0430",
+    "R0423",
+    "R0428"
+  ],
+  "scope": "pilot",
+  "task_revision": "v0.2",
+  "prompt_sha256": "ba0eee3057bbc52e12cfc321c7d8d1013b2fa51cfc6ba37579e5b9dd28ed3ec8",
+  "max_attempts": 2
+}

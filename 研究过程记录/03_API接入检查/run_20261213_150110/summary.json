@@ -1,0 +1,20 @@
+[
+  {
+    "label": "DeepSeek",
+    "requested_model": "deepseek-v4-pro",
+    "listed": true,
+    "list_http_status": 200,
+    "successful_tasks": 0,
+    "status": "调用未通过",
+    "protocol": "openai_responses"
+  },
+  {
+    "label": "GLM",
+    "requested_model": "glm-5.3",
+    "listed": true,
+    "list_http_status": 200,
+    "successful_tasks": 2,
+    "status": "两次合成调用通过",
+    "protocol": "openai_chat_completions"
+  }
+]

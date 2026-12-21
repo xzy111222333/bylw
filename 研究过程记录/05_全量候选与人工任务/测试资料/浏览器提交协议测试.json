@@ -1,0 +1,135 @@
+{
+  "schema": "human-label-0.1",
+  "release_hash": "cf5fb6949500d0ba96fcf94d0c59ae25f9dac11d53804ebc3561427ac3df3530",
+  "annotator": "甲",
+  "handbook_version": "handbook-0.2-candidate",
+  "records": [
+    {
+      "presentation_id": "T0001",
+      "complete": true,
+      "no_entries_reason": "",
+      "items": [
+        {
+          "id": "I1",
+          "object": "整条评语",
+          "evidence": [
+            {
+              "quote": "古诗词-实验",
+              "occurrence": 1
+            }
+          ],
+          "status": "待确认",
+          "knowledge_id": "UNKNOWN",
+          "new_category": "",
+          "manifestation_id": "M09",
+          "actual": null,
+          "expected": null,
+          "quantity": null,
+          "uncertainty": ""
+        }
+      ],
+      "states": [],
+      "deductions": [],
+      "unresolved": ""
+    },
+    {
+      "presentation_id": "T0002",
+      "complete": true,
+      "no_entries_reason": "结构测试",
+      "items": [],
+      "states": [],
+      "deductions": [],
+      "unresolved": ""
+    },
+    {
+      "presentation_id": "T0003",
+      "complete": true,
+      "no_entries_reason": "结构测试",
+      "items": [],
+      "states": [],
+      "deductions": [],
+      "unresolved": ""
+    },
+    {
+      "presentation_id": "T0004",
+      "complete": true,
+      "no_entries_reason": "结构测试",
+      "items": [],
+      "states": [],
+      "deductions": [],
+      "unresolved": ""
+    },
+    {
+      "presentation_id": "T0005",
+      "complete": true,
+      "no_entries_reason": "结构测试",
+      "items": [],
+      "states": [],
+      "deductions": [],
+      "unresolved": ""
+    },
+    {
+      "presentation_id": "T0006",
+      "complete": true,
+      "no_entries_reason": "结构测试",
+      "items": [],
+      "states": [],
+      "deductions": [],
+      "unresolved": ""
+    },
+    {
+      "presentation_id": "T0007",
+      "complete": true,
+      "no_entries_reason": "结构测试",
+      "items": [],
+      "states": [],
+      "deductions": [],
+      "unresolved": ""
+    },
+    {
+      "presentation_id": "T0008",
+      "complete": true,
+      "no_entries_reason": "结构测试",
+      "items": [],
+      "states": [],
+      "deductions": [],
+      "unresolved": ""
+    },
+    {
+      "presentation_id": "T0009",
+      "complete": true,
+      "no_entries_reason": "结构测试",
+      "items": [],
+      "states": [],
+      "deductions": [],
+      "unresolved": ""
+    },
+    {
+      "presentation_id": "T0010",
+      "complete": true,
+      "no_entries_reason": "结构测试",
+      "items": [],
+      "states": [],
+      "deductions": [],
+      "unresolved": ""
+    },
+    {
+      "presentation_id": "T0011",
+      "complete": true,
+      "no_entries_reason": "结构测试",
+      "items": [],
+      "states": [],
+      "deductions": [],
+      "unresolved": ""
+    },
+    {
+      "presentation_id": "T0012",
+      "complete": true,
+      "no_entries_reason": "结构测试",
+      "items": [],
+      "states": [],
+      "deductions": [],
+      "unresolved": ""
+    }
+  ]
+}

@@ -1,0 +1,6479 @@
+{
+  "automatic_flags": [
+    {
+      "record_id": "R0001",
+      "model": "DeepSeek",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0001",
+      "model": "DeepSeek",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0001",
+      "model": "DeepSeek",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0012",
+      "model": "DeepSeek",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0014",
+      "model": "DeepSeek",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0014",
+      "model": "DeepSeek",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0016",
+      "model": "DeepSeek",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0022",
+      "model": "DeepSeek",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0024",
+      "model": "DeepSeek",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0048",
+      "model": "DeepSeek",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0049",
+      "model": "DeepSeek",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0057",
+      "model": "DeepSeek",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0058",
+      "model": "DeepSeek",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0062",
+      "model": "DeepSeek",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0068",
+      "model": "DeepSeek",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0068",
+      "model": "DeepSeek",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0081",
+      "model": "DeepSeek",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0084",
+      "model": "DeepSeek",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0090",
+      "model": "DeepSeek",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0094",
+      "model": "DeepSeek",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0095",
+      "model": "DeepSeek",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0097",
+      "model": "DeepSeek",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0098",
+      "model": "DeepSeek",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0100",
+      "model": "DeepSeek",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0105",
+      "model": "DeepSeek",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0105",
+      "model": "DeepSeek",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0105",
+      "model": "DeepSeek",
+      "local_id": "I10",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0106",
+      "model": "DeepSeek",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0106",
+      "model": "DeepSeek",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0108",
+      "model": "DeepSeek",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0108",
+      "model": "DeepSeek",
+      "local_id": "I12",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0109",
+      "model": "DeepSeek",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0109",
+      "model": "DeepSeek",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0115",
+      "model": "DeepSeek",
+      "local_id": "I14",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0121",
+      "model": "DeepSeek",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0121",
+      "model": "DeepSeek",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0121",
+      "model": "DeepSeek",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0127",
+      "model": "DeepSeek",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0127",
+      "model": "DeepSeek",
+      "local_id": "I13",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0128",
+      "model": "DeepSeek",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0129",
+      "model": "DeepSeek",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0131",
+      "model": "DeepSeek",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0132",
+      "model": "DeepSeek",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0132",
+      "model": "DeepSeek",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0132",
+      "model": "DeepSeek",
+      "local_id": "I11",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0132",
+      "model": "DeepSeek",
+      "local_id": "I12",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0133",
+      "model": "DeepSeek",
+      "local_id": "I11",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0134",
+      "model": "DeepSeek",
+      "local_id": "I12",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0144",
+      "model": "DeepSeek",
+      "local_id": "I09",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0148",
+      "model": "DeepSeek",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0148",
+      "model": "DeepSeek",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0152",
+      "model": "DeepSeek",
+      "local_id": "I14",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0153",
+      "model": "DeepSeek",
+      "local_id": "I10",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0154",
+      "model": "DeepSeek",
+      "local_id": "I09",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0155",
+      "model": "DeepSeek",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0160",
+      "model": "DeepSeek",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0162",
+      "model": "DeepSeek",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0163",
+      "model": "DeepSeek",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0167",
+      "model": "DeepSeek",
+      "local_id": "I12",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0168",
+      "model": "DeepSeek",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0168",
+      "model": "DeepSeek",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0170",
+      "model": "DeepSeek",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0182",
+      "model": "DeepSeek",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0182",
+      "model": "DeepSeek",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0183",
+      "model": "DeepSeek",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0183",
+      "model": "DeepSeek",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0185",
+      "model": "DeepSeek",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0185",
+      "model": "DeepSeek",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0186",
+      "model": "DeepSeek",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0189",
+      "model": "DeepSeek",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0190",
+      "model": "DeepSeek",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0190",
+      "model": "DeepSeek",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0190",
+      "model": "DeepSeek",
+      "local_id": "I09",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0192",
+      "model": "DeepSeek",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0193",
+      "model": "DeepSeek",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0193",
+      "model": "DeepSeek",
+      "local_id": "I09",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0193",
+      "model": "DeepSeek",
+      "local_id": "I10",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0194",
+      "model": "DeepSeek",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0194",
+      "model": "DeepSeek",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0194",
+      "model": "DeepSeek",
+      "local_id": "I12",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0195",
+      "model": "DeepSeek",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0195",
+      "model": "DeepSeek",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0195",
+      "model": "DeepSeek",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0197",
+      "model": "DeepSeek",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0200",
+      "model": "DeepSeek",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0200",
+      "model": "DeepSeek",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0200",
+      "model": "DeepSeek",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0200",
+      "model": "DeepSeek",
+      "local_id": "I10",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0202",
+      "model": "DeepSeek",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0202",
+      "model": "DeepSeek",
+      "local_id": "I12",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0207",
+      "model": "DeepSeek",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0207",
+      "model": "DeepSeek",
+      "local_id": "I10",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0225",
+      "model": "DeepSeek",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0225",
+      "model": "DeepSeek",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0317",
+      "model": "DeepSeek",
+      "local_id": "",
+      "kind": "已知冲突疑似漏记",
+      "reason": "提交状态与批改细节的已知冲突未显式标记"
+    },
+    {
+      "record_id": "R0463",
+      "model": "DeepSeek",
+      "local_id": "I10",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0601",
+      "model": "DeepSeek",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0601",
+      "model": "DeepSeek",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0601",
+      "model": "DeepSeek",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0007",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0012",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0014",
+      "model": "Gemini",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0016",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0022",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0024",
+      "model": "Gemini",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0030",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0033",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0041",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0041",
+      "model": "Gemini",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0048",
+      "model": "Gemini",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0057",
+      "model": "Gemini",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0062",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0068",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0075",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0076",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0078",
+      "model": "Gemini",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0081",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0084",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0085",
+      "model": "Gemini",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0088",
+      "model": "Gemini",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0090",
+      "model": "Gemini",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0094",
+      "model": "Gemini",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0097",
+      "model": "Gemini",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0098",
+      "model": "Gemini",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0100",
+      "model": "Gemini",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0105",
+      "model": "Gemini",
+      "local_id": "I10",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0115",
+      "model": "Gemini",
+      "local_id": "I14",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0116",
+      "model": "Gemini",
+      "local_id": "I11",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0122",
+      "model": "Gemini",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0131",
+      "model": "Gemini",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0133",
+      "model": "Gemini",
+      "local_id": "I11",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0154",
+      "model": "Gemini",
+      "local_id": "I09",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0155",
+      "model": "Gemini",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0160",
+      "model": "Gemini",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0161",
+      "model": "Gemini",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0162",
+      "model": "Gemini",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0163",
+      "model": "Gemini",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0170",
+      "model": "Gemini",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0171",
+      "model": "Gemini",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0176",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0176",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0179",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0179",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0179",
+      "model": "Gemini",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0180",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0181",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0181",
+      "model": "Gemini",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0181",
+      "model": "Gemini",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0181",
+      "model": "Gemini",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0182",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0182",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0183",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0183",
+      "model": "Gemini",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0183",
+      "model": "Gemini",
+      "local_id": "I09",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0184",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0184",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0184",
+      "model": "Gemini",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0186",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0186",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0187",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0187",
+      "model": "Gemini",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0187",
+      "model": "Gemini",
+      "local_id": "I09",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0188",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0188",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0188",
+      "model": "Gemini",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0190",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0190",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0190",
+      "model": "Gemini",
+      "local_id": "I09",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0191",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0191",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0191",
+      "model": "Gemini",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0191",
+      "model": "Gemini",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0193",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0193",
+      "model": "Gemini",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0193",
+      "model": "Gemini",
+      "local_id": "I10",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0193",
+      "model": "Gemini",
+      "local_id": "I11",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0194",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0194",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0194",
+      "model": "Gemini",
+      "local_id": "I13",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0195",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0195",
+      "model": "Gemini",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0195",
+      "model": "Gemini",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0195",
+      "model": "Gemini",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0196",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0196",
+      "model": "Gemini",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0199",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0199",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0199",
+      "model": "Gemini",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0200",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0200",
+      "model": "Gemini",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0200",
+      "model": "Gemini",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0200",
+      "model": "Gemini",
+      "local_id": "I09",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0200",
+      "model": "Gemini",
+      "local_id": "I11",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0201",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0201",
+      "model": "Gemini",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0202",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0202",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0202",
+      "model": "Gemini",
+      "local_id": "I16",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0204",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0204",
+      "model": "Gemini",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0204",
+      "model": "Gemini",
+      "local_id": "I15",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0206",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0206",
+      "model": "Gemini",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0207",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0207",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0207",
+      "model": "Gemini",
+      "local_id": "I12",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0209",
+      "model": "Gemini",
+      "local_id": "I15",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0209",
+      "model": "Gemini",
+      "local_id": "I16",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0209",
+      "model": "Gemini",
+      "local_id": "I17",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0209",
+      "model": "Gemini",
+      "local_id": "I18",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0209",
+      "model": "Gemini",
+      "local_id": "I23",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0210",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0210",
+      "model": "Gemini",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0210",
+      "model": "Gemini",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0210",
+      "model": "Gemini",
+      "local_id": "I13",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0211",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0211",
+      "model": "Gemini",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0211",
+      "model": "Gemini",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0212",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0212",
+      "model": "Gemini",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0215",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0215",
+      "model": "Gemini",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0216",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0216",
+      "model": "Gemini",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0216",
+      "model": "Gemini",
+      "local_id": "I15",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0217",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0217",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0218",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0218",
+      "model": "Gemini",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0218",
+      "model": "Gemini",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0218",
+      "model": "Gemini",
+      "local_id": "I09",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0219",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0219",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0220",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0220",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0221",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0222",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0222",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0222",
+      "model": "Gemini",
+      "local_id": "I10",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0223",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0225",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0225",
+      "model": "Gemini",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0226",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0226",
+      "model": "Gemini",
+      "local_id": "I14",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0226",
+      "model": "Gemini",
+      "local_id": "I16",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0227",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0227",
+      "model": "Gemini",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0227",
+      "model": "Gemini",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0227",
+      "model": "Gemini",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0228",
+      "model": "Gemini",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0228",
+      "model": "Gemini",
+      "local_id": "I10",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0228",
+      "model": "Gemini",
+      "local_id": "I31",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0228",
+      "model": "Gemini",
+      "local_id": "I33",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0229",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0229",
+      "model": "Gemini",
+      "local_id": "I13",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0229",
+      "model": "Gemini",
+      "local_id": "I16",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0230",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0230",
+      "model": "Gemini",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0230",
+      "model": "Gemini",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0230",
+      "model": "Gemini",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0231",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0231",
+      "model": "Gemini",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0231",
+      "model": "Gemini",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0232",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0232",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0234",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0234",
+      "model": "Gemini",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0234",
+      "model": "Gemini",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0463",
+      "model": "Gemini",
+      "local_id": "I10",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0562",
+      "model": "Gemini",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0601",
+      "model": "Gemini",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0601",
+      "model": "Gemini",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0601",
+      "model": "Gemini",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0022",
+      "model": "GLM",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0024",
+      "model": "GLM",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0041",
+      "model": "GLM",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0041",
+      "model": "GLM",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0041",
+      "model": "GLM",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0048",
+      "model": "GLM",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0052",
+      "model": "GLM",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0058",
+      "model": "GLM",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0058",
+      "model": "GLM",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0062",
+      "model": "GLM",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0068",
+      "model": "GLM",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0068",
+      "model": "GLM",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0081",
+      "model": "GLM",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0084",
+      "model": "GLM",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0085",
+      "model": "GLM",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0088",
+      "model": "GLM",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0089",
+      "model": "GLM",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0089",
+      "model": "GLM",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0089",
+      "model": "GLM",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0089",
+      "model": "GLM",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0090",
+      "model": "GLM",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0094",
+      "model": "GLM",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0095",
+      "model": "GLM",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0097",
+      "model": "GLM",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0098",
+      "model": "GLM",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0100",
+      "model": "GLM",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0129",
+      "model": "GLM",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0131",
+      "model": "GLM",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0133",
+      "model": "GLM",
+      "local_id": "I11",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0134",
+      "model": "GLM",
+      "local_id": "I12",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0144",
+      "model": "GLM",
+      "local_id": "I09",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0152",
+      "model": "GLM",
+      "local_id": "I14",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0154",
+      "model": "GLM",
+      "local_id": "I09",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0155",
+      "model": "GLM",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0160",
+      "model": "GLM",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0162",
+      "model": "GLM",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0163",
+      "model": "GLM",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0167",
+      "model": "GLM",
+      "local_id": "I12",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0170",
+      "model": "GLM",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0171",
+      "model": "GLM",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0175",
+      "model": "GLM",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0176",
+      "model": "GLM",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0176",
+      "model": "GLM",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0178",
+      "model": "GLM",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0179",
+      "model": "GLM",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0179",
+      "model": "GLM",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0179",
+      "model": "GLM",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0180",
+      "model": "GLM",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0182",
+      "model": "GLM",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0182",
+      "model": "GLM",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0183",
+      "model": "GLM",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0183",
+      "model": "GLM",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0183",
+      "model": "GLM",
+      "local_id": "I09",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0185",
+      "model": "GLM",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0185",
+      "model": "GLM",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0186",
+      "model": "GLM",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0186",
+      "model": "GLM",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0187",
+      "model": "GLM",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0187",
+      "model": "GLM",
+      "local_id": "I09",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0187",
+      "model": "GLM",
+      "local_id": "I10",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0188",
+      "model": "GLM",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0188",
+      "model": "GLM",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0190",
+      "model": "GLM",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0190",
+      "model": "GLM",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0190",
+      "model": "GLM",
+      "local_id": "I09",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0191",
+      "model": "GLM",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0191",
+      "model": "GLM",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0191",
+      "model": "GLM",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0193",
+      "model": "GLM",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0193",
+      "model": "GLM",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0193",
+      "model": "GLM",
+      "local_id": "I10",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0193",
+      "model": "GLM",
+      "local_id": "I11",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0194",
+      "model": "GLM",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0194",
+      "model": "GLM",
+      "local_id": "I12",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0196",
+      "model": "GLM",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0196",
+      "model": "GLM",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0201",
+      "model": "GLM",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0204",
+      "model": "GLM",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0204",
+      "model": "GLM",
+      "local_id": "I12",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0207",
+      "model": "GLM",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0207",
+      "model": "GLM",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0207",
+      "model": "GLM",
+      "local_id": "I12",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0225",
+      "model": "GLM",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0317",
+      "model": "GLM",
+      "local_id": "",
+      "kind": "已知冲突疑似漏记",
+      "reason": "提交状态与批改细节的已知冲突未显式标记"
+    },
+    {
+      "record_id": "R0012",
+      "model": "GPT",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0014",
+      "model": "GPT",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0030",
+      "model": "GPT",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0041",
+      "model": "GPT",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0041",
+      "model": "GPT",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0048",
+      "model": "GPT",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0057",
+      "model": "GPT",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0076",
+      "model": "GPT",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0078",
+      "model": "GPT",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0081",
+      "model": "GPT",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0088",
+      "model": "GPT",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0090",
+      "model": "GPT",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0094",
+      "model": "GPT",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0100",
+      "model": "GPT",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0115",
+      "model": "GPT",
+      "local_id": "I14",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0116",
+      "model": "GPT",
+      "local_id": "I11",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0122",
+      "model": "GPT",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0128",
+      "model": "GPT",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0133",
+      "model": "GPT",
+      "local_id": "I11",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0152",
+      "model": "GPT",
+      "local_id": "I15",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0154",
+      "model": "GPT",
+      "local_id": "I09",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0161",
+      "model": "GPT",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0162",
+      "model": "GPT",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0167",
+      "model": "GPT",
+      "local_id": "I12",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0170",
+      "model": "GPT",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0181",
+      "model": "GPT",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0181",
+      "model": "GPT",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0181",
+      "model": "GPT",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0181",
+      "model": "GPT",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0185",
+      "model": "GPT",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0185",
+      "model": "GPT",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0185",
+      "model": "GPT",
+      "local_id": "I09",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0188",
+      "model": "GPT",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0188",
+      "model": "GPT",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0191",
+      "model": "GPT",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0191",
+      "model": "GPT",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0191",
+      "model": "GPT",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0195",
+      "model": "GPT",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0195",
+      "model": "GPT",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0195",
+      "model": "GPT",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0195",
+      "model": "GPT",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0198",
+      "model": "GPT",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0200",
+      "model": "GPT",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0200",
+      "model": "GPT",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0200",
+      "model": "GPT",
+      "local_id": "I09",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0200",
+      "model": "GPT",
+      "local_id": "I10",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0200",
+      "model": "GPT",
+      "local_id": "I12",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0206",
+      "model": "GPT",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0206",
+      "model": "GPT",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0209",
+      "model": "GPT",
+      "local_id": "I15",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0209",
+      "model": "GPT",
+      "local_id": "I16",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0209",
+      "model": "GPT",
+      "local_id": "I17",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0209",
+      "model": "GPT",
+      "local_id": "I18",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0209",
+      "model": "GPT",
+      "local_id": "I25",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0216",
+      "model": "GPT",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0225",
+      "model": "GPT",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0463",
+      "model": "GPT",
+      "local_id": "I10",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0012",
+      "model": "Grok",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0022",
+      "model": "Grok",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0024",
+      "model": "Grok",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0033",
+      "model": "Grok",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0041",
+      "model": "Grok",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0041",
+      "model": "Grok",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0049",
+      "model": "Grok",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0057",
+      "model": "Grok",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0207",
+      "model": "Grok",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0207",
+      "model": "Grok",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0207",
+      "model": "Grok",
+      "local_id": "I13",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0463",
+      "model": "Grok",
+      "local_id": "I10",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0562",
+      "model": "Grok",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0007",
+      "model": "Kimi",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0022",
+      "model": "Kimi",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0030",
+      "model": "Kimi",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0030",
+      "model": "Kimi",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0030",
+      "model": "Kimi",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0033",
+      "model": "Kimi",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0041",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0041",
+      "model": "Kimi",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0048",
+      "model": "Kimi",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0052",
+      "model": "Kimi",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0057",
+      "model": "Kimi",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0058",
+      "model": "Kimi",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0062",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0076",
+      "model": "Kimi",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0078",
+      "model": "Kimi",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0081",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0084",
+      "model": "Kimi",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0085",
+      "model": "Kimi",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0088",
+      "model": "Kimi",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0090",
+      "model": "Kimi",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0094",
+      "model": "Kimi",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0095",
+      "model": "Kimi",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0098",
+      "model": "Kimi",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0100",
+      "model": "Kimi",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0116",
+      "model": "Kimi",
+      "local_id": "I11",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0128",
+      "model": "Kimi",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0133",
+      "model": "Kimi",
+      "local_id": "I11",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0144",
+      "model": "Kimi",
+      "local_id": "I09",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0153",
+      "model": "Kimi",
+      "local_id": "I10",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0155",
+      "model": "Kimi",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0162",
+      "model": "Kimi",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0163",
+      "model": "Kimi",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0171",
+      "model": "Kimi",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0176",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0176",
+      "model": "Kimi",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0177",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0177",
+      "model": "Kimi",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0178",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0179",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0179",
+      "model": "Kimi",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0180",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0182",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0182",
+      "model": "Kimi",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0183",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0183",
+      "model": "Kimi",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0184",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0184",
+      "model": "Kimi",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0184",
+      "model": "Kimi",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0187",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0187",
+      "model": "Kimi",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0187",
+      "model": "Kimi",
+      "local_id": "I09",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0188",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0188",
+      "model": "Kimi",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0188",
+      "model": "Kimi",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0190",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0190",
+      "model": "Kimi",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0190",
+      "model": "Kimi",
+      "local_id": "I09",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0191",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0191",
+      "model": "Kimi",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0191",
+      "model": "Kimi",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0191",
+      "model": "Kimi",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0193",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0194",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0194",
+      "model": "Kimi",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0194",
+      "model": "Kimi",
+      "local_id": "I13",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0195",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0195",
+      "model": "Kimi",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0195",
+      "model": "Kimi",
+      "local_id": "I05",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0195",
+      "model": "Kimi",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0196",
+      "model": "Kimi",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0199",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0199",
+      "model": "Kimi",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0199",
+      "model": "Kimi",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0200",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0200",
+      "model": "Kimi",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0200",
+      "model": "Kimi",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0200",
+      "model": "Kimi",
+      "local_id": "I10",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0202",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0202",
+      "model": "Kimi",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0202",
+      "model": "Kimi",
+      "local_id": "I17",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0203",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0204",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0204",
+      "model": "Kimi",
+      "local_id": "I12",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0205",
+      "model": "Kimi",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0205",
+      "model": "Kimi",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0206",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0207",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0207",
+      "model": "Kimi",
+      "local_id": "I02",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0207",
+      "model": "Kimi",
+      "local_id": "I13",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0208",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0208",
+      "model": "Kimi",
+      "local_id": "I04",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0210",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0210",
+      "model": "Kimi",
+      "local_id": "I07",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0210",
+      "model": "Kimi",
+      "local_id": "I12",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0211",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0211",
+      "model": "Kimi",
+      "local_id": "I03",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0211",
+      "model": "Kimi",
+      "local_id": "I08",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0213",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0213",
+      "model": "Kimi",
+      "local_id": "I06",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0213",
+      "model": "Kimi",
+      "local_id": "I09",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0213",
+      "model": "Kimi",
+      "local_id": "I10",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0225",
+      "model": "Kimi",
+      "local_id": "I01",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    },
+    {
+      "record_id": "R0317",
+      "model": "Kimi",
+      "local_id": "",
+      "kind": "已知冲突疑似漏记",
+      "reason": "提交状态与批改细节的已知冲突未显式标记"
+    },
+    {
+      "record_id": "R0463",
+      "model": "Kimi",
+      "local_id": "I10",
+      "kind": "复合状态需核对",
+      "reason": "未全部相关文字，需人工或协调审阅，可能误报"
+    }
+  ],
+  "count_differences": [
+    {
+      "record_id": "R0001",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 6,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 6,
+          "states": 0
+        },
+        "GLM": {
+          "items": 3,
+          "states": 0
+        },
+        "GPT": {
+          "items": 6,
+          "states": 0
+        },
+        "Grok": {
+          "items": 6,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 6,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0007",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 5,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 5,
+          "states": 0
+        },
+        "GLM": {
+          "items": 2,
+          "states": 0
+        },
+        "GPT": {
+          "items": 5,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 5,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0012",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 4,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 3,
+          "states": 0
+        },
+        "GLM": {
+          "items": 3,
+          "states": 0
+        },
+        "GPT": {
+          "items": 4,
+          "states": 0
+        },
+        "Grok": {
+          "items": 3,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0015",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 5,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 4,
+          "states": 1
+        },
+        "GLM": {
+          "items": 2,
+          "states": 2
+        },
+        "GPT": {
+          "items": 5,
+          "states": 0
+        },
+        "Grok": {
+          "items": 5,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 5,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0017",
+      "kind": "事项数量不一致",
+      "counts": {
+        "Gemini": {
+          "items": 3,
+          "states": 0
+        },
+        "GLM": {
+          "items": 3,
+          "states": 0
+        },
+        "GPT": {
+          "items": 4,
+          "states": 0
+        },
+        "Grok": {
+          "items": 3,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 3,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0021",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 5,
+          "states": 1
+        },
+        "Gemini": {
+          "items": 5,
+          "states": 1
+        },
+        "GLM": {
+          "items": 6,
+          "states": 0
+        },
+        "GPT": {
+          "items": 5,
+          "states": 1
+        },
+        "Grok": {
+          "items": 5,
+          "states": 1
+        },
+        "Kimi": {
+          "items": 5,
+          "states": 1
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0024",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 6,
+          "states": 1
+        },
+        "Gemini": {
+          "items": 6,
+          "states": 1
+        },
+        "GLM": {
+          "items": 5,
+          "states": 1
+        },
+        "GPT": {
+          "items": 6,
+          "states": 1
+        },
+        "Grok": {
+          "items": 6,
+          "states": 1
+        },
+        "Kimi": {
+          "items": 6,
+          "states": 1
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0029",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 2,
+          "states": 2
+        },
+        "Gemini": {
+          "items": 2,
+          "states": 2
+        },
+        "GLM": {
+          "items": 4,
+          "states": 1
+        },
+        "GPT": {
+          "items": 2,
+          "states": 2
+        },
+        "Grok": {
+          "items": 2,
+          "states": 2
+        },
+        "Kimi": {
+          "items": 2,
+          "states": 2
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0030",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 3,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 3,
+          "states": 0
+        },
+        "GLM": {
+          "items": 3,
+          "states": 1
+        },
+        "GPT": {
+          "items": 3,
+          "states": 0
+        },
+        "Grok": {
+          "items": 3,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 4,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0038",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 5,
+          "states": 3
+        },
+        "Gemini": {
+          "items": 4,
+          "states": 1
+        },
+        "GLM": {
+          "items": 5,
+          "states": 0
+        },
+        "GPT": {
+          "items": 4,
+          "states": 1
+        },
+        "Grok": {
+          "items": 4,
+          "states": 1
+        },
+        "Kimi": {
+          "items": 4,
+          "states": 1
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0039",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 5,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 5,
+          "states": 0
+        },
+        "GLM": {
+          "items": 4,
+          "states": 0
+        },
+        "GPT": {
+          "items": 4,
+          "states": 0
+        },
+        "Grok": {
+          "items": 4,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 4,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0044",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 3,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 2,
+          "states": 0
+        },
+        "GLM": {
+          "items": 2,
+          "states": 0
+        },
+        "GPT": {
+          "items": 3,
+          "states": 0
+        },
+        "Grok": {
+          "items": 2,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 2,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0045",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 4,
+          "states": 1
+        },
+        "Gemini": {
+          "items": 3,
+          "states": 1
+        },
+        "GLM": {
+          "items": 3,
+          "states": 1
+        },
+        "GPT": {
+          "items": 4,
+          "states": 1
+        },
+        "Grok": {
+          "items": 3,
+          "states": 1
+        },
+        "Kimi": {
+          "items": 3,
+          "states": 1
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0046",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 5,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 4,
+          "states": 0
+        },
+        "GLM": {
+          "items": 5,
+          "states": 0
+        },
+        "GPT": {
+          "items": 5,
+          "states": 0
+        },
+        "Grok": {
+          "items": 4,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 4,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0047",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 10,
+          "states": 1
+        },
+        "Gemini": {
+          "items": 10,
+          "states": 1
+        },
+        "GLM": {
+          "items": 10,
+          "states": 1
+        },
+        "GPT": {
+          "items": 11,
+          "states": 1
+        },
+        "Grok": {
+          "items": 10,
+          "states": 1
+        },
+        "Kimi": {
+          "items": 10,
+          "states": 1
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0049",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 3,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 3,
+          "states": 0
+        },
+        "GLM": {
+          "items": 2,
+          "states": 0
+        },
+        "GPT": {
+          "items": 3,
+          "states": 0
+        },
+        "Grok": {
+          "items": 2,
+          "states": 1
+        },
+        "Kimi": {
+          "items": 3,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0052",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 7,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 6,
+          "states": 0
+        },
+        "GLM": {
+          "items": 7,
+          "states": 0
+        },
+        "GPT": {
+          "items": 7,
+          "states": 0
+        },
+        "Grok": {
+          "items": 6,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 6,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0056",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 4,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 2,
+          "states": 2
+        },
+        "GLM": {
+          "items": 2,
+          "states": 2
+        },
+        "GPT": {
+          "items": 2,
+          "states": 2
+        },
+        "Grok": {
+          "items": 0,
+          "states": 3
+        },
+        "Kimi": {
+          "items": 2,
+          "states": 2
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0057",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 7,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 7,
+          "states": 0
+        },
+        "GLM": {
+          "items": 8,
+          "states": 0
+        },
+        "GPT": {
+          "items": 9,
+          "states": 0
+        },
+        "Grok": {
+          "items": 7,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 7,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0065",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 6,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 7,
+          "states": 0
+        },
+        "GLM": {
+          "items": 6,
+          "states": 0
+        },
+        "GPT": {
+          "items": 7,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 7,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0068",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 6,
+          "states": 1
+        },
+        "Gemini": {
+          "items": 5,
+          "states": 1
+        },
+        "GLM": {
+          "items": 6,
+          "states": 0
+        },
+        "GPT": {
+          "items": 5,
+          "states": 1
+        },
+        "Kimi": {
+          "items": 5,
+          "states": 1
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0077",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 3,
+          "states": 2
+        },
+        "Gemini": {
+          "items": 2,
+          "states": 1
+        },
+        "GLM": {
+          "items": 2,
+          "states": 1
+        },
+        "GPT": {
+          "items": 2,
+          "states": 2
+        },
+        "Kimi": {
+          "items": 2,
+          "states": 1
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0081",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 4,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 4,
+          "states": 0
+        },
+        "GLM": {
+          "items": 4,
+          "states": 0
+        },
+        "GPT": {
+          "items": 5,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 5,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0098",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 9,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 8,
+          "states": 0
+        },
+        "GLM": {
+          "items": 8,
+          "states": 0
+        },
+        "GPT": {
+          "items": 10,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 8,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0102",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 8,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 8,
+          "states": 0
+        },
+        "GLM": {
+          "items": 7,
+          "states": 0
+        },
+        "GPT": {
+          "items": 8,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 8,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0104",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 12,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 11,
+          "states": 0
+        },
+        "GLM": {
+          "items": 10,
+          "states": 0
+        },
+        "GPT": {
+          "items": 12,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 10,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0107",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 5,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 3,
+          "states": 0
+        },
+        "GLM": {
+          "items": 3,
+          "states": 0
+        },
+        "GPT": {
+          "items": 3,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 3,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0111",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 10,
+          "states": 2
+        },
+        "Gemini": {
+          "items": 12,
+          "states": 1
+        },
+        "GLM": {
+          "items": 10,
+          "states": 2
+        },
+        "GPT": {
+          "items": 12,
+          "states": 1
+        },
+        "Kimi": {
+          "items": 12,
+          "states": 1
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0116",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 12,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 12,
+          "states": 0
+        },
+        "GLM": {
+          "items": 4,
+          "states": 0
+        },
+        "GPT": {
+          "items": 12,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 12,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0117",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 10,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 8,
+          "states": 0
+        },
+        "GLM": {
+          "items": 8,
+          "states": 0
+        },
+        "GPT": {
+          "items": 8,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 8,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0120",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 9,
+          "states": 1
+        },
+        "Gemini": {
+          "items": 9,
+          "states": 1
+        },
+        "GLM": {
+          "items": 9,
+          "states": 1
+        },
+        "GPT": {
+          "items": 11,
+          "states": 1
+        },
+        "Kimi": {
+          "items": 9,
+          "states": 1
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0121",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 10,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 10,
+          "states": 0
+        },
+        "GLM": {
+          "items": 10,
+          "states": 2
+        },
+        "GPT": {
+          "items": 11,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 12,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0122",
+      "kind": "事项数量不一致",
+      "counts": {
+        "Gemini": {
+          "items": 9,
+          "states": 2
+        },
+        "GLM": {
+          "items": 9,
+          "states": 2
+        },
+        "GPT": {
+          "items": 10,
+          "states": 2
+        },
+        "Kimi": {
+          "items": 9,
+          "states": 2
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0125",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 7,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 8,
+          "states": 0
+        },
+        "GLM": {
+          "items": 7,
+          "states": 2
+        },
+        "GPT": {
+          "items": 8,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 7,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0129",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 7,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 7,
+          "states": 0
+        },
+        "GLM": {
+          "items": 7,
+          "states": 0
+        },
+        "GPT": {
+          "items": 9,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 7,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0132",
+      "kind": "事项数量不一致",
+      "counts": {
+        "Claude": {
+          "items": 20,
+          "states": 0
+        },
+        "DeepSeek": {
+          "items": 17,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 20,
+          "states": 0
+        },
+        "GLM": {
+          "items": 18,
+          "states": 2
+        },
+        "GPT": {
+          "items": 18,
+          "states": 0
+        },
+        "Grok": {
+          "items": 20,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 20,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0134",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 13,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 11,
+          "states": 0
+        },
+        "GLM": {
+          "items": 13,
+          "states": 0
+        },
+        "GPT": {
+          "items": 11,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 13,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0137",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 10,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 10,
+          "states": 0
+        },
+        "GLM": {
+          "items": 4,
+          "states": 0
+        },
+        "GPT": {
+          "items": 10,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 10,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0139",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 9,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 8,
+          "states": 0
+        },
+        "GLM": {
+          "items": 8,
+          "states": 0
+        },
+        "GPT": {
+          "items": 8,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 8,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0143",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 7,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 7,
+          "states": 0
+        },
+        "GLM": {
+          "items": 5,
+          "states": 0
+        },
+        "GPT": {
+          "items": 7,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 5,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0144",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 10,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 10,
+          "states": 0
+        },
+        "GLM": {
+          "items": 10,
+          "states": 1
+        },
+        "GPT": {
+          "items": 11,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 10,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0145",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 5,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 4,
+          "states": 0
+        },
+        "GLM": {
+          "items": 4,
+          "states": 0
+        },
+        "GPT": {
+          "items": 4,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 4,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0149",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 4,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 3,
+          "states": 1
+        },
+        "GLM": {
+          "items": 3,
+          "states": 1
+        },
+        "GPT": {
+          "items": 3,
+          "states": 1
+        },
+        "Kimi": {
+          "items": 3,
+          "states": 1
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0152",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 15,
+          "states": 2
+        },
+        "Gemini": {
+          "items": 16,
+          "states": 0
+        },
+        "GLM": {
+          "items": 15,
+          "states": 0
+        },
+        "GPT": {
+          "items": 16,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 15,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0153",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 11,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 11,
+          "states": 0
+        },
+        "GLM": {
+          "items": 11,
+          "states": 1
+        },
+        "GPT": {
+          "items": 19,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 11,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0163",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 9,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 9,
+          "states": 0
+        },
+        "GLM": {
+          "items": 9,
+          "states": 0
+        },
+        "GPT": {
+          "items": 10,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 9,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0165",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 13,
+          "states": 1
+        },
+        "Gemini": {
+          "items": 13,
+          "states": 0
+        },
+        "GLM": {
+          "items": 13,
+          "states": 0
+        },
+        "GPT": {
+          "items": 14,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 13,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0166",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 5,
+          "states": 3
+        },
+        "Gemini": {
+          "items": 5,
+          "states": 0
+        },
+        "GLM": {
+          "items": 5,
+          "states": 0
+        },
+        "GPT": {
+          "items": 7,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 5,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0172",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 10,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 10,
+          "states": 0
+        },
+        "GLM": {
+          "items": 10,
+          "states": 0
+        },
+        "GPT": {
+          "items": 12,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 10,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0174",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 8,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 8,
+          "states": 0
+        },
+        "GPT": {
+          "items": 10,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 8,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0175",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 6,
+          "states": 1
+        },
+        "Gemini": {
+          "items": 6,
+          "states": 1
+        },
+        "GLM": {
+          "items": 6,
+          "states": 1
+        },
+        "GPT": {
+          "items": 7,
+          "states": 1
+        },
+        "Kimi": {
+          "items": 6,
+          "states": 1
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0176",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 7,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 6,
+          "states": 0
+        },
+        "GLM": {
+          "items": 5,
+          "states": 0
+        },
+        "GPT": {
+          "items": 7,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 6,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0177",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 8,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 9,
+          "states": 0
+        },
+        "GLM": {
+          "items": 9,
+          "states": 0
+        },
+        "GPT": {
+          "items": 9,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 9,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0178",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 2,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 2,
+          "states": 0
+        },
+        "GLM": {
+          "items": 2,
+          "states": 0
+        },
+        "GPT": {
+          "items": 3,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 2,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0179",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 8,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 8,
+          "states": 0
+        },
+        "GLM": {
+          "items": 7,
+          "states": 0
+        },
+        "GPT": {
+          "items": 8,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 7,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0180",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 16,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 20,
+          "states": 0
+        },
+        "GLM": {
+          "items": 15,
+          "states": 0
+        },
+        "GPT": {
+          "items": 22,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 16,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0181",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 12,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 11,
+          "states": 0
+        },
+        "GLM": {
+          "items": 11,
+          "states": 0
+        },
+        "GPT": {
+          "items": 12,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 12,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0182",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 8,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 8,
+          "states": 0
+        },
+        "GLM": {
+          "items": 7,
+          "states": 0
+        },
+        "GPT": {
+          "items": 8,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 8,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0183",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 8,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 9,
+          "states": 0
+        },
+        "GLM": {
+          "items": 9,
+          "states": 0
+        },
+        "GPT": {
+          "items": 1,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 8,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0184",
+      "kind": "事项数量不一致",
+      "counts": {
+        "Gemini": {
+          "items": 10,
+          "states": 0
+        },
+        "GLM": {
+          "items": 10,
+          "states": 0
+        },
+        "GPT": {
+          "items": 17,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 11,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0185",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 8,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 9,
+          "states": 0
+        },
+        "GLM": {
+          "items": 8,
+          "states": 0
+        },
+        "GPT": {
+          "items": 10,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 9,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0186",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 5,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 6,
+          "states": 0
+        },
+        "GLM": {
+          "items": 6,
+          "states": 0
+        },
+        "GPT": {
+          "items": 7,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 6,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0187",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 12,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 10,
+          "states": 0
+        },
+        "GLM": {
+          "items": 11,
+          "states": 0
+        },
+        "GPT": {
+          "items": 12,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 11,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0188",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 8,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 8,
+          "states": 0
+        },
+        "GLM": {
+          "items": 7,
+          "states": 0
+        },
+        "GPT": {
+          "items": 10,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 9,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0189",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 6,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 7,
+          "states": 0
+        },
+        "GLM": {
+          "items": 6,
+          "states": 0
+        },
+        "GPT": {
+          "items": 9,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 7,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0190",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 9,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 9,
+          "states": 0
+        },
+        "GLM": {
+          "items": 9,
+          "states": 0
+        },
+        "GPT": {
+          "items": 11,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 9,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0191",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 5,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 5,
+          "states": 0
+        },
+        "GLM": {
+          "items": 4,
+          "states": 0
+        },
+        "GPT": {
+          "items": 5,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 5,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0192",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 5,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 6,
+          "states": 0
+        },
+        "GLM": {
+          "items": 6,
+          "states": 0
+        },
+        "GPT": {
+          "items": 7,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 5,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0193",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 16,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 17,
+          "states": 0
+        },
+        "GLM": {
+          "items": 17,
+          "states": 0
+        },
+        "GPT": {
+          "items": 27,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 17,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0194",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 12,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 13,
+          "states": 0
+        },
+        "GLM": {
+          "items": 12,
+          "states": 0
+        },
+        "GPT": {
+          "items": 13,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 13,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0195",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 7,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 8,
+          "states": 0
+        },
+        "GLM": {
+          "items": 8,
+          "states": 0
+        },
+        "GPT": {
+          "items": 9,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 9,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0196",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 11,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 12,
+          "states": 0
+        },
+        "GLM": {
+          "items": 12,
+          "states": 0
+        },
+        "GPT": {
+          "items": 18,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 12,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0197",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 6,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 6,
+          "states": 0
+        },
+        "GLM": {
+          "items": 6,
+          "states": 0
+        },
+        "GPT": {
+          "items": 7,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 5,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0198",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 5,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 6,
+          "states": 0
+        },
+        "GLM": {
+          "items": 5,
+          "states": 0
+        },
+        "GPT": {
+          "items": 7,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 5,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0199",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 8,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 7,
+          "states": 0
+        },
+        "GLM": {
+          "items": 7,
+          "states": 0
+        },
+        "GPT": {
+          "items": 9,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 8,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0200",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 10,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 11,
+          "states": 0
+        },
+        "GLM": {
+          "items": 11,
+          "states": 0
+        },
+        "GPT": {
+          "items": 12,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 10,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0201",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 18,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 16,
+          "states": 0
+        },
+        "GLM": {
+          "items": 14,
+          "states": 0
+        },
+        "GPT": {
+          "items": 19,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 16,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0202",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 13,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 17,
+          "states": 0
+        },
+        "GPT": {
+          "items": 21,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 18,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0203",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 2,
+          "states": 1
+        },
+        "Gemini": {
+          "items": 2,
+          "states": 1
+        },
+        "GLM": {
+          "items": 1,
+          "states": 1
+        },
+        "GPT": {
+          "items": 2,
+          "states": 1
+        },
+        "Kimi": {
+          "items": 2,
+          "states": 1
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0204",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 16,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 15,
+          "states": 0
+        },
+        "GLM": {
+          "items": 12,
+          "states": 0
+        },
+        "GPT": {
+          "items": 18,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 12,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0205",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 13,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 14,
+          "states": 0
+        },
+        "GLM": {
+          "items": 14,
+          "states": 0
+        },
+        "GPT": {
+          "items": 15,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 13,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0206",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 14,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 10,
+          "states": 0
+        },
+        "GPT": {
+          "items": 10,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 9,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0207",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 11,
+          "states": 1
+        },
+        "Gemini": {
+          "items": 13,
+          "states": 0
+        },
+        "GLM": {
+          "items": 13,
+          "states": 0
+        },
+        "GPT": {
+          "items": 13,
+          "states": 0
+        },
+        "Grok": {
+          "items": 15,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 14,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0209",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 25,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 23,
+          "states": 0
+        },
+        "GPT": {
+          "items": 25,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 21,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0210",
+      "kind": "事项数量不一致",
+      "counts": {
+        "Gemini": {
+          "items": 13,
+          "states": 0
+        },
+        "GPT": {
+          "items": 15,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 12,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0211",
+      "kind": "事项数量不一致",
+      "counts": {
+        "Gemini": {
+          "items": 12,
+          "states": 0
+        },
+        "GPT": {
+          "items": 12,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 13,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0212",
+      "kind": "事项数量不一致",
+      "counts": {
+        "Gemini": {
+          "items": 12,
+          "states": 0
+        },
+        "GPT": {
+          "items": 23,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 13,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0213",
+      "kind": "事项数量不一致",
+      "counts": {
+        "Gemini": {
+          "items": 15,
+          "states": 0
+        },
+        "GPT": {
+          "items": 17,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 15,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0214",
+      "kind": "事项数量不一致",
+      "counts": {
+        "Gemini": {
+          "items": 12,
+          "states": 1
+        },
+        "GPT": {
+          "items": 12,
+          "states": 1
+        },
+        "Kimi": {
+          "items": 11,
+          "states": 1
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0216",
+      "kind": "事项数量不一致",
+      "counts": {
+        "Gemini": {
+          "items": 15,
+          "states": 0
+        },
+        "GPT": {
+          "items": 16,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0217",
+      "kind": "事项数量不一致",
+      "counts": {
+        "Gemini": {
+          "items": 6,
+          "states": 0
+        },
+        "GPT": {
+          "items": 9,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0225",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 13,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 12,
+          "states": 0
+        },
+        "GLM": {
+          "items": 11,
+          "states": 0
+        },
+        "GPT": {
+          "items": 13,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 11,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0270",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 7,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 7,
+          "states": 0
+        },
+        "GLM": {
+          "items": 6,
+          "states": 1
+        },
+        "GPT": {
+          "items": 7,
+          "states": 0
+        },
+        "Grok": {
+          "items": 7,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 7,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0317",
+      "kind": "事项数量不一致",
+      "counts": {
+        "Claude": {
+          "items": 5,
+          "states": 2
+        },
+        "DeepSeek": {
+          "items": 5,
+          "states": 1
+        },
+        "Gemini": {
+          "items": 5,
+          "states": 2
+        },
+        "GLM": {
+          "items": 3,
+          "states": 1
+        },
+        "GPT": {
+          "items": 5,
+          "states": 2
+        },
+        "Grok": {
+          "items": 5,
+          "states": 2
+        },
+        "Kimi": {
+          "items": 5,
+          "states": 1
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0489",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 6,
+          "states": 1
+        },
+        "Gemini": {
+          "items": 6,
+          "states": 1
+        },
+        "GLM": {
+          "items": 6,
+          "states": 1
+        },
+        "GPT": {
+          "items": 7,
+          "states": 1
+        },
+        "Kimi": {
+          "items": 6,
+          "states": 1
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0553",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 8,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 8,
+          "states": 0
+        },
+        "GLM": {
+          "items": 10,
+          "states": 0
+        },
+        "GPT": {
+          "items": 9,
+          "states": 0
+        },
+        "Grok": {
+          "items": 13,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 9,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0562",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 6,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 6,
+          "states": 0
+        },
+        "GLM": {
+          "items": 4,
+          "states": 0
+        },
+        "GPT": {
+          "items": 6,
+          "states": 0
+        },
+        "Grok": {
+          "items": 6,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 6,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0601",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 13,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 12,
+          "states": 0
+        },
+        "GLM": {
+          "items": 12,
+          "states": 0
+        },
+        "GPT": {
+          "items": 13,
+          "states": 0
+        },
+        "Grok": {
+          "items": 14,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 12,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0622",
+      "kind": "事项数量不一致",
+      "counts": {
+        "Claude": {
+          "items": 8,
+          "states": 1
+        },
+        "DeepSeek": {
+          "items": 6,
+          "states": 1
+        },
+        "Gemini": {
+          "items": 6,
+          "states": 1
+        },
+        "GPT": {
+          "items": 7,
+          "states": 1
+        },
+        "Grok": {
+          "items": 7,
+          "states": 1
+        },
+        "Kimi": {
+          "items": 6,
+          "states": 1
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0658",
+      "kind": "事项数量不一致",
+      "counts": {
+        "Claude": {
+          "items": 5,
+          "states": 0
+        },
+        "DeepSeek": {
+          "items": 6,
+          "states": 0
+        },
+        "Gemini": {
+          "items": 5,
+          "states": 0
+        },
+        "GLM": {
+          "items": 5,
+          "states": 0
+        },
+        "GPT": {
+          "items": 5,
+          "states": 0
+        },
+        "Grok": {
+          "items": 5,
+          "states": 0
+        },
+        "Kimi": {
+          "items": 5,
+          "states": 0
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    },
+    {
+      "record_id": "R0694",
+      "kind": "事项数量不一致",
+      "counts": {
+        "DeepSeek": {
+          "items": 5,
+          "states": 1
+        },
+        "Gemini": {
+          "items": 5,
+          "states": 1
+        },
+        "GLM": {
+          "items": 4,
+          "states": 1
+        },
+        "GPT": {
+          "items": 6,
+          "states": 1
+        },
+        "Grok": {
+          "items": 6,
+          "states": 1
+        },
+        "Kimi": {
+          "items": 5,
+          "states": 1
+        }
+      },
+      "boundary": "数量差异是复核线索，不是某一路错误证明"
+    }
+  ],
+  "boundary": "自动线索可能误报漏报；同数不证明同义，模型共识不证明正确"
+}

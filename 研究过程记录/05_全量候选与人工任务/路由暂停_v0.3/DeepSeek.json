@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-14T01:56:17.133969+08:00",
+  "record_id": "R0209",
+  "reason": "报告用量超过请求值",
+  "usage": {
+    "prompt_tokens": 1005,
+    "completion_tokens": 15942,
+    "total_tokens": 16947
+  },
+  "http": 200,
+  "action": "暂停此路新增请求，其他工作继续"
+}

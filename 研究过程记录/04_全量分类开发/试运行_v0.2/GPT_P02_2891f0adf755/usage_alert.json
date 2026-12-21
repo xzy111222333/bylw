@@ -1,0 +1,5 @@
+{
+  "reported_completion_tokens": 12197,
+  "requested_max_tokens": 12000,
+  "action": "停止该型号后续新增请求，待核查用量可信性"
+}

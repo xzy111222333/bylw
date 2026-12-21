@@ -1,0 +1,49 @@
+{
+  "captured_at": "2026-12-14T01:33:27.820658+08:00",
+  "status": "运行中快照，不是最终汇总",
+  "models": [
+    {
+      "model": "Claude",
+      "valid_results": 8,
+      "attempt_files": 8,
+      "interruption_files": 0
+    },
+    {
+      "model": "DeepSeek",
+      "valid_results": 184,
+      "attempt_files": 197,
+      "interruption_files": 1
+    },
+    {
+      "model": "Gemini",
+      "valid_results": 184,
+      "attempt_files": 184,
+      "interruption_files": 1
+    },
+    {
+      "model": "GLM",
+      "valid_results": 160,
+      "attempt_files": 186,
+      "interruption_files": 1
+    },
+    {
+      "model": "GPT",
+      "valid_results": 174,
+      "attempt_files": 178,
+      "interruption_files": 1
+    },
+    {
+      "model": "Grok",
+      "valid_results": 50,
+      "attempt_files": 71,
+      "interruption_files": 1
+    },
+    {
+      "model": "Kimi",
+      "valid_results": 174,
+      "attempt_files": 176,
+      "interruption_files": 1
+    }
+  ],
+  "boundary": "仅用于观察当前进度。最终状态必须在所有路由结束后由full_run.py summarize重新计算。"
+}

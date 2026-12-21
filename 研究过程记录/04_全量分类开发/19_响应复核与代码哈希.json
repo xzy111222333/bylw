@@ -1,0 +1,753 @@
+{
+  "checked_at": "2026-12-13T16:03:32.207575+08:00",
+  "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "code_archive": "代码快照\\code_7106e2dd90feb33d.zip",
+  "archive_sha256": "e7c251b5a57ae4279f0d2fa789c836abaf81d382036c5b3086804f1a0a3d2305",
+  "source_inventory": {
+    "研究过程记录/04_全量分类开发/corpus_audit.py": "7c45ad7bdf3682907c7af8d1e24ebda474adeada65afebd2dbde6bf3c21cfef1",
+    "研究过程记录/04_全量分类开发/execution_lock.py": "60791ffae4acc344e64044293e832f9bea28482751a1c0172584b0ad87ac7dd7",
+    "研究过程记录/04_全量分类开发/pipeline.py": "828afd67c7f994606c1f564c5cd223134838c13640e1471d8f983733a6497b8e",
+    "研究过程记录/04_全量分类开发/revalidate_outputs.py": "7d952fc2b17838ab304097ffce08fba8ab7c1500610598754457c549f0a21286",
+    "研究过程记录/04_全量分类开发/review_outputs.py": "786c62827d2c970debfc31b4febf9eecdbc367f9f9dd10a6747e5d92a17b4563",
+    "研究过程记录/04_全量分类开发/stream_transport.py": "42c48596de4d3d1d0ee1474208c923f373e95032920e419d401690eb418cdfe0",
+    "研究过程记录/04_全量分类开发/test_corpus_audit.py": "ef12715227a4788bcf8ee973bba3c7cae45d03960813f0ca3ad707d85f7f1d7b",
+    "研究过程记录/04_全量分类开发/test_execution_lock.py": "7057ac41b97e308492fc39fb92aa4822d0565c68ef59e5b57ac6bd39b6e41447",
+    "研究过程记录/04_全量分类开发/test_pause_control.py": "9ad5e04f2f79cbb181bbfe531ac2574b2e9045be2a1703b25ea0468101dc2112",
+    "研究过程记录/04_全量分类开发/test_pipeline.py": "35ad7625b3b59ff5d8bf70213bd22368365020195be7b872e90689de6d590a91",
+    "研究过程记录/04_全量分类开发/test_runner.py": "d9b9b2d2d251fb7670a3128f7027c8cea9ed627e60f77300dcf33bc720d8aeab",
+    "研究过程记录/04_全量分类开发/test_stream_transport.py": "bca145fb0faf4325e2e7da86c4d82bde5c68c0c1099201cac2f1408e7b063f76",
+    "研究过程记录/03_API接入检查/check_api.py": "6a4000d9bcd033d6abb7a86fd6e3e8fa2e1fe5592ee4e15fbe6885c3a85b5164"
+  },
+  "runner_file_sha256": "828afd67c7f994606c1f564c5cd223134838c13640e1471d8f983733a6497b8e",
+  "validation_code_sha256": "6d2c6fe9a34326f097ac61e42001bbdf48c40f1842e896afc7bdc44338743279",
+  "attempts_checked": 72,
+  "pass": 39,
+  "fail": 33,
+  "original_status_changed": 0,
+  "rows": [
+    {
+      "source": "试运行_v0.1\\Claude_P01_5e09e07f4dcf\\attempt_01.json",
+      "source_sha256": "d992cfbf802ea9ac80f0b5b540d46717a76df0995462f72131baec5caa1a3c96",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.1\\Claude_P02_cc53698fc7e5\\attempt_01.json",
+      "source_sha256": "865b7b1b699ba2c25d04451aba09d1dcb5f72ecc04976a0472e5050b1955a220",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "HTTP、上游错误或结束标记未通过，不能只取部分正文计分"
+      ]
+    },
+    {
+      "source": "试运行_v0.1\\DeepSeek_P01_49710a32221b\\attempt_01.json",
+      "source_sha256": "81831f3e797bf0b10018a9fc7dc31cc6d24e69734e63f0a38f4a4eae60c3f88a",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "HTTP、上游错误或结束标记未通过，不能只取部分正文计分"
+      ]
+    },
+    {
+      "source": "试运行_v0.1\\DeepSeek_P01_49710a32221b\\attempt_02.json",
+      "source_sha256": "a2cfbd88f2f13e398af8e19d0aee70a8fc6780c96ae43c1811f1f778dd5c52a6",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.1\\Gemini_P01_8d3d15fde13e\\attempt_01.json",
+      "source_sha256": "1a065a03f7037f089d82c2e05b3582c46592fe978f6b2cbdd415fb3e78df1b8d",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.1\\GLM_P01_5570e4c0952d\\attempt_01.json",
+      "source_sha256": "9baf80a8d8f615aea100cbe4f283467cc921dc3afbbd594b9eea404a0645259f",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.1\\GPT_P01_c72ac5f329e4\\attempt_01.json",
+      "source_sha256": "351b3718e50452a995bb4055375ddd7ba8e9ad73e2a573ff90be912cdf368eb1",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "HTTP、上游错误或结束标记未通过，不能只取部分正文计分"
+      ]
+    },
+    {
+      "source": "试运行_v0.1\\GPT_P01_c72ac5f329e4\\attempt_02.json",
+      "source_sha256": "e6d2518216118ff7729e2d3667e2855a58a0cdd8b0814e5e7ce44d305bfc4bc4",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.1\\GPT_P02_02e64a1d4dcc\\attempt_01.json",
+      "source_sha256": "ef063f0bf584455615448695780486528b3b0e5b36ca278f5fbf246d71ec9869",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "HTTP、上游错误或结束标记未通过，不能只取部分正文计分"
+      ]
+    },
+    {
+      "source": "试运行_v0.1\\Grok_P01_06ec9fc0352e\\attempt_01.json",
+      "source_sha256": "38e3622a1d7f36ca94437d46f0dd7d02388b3e240bb54a5e1a7d32adec69e7b0",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "HTTP、上游错误或结束标记未通过，不能只取部分正文计分"
+      ]
+    },
+    {
+      "source": "试运行_v0.1\\Grok_P01_06ec9fc0352e\\attempt_02.json",
+      "source_sha256": "aba920b0fd3a7564d5f2bc79e8669f800b9ac0c5ff6fb11d06bb842bd5a95150",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "HTTP、上游错误或结束标记未通过，不能只取部分正文计分"
+      ]
+    },
+    {
+      "source": "试运行_v0.1\\Kimi_P01_90a8e9aa3478\\attempt_01.json",
+      "source_sha256": "350780900230c6ba339a803184bbe8b9e69681d7c4b20f43f2c76d9b3b41bd57",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\DeepSeek_P01_c475ecd6001d\\attempt_01.json",
+      "source_sha256": "b0c4fcd168c472c4e6564e057b001150944ca82520a1c3cd51961eea5619d09c",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\DeepSeek_P02_a7b249814c57\\attempt_01.json",
+      "source_sha256": "61455623d6ea6989b0878398e1d23ec89f4c8d69f0c28b976a5ce678e96a7e2c",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\DeepSeek_P03_f534f9df716e\\attempt_01.json",
+      "source_sha256": "d948ed4fa0037a72c9cc45d933ba8a7f3a0802dae664b09fb7e849863b789fe3",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "HTTP、上游错误或结束标记未通过，不能只取部分正文计分"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\DeepSeek_P03_f534f9df716e\\attempt_02.json",
+      "source_sha256": "98e37df5c78da5df8a37f0236a4eb548badf9918df6b4d7c4bd28d875d74596d",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "HTTP、上游错误或结束标记未通过，不能只取部分正文计分"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\DeepSeek_P04_10943000ae79\\attempt_01.json",
+      "source_sha256": "f3f6643afea6c1cbb83caaad7ede9218183f3c057a90ad8547257a510b406dae",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "HTTP、上游错误或结束标记未通过，不能只取部分正文计分"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\DeepSeek_P04_10943000ae79\\attempt_02.json",
+      "source_sha256": "e3e1aa00961db9eb82ff8d0ea0f8238a1585ab62da196035bceabaf071699131",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "HTTP、上游错误或结束标记未通过，不能只取部分正文计分"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\DeepSeek_P05_be8afd015c0b\\attempt_01.json",
+      "source_sha256": "b0da7c0b850b611376c5a7994cfe4d839e9a5e3815b9c3823178bcdfd1fd1e0c",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "R0428.item字段不符",
+        "R0428I04.brief_reason需非空文字",
+        "R0428I04扣分引用错误"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\DeepSeek_P05_be8afd015c0b\\attempt_02.json",
+      "source_sha256": "3ae02ab7754e331f2c3c3bcdea3fc9e370871c1af2ceefe9400fe62c3aed2a10",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\DeepSeek_P06_0efc6d8f11c3\\attempt_01.json",
+      "source_sha256": "3784e731fe0759019191f0c4a297011c55353ad166c469c450bc467f2916c70d",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "HTTP、上游错误或结束标记未通过，不能只取部分正文计分"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\DeepSeek_P06_0efc6d8f11c3\\attempt_02.json",
+      "source_sha256": "626a04c1fc3edbbb9f5e62e7be907ad39a45549a744b834e845902b4d7b6f3b4",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "HTTP、上游错误或结束标记未通过，不能只取部分正文计分"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\DeepSeek_P07_7fd5dfa692ca\\attempt_01.json",
+      "source_sha256": "ab99197009bb70040b5eda47396c8a224f13c99ec6251ae43e939870ff851fa2",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "HTTP、上游错误或结束标记未通过，不能只取部分正文计分"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\DeepSeek_P07_7fd5dfa692ca\\attempt_02.json",
+      "source_sha256": "8aa8debce0c6539fb18a839c5dffc2733cb2369a96f47c5d3a9ee4324cc54f06",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "HTTP、上游错误或结束标记未通过，不能只取部分正文计分"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\DeepSeek_P08_60e52d65da9d\\attempt_01.json",
+      "source_sha256": "cc0c077c4c02f312ae649eb3886e2b78c041ee0c33340dd51ea72a768678ceb8",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "解析失败 Extra data: line 1 column 2604 (char 2603)"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\DeepSeek_P08_60e52d65da9d\\attempt_02.json",
+      "source_sha256": "e7fcba8a318e738e6a612a0883cb28929f7ab9dae6a5af15d74266965c593716",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "R0658D01反向关系不符",
+        "R0658D01反向关系不符"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\Gemini_P01_a1250506aed2\\attempt_01.json",
+      "source_sha256": "d7a9c3c1f08aca0afd890c68118a902fca941fb9ea157e8a594ca415c654d3cc",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\Gemini_P02_f9c7b9b3fb33\\attempt_01.json",
+      "source_sha256": "a53d937829277cdb598a5d28702d0f272c08903529630ffd42922fe8fa4fb2a4",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\Gemini_P03_6433ea895ef8\\attempt_01.json",
+      "source_sha256": "4ae5185d3aa179bc22b614bc277714ad4e46c3a30e63ae59ddc2475b7b3bf9fa",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\Gemini_P04_8728d9e213d7\\attempt_01.json",
+      "source_sha256": "5f2c73ede6e4f93d29ee8eb044cc37401b27f9df6e8b291a56531723f4750aec",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\Gemini_P05_ba042873466d\\attempt_01.json",
+      "source_sha256": "06c4e5c9a59d572eace44307c628711c5aa245eabff69662168a03c30564b0a9",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\Gemini_P06_e232fe8ce56d\\attempt_01.json",
+      "source_sha256": "d70d708ff1dba53e4ac750909a0e7a5edd8c8db910f7556421711d6311645726",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\Gemini_P07_5d62c374ca8d\\attempt_01.json",
+      "source_sha256": "67a66279e054ba95c76e1a8bfc50b55a4e825ea173dcbae2175d23369b5e86c0",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\Gemini_P08_60cb5b478758\\attempt_01.json",
+      "source_sha256": "c19981486212c174e031fda1c6411381de60465298662d70341bc63defb583cd",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\GLM_P01_99d4640a4eb1\\attempt_01.json",
+      "source_sha256": "5bb2d247ef6a1123a201cc4405380b7a80e17596e4f5bad42eae532456b0ce62",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\GLM_P02_74a179d7f034\\attempt_01.json",
+      "source_sha256": "eb5cf98bae010f41d1a1b47fd6ca782f2d56dd96be4ab5951549164b34a08fdc",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "R0147.item字段不符",
+        "R0147I01.brief_reason需非空文字",
+        "R0147.item字段不符",
+        "R0147I02.brief_reason需非空文字",
+        "R0147.item字段不符",
+        "R0147I03.brief_reason需非空文字",
+        "R0147.item字段不符",
+        "R0147I04.brief_reason需非空文字",
+        "R0171.item字段不符",
+        "R0171I01.brief_reason需非空文字",
+        "R0171.item字段不符",
+        "R0171I02.brief_reason需非空文字",
+        "R0171.item字段不符",
+        "R0171I03.brief_reason需非空文字",
+        "R0171.item字段不符",
+        "R0171I04.brief_reason需非空文字",
+        "R0132.item字段不符",
+        "R0132I01.brief_reason需非空文字",
+        "R0132.item字段不符",
+        "R0132I02.brief_reason需非空文字",
+        "R0132.item字段不符",
+        "R0132I03.brief_reason需非空文字",
+        "R0132.item字段不符",
+        "R0132I04.brief_reason需非空文字",
+        "R0132.item字段不符",
+        "R0132I05.brief_reason需非空文字",
+        "R0132.item字段不符",
+        "R0132I06.brief_reason需非空文字",
+        "R0132.item字段不符",
+        "R0132I07.brief_reason需非空文字",
+        "R0132.item字段不符",
+        "R0132I08.brief_reason需非空文字",
+        "R0132.item字段不符",
+        "R0132I09.brief_reason需非空文字",
+        "R0132.item字段不符",
+        "R0132I10.brief_reason需非空文字",
+        "R0132.item字段不符",
+        "R0132I11.brief_reason需非空文字",
+        "R0132.item字段不符",
+        "R0132I12.brief_reason需非空文字",
+        "R0132.item字段不符",
+        "R0132I13.brief_reason需非空文字",
+        "R0132.item字段不符",
+        "R0132I14.brief_reason需非空文字",
+        "R0132.item字段不符",
+        "R0132I15.brief_reason需非空文字",
+        "R0132.item字段不符",
+        "R0132I16.brief_reason需非空文字",
+        "R0132.item字段不符",
+        "R0132I17.brief_reason需非空文字",
+        "R0132.item字段不符",
+        "R0132I18.brief_reason需非空文字"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\GLM_P02_74a179d7f034\\attempt_02.json",
+      "source_sha256": "1f5ef736cae2ff7778f5928be2caf3bc1a36d8203a99bfa9d891c7ec2a010e59",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\GLM_P03_a2f1c1bdb883\\attempt_01.json",
+      "source_sha256": "ad643595318fb4f8ce927bafb4d319cf889bf47461e5dcfb1bb5749b5c9f6abf",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "意外记录编号 R0226-placeholder-error-block",
+        "记录覆盖缺失或重复"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\GLM_P03_a2f1c1bdb883\\attempt_02.json",
+      "source_sha256": "f5f8e580ff78bb02b6b16e36b10b48a3509b444ca111609cc61246fecb988a52",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "R0207.item字段不符",
+        "R0207I01.brief_reason需非空文字",
+        "R0207.item字段不符",
+        "R0207I02.brief_reason需非空文字",
+        "R0207.item字段不符",
+        "R0207I03.brief_reason需非空文字",
+        "R0207.item字段不符",
+        "R0207I04.brief_reason需非空文字",
+        "R0207.item字段不符",
+        "R0207I05.brief_reason需非空文字",
+        "R0207.item字段不符",
+        "R0207I06.brief_reason需非空文字",
+        "R0207.item字段不符",
+        "R0207I07.brief_reason需非空文字",
+        "R0207.item字段不符",
+        "R0207I08.brief_reason需非空文字",
+        "R0207.item字段不符",
+        "R0207I09.brief_reason需非空文字",
+        "R0207.item字段不符",
+        "R0207I10.brief_reason需非空文字",
+        "R0207.item字段不符",
+        "R0207I11.brief_reason需非空文字",
+        "R0207.item字段不符",
+        "R0207I12.brief_reason需非空文字",
+        "R0192.item字段不符",
+        "R0192I01.brief_reason需非空文字",
+        "R0192.item字段不符",
+        "R0192I02.brief_reason需非空文字",
+        "R0192.item字段不符",
+        "R0192I03.brief_reason需非空文字",
+        "R0192.item字段不符",
+        "R0192I04.brief_reason需非空文字",
+        "R0192.item字段不符",
+        "R0192I05.brief_reason需非空文字",
+        "R0225.item字段不符",
+        "R0225I01.brief_reason需非空文字",
+        "R0225.item字段不符",
+        "R0225I02.brief_reason需非空文字",
+        "R0225.item字段不符",
+        "R0225I03.brief_reason需非空文字",
+        "R0225.item字段不符",
+        "R0225I04.brief_reason需非空文字",
+        "R0225.item字段不符",
+        "R0225I05.brief_reason需非空文字",
+        "R0225.item字段不符",
+        "R0225I06.brief_reason需非空文字",
+        "R0225.item字段不符",
+        "R0225I07.brief_reason需非空文字",
+        "R0225.item字段不符",
+        "R0225I08.brief_reason需非空文字",
+        "R0225.item字段不符",
+        "R0225I09.brief_reason需非空文字",
+        "R0225.item字段不符",
+        "R0225I10.brief_reason需非空文字",
+        "R0225.item字段不符",
+        "R0225I11.brief_reason需非空文字"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\GLM_P04_203aaf10671e\\attempt_01.json",
+      "source_sha256": "c95a3936edd15a354b90d876413895cd2730dde1cf21103ce7716461f842171d",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "R0270.item字段不符",
+        "R0270I01.brief_reason需非空文字",
+        "R0270.item字段不符",
+        "R0270I02.brief_reason需非空文字",
+        "R0270.item字段不符",
+        "R0270I03.brief_reason需非空文字",
+        "R0270.item字段不符",
+        "R0270I04.brief_reason需非空文字",
+        "R0270.item字段不符",
+        "R0270I05.brief_reason需非空文字",
+        "R0270.item字段不符",
+        "R0270I06.brief_reason需非空文字",
+        "R0270.item字段不符",
+        "R0270I07.brief_reason需非空文字",
+        "R0317.item字段不符",
+        "R0317I01.brief_reason需非空文字",
+        "R0317.item字段不符",
+        "R0317I02.brief_reason需非空文字",
+        "R0317.item字段不符",
+        "R0317I03.brief_reason需非空文字",
+        "R0317.item字段不符",
+        "R0317I04.brief_reason需非空文字",
+        "R0317.item字段不符",
+        "R0317I05.brief_reason需非空文字",
+        "R0278.item字段不符",
+        "R0278I01.brief_reason需非空文字",
+        "R0278.item字段不符",
+        "R0278I02.brief_reason需非空文字"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\GLM_P04_203aaf10671e\\attempt_02.json",
+      "source_sha256": "d74a795fc91026aa3f114ddaa79e9aba421a478d1125fa23c5f0fdf180a14539",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\GLM_P05_e4838865bb5f\\attempt_01.json",
+      "source_sha256": "0a9fe87926749f53993841e41d3376f7bf4f5d9d5cd4526fdc1e8892213ebd3d",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\GLM_P06_9a7fc6393d83\\attempt_01.json",
+      "source_sha256": "a50f45af2e4f1c2e06c8d431e3852e50cdf2273ca8426b93db3e83e7cec3f978",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "record字段不符",
+        "R0463record_states必须为数组",
+        "R0463unresolved必须为数组",
+        "意外记录编号 R0463b",
+        "R0447D01证据为空或非数组",
+        "R0447D02证据为空或非数组",
+        "R0447D03证据为空或非数组",
+        "R0489D01证据为空或非数组",
+        "R0489D02证据为空或非数组",
+        "R0489D03证据为空或非数组",
+        "记录覆盖缺失或重复"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\GLM_P06_9a7fc6393d83\\attempt_02.json",
+      "source_sha256": "e8b7b4f4028992b324e46447bdd4fa4f035035a0be8a156a180f1815e77531f8",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\GLM_P07_9b297fa62d6f\\attempt_01.json",
+      "source_sha256": "052142c45510694825cc167f819d6eb9daddebaa116b7038e39d53368afae905",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\GLM_P08_4842b2ac10cd\\attempt_01.json",
+      "source_sha256": "10a5b0cffa7082ffac9253fcc595f6a21c4274df1fe1db3b715c3bfffaeed900",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "R0622.item字段不符"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\GLM_P08_4842b2ac10cd\\attempt_02.json",
+      "source_sha256": "bcc5a878682598dcc151e3025a5e857fcada3587c90bf65a912ff9706cb564d4",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "解析失败 Expecting ',' delimiter: line 1 column 5744 (char 5743)"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\GPT_P01_7975c7b5b737\\attempt_01.json",
+      "source_sha256": "88bc909c874fd85d47b7c1ad3bd33a52409ec3b0d4b4ee2511942403a5693644",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "HTTP、上游错误或结束标记未通过，不能只取部分正文计分"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\GPT_P01_7975c7b5b737\\attempt_02.json",
+      "source_sha256": "639304a2654b7a6f2b576897a9b60bc911514f6e333fed39641d944d8f996e81",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\GPT_P02_2891f0adf755\\attempt_01.json",
+      "source_sha256": "cea54de814554323a61d68b0ddc864945ca7becd56479c7123450e81f35460cf",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\Grok_P01_d6071803aeab\\attempt_01.json",
+      "source_sha256": "1c8456a52e9fc17a6d716b98c49c8299e0f0c78351b5330f7316e17ca87f6ac3",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "HTTP、上游错误或结束标记未通过，不能只取部分正文计分"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\Grok_P01_d6071803aeab\\attempt_02.json",
+      "source_sha256": "7827aef7aea8741aecfb787cfe89f8f7d893afb6b7d6bd9a166df3c743730c8d",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\Grok_P02_0cac75c8f6f8\\attempt_01.json",
+      "source_sha256": "7db48b049db28f1add4a10d78d38a617ba4b504eb3b7c9720ce0e480d6884871",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\Grok_P03_481a038ae586\\attempt_01.json",
+      "source_sha256": "fc29130e16b71e2d084f0ef4f330081994646be71097d0553e67202ae04fd89c",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "HTTP、上游错误或结束标记未通过，不能只取部分正文计分"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\Grok_P03_481a038ae586\\attempt_02.json",
+      "source_sha256": "82b1c710489283b22b21e168fd9368cdfd7300a1349eb0ef1d3c5c13821d5fab",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\Grok_P04_cb6702eb74c0\\attempt_01.json",
+      "source_sha256": "7563af9e16d0026aa82cde0174df0e848416a987b8efb6c5f717cdd8912c86af",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\Grok_P05_5312613faf9d\\attempt_01.json",
+      "source_sha256": "0121f7246ee6665e1b640c503e7e6a58b7b76d737fbb348691d797963311af9e",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\Grok_P06_0fd8c429a413\\attempt_01.json",
+      "source_sha256": "1a4829e42f7de74d42071e2c7428bd52029f20ab8a60e95da6a7dab12d065574",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\Grok_P07_d0287f3cb226\\attempt_01.json",
+      "source_sha256": "77240b613cf9fc8a736c60fa8999c1ed4ec1d1ebd79d3f8a6157dd7a922e4410",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\Grok_P08_4d411d9492c0\\attempt_01.json",
+      "source_sha256": "0b175f5e58fafc07afae635793f929f7392eb3ef6c8fdd472a3247168099b61e",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "HTTP、上游错误或结束标记未通过，不能只取部分正文计分"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\Grok_P08_4d411d9492c0\\attempt_02.json",
+      "source_sha256": "2bd0ac2454298bd739a3298595771a109669fe5cd32cd0d5ceadc89fb4e059db",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "HTTP、上游错误或结束标记未通过，不能只取部分正文计分"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\Kimi_P01_751d5fefa11c\\attempt_01.json",
+      "source_sha256": "792980e2356b397fcc562591980f946dde414b92a4d97a04f8edc911f665f348",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\Kimi_P02_a3e911c8e32d\\attempt_01.json",
+      "source_sha256": "a2cc836739a03da9f6079aa16c056ef4f6d8b11f8a4fe6d66ee6bfb565e8bd1d",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "类别缺证据",
+        "类别缺证据",
+        "类别缺证据",
+        "类别缺证据",
+        "类别缺证据",
+        "类别缺证据",
+        "类别缺证据"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\Kimi_P02_a3e911c8e32d\\attempt_02.json",
+      "source_sha256": "92684ff393efac2d9105698232ef33abcc220dba7f57600d1831068ae0122748",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\Kimi_P03_95a57f004cb8\\attempt_01.json",
+      "source_sha256": "270d092002ffc94ce6e1aba1238adc2bf7a9d29671592aef807d27e6ecadc004",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\Kimi_P04_e2b7b635f687\\attempt_01.json",
+      "source_sha256": "6e7dd6941ea2d82c8968fde70e9c4d34ca7403dc8634b210fbc23f061d11284b",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\Kimi_P05_c0b5e94abdba\\attempt_01.json",
+      "source_sha256": "8ca45894c5aa5f014e649bee92934e5270605726697697fae31fe216c76cd037",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\Kimi_P06_1a4b765ddb7f\\attempt_01.json",
+      "source_sha256": "8e547015e4da855031f092d0c5ab1765fc3bf43c9078af202c7a271c42bdc7f5",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "HTTP、上游错误或结束标记未通过，不能只取部分正文计分"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\Kimi_P06_1a4b765ddb7f\\attempt_02.json",
+      "source_sha256": "b1a947363055947da5de4158f26753feed15ce941e3a9865c6dc00ace6e3fcd7",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "HTTP、上游错误或结束标记未通过，不能只取部分正文计分"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\Kimi_P07_7f781405d09f\\attempt_01.json",
+      "source_sha256": "72888543dece8d5954f6fbd200bf18693307779f750137721ea2d956971555b9",
+      "original_pass": false,
+      "current_pass": false,
+      "current_errors": [
+        "HTTP、上游错误或结束标记未通过，不能只取部分正文计分"
+      ]
+    },
+    {
+      "source": "试运行_v0.2\\Kimi_P07_7f781405d09f\\attempt_02.json",
+      "source_sha256": "0da23547b38ec979e189c314bd2394c95a4ed6280de9202451cd016a01e95e9e",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    },
+    {
+      "source": "试运行_v0.2\\Kimi_P08_90fc64f585f7\\attempt_01.json",
+      "source_sha256": "15edf122d4bfa49f7c117068d827752f41287d139884b288cfab63f57ea9748e",
+      "original_pass": true,
+      "current_pass": true,
+      "current_errors": []
+    }
+  ],
+  "boundary": "机械复核，不证明语义正确；早期运行未保存代码哈希，本报告固定当前复核代码及每个响应文件哈希，不补造早期版本。"
+}

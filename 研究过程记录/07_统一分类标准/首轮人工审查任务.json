@@ -1,0 +1,28 @@
+{
+  "version": "unified-0.1-ai-coordinated",
+  "purpose": "先检验20个重点类别的名称、边界与示例，不是用20条评语开发整个分类体系",
+  "category_ids": [
+    "W003",
+    "W013",
+    "W018",
+    "W021",
+    "W039",
+    "W040",
+    "W043",
+    "W048",
+    "E006",
+    "E008",
+    "E009",
+    "E012",
+    "E015",
+    "E016",
+    "E023",
+    "E026",
+    "P005",
+    "P015",
+    "P025",
+    "P031"
+  ],
+  "blind_to_other_reviewers": true,
+  "show_model_names": false
+}

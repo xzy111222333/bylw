@@ -1,0 +1,49 @@
+{
+  "tests": [
+    {
+      "name": "评语载入",
+      "pass": true
+    },
+    {
+      "name": "完整目录可检索",
+      "pass": true
+    },
+    {
+      "name": "类别搜索可用",
+      "pass": true
+    },
+    {
+      "name": "添加问题",
+      "pass": true
+    },
+    {
+      "name": "本条核验通过",
+      "pass": true
+    },
+    {
+      "name": "本地进度恢复",
+      "pass": true
+    },
+    {
+      "name": "草稿真实下载",
+      "pass": true
+    },
+    {
+      "name": "假证据被拦截",
+      "pass": true
+    },
+    {
+      "name": "状态扣分可登记",
+      "pass": true
+    },
+    {
+      "name": "不同评语分别保存",
+      "pass": true
+    },
+    {
+      "name": "返回保留内容",
+      "pass": true
+    }
+  ],
+  "page_errors": []
+}

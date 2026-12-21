@@ -1,0 +1,17 @@
+{
+  "GPT": {
+    "valid_records": 650,
+    "target": 650,
+    "missing_ids": []
+  },
+  "Gemini": {
+    "valid_records": 650,
+    "target": 650,
+    "missing_ids": []
+  },
+  "DeepSeek": {
+    "valid_records": 650,
+    "target": 650,
+    "missing_ids": []
+  }
+}

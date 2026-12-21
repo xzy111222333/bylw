@@ -1,0 +1,58 @@
+[
+  {
+    "annotator": "甲",
+    "stage": "练习",
+    "records": 12,
+    "release_hash": "09df746d8da426a5b2fbfa20ec53eae39b9347ba27cae7f6bd7b86a865e65368",
+    "available_for_first_round": true
+  },
+  {
+    "annotator": "甲",
+    "stage": "第一轮试标",
+    "records": 40,
+    "release_hash": "66d92a4bb67f8b72b00db9f4144005cc9418855b5aaa1366e85119a4e19ef05b",
+    "available_for_first_round": true
+  },
+  {
+    "annotator": "甲",
+    "stage": "第二轮复验",
+    "records": 40,
+    "release_hash": "addbdf17caf7080f7d298999bbf1bff5dd44a83000ce2151dd018f1e25dcfa85",
+    "available_for_first_round": false
+  },
+  {
+    "annotator": "甲",
+    "stage": "教师审核人工样本",
+    "records": 220,
+    "release_hash": "de6b5a828b5f25f1d064f854b49882886c1b29766480c369904759b7042f0fda",
+    "available_for_first_round": false
+  },
+  {
+    "annotator": "乙",
+    "stage": "练习",
+    "records": 12,
+    "release_hash": "311fdbecaa72537b17640de7a5b294880927f4a08095c45b0865c2940d6e5c9d",
+    "available_for_first_round": true
+  },
+  {
+    "annotator": "乙",
+    "stage": "第一轮试标",
+    "records": 40,
+    "release_hash": "bf71b31f60d10d616034383816975859e2f03ce7b215475fa4f066d95e60648f",
+    "available_for_first_round": true
+  },
+  {
+    "annotator": "乙",
+    "stage": "第二轮复验",
+    "records": 40,
+    "release_hash": "ba918b5e054339fad8ce6cc5e17ec8c24a324eaced6f13c18b841f81a9debc7b",
+    "available_for_first_round": false
+  },
+  {
+    "annotator": "乙",
+    "stage": "教师审核人工样本",
+    "records": 220,
+    "release_hash": "6254a578e85d3c98e768195285b1bea993ff44d74fe3c1dc76a99748b45f794b",
+    "available_for_first_round": false
+  }
+]

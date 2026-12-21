@@ -1,0 +1,16 @@
+{
+  "label": "GPT",
+  "batch_id": "P02",
+  "requested_model": "gpt-6.3-astra",
+  "payload_sha256": "2891f0adf7551fc6118a3b5fcb73104129e9accdde53cb638858d5183ce8ad8f",
+  "dataset_sha256": "9af730d86a67c8d6a1bc219265858c796273692edfa7236ac6393e2171e94658",
+  "record_ids": [
+    "R0147",
+    "R0171",
+    "R0132"
+  ],
+  "scope": "pilot",
+  "task_revision": "v0.2",
+  "prompt_sha256": "ba0eee3057bbc52e12cfc321c7d8d1013b2fa51cfc6ba37579e5b9dd28ed3ec8",
+  "max_attempts": 2
+}

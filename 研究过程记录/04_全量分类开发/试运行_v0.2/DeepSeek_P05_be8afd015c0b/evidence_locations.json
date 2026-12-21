@@ -1,0 +1,178 @@
+[
+  {
+    "record_id": "R0430",
+    "path": "R0430I01",
+    "quote": "工资层次有2处错误",
+    "occurrence": 1,
+    "start": 32,
+    "end": 41
+  },
+  {
+    "record_id": "R0430",
+    "path": "R0430I01",
+    "quote": "如J5填了高，应为中",
+    "occurrence": 1,
+    "start": 42,
+    "end": 52
+  },
+  {
+    "record_id": "R0430",
+    "path": "R0430.state",
+    "quote": "7高级筛选-成绩.xlsx：未提交。",
+    "occurrence": 1,
+    "start": 0,
+    "end": 18
+  },
+  {
+    "record_id": "R0423",
+    "path": "R0423.state",
+    "quote": "棒",
+    "occurrence": 1,
+    "start": 0,
+    "end": 1
+  },
+  {
+    "record_id": "R0428",
+    "path": "R0428I01",
+    "quote": "取整后工资有9处错误",
+    "occurrence": 1,
+    "start": 14,
+    "end": 24
+  },
+  {
+    "record_id": "R0428",
+    "path": "R0428I01",
+    "quote": "如G4填了3000.01，应为3000",
+    "occurrence": 1,
+    "start": 25,
+    "end": 44
+  },
+  {
+    "record_id": "R0428",
+    "path": "R0428I02",
+    "quote": "职务补贴有9处错误",
+    "occurrence": 1,
+    "start": 45,
+    "end": 54
+  },
+  {
+    "record_id": "R0428",
+    "path": "R0428I02",
+    "quote": "如H4填了600.002，应为600",
+    "occurrence": 1,
+    "start": 55,
+    "end": 73
+  },
+  {
+    "record_id": "R0428",
+    "path": "R0428I03",
+    "quote": "补贴后工资有9处错误",
+    "occurrence": 1,
+    "start": 74,
+    "end": 84
+  },
+  {
+    "record_id": "R0428",
+    "path": "R0428I03",
+    "quote": "如I4填了3600.01，应为3600",
+    "occurrence": 1,
+    "start": 85,
+    "end": 104
+  },
+  {
+    "record_id": "R0428",
+    "path": "R0428I04",
+    "quote": "C2员工人数应使用COUNT统计，结果应为10",
+    "occurrence": 1,
+    "start": 105,
+    "end": 128
+  },
+  {
+    "record_id": "R0428",
+    "path": "R0428I05",
+    "quote": "一级水果调价后的金额有9处错误",
+    "occurrence": 1,
+    "start": 144,
+    "end": 159
+  },
+  {
+    "record_id": "R0428",
+    "path": "R0428I05",
+    "quote": "如H3填了200，应为237",
+    "occurrence": 1,
+    "start": 160,
+    "end": 174
+  },
+  {
+    "record_id": "R0428",
+    "path": "R0428I06",
+    "quote": "补贴（仅高工加50元）有5处错误",
+    "occurrence": 1,
+    "start": 187,
+    "end": 203
+  },
+  {
+    "record_id": "R0428",
+    "path": "R0428I06",
+    "quote": "如G6填了200，应为150",
+    "occurrence": 1,
+    "start": 204,
+    "end": 218
+  },
+  {
+    "record_id": "R0428",
+    "path": "R0428I07",
+    "quote": "工资总额有5处错误",
+    "occurrence": 1,
+    "start": 219,
+    "end": 228
+  },
+  {
+    "record_id": "R0428",
+    "path": "R0428I07",
+    "quote": "如H6填了830，应为780",
+    "occurrence": 1,
+    "start": 229,
+    "end": 243
+  },
+  {
+    "record_id": "R0430",
+    "path": "category.support",
+    "quote": "工资层次有2处错误",
+    "occurrence": 1,
+    "start": 32,
+    "end": 41
+  },
+  {
+    "record_id": "R0428",
+    "path": "category.support",
+    "quote": "职务补贴有9处错误",
+    "occurrence": 1,
+    "start": 45,
+    "end": 54
+  },
+  {
+    "record_id": "R0428",
+    "path": "category.support",
+    "quote": "取整后工资有9处错误",
+    "occurrence": 1,
+    "start": 14,
+    "end": 24
+  },
+  {
+    "record_id": "R0428",
+    "path": "category.support",
+    "quote": "C2员工人数应使用COUNT统计，结果应为10",
+    "occurrence": 1,
+    "start": 105,
+    "end": 128
+  },
+  {
+    "record_id": "R0428",
+    "path": "category.support",
+    "quote": "一级水果调价后的金额有9处错误",
+    "occurrence": 1,
+    "start": 144,
+    "end": 159
+  }
+]

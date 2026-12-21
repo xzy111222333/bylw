@@ -1,0 +1,344 @@
+{
+  "schema_version": "discovery-0.1",
+  "records": [
+    {
+      "record_id": "R0066",
+      "items": [],
+      "deduction_groups": [
+        {
+          "group_id": "D01",
+          "evidence": [
+            {
+              "quote": "word2上课练习.docx：未提交，扣10分。",
+              "occurrence": 1
+            }
+          ],
+          "amount": 10,
+          "status": "扣分",
+          "item_ids": [
+            "S01"
+          ],
+          "scope": "word2上课练习.docx未提交",
+          "scope_known": true
+        },
+        {
+          "group_id": "D02",
+          "evidence": [
+            {
+              "quote": "邀请函邮件合并完成后.docx：未提交，扣10分。",
+              "occurrence": 1
+            }
+          ],
+          "amount": 10,
+          "status": "扣分",
+          "item_ids": [
+            "S02"
+          ],
+          "scope": "邀请函邮件合并完成后.docx未提交",
+          "scope_known": true
+        },
+        {
+          "group_id": "D03",
+          "evidence": [
+            {
+              "quote": "古诗词-实验1-2.docx：未提交，扣10分。",
+              "occurrence": 1
+            }
+          ],
+          "amount": 10,
+          "status": "扣分",
+          "item_ids": [
+            "S03"
+          ],
+          "scope": "古诗词-实验1-2.docx未提交",
+          "scope_known": true
+        }
+      ],
+      "record_states": [
+        {
+          "local_id": "S01",
+          "state": "未提交",
+          "object": "word2上课练习.docx",
+          "evidence": [
+            {
+              "quote": "word2上课练习.docx：未提交",
+              "occurrence": 1
+            }
+          ]
+        },
+        {
+          "local_id": "S02",
+          "state": "未提交",
+          "object": "邀请函邮件合并完成后.docx",
+          "evidence": [
+            {
+              "quote": "邀请函邮件合并完成后.docx：未提交",
+              "occurrence": 1
+            }
+          ]
+        },
+        {
+          "local_id": "S03",
+          "state": "未提交",
+          "object": "古诗词-实验1-2.docx",
+          "evidence": [
+            {
+              "quote": "古诗词-实验1-2.docx：未提交",
+              "occurrence": 1
+            }
+          ]
+        }
+      ],
+      "unresolved": [
+        "三份均只有未提交和各自10分，没有作业内容，不能记成操作错误。"
+      ]
+    },
+    {
+      "record_id": "R0059",
+      "items": [
+        {
+          "local_id": "I01",
+          "status": "明确错误",
+          "object": "古诗词-实验1-2.docx首页页眉",
+          "evidence": [
+            {
+              "quote": "首页页眉为“宋词三百首”，要求为“小山文选”",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/页面与图文排版/页眉/首页页眉",
+          "manifestation": "首页页眉写成“宋词三百首”，不是“小山文选”。",
+          "actual": "宋词三百首",
+          "expected": "小山文选",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [
+            "D01"
+          ],
+          "brief_reason": "首页页眉文字与要求不一致。"
+        },
+        {
+          "local_id": "I02",
+          "status": "明确错误",
+          "object": "古诗词-实验1-2.docx偶数页页眉",
+          "evidence": [
+            {
+              "quote": "偶数页页眉未设置“唐宋诗词欣赏”",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/页面与图文排版/页眉/奇偶页页眉",
+          "manifestation": "偶数页页眉未出现要求的“唐宋诗词欣赏”。",
+          "actual": null,
+          "expected": "唐宋诗词欣赏",
+          "quantity": null,
+          "uncertainty": "只写未设置，未给出偶数页现有页眉文字。",
+          "deduction_group_ids": [
+            "D01"
+          ],
+          "brief_reason": "偶数页页眉未设成指定文字。"
+        },
+        {
+          "local_id": "I03",
+          "status": "明确错误",
+          "object": "古诗词-实验1-2.docx奇数页页眉",
+          "evidence": [
+            {
+              "quote": "奇数页页眉未设置“宋词三百首”",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/页面与图文排版/页眉/奇偶页页眉",
+          "manifestation": "奇数页页眉未出现要求的“宋词三百首”。",
+          "actual": null,
+          "expected": "宋词三百首",
+          "quantity": null,
+          "uncertainty": "只写未设置，未给出奇数页现有页眉文字。",
+          "deduction_group_ids": [
+            "D01"
+          ],
+          "brief_reason": "奇数页页眉未设成指定文字。"
+        },
+        {
+          "local_id": "I04",
+          "status": "明确错误",
+          "object": "古诗词-实验1-2.docx偶数页页码",
+          "evidence": [
+            {
+              "quote": "偶数页未插入页码",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/页面与图文排版/页码/偶数页页码",
+          "manifestation": "偶数页没有插入页码。",
+          "actual": "未插入",
+          "expected": "插入页码",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [
+            "D01"
+          ],
+          "brief_reason": "偶数页缺少页码。"
+        },
+        {
+          "local_id": "I05",
+          "status": "明确错误",
+          "object": "新闻图文混排.docx页眉日期",
+          "evidence": [
+            {
+              "quote": "页眉日期未设置为自动更新的日期域",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Word/页面与图文排版/页眉/日期域",
+          "manifestation": "页眉日期不是自动更新的日期域。",
+          "actual": null,
+          "expected": "自动更新的日期域",
+          "quantity": null,
+          "uncertainty": "未说明当前是固定文字、错误域还是缺失。",
+          "deduction_group_ids": [
+            "D02"
+          ],
+          "brief_reason": "页眉日期未做成自动更新日期域。"
+        }
+      ],
+      "deduction_groups": [
+        {
+          "group_id": "D01",
+          "evidence": [
+            {
+              "quote": "古诗词-实验1-2.docx：首页页眉为“宋词三百首”",
+              "occurrence": 1
+            },
+            {
+              "quote": "错误较多，合计扣1分。",
+              "occurrence": 1
+            }
+          ],
+          "amount": 1,
+          "status": "扣分",
+          "item_ids": [
+            "I01",
+            "I02",
+            "I03",
+            "I04"
+          ],
+          "scope": "古诗词-实验1-2.docx同段所列页眉和偶数页页码问题合计",
+          "scope_known": true
+        },
+        {
+          "group_id": "D02",
+          "evidence": [
+            {
+              "quote": "新闻图文混排.docx：页眉日期未设置为自动更新的日期域。",
+              "occurrence": 1
+            },
+            {
+              "quote": "少量错误，不扣分。",
+              "occurrence": 1
+            }
+          ],
+          "amount": 0,
+          "status": "不扣分",
+          "item_ids": [
+            "I05"
+          ],
+          "scope": "新闻图文混排.docx已写明的页眉日期问题；“少量错误”是否另有未写问题未知",
+          "scope_known": false
+        }
+      ],
+      "record_states": [],
+      "unresolved": [
+        "偶数页、奇数页页眉的现有文字未知。",
+        "“少量错误，不扣分”的范围是否超出已写的日期域问题未知。"
+      ]
+    },
+    {
+      "record_id": "R0060",
+      "items": [],
+      "deduction_groups": [],
+      "record_states": [
+        {
+          "local_id": "S01",
+          "state": "其他",
+          "object": "六项作业",
+          "evidence": [
+            {
+              "quote": "六项作业均已提交",
+              "occurrence": 1
+            }
+          ]
+        },
+        {
+          "local_id": "S02",
+          "state": "无明确错误",
+          "object": "六项作业",
+          "evidence": [
+            {
+              "quote": "未发现需要扣分的问题",
+              "occurrence": 1
+            }
+          ]
+        }
+      ],
+      "unresolved": [
+        "未列出六项作业文件名，不能按文件复核，但评语已说明没有需扣分问题。"
+      ]
+    }
+  ],
+  "proposed_categories": [
+    {
+      "knowledge": "Word/页面与图文排版/页眉/首页页眉",
+      "definition": "首页页眉应单独显示指定文字。",
+      "boundary": "只计首页页眉文字，不含奇偶页页眉、页码和日期域。",
+      "support": [
+        {
+          "record_id": "R0059",
+          "quote": "首页页眉为“宋词三百首”，要求为“小山文选”",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word/页面与图文排版/页眉/奇偶页页眉",
+      "definition": "奇数页和偶数页页眉应分别设为各自指定文字。",
+      "boundary": "首页页眉另计；未写当前文字时不判断是空还是写错。",
+      "support": [
+        {
+          "record_id": "R0059",
+          "quote": "偶数页页眉未设置“唐宋诗词欣赏”",
+          "occurrence": 1
+        },
+        {
+          "record_id": "R0059",
+          "quote": "奇数页页眉未设置“宋词三百首”",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word/页面与图文排版/页码/偶数页页码",
+      "definition": "偶数页应插入页码。",
+      "boundary": "只计偶数页有没有页码，不含页眉文字和未说明的页码格式。",
+      "support": [
+        {
+          "record_id": "R0059",
+          "quote": "偶数页未插入页码",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Word/页面与图文排版/页眉/日期域",
+      "definition": "页眉日期应使用可自动更新的日期域。",
+      "boundary": "不把页眉其他文字或普通页码算进这一项。",
+      "support": [
+        {
+          "record_id": "R0059",
+          "quote": "页眉日期未设置为自动更新的日期域",
+          "occurrence": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "label": "GLM",
+  "batch_id": "P05",
+  "requested_model": "glm-5.3",
+  "payload_sha256": "e4838865bb5f8d79b905889430f54764c3a4192ffa3cd7c0ea1f1fc75e4fbfeb",
+  "dataset_sha256": "9af730d86a67c8d6a1bc219265858c796273692edfa7236ac6393e2171e94658",
+  "record_ids": [
+    "R0430",
+    "R0423",
+    "R0428"
+  ],
+  "scope": "pilot",
+  "prompt_sha256": "ba0eee3057bbc52e12cfc321c7d8d1013b2fa51cfc6ba37579e5b9dd28ed3ec8",
+  "max_attempts": 2
+}

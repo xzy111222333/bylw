@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-12-14",
+  "source_handbook": "handbook-0.2-candidate",
+  "output_dir": "研究过程记录\\05_全量候选与人工任务\\人工包_协调端预审_v0.4",
+  "files": [
+    {
+      "file": "25_人工材料生成核验.json",
+      "bytes": 1223,
+      "sha256": "125f14352e9b995181a45c4428e984f3c4bc0eec3842cd72a10fc2c4cb45838e"
+    },
+    {
+      "file": "第一轮_乙.html",
+      "bytes": 66783,
+      "sha256": "e53eac1c10f833cf6c6f4f24d5e44259d2a0bffc5cef152531b7be2176e902cb"
+    },
+    {
+      "file": "第一轮_乙_协调映射.json",
+      "bytes": 1106,
+      "sha256": "74237996f2130fc936a638cc5f5be7fbc20dd21a1008c7b3d8de0df9941ddf04"
+    },
+    {
+      "file": "第一轮_乙_材料.json",
+      "bytes": 59007,
+      "sha256": "be118568ef7f989f79f6ab12b5e4eed97711975a0b8fbd8df3ff0c618e7d063c"
+    },
+    {
+      "file": "第一轮_甲.html",
+      "bytes": 66783,
+      "sha256": "1d815c730ab1d321a6bff3a3e0546539f9531d6a8610a80d54abee87ad16df95"
+    },
+    {
+      "file": "第一轮_甲_协调映射.json",
+      "bytes": 1106,
+      "sha256": "e97e30a9947f85af18cec0f21d636cde188f759499953be6d67b55bd46ea3eff"
+    },
+    {
+      "file": "第一轮_甲_材料.json",
+      "bytes": 59007,
+      "sha256": "f6da6757ccf1cce6b445b6016e78ce3c54ef26d4be5d6f9ffbc9afd9480e0953"
+    },
+    {
+      "file": "练习_乙.html",
+      "bytes": 52528,
+      "sha256": "b3af236714a654dee0ea244b7889fd9c5ab79c697717d972938a4fb3f7eb9244"
+    },
+    {
+      "file": "练习_乙_协调映射.json",
+      "bytes": 462,
+      "sha256": "24f43245ae98ea074dfc01896f8b334ced9a076a718f7ae434347575235b56b4"
+    },
+    {
+      "file": "练习_乙_材料.json",
+      "bytes": 43828,
+      "sha256": "8c7a2b1e34b8825ace65741282734c5c5d0f95bcdf4cfae568f97137c04060c9"
+    },
+    {
+      "file": "练习_甲.html",
+      "bytes": 52528,
+      "sha256": "da776c421b52da88b76c22055875d285528e37233c977641b430c7009418ff0d"
+    },
+    {
+      "file": "练习_甲_协调映射.json",
+      "bytes": 462,
+      "sha256": "5fa5d9e7b6ca722d3baa4b6acb86744ec4640eccb279cc3ff7647d699ee0f3fc"
+    },
+    {
+      "file": "练习_甲_材料.json",
+      "bytes": 43828,
+      "sha256": "dcb69208949cb2b3d5745902993086f8795b805a4e119fb412636adfe08943ba"
+    }
+  ],
+  "schema": "human-task-0.2",
+  "candidate_only_ids": [
+    "E014"
+  ],
+  "boundary_notes_in_release": false,
+  "model_answers_included": false,
+  "coordination_mappings_in_release": false,
+  "status": "协调端预审技术草案，未正式发放"
+}

@@ -1,0 +1,5 @@
+{
+  "reported_completion_tokens": 126684,
+  "requested_max_tokens": 12000,
+  "action": "暂停该型号新增研究请求，已有usage不作为可信费用"
+}

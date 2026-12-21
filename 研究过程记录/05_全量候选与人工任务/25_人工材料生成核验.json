@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-14T02:24:04.463992+08:00",
+  "files": [
+    {
+      "file": "练习_甲.html",
+      "records": 12,
+      "release_hash": "2fe5c51a3331e9025af63bd1e67062b173b774c2e7975b17de2c60d8efcc5a21",
+      "file_sha256": "8744e43127a1337fbcbb21c9f6339d2e521e6ba0d3440473576b5cf97027a600"
+    },
+    {
+      "file": "练习_乙.html",
+      "records": 12,
+      "release_hash": "5e627b92e037147262711d19cfe8a870405411a4f0d5f4f8073f7e0bd3896d41",
+      "file_sha256": "91d6c1428a674b037ae0071071c56ced12818968f456f4d548804eadf37402f0"
+    },
+    {
+      "file": "第一轮_甲.html",
+      "records": 40,
+      "release_hash": "f8b882331c2afdc7fdde038d0c81af1835c36337deafd334780e0606c213594a",
+      "file_sha256": "5def67f48432fc7fda81fc7797f2ba539e8af27ba2fa168a3418b1976cba77ee"
+    },
+    {
+      "file": "第一轮_乙.html",
+      "records": 40,
+      "release_hash": "c95bc0b6784f070a780ba3f02158d131615c38d4cac024950760e137b1b95b30",
+      "file_sha256": "e38e1bb9981bf5777619bb97d5b529837486253c868c524416cf762d38037534"
+    }
+  ],
+  "model_answers_included": false,
+  "future_rounds_generated": false,
+  "status": "技术草案，可本地操作验证，未正式发放"
+}

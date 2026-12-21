@@ -1,0 +1,466 @@
+[
+  {
+    "record_id": "R0463",
+    "path": "R0463I01",
+    "quote": "成绩单标题文字未按“体能测试成绩报告单”设置",
+    "occurrence": 1,
+    "start": 15,
+    "end": 37
+  },
+  {
+    "record_id": "R0463",
+    "path": "R0463I02",
+    "quote": "正文未统一设置1.2倍行距",
+    "occurrence": 1,
+    "start": 61,
+    "end": 74
+  },
+  {
+    "record_id": "R0463",
+    "path": "R0463I03",
+    "quote": "表格未居中",
+    "occurrence": 1,
+    "start": 75,
+    "end": 80
+  },
+  {
+    "record_id": "R0463",
+    "path": "R0463I04",
+    "quote": "词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置",
+    "occurrence": 1,
+    "start": 104,
+    "end": 139
+  },
+  {
+    "record_id": "R0463",
+    "path": "R0463I05",
+    "quote": "作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置",
+    "occurrence": 1,
+    "start": 140,
+    "end": 174
+  },
+  {
+    "record_id": "R0463",
+    "path": "R0463I06",
+    "quote": "封面竖排文本框未置于页面顶端居中",
+    "occurrence": 1,
+    "start": 175,
+    "end": 191
+  },
+  {
+    "record_id": "R0463",
+    "path": "R0463I07",
+    "quote": "封面文本框未设置宽下对角线图案填充",
+    "occurrence": 1,
+    "start": 192,
+    "end": 209
+  },
+  {
+    "record_id": "R0463",
+    "path": "R0463I08",
+    "quote": "词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置",
+    "occurrence": 2,
+    "start": 237,
+    "end": 272
+  },
+  {
+    "record_id": "R0463",
+    "path": "R0463I09",
+    "quote": "作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置",
+    "occurrence": 2,
+    "start": 273,
+    "end": 307
+  },
+  {
+    "record_id": "R0463",
+    "path": "R0463I10",
+    "quote": "封面艺术字文字未全部按要求写为“唐宋诗词欣赏”",
+    "occurrence": 1,
+    "start": 308,
+    "end": 331
+  },
+  {
+    "record_id": "R0463",
+    "path": "R0463I11",
+    "quote": "正文蝴蝶背景插在页眉，未按要求放在页脚",
+    "occurrence": 1,
+    "start": 332,
+    "end": 351
+  },
+  {
+    "record_id": "R0463",
+    "path": "R0463D01",
+    "quote": "成绩邮件合并完成后.docx：",
+    "occurrence": 1,
+    "start": 0,
+    "end": 15
+  },
+  {
+    "record_id": "R0463",
+    "path": "R0463D01",
+    "quote": "少量错误，不扣分。",
+    "occurrence": 1,
+    "start": 38,
+    "end": 47
+  },
+  {
+    "record_id": "R0463",
+    "path": "R0463D02",
+    "quote": "3.2表格计算.docx：",
+    "occurrence": 1,
+    "start": 48,
+    "end": 61
+  },
+  {
+    "record_id": "R0463",
+    "path": "R0463D02",
+    "quote": "少量错误，不扣分。",
+    "occurrence": 2,
+    "start": 81,
+    "end": 90
+  },
+  {
+    "record_id": "R0463",
+    "path": "R0463D03",
+    "quote": "古诗词-实验2.docx：",
+    "occurrence": 1,
+    "start": 91,
+    "end": 104
+  },
+  {
+    "record_id": "R0463",
+    "path": "R0463D03",
+    "quote": "该项错误较多，合计扣1分。",
+    "occurrence": 1,
+    "start": 210,
+    "end": 223
+  },
+  {
+    "record_id": "R0463",
+    "path": "R0463D04",
+    "quote": "古诗词-实验3.docx：",
+    "occurrence": 1,
+    "start": 224,
+    "end": 237
+  },
+  {
+    "record_id": "R0463",
+    "path": "R0463D04",
+    "quote": "该项错误较多，合计扣1分。",
+    "occurrence": 2,
+    "start": 352,
+    "end": 365
+  },
+  {
+    "record_id": "R0447",
+    "path": "R0447I01",
+    "quote": "正文未统一设置1.2倍行距",
+    "occurrence": 1,
+    "start": 10,
+    "end": 23
+  },
+  {
+    "record_id": "R0447",
+    "path": "R0447I02",
+    "quote": "表格未居中",
+    "occurrence": 1,
+    "start": 24,
+    "end": 29
+  },
+  {
+    "record_id": "R0447",
+    "path": "R0447I03",
+    "quote": "表格外边框未统一设置红色双线1.5磅",
+    "occurrence": 1,
+    "start": 30,
+    "end": 48
+  },
+  {
+    "record_id": "R0447",
+    "path": "R0447I04",
+    "quote": "标题行内部竖边框未统一设为红色双线1.5磅",
+    "occurrence": 1,
+    "start": 49,
+    "end": 70
+  },
+  {
+    "record_id": "R0447",
+    "path": "R0447I05",
+    "quote": "作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置",
+    "occurrence": 1,
+    "start": 97,
+    "end": 131
+  },
+  {
+    "record_id": "R0447",
+    "path": "R0447I06",
+    "quote": "封面竖排文本框未置于页面顶端居中",
+    "occurrence": 1,
+    "start": 132,
+    "end": 148
+  },
+  {
+    "record_id": "R0447",
+    "path": "R0447I07",
+    "quote": "作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置",
+    "occurrence": 2,
+    "start": 171,
+    "end": 205
+  },
+  {
+    "record_id": "R0447",
+    "path": "R0447D01",
+    "quote": "表格计算.docx：",
+    "occurrence": 1,
+    "start": 0,
+    "end": 10
+  },
+  {
+    "record_id": "R0447",
+    "path": "R0447D01",
+    "quote": "该项错误较多，合计扣1分。",
+    "occurrence": 1,
+    "start": 71,
+    "end": 84
+  },
+  {
+    "record_id": "R0447",
+    "path": "R0447D02",
+    "quote": "古诗词实验2.docx：",
+    "occurrence": 1,
+    "start": 85,
+    "end": 97
+  },
+  {
+    "record_id": "R0447",
+    "path": "R0447D02",
+    "quote": "少量错误，不扣分。",
+    "occurrence": 1,
+    "start": 149,
+    "end": 158
+  },
+  {
+    "record_id": "R0447",
+    "path": "R0447D03",
+    "quote": "古诗词实验3.docx：",
+    "occurrence": 1,
+    "start": 159,
+    "end": 171
+  },
+  {
+    "record_id": "R0447",
+    "path": "R0447D03",
+    "quote": "少量错误，不扣分。",
+    "occurrence": 2,
+    "start": 206,
+    "end": 215
+  },
+  {
+    "record_id": "R0489",
+    "path": "R0489I01",
+    "quote": "第2、3段未统一设置首行缩进2字符",
+    "occurrence": 1,
+    "start": 15,
+    "end": 32
+  },
+  {
+    "record_id": "R0489",
+    "path": "R0489I02",
+    "quote": "表格未居中",
+    "occurrence": 1,
+    "start": 33,
+    "end": 38
+  },
+  {
+    "record_id": "R0489",
+    "path": "R0489I03",
+    "quote": "标题行内部竖边框未统一设为红色双线1.5磅",
+    "occurrence": 1,
+    "start": 39,
+    "end": 60
+  },
+  {
+    "record_id": "R0489",
+    "path": "R0489I04",
+    "quote": "词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置",
+    "occurrence": 1,
+    "start": 86,
+    "end": 121
+  },
+  {
+    "record_id": "R0489",
+    "path": "R0489I05",
+    "quote": "封面标题文字未按要求写为“唐宋诗词欣赏”",
+    "occurrence": 1,
+    "start": 122,
+    "end": 142
+  },
+  {
+    "record_id": "R0489",
+    "path": "R0489I06",
+    "quote": "封面竖排文本框未置于页面顶端居中",
+    "occurrence": 1,
+    "start": 143,
+    "end": 159
+  },
+  {
+    "record_id": "R0489",
+    "path": "R0489.state",
+    "quote": "古诗词实验3.docx：未提交，扣10分。",
+    "occurrence": 1,
+    "start": 174,
+    "end": 195
+  },
+  {
+    "record_id": "R0489",
+    "path": "R0489D01",
+    "quote": "3.2表格排版作业.docx：",
+    "occurrence": 1,
+    "start": 0,
+    "end": 15
+  },
+  {
+    "record_id": "R0489",
+    "path": "R0489D01",
+    "quote": "该项错误较多，合计扣1分。",
+    "occurrence": 1,
+    "start": 61,
+    "end": 74
+  },
+  {
+    "record_id": "R0489",
+    "path": "R0489D02",
+    "quote": "古诗实验2.docx：",
+    "occurrence": 1,
+    "start": 75,
+    "end": 86
+  },
+  {
+    "record_id": "R0489",
+    "path": "R0489D02",
+    "quote": "该项错误较多，合计扣1分。",
+    "occurrence": 2,
+    "start": 160,
+    "end": 173
+  },
+  {
+    "record_id": "R0489",
+    "path": "R0489D03",
+    "quote": "古诗词实验3.docx：未提交，扣10分。",
+    "occurrence": 1,
+    "start": 174,
+    "end": 195
+  },
+  {
+    "record_id": "R0463",
+    "path": "category.support",
+    "quote": "成绩单标题文字未按“体能测试成绩报告单”设置",
+    "occurrence": 1,
+    "start": 15,
+    "end": 37
+  },
+  {
+    "record_id": "R0463",
+    "path": "category.support",
+    "quote": "正文未统一设置1.2倍行距",
+    "occurrence": 1,
+    "start": 61,
+    "end": 74
+  },
+  {
+    "record_id": "R0447",
+    "path": "category.support",
+    "quote": "正文未统一设置1.2倍行距",
+    "occurrence": 1,
+    "start": 10,
+    "end": 23
+  },
+  {
+    "record_id": "R0489",
+    "path": "category.support",
+    "quote": "第2、3段未统一设置首行缩进2字符",
+    "occurrence": 1,
+    "start": 15,
+    "end": 32
+  },
+  {
+    "record_id": "R0463",
+    "path": "category.support",
+    "quote": "表格未居中",
+    "occurrence": 1,
+    "start": 75,
+    "end": 80
+  },
+  {
+    "record_id": "R0447",
+    "path": "category.support",
+    "quote": "表格外边框未统一设置红色双线1.5磅",
+    "occurrence": 1,
+    "start": 30,
+    "end": 48
+  },
+  {
+    "record_id": "R0447",
+    "path": "category.support",
+    "quote": "标题行内部竖边框未统一设为红色双线1.5磅",
+    "occurrence": 1,
+    "start": 49,
+    "end": 70
+  },
+  {
+    "record_id": "R0463",
+    "path": "category.support",
+    "quote": "词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置",
+    "occurrence": 1,
+    "start": 104,
+    "end": 139
+  },
+  {
+    "record_id": "R0463",
+    "path": "category.support",
+    "quote": "作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置",
+    "occurrence": 1,
+    "start": 140,
+    "end": 174
+  },
+  {
+    "record_id": "R0463",
+    "path": "category.support",
+    "quote": "封面竖排文本框未置于页面顶端居中",
+    "occurrence": 1,
+    "start": 175,
+    "end": 191
+  },
+  {
+    "record_id": "R0463",
+    "path": "category.support",
+    "quote": "封面文本框未设置宽下对角线图案填充",
+    "occurrence": 1,
+    "start": 192,
+    "end": 209
+  },
+  {
+    "record_id": "R0463",
+    "path": "category.support",
+    "quote": "封面艺术字文字未全部按要求写为“唐宋诗词欣赏”",
+    "occurrence": 1,
+    "start": 308,
+    "end": 331
+  },
+  {
+    "record_id": "R0489",
+    "path": "category.support",
+    "quote": "封面标题文字未按要求写为“唐宋诗词欣赏”",
+    "occurrence": 1,
+    "start": 122,
+    "end": 142
+  },
+  {
+    "record_id": "R0463",
+    "path": "category.support",
+    "quote": "正文蝴蝶背景插在页眉，未按要求放在页脚",
+    "occurrence": 1,
+    "start": 332,
+    "end": 351
+  }
+]

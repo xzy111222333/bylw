@@ -1,0 +1,11 @@
+[
+  {
+    "label": "DeepSeek",
+    "requested_model": "deepseek-v4.1-flash",
+    "listed": true,
+    "list_http_status": 200,
+    "successful_tasks": 2,
+    "status": "两次合成调用通过",
+    "protocol": "openai_chat_completions"
+  }
+]

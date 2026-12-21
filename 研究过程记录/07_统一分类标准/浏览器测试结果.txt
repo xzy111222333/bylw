@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(ok)
+
+    at check (C:\Users\Lenovo\Desktop\毕业论文\研究过程记录\07_统一分类标准\test_review.cjs:7:28)
+    at C:\Users\Lenovo\Desktop\毕业论文\研究过程记录\07_统一分类标准\test_review.cjs:19:66 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '=='
+}

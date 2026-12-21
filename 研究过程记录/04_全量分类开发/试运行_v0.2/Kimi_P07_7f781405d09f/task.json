@@ -1,0 +1,15 @@
+{
+  "label": "Kimi",
+  "batch_id": "P07",
+  "requested_model": "kimi-k3.1-pro",
+  "payload_sha256": "7f781405d09f070922076601bc0a9dc589b89972fd96df4a674b5c5071080428",
+  "dataset_sha256": "9af730d86a67c8d6a1bc219265858c796273692edfa7236ac6393e2171e94658",
+  "record_ids": [
+    "R0601",
+    "R0553",
+    "R0562"
+  ],
+  "scope": "pilot",
+  "prompt_sha256": "ba0eee3057bbc52e12cfc321c7d8d1013b2fa51cfc6ba37579e5b9dd28ed3ec8",
+  "max_attempts": 2
+}

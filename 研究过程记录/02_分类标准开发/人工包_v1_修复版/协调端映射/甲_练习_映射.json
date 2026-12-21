@@ -1,0 +1,53 @@
+{
+  "release_hash": "09df746d8da426a5b2fbfa20ec53eae39b9347ba27cae7f6bd7b86a865e65368",
+  "mapping": {
+    "T0001": {
+      "record_ids": "R0059",
+      "sha256": "c541bfe5b9b198b60cebe751c5263789ee3234122858d108f4bae8908042fc78"
+    },
+    "T0002": {
+      "record_ids": "R0037|R0060|R0071|R0082",
+      "sha256": "5237ad8ed187b7d5b677f678fe6944f76432374e7cb1b0d6e6fb91abe87c9be0"
+    },
+    "T0003": {
+      "record_ids": "R0066",
+      "sha256": "ce8798cd6e93067a0c1de1222982e7d1b280c8afa8839e072fffef7ee718bc1b"
+    },
+    "T0004": {
+      "record_ids": "R0132",
+      "sha256": "3dc10b6edc67ba1a983e9e25f21c2e1abdd0f9e2a4e375a081bef92ba80da0eb"
+    },
+    "T0005": {
+      "record_ids": "R0147|R0151",
+      "sha256": "39ea9cd0dd7ec785e48131b80bf42ecd7d910e204217af9aa068836536b9101e"
+    },
+    "T0006": {
+      "record_ids": "R0207",
+      "sha256": "0cf3252dc6bc0a8c295c5d1152468de77414b485ae9705ea6130edff89103266"
+    },
+    "T0007": {
+      "record_ids": "R0317",
+      "sha256": "6998cdf5a0f8b5d88f23505b1f6925e49e52b19cba8f560926640325c581a9fd"
+    },
+    "T0008": {
+      "record_ids": "R0404",
+      "sha256": "7b3626287f0b7eda7c534e8d74423263e5bfe265da111f46c00e231e5d494d63"
+    },
+    "T0009": {
+      "record_ids": "R0277|R0297|R0301|R0305|R0324|R0358|R0361|R0370|R0383|R0384|R0391|R0400|R0412|R0414|R0419|R0422|R0423|R0426|R0432|R0434",
+      "sha256": "f25cebd24730d7531b548f717b1db3a534c9429af88393b85ada4bbac6fbcfa9"
+    },
+    "T0010": {
+      "record_ids": "R0428",
+      "sha256": "8250f73e40f9408bd038389905d5d54cf4e0f5f260284d1cf6246e76fdad7dfe"
+    },
+    "T0011": {
+      "record_ids": "R0622",
+      "sha256": "f8f6b3ae554d05809351f26efd16803681429a9453f4fe8536202aa4c75fa6fe"
+    },
+    "T0012": {
+      "record_ids": "R0658",
+      "sha256": "c90f363f656ced09ce970cff0b37831bd266d15be579530263fc960080135f32"
+    }
+  }
+}

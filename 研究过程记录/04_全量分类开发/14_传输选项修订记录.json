@@ -1,0 +1,10 @@
+{
+  "reason": "四路普通请求已开始后，针对尚未启动的GPT/Grok追加流式传输选项，四路已有负载不变；不删除旧清单。",
+  "before_sha256": "905772c7408c914c08ca73fc865139b19c256b96a2b401ee71607711e9404e2c",
+  "after_sha256": "3dde434e1da886744f32be2bdb808caa88a87bf4ccf328fe0c15415c3499f2af",
+  "affected_labels": [
+    "GPT",
+    "Grok"
+  ],
+  "other_request_payloads_changed": false
+}

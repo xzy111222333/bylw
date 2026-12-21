@@ -1,0 +1,510 @@
+{
+  "schema_version": "discovery-0.1",
+  "records": [
+    {
+      "record_id": "R0694",
+      "items": [
+        {
+          "local_id": "I01",
+          "status": "明确错误",
+          "object": "6-1 旧版《文物赏析.ppt》文本",
+          "evidence": [
+            {
+              "quote": "6-1 旧版《文物赏析.ppt》中把“国泰民安”写成“国泰明安”。",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "PPT/文本编辑/文字录入与错别字",
+          "manifestation": "文本中出现错别字，将“国泰民安”误写为“国泰明安”",
+          "actual": "国泰明安",
+          "expected": "国泰民安",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出“国泰民安”被误写为“国泰明安”。"
+        },
+        {
+          "local_id": "I02",
+          "status": "明确错误",
+          "object": "6-2 章节和正文母版及第3、4页、结束页装饰",
+          "evidence": [
+            {
+              "quote": "第3、4页及结束页装饰直接放在页面中，未完成章节和正文母版编辑。",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "PPT/母版与版式/幻灯片母版编辑",
+          "manifestation": "未完成章节和正文母版编辑，而是将装饰元素直接放置在普通页面中",
+          "actual": "第3、4页及结束页装饰直接放在页面中，未完成章节和正文母版编辑",
+          "expected": "完成章节和正文母版编辑",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文指出装饰直接放在普通页面而未完成章节和正文母版编辑。"
+        },
+        {
+          "local_id": "I03",
+          "status": "明确错误",
+          "object": "6-2 封面英文文本",
+          "evidence": [
+            {
+              "quote": "封面英文统一为60磅，应分别为88、72磅",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "PPT/文本格式/字号设置",
+          "manifestation": "封面英文统一设为60磅，未按要求分别设置字号",
+          "actual": "统一为60磅",
+          "expected": "分别为88、72磅",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确给出封面英文实际字号与要求字号不符。"
+        },
+        {
+          "local_id": "I04",
+          "status": "明确错误",
+          "object": "6-2 第3、4页第一条说明",
+          "evidence": [
+            {
+              "quote": "第3、4页第一条说明缺左引号。",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "PPT/文本编辑/标点符号录入",
+          "manifestation": "第3、4页第一条说明文本缺少左引号",
+          "actual": "缺左引号",
+          "expected": "包含左引号",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出第3、4页第一条说明缺少左引号。"
+        }
+      ],
+      "deduction_groups": [
+        {
+          "group_id": "D01",
+          "evidence": [
+            {
+              "quote": "多项错误，扣1分。",
+              "occurrence": 1
+            }
+          ],
+          "amount": 1,
+          "status": "扣分",
+          "item_ids": [],
+          "scope": "原文仅称“多项错误”，未明确是否同时涵盖6-1与6-2的全部错误或仅指6-2错误",
+          "scope_known": false
+        }
+      ],
+      "record_states": [
+        {
+          "local_id": "S01",
+          "state": "其他",
+          "object": "6-2 指定页面及“感谢观看”结束页",
+          "evidence": [
+            {
+              "quote": "6-2 指定页面及“感谢观看”结束页已交。",
+              "occurrence": 1
+            }
+          ]
+        }
+      ],
+      "unresolved": [
+        "“多项错误，扣1分。”未明确是否同时包含6-1错别字与6-2各项错误，扣分关联范围未知。"
+      ]
+    },
+    {
+      "record_id": "R0658",
+      "items": [
+        {
+          "local_id": "I01",
+          "status": "明确错误",
+          "object": "6-1 第2页标题",
+          "evidence": [
+            {
+              "quote": "6-1 第2页标题漏“北宋”。",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "PPT/文本编辑/内容完整性",
+          "manifestation": "第2页标题遗漏指定文字“北宋”",
+          "actual": "漏“北宋”",
+          "expected": "包含“北宋”",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出第2页标题漏写“北宋”。"
+        },
+        {
+          "local_id": "I02",
+          "status": "明确错误",
+          "object": "6-1 第5页",
+          "evidence": [
+            {
+              "quote": "第5页缺课堂模拟数据说明。",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "PPT/文本编辑/内容完整性",
+          "manifestation": "第5页缺少课堂模拟数据说明内容",
+          "actual": "缺课堂模拟数据说明",
+          "expected": "包含课堂模拟数据说明",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出第5页缺少课堂模拟数据说明。"
+        },
+        {
+          "local_id": "I03",
+          "status": "明确错误",
+          "object": "6-2 章节母版标题",
+          "evidence": [
+            {
+              "quote": "6-2 章节母版标题为44磅、说明为18磅，应分别为60磅、20磅。",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "PPT/文本格式/字号设置",
+          "manifestation": "章节母版标题字号设置不符合要求",
+          "actual": "44磅",
+          "expected": "60磅",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [
+            "D01"
+          ],
+          "brief_reason": "原文明确指出章节母版标题实际为44磅，应为60磅。"
+        },
+        {
+          "local_id": "I04",
+          "status": "明确错误",
+          "object": "6-2 章节母版说明",
+          "evidence": [
+            {
+              "quote": "6-2 章节母版标题为44磅、说明为18磅，应分别为60磅、20磅。",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "PPT/文本格式/字号设置",
+          "manifestation": "章节母版说明字号设置不符合要求",
+          "actual": "18磅",
+          "expected": "20磅",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [
+            "D01"
+          ],
+          "brief_reason": "原文明确指出章节母版说明实际为18磅，应为20磅。"
+        },
+        {
+          "local_id": "I05",
+          "status": "明确错误",
+          "object": "6-2 蓝色标题区",
+          "evidence": [
+            {
+              "quote": "蓝色标题区约15.85×3.86厘米，\n应按要求设为21.61×6.42厘米。",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "PPT/对象排版/形状与区域尺寸设置",
+          "manifestation": "蓝色标题区尺寸设置不符合要求",
+          "actual": "约15.85×3.86厘米",
+          "expected": "21.61×6.42厘米",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [
+            "D01"
+          ],
+          "brief_reason": "原文明确给出蓝色标题区实际尺寸与要求尺寸不符。"
+        }
+      ],
+      "deduction_groups": [
+        {
+          "group_id": "D01",
+          "evidence": [
+            {
+              "quote": "少量格式设置问题不扣分。",
+              "occurrence": 1
+            }
+          ],
+          "amount": 0,
+          "status": "不扣分",
+          "item_ids": [
+            "I03",
+            "I04",
+            "I05"
+          ],
+          "scope": "6-2中的格式设置问题（章节母版标题字号、说明字号及蓝色标题区尺寸）",
+          "scope_known": true
+        }
+      ],
+      "record_states": [],
+      "unresolved": [
+        "未说明6-1的第2页标题漏字及第5页缺说明两项内容问题是否扣分。"
+      ]
+    },
+    {
+      "record_id": "R0622",
+      "items": [
+        {
+          "local_id": "I01",
+          "status": "明确错误",
+          "object": "6-1 第6页年代图文物名称",
+          "evidence": [
+            {
+              "quote": "6-1 第6页年代图多处文物名称在词内断行，可加宽节点。",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "PPT/对象排版/文本断行与容器宽度适配",
+          "manifestation": "年代图多处文物名称在词语内部发生断行",
+          "actual": "多处文物名称在词内断行",
+          "expected": null,
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出第6页年代图多处文物名称在词内断行。"
+        },
+        {
+          "local_id": "I02",
+          "status": "明确错误",
+          "object": "6-2 章节页和结束页",
+          "evidence": [
+            {
+              "quote": "章节页和结束页用了封面版式",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "PPT/母版与版式/幻灯片版式应用",
+          "manifestation": "章节页和结束页错误套用了封面版式",
+          "actual": "封面版式",
+          "expected": null,
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出章节页和结束页使用了封面版式。"
+        },
+        {
+          "local_id": "I03",
+          "status": "明确错误",
+          "object": "6-2 正文角标及“节标题”“仅标题”版式",
+          "evidence": [
+            {
+              "quote": "正文角标直接放在页面上，\n未按要求编辑“节标题”和“仅标题”版式。",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "PPT/母版与版式/幻灯片母版编辑",
+          "manifestation": "未按要求编辑“节标题”和“仅标题”版式，将正文角标直接放在普通页面上",
+          "actual": "正文角标直接放在页面上，未编辑“节标题”和“仅标题”版式",
+          "expected": "按要求编辑“节标题”和“仅标题”版式",
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文指出正文角标直接置于页面而未按要求编辑指定母版版式。"
+        },
+        {
+          "local_id": "I04",
+          "status": "明确错误",
+          "object": "6-2 目录编号与条目文字",
+          "evidence": [
+            {
+              "quote": "目录编号与条目文字重叠",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "PPT/对象排版/元素位置与重叠控制",
+          "manifestation": "目录编号与条目文字在页面上位置重叠",
+          "actual": "目录编号与条目文字重叠",
+          "expected": null,
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出目录编号与条目文字发生重叠。"
+        },
+        {
+          "local_id": "I05",
+          "status": "明确错误",
+          "object": "6-2 封面文本“COMPANY”",
+          "evidence": [
+            {
+              "quote": "封面 COMPANY 断行。",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "PPT/对象排版/文本断行与容器宽度适配",
+          "manifestation": "封面英文单词“COMPANY”出现词内断行",
+          "actual": "COMPANY 断行",
+          "expected": null,
+          "quantity": null,
+          "uncertainty": null,
+          "deduction_group_ids": [],
+          "brief_reason": "原文明确指出封面中的“COMPANY”发生断行。"
+        }
+      ],
+      "deduction_groups": [
+        {
+          "group_id": "D01",
+          "evidence": [
+            {
+              "quote": "母版及多页排版存在多项问题，扣1分。",
+              "occurrence": 1
+            }
+          ],
+          "amount": 1,
+          "status": "扣分",
+          "item_ids": [],
+          "scope": "原文称“母版及多页排版存在多项问题”，未明确“多页排版”是否同时涵盖6-1第6页年代图断行或仅指6-2问题",
+          "scope_known": false
+        }
+      ],
+      "record_states": [
+        {
+          "local_id": "S01",
+          "state": "其他",
+          "object": "6-2 第1～4页及结束页",
+          "evidence": [
+            {
+              "quote": "6-2 第1～4页及结束页已提交。",
+              "occurrence": 1
+            }
+          ]
+        }
+      ],
+      "unresolved": [
+        "“母版及多页排版存在多项问题，扣1分。”未明确是否包含6-1第6页年代图断行问题，扣分关联范围未知。"
+      ]
+    }
+  ],
+  "proposed_categories": [
+    {
+      "knowledge": "PPT/文本编辑/文字录入与错别字",
+      "definition": "幻灯片文本中出现字形或用字错误的文字录入偏差。",
+      "boundary": "仅指已有文字被错写为其他字，不包含整段或词语遗漏及标点符号缺失。",
+      "support": [
+        {
+          "record_id": "R0694",
+          "quote": "6-1 旧版《文物赏析.ppt》中把“国泰民安”写成“国泰明安”。",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "PPT/文本编辑/标点符号录入",
+      "definition": "幻灯片文本中标点符号缺失、多余或成对符号不完整的录入偏差。",
+      "boundary": "聚焦引号等标点符号本身的遗漏或误用，不包含汉字错别字或正文内容缺失。",
+      "support": [
+        {
+          "record_id": "R0694",
+          "quote": "第3、4页第一条说明缺左引号。",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "PPT/文本编辑/内容完整性",
+      "definition": "幻灯片标题、说明等必需文本要素出现遗漏或整项缺失。",
+      "boundary": "关注必需文字或说明内容未写入页面，区别于已录入文字的错别字或排版格式问题。",
+      "support": [
+        {
+          "record_id": "R0658",
+          "quote": "6-1 第2页标题漏“北宋”。",
+          "occurrence": 1
+        },
+        {
+          "record_id": "R0658",
+          "quote": "第5页缺课堂模拟数据说明。",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "PPT/文本格式/字号设置",
+      "definition": "普通页面或母版中的文字字号未按规定磅值设置。",
+      "boundary": "仅针对文字磅值与要求不符，不包含文本框宽度导致的断行或形状区域尺寸偏差。",
+      "support": [
+        {
+          "record_id": "R0694",
+          "quote": "封面英文统一为60磅，应分别为88、72磅",
+          "occurrence": 1
+        },
+        {
+          "record_id": "R0658",
+          "quote": "6-2 章节母版标题为44磅、说明为18磅，应分别为60磅、20磅。",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "PPT/母版与版式/幻灯片母版编辑",
+      "definition": "未在母版或指定版式中定义公共装饰、角标等元素，而是直接放在普通页面中。",
+      "boundary": "针对母版及版式本身的定义与编辑缺失，区别于页面套用已有版式时的选择错误。",
+      "support": [
+        {
+          "record_id": "R0694",
+          "quote": "第3、4页及结束页装饰直接放在页面中，未完成章节和正文母版编辑。",
+          "occurrence": 1
+        },
+        {
+          "record_id": "R0622",
+          "quote": "正文角标直接放在页面上，\n未按要求编辑“节标题”和“仅标题”版式。",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "PPT/母版与版式/幻灯片版式应用",
+      "definition": "具体幻灯片页面套用了不符合页面类型要求的版式。",
+      "boundary": "仅指普通页面选择或应用了错误版式，不包含母版或版式内部元素的编辑缺失。",
+      "support": [
+        {
+          "record_id": "R0622",
+          "quote": "章节页和结束页用了封面版式",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "PPT/对象排版/形状与区域尺寸设置",
+      "definition": "幻灯片中标题区、形状等图形区域的宽高尺寸未按规定数值设置。",
+      "boundary": "针对图形或占位区域的明确宽高参数偏差，区别于文字字号设置及元素重叠。",
+      "support": [
+        {
+          "record_id": "R0658",
+          "quote": "蓝色标题区约15.85×3.86厘米，\n应按要求设为21.61×6.42厘米。",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "PPT/对象排版/文本断行与容器宽度适配",
+      "definition": "词语或英文单词因容器或节点宽度不足在词内异常折行。",
+      "boundary": "聚焦文本容器尺寸与换行适配导致的词内断行，区别于不同对象之间的位置重叠。",
+      "support": [
+        {
+          "record_id": "R0622",
+          "quote": "6-1 第6页年代图多处文物名称在词内断行，可加宽节点。",
+          "occurrence": 1
+        },
+        {
+          "record_id": "R0622",
+          "quote": "封面 COMPANY 断行。",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "PPT/对象排版/元素位置与重叠控制",
+      "definition": "幻灯片中不同文本或编号对象的位置排布不当导致相互遮挡或重叠。",
+      "boundary": "仅指多个页面对象空间位置冲突重叠，区别于单个文本内部的异常断行。",
+      "support": [
+        {
+          "record_id": "R0622",
+          "quote": "目录编号与条目文字重叠",
+          "occurrence": 1
+        }
+      ]
+    }
+  ]
+}

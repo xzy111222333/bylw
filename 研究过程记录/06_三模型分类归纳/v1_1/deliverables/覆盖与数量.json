@@ -1,0 +1,28 @@
+{
+  "version": "three-independent-1.1",
+  "meaning": "原始模型提取逐条记录，尚未归并或人工确证",
+  "models": {
+    "GPT": {
+      "records": 650,
+      "items": 4810,
+      "states": 307,
+      "deduction_groups": 1055,
+      "uncertain_records": 394
+    },
+    "Gemini": {
+      "records": 650,
+      "items": 4349,
+      "states": 227,
+      "deduction_groups": 1058,
+      "uncertain_records": 164
+    },
+    "DeepSeek": {
+      "records": 650,
+      "items": 4195,
+      "states": 232,
+      "deduction_groups": 1040,
+      "uncertain_records": 312
+    }
+  },
+  "input_records": 650
+}

@@ -1,0 +1,15 @@
+{
+  "updated_at": "2026-12-13T15:34:22.593065+08:00",
+  "dataset_sha256": "9af730d86a67c8d6a1bc219265858c796273692edfa7236ac6393e2171e94658",
+  "records": 650,
+  "chars": 123204,
+  "segments": 5942,
+  "deduction_mentions": 829,
+  "symbol_only_records": [],
+  "module_records": {
+    "Word": 425,
+    "Excel": 171,
+    "PPT": 54
+  },
+  "scope": "全部650条完成逐字分段与回拼验证，尚非650条完整语义分类或人工审定"
+}

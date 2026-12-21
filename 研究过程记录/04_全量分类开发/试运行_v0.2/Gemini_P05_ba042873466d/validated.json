@@ -1,0 +1,281 @@
+{
+  "schema_version": "discovery-0.1",
+  "records": [
+    {
+      "record_id": "R0430",
+      "items": [
+        {
+          "local_id": "I01",
+          "status": "明确错误",
+          "object": "2工资-嵌套if.xlsx/工资层次",
+          "evidence": [
+            {
+              "quote": "2工资-嵌套if.xlsx：工资层次有2处错误，如J5填了高，应为中。",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Excel/公式与函数/条件判断",
+          "manifestation": "工资层次条件分级结果存在2处错误",
+          "actual": "J5填了高（示例）",
+          "expected": "J5应为中（示例）",
+          "quantity": 2,
+          "uncertainty": "仅举例J5，未列出全部2处位置及具体公式原因",
+          "deduction_group_ids": [],
+          "brief_reason": "工资层次存在2处分级结果错误，如J5实际为高而应为中。"
+        }
+      ],
+      "deduction_groups": [],
+      "record_states": [
+        {
+          "local_id": "S01",
+          "state": "未提交",
+          "object": "7高级筛选-成绩.xlsx",
+          "evidence": [
+            {
+              "quote": "7高级筛选-成绩.xlsx：未提交。",
+              "occurrence": 1
+            }
+          ]
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "record_id": "R0423",
+      "items": [],
+      "deduction_groups": [],
+      "record_states": [
+        {
+          "local_id": "S01",
+          "state": "表扬",
+          "object": "整体作业",
+          "evidence": [
+            {
+              "quote": "棒",
+              "occurrence": 1
+            }
+          ]
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "record_id": "R0428",
+      "items": [
+        {
+          "local_id": "I01",
+          "status": "明确错误",
+          "object": "2工资-嵌套if.xlsx/取整后工资",
+          "evidence": [
+            {
+              "quote": "2工资-嵌套if.xlsx：取整后工资有9处错误，如G4填了3000.01，应为3000。",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Excel/公式与函数/数值取整",
+          "manifestation": "取整后工资计算结果含小数未取整，共9处错误",
+          "actual": "G4填了3000.01（示例）",
+          "expected": "G4应为3000（示例）",
+          "quantity": 9,
+          "uncertainty": "仅举例G4，未列出其余8处位置及具体取整方式缺失原因",
+          "deduction_group_ids": [],
+          "brief_reason": "取整后工资有9处数值错误，如G4为3000.01而应为3000。"
+        },
+        {
+          "local_id": "I02",
+          "status": "明确错误",
+          "object": "2工资-嵌套if.xlsx/职务补贴",
+          "evidence": [
+            {
+              "quote": "职务补贴有9处错误，如H4填了600.002，应为600。",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Excel/公式与函数/常规数值运算与汇总",
+          "manifestation": "职务补贴计算结果存在9处错误",
+          "actual": "H4填了600.002（示例）",
+          "expected": "H4应为600（示例）",
+          "quantity": 9,
+          "uncertainty": "仅举例H4，未说明其余8处位置及错误源于本列公式还是上游列连带影响",
+          "deduction_group_ids": [],
+          "brief_reason": "职务补贴有9处结果错误，如H4为600.002而应为600。"
+        },
+        {
+          "local_id": "I03",
+          "status": "明确错误",
+          "object": "2工资-嵌套if.xlsx/补贴后工资",
+          "evidence": [
+            {
+              "quote": "补贴后工资有9处错误，如I4填了3600.01，应为3600。",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Excel/公式与函数/常规数值运算与汇总",
+          "manifestation": "补贴后工资计算结果存在9处错误",
+          "actual": "I4填了3600.01（示例）",
+          "expected": "I4应为3600（示例）",
+          "quantity": 9,
+          "uncertainty": "仅举例I4，未说明其余8处位置及是否受上游列错误连带影响",
+          "deduction_group_ids": [],
+          "brief_reason": "补贴后工资有9处结果错误，如I4为3600.01而应为3600。"
+        },
+        {
+          "local_id": "I04",
+          "status": "待确认",
+          "object": "2工资-嵌套if.xlsx/C2员工人数",
+          "evidence": [
+            {
+              "quote": "C2员工人数应使用COUNT统计，结果应为10。",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Excel/公式与函数/计数函数（COUNT）",
+          "manifestation": "评语指出C2应使用COUNT统计且结果为10，未交代学生实际填写情况",
+          "actual": null,
+          "expected": "使用COUNT统计，结果为10",
+          "quantity": null,
+          "uncertainty": "原文仅说明函数与结果要求，未给出C2实际值或明确偏差",
+          "deduction_group_ids": [],
+          "brief_reason": "仅见对C2使用COUNT及结果10的要求，缺少实际偏差描述，暂定待确认。"
+        },
+        {
+          "local_id": "I05",
+          "status": "明确错误",
+          "object": "5多条件筛选-水果.xlsx/一级水果调价后的金额",
+          "evidence": [
+            {
+              "quote": "5多条件筛选-水果.xlsx：一级水果调价后的金额有9处错误，如H3填了200，应为237。",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Excel/查找、排序与筛选/筛选后条件计算",
+          "manifestation": "筛选任务中一级水果调价后的金额存在9处结果错误",
+          "actual": "H3填了200（示例）",
+          "expected": "H3应为237（示例）",
+          "quantity": 9,
+          "uncertainty": "仅举例H3，未说明其余8处位置及错误源于筛选条件还是调价计算",
+          "deduction_group_ids": [],
+          "brief_reason": "一级水果调价后的金额有9处结果错误，如H3为200而应为237。"
+        },
+        {
+          "local_id": "I06",
+          "status": "明确错误",
+          "object": "6筛选-补贴.xlsx/补贴（仅高工加50元）",
+          "evidence": [
+            {
+              "quote": "6筛选-补贴.xlsx：补贴（仅高工加50元）有5处错误，如G6填了200，应为150。",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Excel/查找、排序与筛选/筛选后条件计算",
+          "manifestation": "筛选任务中按“仅高工加50元”更新的补贴存在5处结果错误",
+          "actual": "G6填了200（示例）",
+          "expected": "G6应为150（示例）",
+          "quantity": 5,
+          "uncertainty": "仅举例G6，未说明其余4处位置及是否因筛选范围或加减操作错误所致",
+          "deduction_group_ids": [],
+          "brief_reason": "补贴（仅高工加50元）有5处结果错误，如G6为200而应为150。"
+        },
+        {
+          "local_id": "I07",
+          "status": "明确错误",
+          "object": "6筛选-补贴.xlsx/工资总额",
+          "evidence": [
+            {
+              "quote": "工资总额有5处错误，如H6填了830，应为780。",
+              "occurrence": 1
+            }
+          ],
+          "knowledge": "Excel/公式与函数/常规数值运算与汇总",
+          "manifestation": "工资总额计算结果存在5处错误",
+          "actual": "H6填了830（示例）",
+          "expected": "H6应为780（示例）",
+          "quantity": 5,
+          "uncertainty": "仅举例H6，未说明其余4处位置及是否由补贴列错误连带引起",
+          "deduction_group_ids": [],
+          "brief_reason": "工资总额有5处结果错误，如H6为830而应为780。"
+        }
+      ],
+      "deduction_groups": [],
+      "record_states": [],
+      "unresolved": []
+    }
+  ],
+  "proposed_categories": [
+    {
+      "knowledge": "Excel/公式与函数/条件判断",
+      "definition": "依据条件规则输出对应等级或文本类别的公式计算。",
+      "boundary": "仅涵盖按条件输出分类标签或分支判断的结果偏差，不包含单纯数值取整或常规加减汇总。",
+      "support": [
+        {
+          "record_id": "R0430",
+          "quote": "2工资-嵌套if.xlsx：工资层次有2处错误，如J5填了高，应为中。",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Excel/公式与函数/数值取整",
+      "definition": "对工资等数值结果执行取整处理以消除小数部分的计算。",
+      "boundary": "仅涵盖因未取整或取整结果偏差导致的小数错误，不包含其他列的派生汇总运算。",
+      "support": [
+        {
+          "record_id": "R0428",
+          "quote": "2工资-嵌套if.xlsx：取整后工资有9处错误，如G4填了3000.01，应为3000。",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Excel/公式与函数/常规数值运算与汇总",
+      "definition": "在工作表计算列中依据基础数据或上游列进行比例计算、加总等数值运算。",
+      "boundary": "适用于未指明专用统计函数或筛选限定动作的衍生数值列错误，区别于取整、COUNT计数及筛选后定向调价/加补。",
+      "support": [
+        {
+          "record_id": "R0428",
+          "quote": "职务补贴有9处错误，如H4填了600.002，应为600。",
+          "occurrence": 1
+        },
+        {
+          "record_id": "R0428",
+          "quote": "补贴后工资有9处错误，如I4填了3600.01，应为3600。",
+          "occurrence": 1
+        },
+        {
+          "record_id": "R0428",
+          "quote": "工资总额有5处错误，如H6填了830，应为780。",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Excel/公式与函数/计数函数（COUNT）",
+      "definition": "使用COUNT函数统计指定区域内有效数值条目数量。",
+      "boundary": "仅针对明确要求使用COUNT类计数函数的条目统计，不包含金额求和或条件分级。",
+      "support": [
+        {
+          "record_id": "R0428",
+          "quote": "C2员工人数应使用COUNT统计，结果应为10。",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "knowledge": "Excel/查找、排序与筛选/筛选后条件计算",
+      "definition": "在筛选任务中针对符合特定条件的记录子集执行调价或补贴金额更新。",
+      "boundary": "仅涵盖需先按条件筛选目标子集再局部修改或计算的偏差，区别于全表无筛选条件的通用列运算。",
+      "support": [
+        {
+          "record_id": "R0428",
+          "quote": "5多条件筛选-水果.xlsx：一级水果调价后的金额有9处错误，如H3填了200，应为237。",
+          "occurrence": 1
+        },
+        {
+          "record_id": "R0428",
+          "quote": "6筛选-补贴.xlsx：补贴（仅高工加50元）有5处错误，如G6填了200，应为150。",
+          "occurrence": 1
+        }
+      ]
+    }
+  ]
+}

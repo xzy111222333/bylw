@@ -1,0 +1,33 @@
+{
+  "version": "three-independent-1.1",
+  "prompt_sha256": "f5b620b5513b0812c4ad91404c62d816fd43d06a77f2b154e609bee0f5d4029f",
+  "approved_models": [
+    "GPT",
+    "Gemini",
+    "DeepSeek"
+  ],
+  "reviewed_records": {
+    "R0059": {
+      "problems": 5,
+      "zero_deduction": "I5",
+      "shared_one_point": [
+        "I1",
+        "I2",
+        "I3",
+        "I4"
+      ],
+      "explicit_all_sources": true
+    },
+    "R0264": {
+      "problems": 1,
+      "minus_one_recorded": true,
+      "no_fabricated_cells": true
+    },
+    "R0663": {
+      "problems": 1,
+      "zero_deduction": true,
+      "positive_size_gap": true
+    }
+  },
+  "decision": "Pilot content gate passed. This checks schema, direct evidence and deduction edge cases, not gold accuracy or taxonomy validity. Full independent extraction may proceed."
+}

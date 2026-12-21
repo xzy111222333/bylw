@@ -1,0 +1,6034 @@
+[
+  {
+    "key": "Excel / 公式与函数 / COUNTIF、SUMIF统计",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0329",
+        "behavior": "统计公式缺失或结果错误",
+        "evidence": "统计公式缺失或结果错误（M3,M4,M5,M8,M9,M12,M13,M16）"
+      }
+    ],
+    "candidate_id": "C00001"
+  },
+  {
+    "key": "Excel / 公式与函数 / COUNT函数统计",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0356",
+        "behavior": "评语要求用COUNT统计员工人数并得到10，但没有说明当前实际使用的函数或结果，无法确认具体偏差。",
+        "evidence": "C2员工人数应使用COUNT统计，结果应为10。"
+      },
+      {
+        "record_id": "R0357",
+        "behavior": "评语要求用COUNT统计员工人数并得到10，但没有说明当前实际使用的函数或结果，无法确认具体偏差。",
+        "evidence": "C2员工人数应使用COUNT统计，结果应为10。"
+      }
+    ],
+    "candidate_id": "C00002"
+  },
+  {
+    "key": "Excel / 公式与函数 / COUNT函数统计人数",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0398",
+        "behavior": "统计员工人数时没有使用COUNT函数。",
+        "evidence": "员工人数未用COUNT统计。"
+      },
+      {
+        "record_id": "R0399",
+        "behavior": "统计员工人数时没有使用COUNT函数。",
+        "evidence": "员工人数未用COUNT统计。"
+      }
+    ],
+    "candidate_id": "C00003"
+  },
+  {
+    "key": "Excel / 公式与函数 / IF函数",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0273",
+        "behavior": "IF等级公式缺失或结果错误。",
+        "evidence": "IF等级公式缺失或结果错误"
+      },
+      {
+        "record_id": "R0273",
+        "behavior": "IF业绩评价公式缺失或错误。",
+        "evidence": "IF业绩评价公式缺失或错误"
+      },
+      {
+        "record_id": "R0319",
+        "behavior": "IF业绩评价公式缺失或错误。",
+        "evidence": "IF业绩评价公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00004"
+  },
+  {
+    "key": "Excel / 公式与函数 / IF函数业绩评价",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "用于评价业绩的IF公式缺失或公式有误。",
+        "evidence": "IF业绩评价公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00005"
+  },
+  {
+    "key": "Excel / 公式与函数 / IF函数条件判断",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0281",
+        "behavior": "用于业绩评价的IF公式缺失或存在错误。",
+        "evidence": "IF业绩评价公式缺失或错误"
+      },
+      {
+        "record_id": "R0327",
+        "behavior": "用于业绩评价的IF公式缺失或填写错误。",
+        "evidence": "IF业绩评价公式缺失或错误"
+      },
+      {
+        "record_id": "R0338",
+        "behavior": "用于评价业绩的IF公式缺失或有误。",
+        "evidence": "IF业绩评价公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00006"
+  },
+  {
+    "key": "Excel / 公式与函数 / IF函数的使用",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0401",
+        "behavior": "D3等11个单元格未使用IF公式。",
+        "evidence": "“年会抽奖”D3等11格未用IF公式。"
+      },
+      {
+        "record_id": "R0401",
+        "behavior": "B8等4个单元格未使用IF公式。",
+        "evidence": "“油品价格计算”B8等4格未用IF公式。"
+      },
+      {
+        "record_id": "R0407",
+        "behavior": "D3等11个单元格未使用IF公式。",
+        "evidence": "“年会抽奖”D3等11格未用IF公式。"
+      }
+    ],
+    "candidate_id": "C00007"
+  },
+  {
+    "key": "Excel / 公式与函数 / IF函数等级判定",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "用于判定等级的IF公式缺失，或等级判定结果错误。",
+        "evidence": "IF等级公式缺失或结果错误"
+      },
+      {
+        "record_id": "R0311",
+        "behavior": "IF等级公式缺失或计算出的等级结果错误。",
+        "evidence": "IF等级公式缺失或结果错误"
+      }
+    ],
+    "candidate_id": "C00008"
+  },
+  {
+    "key": "Excel / 公式与函数 / IF函数等级判断",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0344",
+        "behavior": "等级计算的IF公式缺失，或计算结果错误。",
+        "evidence": "IF等级公式缺失或结果错误"
+      }
+    ],
+    "candidate_id": "C00009"
+  },
+  {
+    "key": "Excel / 公式与函数 / 不及格门数统计",
+    "count": 5,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "统计不及格门数的公式缺失或公式有误。",
+        "evidence": "不及格门数公式缺失或错误"
+      },
+      {
+        "record_id": "R0296",
+        "behavior": "统计不及格门数的公式缺失或写错。",
+        "evidence": "不及格门数公式缺失或错误"
+      },
+      {
+        "record_id": "R0314",
+        "behavior": "统计不及格门数的公式缺失或有错误。",
+        "evidence": "不及格门数公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00010"
+  },
+  {
+    "key": "Excel / 公式与函数 / 不及格门数统计公式",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0282",
+        "behavior": "用于统计不及格门数的公式缺失或存在错误。",
+        "evidence": "不及格门数公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00011"
+  },
+  {
+    "key": "Excel / 公式与函数 / 乘法计算",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0273",
+        "behavior": "采购表总价公式缺失或错误。",
+        "evidence": "采购表总价公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00012"
+  },
+  {
+    "key": "Excel / 公式与函数 / 停放时间计算公式",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0407",
+        "behavior": "F4等30个单元格的停放时间未使用题目要求的公式。",
+        "evidence": "F4等30格的停放时间未使用题目要求的公式。"
+      }
+    ],
+    "candidate_id": "C00013"
+  },
+  {
+    "key": "Excel / 公式与函数 / 停车单价计算公式",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0407",
+        "behavior": "C3等31个单元格的单价未使用题目要求的公式。",
+        "evidence": "C3等31格的单价未使用题目要求的公式。"
+      }
+    ],
+    "candidate_id": "C00014"
+  },
+  {
+    "key": "Excel / 公式与函数 / 公式计算",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0318",
+        "behavior": "平均分公式缺失或错误。",
+        "evidence": "平均分公式缺失或错误"
+      },
+      {
+        "record_id": "R0318",
+        "behavior": "不及格门数公式缺失或错误。",
+        "evidence": "不及格门数公式缺失或错误"
+      },
+      {
+        "record_id": "R0341",
+        "behavior": "合计公式缺失或错误，原文未说明具体是哪一种情况。",
+        "evidence": "合计公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00015"
+  },
+  {
+    "key": "Excel / 公式与函数 / 公式设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0263",
+        "behavior": "合计公式缺失或错误。原文没有说明是未填写公式，还是公式存在但有误，也未提供公式内容。",
+        "evidence": "合计公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00016"
+  },
+  {
+    "key": "Excel / 公式与函数 / 公式输入",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0286",
+        "behavior": "合计公式缺失或错误，原文未明确属于哪种情况。",
+        "evidence": "合计公式缺失或错误"
+      },
+      {
+        "record_id": "R0287",
+        "behavior": "合计公式缺失或错误，原文未明确属于哪种情况。",
+        "evidence": "合计公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00017"
+  },
+  {
+    "key": "Excel / 公式与函数 / 分类总量统计公式",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0317",
+        "behavior": "各年龄段总量的公式存在缺失或错误。",
+        "evidence": "各年龄段总量公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00018"
+  },
+  {
+    "key": "Excel / 公式与函数 / 分组总量计算",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "各年龄段的总量公式缺失或公式有误。",
+        "evidence": "各年龄段总量公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00019"
+  },
+  {
+    "key": "Excel / 公式与函数 / 单价计算公式",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0401",
+        "behavior": "C3等31个单元格的单价未使用题目要求的公式。",
+        "evidence": "C3等31格的单价未使用题目要求的公式。"
+      }
+    ],
+    "candidate_id": "C00020"
+  },
+  {
+    "key": "Excel / 公式与函数 / 单元格行引用",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0278",
+        "behavior": "库存判断公式引用了错误行的数据。",
+        "evidence": "库存判断公式引用错行"
+      }
+    ],
+    "candidate_id": "C00021"
+  },
+  {
+    "key": "Excel / 公式与函数 / 取整后工资公式",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0382",
+        "behavior": "缺少题目要求的取整后工资公式。",
+        "evidence": "G4等10格缺少题目要求的取整后工资公式。"
+      }
+    ],
+    "candidate_id": "C00022"
+  },
+  {
+    "key": "Excel / 公式与函数 / 取整后工资公式填写",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0375",
+        "behavior": "G4等8个单元格缺少题目要求的取整后工资公式。",
+        "evidence": "G4等8格缺少题目要求的取整后工资公式。"
+      }
+    ],
+    "candidate_id": "C00023"
+  },
+  {
+    "key": "Excel / 公式与函数 / 取整后工资计算公式",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0407",
+        "behavior": "G4等10个单元格缺少题目要求的取整后工资公式。",
+        "evidence": "G4等10格缺少题目要求的取整后工资公式。"
+      }
+    ],
+    "candidate_id": "C00024"
+  },
+  {
+    "key": "Excel / 公式与函数 / 合计公式",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0281",
+        "behavior": "合计公式缺失或存在错误。",
+        "evidence": "合计公式缺失或错误"
+      },
+      {
+        "record_id": "R0296",
+        "behavior": "合计公式缺失或写错。",
+        "evidence": "合计公式缺失或错误"
+      },
+      {
+        "record_id": "R0339",
+        "behavior": "用于计算合计的公式缺失或有误。",
+        "evidence": "合计公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00025"
+  },
+  {
+    "key": "Excel / 公式与函数 / 合计公式的设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0310",
+        "behavior": "合计公式缺失或填写错误。",
+        "evidence": "合计公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00026"
+  },
+  {
+    "key": "Excel / 公式与函数 / 合计公式设置",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0269",
+        "behavior": "合计公式缺失或设置错误。",
+        "evidence": "合计公式缺失或错误"
+      },
+      {
+        "record_id": "R0272",
+        "behavior": "合计公式缺失或设置错误。",
+        "evidence": "合计公式缺失或错误"
+      },
+      {
+        "record_id": "R0295",
+        "behavior": "合计公式缺失或公式有误。",
+        "evidence": "合计公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00027"
+  },
+  {
+    "key": "Excel / 公式与函数 / 合计计算",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "合计公式缺失或公式有误。",
+        "evidence": "合计公式缺失或错误"
+      },
+      {
+        "record_id": "R0327",
+        "behavior": "合计公式缺失或填写错误。",
+        "evidence": "合计公式缺失或错误"
+      },
+      {
+        "record_id": "R0330",
+        "behavior": "合计公式缺失或错误",
+        "evidence": "合计公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00028"
+  },
+  {
+    "key": "Excel / 公式与函数 / 嵌套IF公式的使用",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0433",
+        "behavior": "H3等30个单元格未使用题目要求的嵌套IF公式。",
+        "evidence": "H3等30格的实付金额（条件2）未使用题目要求的嵌套IF公式。"
+      }
+    ],
+    "candidate_id": "C00029"
+  },
+  {
+    "key": "Excel / 公式与函数 / 嵌套IF函数的使用",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0401",
+        "behavior": "H3等31个单元格的实付金额（条件2）未使用题目要求的嵌套IF公式。",
+        "evidence": "H3等31格的实付金额（条件2）未使用题目要求的嵌套IF公式。"
+      }
+    ],
+    "candidate_id": "C00030"
+  },
+  {
+    "key": "Excel / 公式与函数 / 嵌套IF条件计算",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0357",
+        "behavior": "应付金额有15处错误，示例中G6填为5，评语指出应为30。",
+        "evidence": "应付金额（条件1）有15处错误，如G6填了5，应为30。"
+      }
+    ],
+    "candidate_id": "C00031"
+  },
+  {
+    "key": "Excel / 公式与函数 / 工资取整公式",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0399",
+        "behavior": "G4等10个单元格缺少题目要求的取整后工资公式。",
+        "evidence": "G4等10格缺少题目要求的取整后工资公式。"
+      }
+    ],
+    "candidate_id": "C00032"
+  },
+  {
+    "key": "Excel / 公式与函数 / 工资层次判断公式",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0401",
+        "behavior": "J4等8个单元格缺少题目要求的工资层次公式。",
+        "evidence": "J4等8格缺少题目要求的工资层次公式。"
+      },
+      {
+        "record_id": "R0407",
+        "behavior": "J4等10个单元格缺少题目要求的工资层次公式。",
+        "evidence": "J4等10格缺少题目要求的工资层次公式。"
+      }
+    ],
+    "candidate_id": "C00033"
+  },
+  {
+    "key": "Excel / 公式与函数 / 工资总额计算",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0356",
+        "behavior": "工资总额有6处错误，示例中H6填为830，评语指出应为780。",
+        "evidence": "工资总额有6处错误，如H6填了830，应为780。"
+      },
+      {
+        "record_id": "R0357",
+        "behavior": "工资总额有5处错误，示例中H6填为830，评语指出应为780。",
+        "evidence": "工资总额有5处错误，如H6填了830，应为780。"
+      }
+    ],
+    "candidate_id": "C00034"
+  },
+  {
+    "key": "Excel / 公式与函数 / 平均值计算",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "平均值公式缺失或公式有误。",
+        "evidence": "平均值公式缺失或错误"
+      },
+      {
+        "record_id": "R0273",
+        "behavior": "平均分公式缺失或错误。",
+        "evidence": "平均分公式缺失或错误"
+      },
+      {
+        "record_id": "R0273",
+        "behavior": "平均值公式缺失或错误。",
+        "evidence": "平均值公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00035"
+  },
+  {
+    "key": "Excel / 公式与函数 / 平均分计算",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "平均分公式缺失或公式有误。",
+        "evidence": "平均分公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00036"
+  },
+  {
+    "key": "Excel / 公式与函数 / 平均分计算公式",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0276",
+        "behavior": "平均分的计算公式缺失或填写错误。",
+        "evidence": "平均分公式缺失或错误"
+      },
+      {
+        "record_id": "R0345",
+        "behavior": "平均分公式缺失或公式有误。",
+        "evidence": "平均分公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00037"
+  },
+  {
+    "key": "Excel / 公式与函数 / 总价公式",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0302",
+        "behavior": "总价公式缺失或错误",
+        "evidence": "采购表总价公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00038"
+  },
+  {
+    "key": "Excel / 公式与函数 / 总价计算",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "采购表的总价公式缺失或公式有误。",
+        "evidence": "采购表总价公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00039"
+  },
+  {
+    "key": "Excel / 公式与函数 / 总分公式",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0302",
+        "behavior": "总分公式缺失或错误",
+        "evidence": "总分公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00040"
+  },
+  {
+    "key": "Excel / 公式与函数 / 总分计算",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "总分公式缺失或公式有误。",
+        "evidence": "总分公式缺失或错误"
+      },
+      {
+        "record_id": "R0261",
+        "behavior": "总分公式缺失或公式有误。",
+        "evidence": "总分公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00041"
+  },
+  {
+    "key": "Excel / 公式与函数 / 指定公式的使用",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0433",
+        "behavior": "G4等29个单元格未使用题目要求的公式。",
+        "evidence": "G4等29格的应付金额（条件1）未使用题目要求的公式。"
+      }
+    ],
+    "candidate_id": "C00042"
+  },
+  {
+    "key": "Excel / 公式与函数 / 按条件计算补贴",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0356",
+        "behavior": "补贴有6处错误，示例中G6填为200，评语指出应为150。",
+        "evidence": "补贴（仅高工加50元）有6处错误，如G6填了200，应为150。"
+      },
+      {
+        "record_id": "R0357",
+        "behavior": "补贴有5处错误，示例中G6填为200，评语指出应为150。",
+        "evidence": "补贴（仅高工加50元）有5处错误，如G6填了200，应为150。"
+      }
+    ],
+    "candidate_id": "C00043"
+  },
+  {
+    "key": "Excel / 公式与函数 / 排名函数",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0273",
+        "behavior": "排名公式缺失或错误。",
+        "evidence": "排名公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00044"
+  },
+  {
+    "key": "Excel / 公式与函数 / 排名计算",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "排名公式缺失或公式有误。",
+        "evidence": "排名公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00045"
+  },
+  {
+    "key": "Excel / 公式与函数 / 数据统计",
+    "count": 8,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "M3单元格的统计公式缺失或统计结果错误。",
+        "evidence": "统计公式缺失或结果错误（M3,M4,M5,M8,M9,M12,M13,M16）"
+      },
+      {
+        "record_id": "R0261",
+        "behavior": "M4单元格的统计公式缺失或统计结果错误。",
+        "evidence": "统计公式缺失或结果错误（M3,M4,M5,M8,M9,M12,M13,M16）"
+      },
+      {
+        "record_id": "R0261",
+        "behavior": "M5单元格的统计公式缺失或统计结果错误。",
+        "evidence": "统计公式缺失或结果错误（M3,M4,M5,M8,M9,M12,M13,M16）"
+      }
+    ],
+    "candidate_id": "C00046"
+  },
+  {
+    "key": "Excel / 公式与函数 / 最大值、最小值与平均值统计",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0329",
+        "behavior": "最高分、最低分或平均分统计未完成或错误",
+        "evidence": "最高分、最低分或平均分统计未完成或错误"
+      },
+      {
+        "record_id": "R0330",
+        "behavior": "最高分、最低分或平均分统计未完成或错误",
+        "evidence": "最高分、最低分或平均分统计未完成或错误"
+      }
+    ],
+    "candidate_id": "C00047"
+  },
+  {
+    "key": "Excel / 公式与函数 / 条件判定公式",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0286",
+        "behavior": "通过判定公式缺失或错误，原文未明确属于哪种情况。",
+        "evidence": "通过判定公式缺失或错误"
+      },
+      {
+        "record_id": "R0287",
+        "behavior": "通过判定公式缺失或错误，原文未明确属于哪种情况。",
+        "evidence": "通过判定公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00048"
+  },
+  {
+    "key": "Excel / 公式与函数 / 条件判定公式设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0270",
+        "behavior": "用于判定是否通过的公式缺失或设置错误。",
+        "evidence": "通过判定公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00049"
+  },
+  {
+    "key": "Excel / 公式与函数 / 条件判断",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0273",
+        "behavior": "通过判定公式缺失或错误。",
+        "evidence": "通过判定公式缺失或错误"
+      },
+      {
+        "record_id": "R0274",
+        "behavior": "通过判定公式缺失或错误。",
+        "evidence": "通过判定公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00050"
+  },
+  {
+    "key": "Excel / 公式与函数 / 条件判断公式",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0302",
+        "behavior": "通过判定公式缺失或错误",
+        "evidence": "通过判定公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00051"
+  },
+  {
+    "key": "Excel / 公式与函数 / 条件统计公式",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0302",
+        "behavior": "不及格门数公式缺失或错误",
+        "evidence": "不及格门数公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00052"
+  },
+  {
+    "key": "Excel / 公式与函数 / 条件计数",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0273",
+        "behavior": "不及格门数公式缺失或错误。",
+        "evidence": "不及格门数公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00053"
+  },
+  {
+    "key": "Excel / 公式与函数 / 求和计算",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0273",
+        "behavior": "合计公式缺失或错误。",
+        "evidence": "合计公式缺失或错误"
+      },
+      {
+        "record_id": "R0273",
+        "behavior": "总分公式缺失或错误。",
+        "evidence": "总分公式缺失或错误"
+      },
+      {
+        "record_id": "R0273",
+        "behavior": "各年龄段总量公式缺失或错误。",
+        "evidence": "各年龄段总量公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00054"
+  },
+  {
+    "key": "Excel / 公式与函数 / 油费计算结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0356",
+        "behavior": "油费结果有1处错误，示例中B10填为3500，评语指出应为11505。",
+        "evidence": "“油品价格计算”油费有1处错误，如B10填了3500，应为11505。"
+      }
+    ],
+    "candidate_id": "C00055"
+  },
+  {
+    "key": "Excel / 公式与函数 / 统计公式与结果",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0288",
+        "behavior": "统计公式缺失或统计结果错误。",
+        "evidence": "统计公式缺失或结果错误（M8,M13,M16）"
+      },
+      {
+        "record_id": "R0288",
+        "behavior": "统计公式缺失或统计结果错误。",
+        "evidence": "统计公式缺失或结果错误（M8,M13,M16）"
+      },
+      {
+        "record_id": "R0288",
+        "behavior": "统计公式缺失或统计结果错误。",
+        "evidence": "统计公式缺失或结果错误（M8,M13,M16）"
+      }
+    ],
+    "candidate_id": "C00056"
+  },
+  {
+    "key": "Excel / 公式与函数 / 统计公式与统计结果",
+    "count": 8,
+    "examples": [
+      {
+        "record_id": "R0295",
+        "behavior": "M3单元格的统计公式缺失或统计结果错误。",
+        "evidence": "统计公式缺失或结果错误（M3,M4,M5,M8,M9,M12,M13,M16）"
+      },
+      {
+        "record_id": "R0295",
+        "behavior": "M4单元格的统计公式缺失或统计结果错误。",
+        "evidence": "统计公式缺失或结果错误（M3,M4,M5,M8,M9,M12,M13,M16）"
+      },
+      {
+        "record_id": "R0295",
+        "behavior": "M5单元格的统计公式缺失或统计结果错误。",
+        "evidence": "统计公式缺失或结果错误（M3,M4,M5,M8,M9,M12,M13,M16）"
+      }
+    ],
+    "candidate_id": "C00057"
+  },
+  {
+    "key": "Excel / 公式与函数 / 统计公式与计算结果",
+    "count": 6,
+    "examples": [
+      {
+        "record_id": "R0275",
+        "behavior": "M3单元格的统计公式缺失或统计结果错误。",
+        "evidence": "统计公式缺失或结果错误（M3,M4,M5,M12,M13,M16）"
+      },
+      {
+        "record_id": "R0275",
+        "behavior": "M4单元格的统计公式缺失或统计结果错误。",
+        "evidence": "统计公式缺失或结果错误（M3,M4,M5,M12,M13,M16）"
+      },
+      {
+        "record_id": "R0275",
+        "behavior": "M5单元格的统计公式缺失或统计结果错误。",
+        "evidence": "统计公式缺失或结果错误（M3,M4,M5,M12,M13,M16）"
+      }
+    ],
+    "candidate_id": "C00058"
+  },
+  {
+    "key": "Excel / 公式与函数 / 统计函数",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0273",
+        "behavior": "所列单元格中的统计公式缺失或结果错误。",
+        "evidence": "统计公式缺失或结果错误（M3,M4,M5,M8,M9,M12,M13,M16）"
+      },
+      {
+        "record_id": "R0302",
+        "behavior": "最高分、最低分或平均分统计未完成或错误",
+        "evidence": "最高分、最低分或平均分统计未完成或错误"
+      }
+    ],
+    "candidate_id": "C00059"
+  },
+  {
+    "key": "Excel / 公式与函数 / 统计计算",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0273",
+        "behavior": "最高分、最低分或平均分统计未完成或错误。",
+        "evidence": "最高分、最低分或平均分统计未完成或错误"
+      },
+      {
+        "record_id": "R0274",
+        "behavior": "最高分、最低分或平均分统计未完成或错误。",
+        "evidence": "最高分、最低分或平均分统计未完成或错误"
+      }
+    ],
+    "candidate_id": "C00060"
+  },
+  {
+    "key": "Excel / 公式与函数 / 职务补贴公式",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0382",
+        "behavior": "缺少题目要求的职务补贴公式。",
+        "evidence": "H5等9格缺少题目要求的职务补贴公式。"
+      },
+      {
+        "record_id": "R0390",
+        "behavior": "缺少题目要求的职务补贴公式，共9格。",
+        "evidence": "H5等9格缺少题目要求的职务补贴公式。"
+      },
+      {
+        "record_id": "R0399",
+        "behavior": "H5等9个单元格缺少题目要求的职务补贴公式。",
+        "evidence": "H5等9格缺少题目要求的职务补贴公式。"
+      }
+    ],
+    "candidate_id": "C00061"
+  },
+  {
+    "key": "Excel / 公式与函数 / 职务补贴计算公式",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0407",
+        "behavior": "H5等9个单元格缺少题目要求的职务补贴公式。",
+        "evidence": "H5等9格缺少题目要求的职务补贴公式。"
+      }
+    ],
+    "candidate_id": "C00062"
+  },
+  {
+    "key": "Excel / 公式与函数 / 补贴后工资公式",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0382",
+        "behavior": "缺少题目要求的补贴后工资公式。",
+        "evidence": "I5等9格缺少题目要求的补贴后工资公式。"
+      },
+      {
+        "record_id": "R0399",
+        "behavior": "I5等9个单元格缺少题目要求的补贴后工资公式。",
+        "evidence": "I5等9格缺少题目要求的补贴后工资公式。"
+      }
+    ],
+    "candidate_id": "C00063"
+  },
+  {
+    "key": "Excel / 公式与函数 / 补贴后工资计算公式",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0407",
+        "behavior": "I5等9个单元格缺少题目要求的补贴后工资公式。",
+        "evidence": "I5等9格缺少题目要求的补贴后工资公式。"
+      }
+    ],
+    "candidate_id": "C00064"
+  },
+  {
+    "key": "Excel / 公式与函数 / 通过条件判定",
+    "count": 5,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "判定是否通过的公式缺失或公式有误。",
+        "evidence": "通过判定公式缺失或错误"
+      },
+      {
+        "record_id": "R0296",
+        "behavior": "判定是否通过的公式缺失或写错。",
+        "evidence": "通过判定公式缺失或错误"
+      },
+      {
+        "record_id": "R0314",
+        "behavior": "判断是否通过的公式缺失或有错误。",
+        "evidence": "通过判定公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00065"
+  },
+  {
+    "key": "Excel / 公式与函数 / 逻辑判断",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0318",
+        "behavior": "通过判定公式缺失或错误。",
+        "evidence": "通过判定公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00066"
+  },
+  {
+    "key": "Excel / 公式与函数 / 采购总价计算",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0328",
+        "behavior": "采购表的总价公式缺失或填写错误。",
+        "evidence": "采购表总价公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00067"
+  },
+  {
+    "key": "Excel / 公式与计算 / COUNT函数统计人数",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0372",
+        "behavior": "C2员工人数的统计结果应为10，评语要求使用COUNT统计。",
+        "evidence": "C2员工人数应使用COUNT统计，结果应为10。"
+      }
+    ],
+    "candidate_id": "C00068"
+  },
+  {
+    "key": "Excel / 公式与计算 / 取整计算结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0372",
+        "behavior": "有4处取整后工资数值错误，例如G5填了2500.2，应为2500。",
+        "evidence": "取整后工资有4处错误，如G5填了2500.2，应为2500。"
+      }
+    ],
+    "candidate_id": "C00069"
+  },
+  {
+    "key": "Excel / 公式与计算 / 补贴后工资计算结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0372",
+        "behavior": "有4处补贴后工资数值错误，例如I5填了3000.24，应为3000。",
+        "evidence": "补贴后工资有4处错误，如I5填了3000.24，应为3000。"
+      }
+    ],
+    "candidate_id": "C00070"
+  },
+  {
+    "key": "Excel / 公式与计算 / 补贴金额计算结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0372",
+        "behavior": "有4处职务补贴数值错误，例如H5填了500.04，应为500。",
+        "evidence": "职务补贴有4处错误，如H5填了500.04，应为500。"
+      }
+    ],
+    "candidate_id": "C00071"
+  },
+  {
+    "key": "Excel / 公式应用 / 按要求使用公式",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0369",
+        "behavior": "31个应付金额单元格没有使用题目要求的公式。",
+        "evidence": "G3等31格的应付金额（条件1）未使用题目要求的公式。"
+      }
+    ],
+    "candidate_id": "C00072"
+  },
+  {
+    "key": "Excel / 公式计算 / 单价计算",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0379",
+        "behavior": "有12处单价计算错误，示例中C3填为6，正确值应为5",
+        "evidence": "单价有12处错误，如C3填了6，应为5。"
+      }
+    ],
+    "candidate_id": "C00073"
+  },
+  {
+    "key": "Excel / 公式计算 / 多条件逻辑判断",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0378",
+        "behavior": "有29处实付金额计算错误，示例中H3填为10，正确值应为5",
+        "evidence": "实付金额（条件2）有29处错误，如H3填了10，应为5。"
+      },
+      {
+        "record_id": "R0379",
+        "behavior": "有18处应付金额计算错误，示例中G3填为6，正确值应为0",
+        "evidence": "应付金额（条件1）有18处错误，如G3填了6，应为0。"
+      },
+      {
+        "record_id": "R0379",
+        "behavior": "有31处实付金额计算错误，示例中H3填为12，正确值应为5",
+        "evidence": "实付金额（条件2）有31处错误，如H3填了12，应为5。"
+      }
+    ],
+    "candidate_id": "C00074"
+  },
+  {
+    "key": "Excel / 公式计算 / 嵌套IF条件判断",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0379",
+        "behavior": "有10处职务补贴计算错误，示例中H4填为6000，正确值应为600",
+        "evidence": "职务补贴有10处错误，如H4填了6000，应为600。"
+      }
+    ],
+    "candidate_id": "C00075"
+  },
+  {
+    "key": "Excel / 公式计算 / 工资合计",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0379",
+        "behavior": "有10处补贴后工资计算错误，示例中I4填为9000，正确值应为3600",
+        "evidence": "补贴后工资有10处错误，如I4填了9000，应为3600。"
+      },
+      {
+        "record_id": "R0379",
+        "behavior": "有6处工资总额计算错误，示例中H6填为880，正确值应为780",
+        "evidence": "工资总额有6处错误，如H6填了880，应为780。"
+      }
+    ],
+    "candidate_id": "C00076"
+  },
+  {
+    "key": "Excel / 公式计算 / 总价公式设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0279",
+        "behavior": "采购表的总价公式缺失或存在错误。",
+        "evidence": "采购表总价公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00077"
+  },
+  {
+    "key": "Excel / 公式计算 / 条件判断与加法",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0379",
+        "behavior": "有6处补贴计算错误，示例中G6填为250，正确值应为150",
+        "evidence": "补贴（仅高工加50元）有6处错误，如G6填了250，应为150。"
+      }
+    ],
+    "candidate_id": "C00078"
+  },
+  {
+    "key": "Excel / 公式计算 / 油品价格计算",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0379",
+        "behavior": "有4处油费计算错误，示例中B8为空，正确值应为9500",
+        "evidence": "“油品价格计算”油费有4处错误，如B8为空，应为9500。"
+      }
+    ],
+    "candidate_id": "C00079"
+  },
+  {
+    "key": "Excel / 公式计算 / 金额计算",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0378",
+        "behavior": "有9处调价后金额计算错误，示例中H3填为200，正确值应为237",
+        "evidence": "一级水果调价后的金额有9处错误，如H3填了200，应为237。"
+      }
+    ],
+    "candidate_id": "C00080"
+  },
+  {
+    "key": "Excel / 函数与公式 / COUNT计数",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0365",
+        "behavior": "C2员工人数应使用COUNT统计，结果应为10；评语未说明实际使用的公式或实际结果。",
+        "evidence": "C2员工人数应使用COUNT统计，结果应为10。"
+      }
+    ],
+    "candidate_id": "C00081"
+  },
+  {
+    "key": "Excel / 函数与公式 / SUM求和",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0365",
+        "behavior": "G3等28格未用SUM计算总分。",
+        "evidence": "G3等28格未用SUM计算总分。"
+      }
+    ],
+    "candidate_id": "C00082"
+  },
+  {
+    "key": "Excel / 函数与公式 / 嵌套IF条件判断",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0364",
+        "behavior": "H5的实付金额填写为56，评语指出应为48。",
+        "evidence": "实付金额（条件2）有错误，如H5填了56，应为48。"
+      }
+    ],
+    "candidate_id": "C00083"
+  },
+  {
+    "key": "Excel / 函数与公式 / 工资总额计算",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0364",
+        "behavior": "工资总额有6处错误，评语举例H6填写为830，应为780。",
+        "evidence": "工资总额有6处错误，如H6填了830，应为780。"
+      },
+      {
+        "record_id": "R0365",
+        "behavior": "工资总额有5处错误，评语举例H6填写为830，应为780。",
+        "evidence": "工资总额有5处错误，如H6填了830，应为780。"
+      }
+    ],
+    "candidate_id": "C00084"
+  },
+  {
+    "key": "Excel / 函数与公式 / 条件补贴计算",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0364",
+        "behavior": "G6的补贴填写为200，评语指出应为150。",
+        "evidence": "补贴（仅高工加50元）有错误，如G6填了200，应为150。"
+      },
+      {
+        "record_id": "R0365",
+        "behavior": "补贴有5处错误，评语举例G6填写为200，应为150。",
+        "evidence": "补贴（仅高工加50元）有5处错误，如G6填了200，应为150。"
+      }
+    ],
+    "candidate_id": "C00085"
+  },
+  {
+    "key": "Excel / 函数使用 / COUNT计数",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0360",
+        "behavior": "统计员工人数时未使用COUNT函数。",
+        "evidence": "员工人数未用COUNT统计。"
+      }
+    ],
+    "candidate_id": "C00086"
+  },
+  {
+    "key": "Excel / 函数应用 / COUNT计数函数",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0368",
+        "behavior": "统计员工人数时没有使用COUNT函数。",
+        "evidence": "员工人数未用COUNT统计。"
+      }
+    ],
+    "candidate_id": "C00087"
+  },
+  {
+    "key": "Excel / 函数应用 / IF函数业绩评价",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0290",
+        "behavior": "业绩评价的IF公式缺失或公式错误，原文没有明确是哪一种。",
+        "evidence": "IF业绩评价公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00088"
+  },
+  {
+    "key": "Excel / 函数应用 / IF函数等级判定",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0290",
+        "behavior": "等级判定的IF公式缺失，或等级结果错误，原文没有明确是哪一种。",
+        "evidence": "IF等级公式缺失或结果错误"
+      }
+    ],
+    "candidate_id": "C00089"
+  },
+  {
+    "key": "Excel / 函数应用 / SUM求和函数",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0368",
+        "behavior": "28个总分单元格没有使用SUM函数计算总分。",
+        "evidence": "G3等28格未用SUM计算总分。"
+      }
+    ],
+    "candidate_id": "C00090"
+  },
+  {
+    "key": "Excel / 函数应用 / 嵌套IF公式",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0380",
+        "behavior": "H3等31个单元格未使用题目要求的嵌套IF公式计算实付金额（条件2）。",
+        "evidence": "H3等31格的实付金额（条件2）未使用题目要求的嵌套IF公式。"
+      }
+    ],
+    "candidate_id": "C00091"
+  },
+  {
+    "key": "Excel / 函数应用 / 嵌套IF函数",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0369",
+        "behavior": "30个实付金额单元格没有使用题目要求的嵌套IF公式。",
+        "evidence": "H4等30格的实付金额（条件2）未使用题目要求的嵌套IF公式。"
+      }
+    ],
+    "candidate_id": "C00092"
+  },
+  {
+    "key": "Excel / 函数统计 / COUNT函数",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0378",
+        "behavior": "员工人数没有使用COUNT函数统计",
+        "evidence": "员工人数未用COUNT统计。"
+      },
+      {
+        "record_id": "R0379",
+        "behavior": "员工人数没有使用COUNT函数统计",
+        "evidence": "员工人数未用COUNT统计。"
+      }
+    ],
+    "candidate_id": "C00093"
+  },
+  {
+    "key": "Excel / 分类结果 / 工资层次划分",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0362",
+        "behavior": "工资层次有1处错误，J11填了“低”，应为“中”。",
+        "evidence": "工资层次有1处错误，如J11填了低，应为中。"
+      }
+    ],
+    "candidate_id": "C00094"
+  },
+  {
+    "key": "Excel / 单元格操作 / 数据填写完整性",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0327",
+        "behavior": "库存情况没有填写完整。",
+        "evidence": "库存情况未完整填写"
+      },
+      {
+        "record_id": "R0328",
+        "behavior": "库存情况没有填写完整。",
+        "evidence": "库存情况未完整填写"
+      }
+    ],
+    "candidate_id": "C00095"
+  },
+  {
+    "key": "Excel / 单元格操作 / 日期序列填写",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0328",
+        "behavior": "进货日期序列有错误或没有填写完整。",
+        "evidence": "进货日期序列错误或未填完"
+      }
+    ],
+    "candidate_id": "C00096"
+  },
+  {
+    "key": "Excel / 单元格数据 / 奖品名称填写",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0362",
+        "behavior": "奖品名称有4处错误，列举的D5把“蓝牙耳机”填成了“蓝色耳机”。",
+        "evidence": "“年会抽奖”奖品有4处错误，如D5填了蓝色耳机，应为蓝牙耳机。"
+      }
+    ],
+    "candidate_id": "C00097"
+  },
+  {
+    "key": "Excel / 单元格格式 / 外边框样式",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0343",
+        "behavior": "表格没有按要求设置黑色粗外边框。",
+        "evidence": "表格未设置黑色粗外边框"
+      }
+    ],
+    "candidate_id": "C00098"
+  },
+  {
+    "key": "Excel / 单元格格式 / 外边框样式设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0295",
+        "behavior": "表格外边框没有按要求设置为黑色粗外边框。",
+        "evidence": "表格未设置黑色粗外边框"
+      }
+    ],
+    "candidate_id": "C00099"
+  },
+  {
+    "key": "Excel / 单元格格式 / 外边框的颜色和粗细",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0322",
+        "behavior": "表格未设置要求的黑色粗外边框，原文未说明颜色、粗细或外边框设置中具体哪部分不符合要求。",
+        "evidence": "表格未设置黑色粗外边框"
+      }
+    ],
+    "candidate_id": "C00100"
+  },
+  {
+    "key": "Excel / 单元格格式 / 外边框设置",
+    "count": 9,
+    "examples": [
+      {
+        "record_id": "R0270",
+        "behavior": "表格外边框没有按要求设置为黑色粗边框。",
+        "evidence": "表格未设置黑色粗外边框"
+      },
+      {
+        "record_id": "R0281",
+        "behavior": "表格外边框未达到黑色粗线的设置要求。",
+        "evidence": "表格未设置黑色粗外边框"
+      },
+      {
+        "record_id": "R0290",
+        "behavior": "表格没有设置要求的黑色粗外边框。",
+        "evidence": "表格未设置黑色粗外边框"
+      }
+    ],
+    "candidate_id": "C00101"
+  },
+  {
+    "key": "Excel / 单元格格式 / 外边框颜色与粗细",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0275",
+        "behavior": "表格未设置为黑色粗外边框。",
+        "evidence": "表格未设置黑色粗外边框"
+      },
+      {
+        "record_id": "R0315",
+        "behavior": "未将表格外边框设置为要求的黑色粗边框。",
+        "evidence": "表格未设置黑色粗外边框"
+      },
+      {
+        "record_id": "R0345",
+        "behavior": "表格外边框未按要求设置为黑色粗线。",
+        "evidence": "表格未设置黑色粗外边框"
+      }
+    ],
+    "candidate_id": "C00102"
+  },
+  {
+    "key": "Excel / 单元格格式 / 外边框颜色与粗细组合设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0334",
+        "behavior": "表格没有设置为黑色粗外边框。",
+        "evidence": "表格未设置黑色粗外边框"
+      }
+    ],
+    "candidate_id": "C00103"
+  },
+  {
+    "key": "Excel / 单元格格式 / 外边框颜色与粗细设置",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0307",
+        "behavior": "表格外边框没有按要求设置为黑色粗线。",
+        "evidence": "表格未设置黑色粗外边框"
+      },
+      {
+        "record_id": "R0328",
+        "behavior": "表格没有设置为要求的黑色粗外边框。",
+        "evidence": "表格未设置黑色粗外边框"
+      }
+    ],
+    "candidate_id": "C00104"
+  },
+  {
+    "key": "Excel / 单元格格式 / 外边框颜色和粗细",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0293",
+        "behavior": "表格未按要求设置黑色粗外边框。",
+        "evidence": "表格未设置黑色粗外边框"
+      },
+      {
+        "record_id": "R0335",
+        "behavior": "表格未设置符合要求的黑色粗外边框。",
+        "evidence": "表格未设置黑色粗外边框"
+      }
+    ],
+    "candidate_id": "C00105"
+  },
+  {
+    "key": "Excel / 单元格格式 / 套用表格样式",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0329",
+        "behavior": "未使用蓝色表样式浅色9",
+        "evidence": "采购表未使用蓝色表样式浅色9"
+      },
+      {
+        "record_id": "R0330",
+        "behavior": "未使用蓝色表样式浅色9",
+        "evidence": "采购表未使用蓝色表样式浅色9"
+      }
+    ],
+    "candidate_id": "C00106"
+  },
+  {
+    "key": "Excel / 单元格格式 / 字体与加粗",
+    "count": 5,
+    "examples": [
+      {
+        "record_id": "R0262",
+        "behavior": "表头没有统一设置为楷体加粗。",
+        "evidence": "表头未统一设置楷体加粗"
+      },
+      {
+        "record_id": "R0275",
+        "behavior": "表头文字没有统一设置为楷体加粗。",
+        "evidence": "表头未统一设置楷体加粗"
+      },
+      {
+        "record_id": "R0276",
+        "behavior": "表头文字没有统一设置为楷体加粗。",
+        "evidence": "表头未统一设置楷体加粗"
+      }
+    ],
+    "candidate_id": "C00107"
+  },
+  {
+    "key": "Excel / 单元格格式 / 字体与加粗统一设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0328",
+        "behavior": "表头文字没有统一设置为楷体加粗。",
+        "evidence": "表头未统一设置楷体加粗"
+      }
+    ],
+    "candidate_id": "C00108"
+  },
+  {
+    "key": "Excel / 单元格格式 / 字体与加粗设置",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0298",
+        "behavior": "表头文字没有统一设置为楷体加粗。",
+        "evidence": "表头未统一设置楷体加粗"
+      },
+      {
+        "record_id": "R0300",
+        "behavior": "表头没有统一设置为楷体加粗。",
+        "evidence": "表头未统一设置楷体加粗"
+      }
+    ],
+    "candidate_id": "C00109"
+  },
+  {
+    "key": "Excel / 单元格格式 / 字体及加粗设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0268",
+        "behavior": "表头未统一设置为楷体加粗，原文未分别说明字体和加粗各自的符合情况。",
+        "evidence": "表头未统一设置楷体加粗"
+      }
+    ],
+    "candidate_id": "C00110"
+  },
+  {
+    "key": "Excel / 单元格格式 / 字体和加粗格式",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0293",
+        "behavior": "表头文字未统一达到楷体加粗的格式要求。",
+        "evidence": "表头未统一设置楷体加粗"
+      }
+    ],
+    "candidate_id": "C00111"
+  },
+  {
+    "key": "Excel / 单元格格式 / 字体和加粗设置",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0279",
+        "behavior": "表头文字没有统一设置为楷体加粗。",
+        "evidence": "表头未统一设置楷体加粗"
+      },
+      {
+        "record_id": "R0337",
+        "behavior": "表头文字未统一设置为楷体加粗。",
+        "evidence": "表头未统一设置楷体加粗"
+      }
+    ],
+    "candidate_id": "C00112"
+  },
+  {
+    "key": "Excel / 单元格格式 / 字体格式",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0286",
+        "behavior": "表头没有统一设置为楷体并加粗。",
+        "evidence": "表头未统一设置楷体加粗"
+      }
+    ],
+    "candidate_id": "C00113"
+  },
+  {
+    "key": "Excel / 单元格格式 / 字体设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0318",
+        "behavior": "表头未统一设置为楷体加粗。",
+        "evidence": "表头未统一设置楷体加粗"
+      }
+    ],
+    "candidate_id": "C00114"
+  },
+  {
+    "key": "Excel / 单元格格式 / 字体颜色",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "优秀项的字体未设为红色。",
+        "evidence": "优秀项未设置红色字体"
+      },
+      {
+        "record_id": "R0273",
+        "behavior": "优秀项未设置红色字体。",
+        "evidence": "优秀项未设置红色字体"
+      },
+      {
+        "record_id": "R0273",
+        "behavior": "最低3项平均值未设置蓝字。",
+        "evidence": "最低3项平均值未设置蓝字"
+      }
+    ],
+    "candidate_id": "C00115"
+  },
+  {
+    "key": "Excel / 单元格格式 / 指定数据的字体颜色",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "最低的3项平均值未设置为蓝色字体。",
+        "evidence": "最低3项平均值未设置蓝字"
+      }
+    ],
+    "candidate_id": "C00116"
+  },
+  {
+    "key": "Excel / 单元格格式 / 数字小数位数",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0273",
+        "behavior": "平均分未保留两位小数。",
+        "evidence": "平均分未保留两位小数"
+      },
+      {
+        "record_id": "R0273",
+        "behavior": "平均值未保留两位小数。",
+        "evidence": "平均值未保留两位小数"
+      },
+      {
+        "record_id": "R0345",
+        "behavior": "平均分未保留两位小数。",
+        "evidence": "平均分未保留两位小数"
+      }
+    ],
+    "candidate_id": "C00117"
+  },
+  {
+    "key": "Excel / 单元格格式 / 日期显示",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0326",
+        "behavior": "进货日期显示成了序列号。",
+        "evidence": "进货日期显示为序列号"
+      }
+    ],
+    "candidate_id": "C00118"
+  },
+  {
+    "key": "Excel / 单元格格式 / 日期显示格式",
+    "count": 15,
+    "examples": [
+      {
+        "record_id": "R0268",
+        "behavior": "进货日期显示成了序列号。",
+        "evidence": "进货日期显示为序列号"
+      },
+      {
+        "record_id": "R0269",
+        "behavior": "进货日期显示为序列号，没有显示为日期。",
+        "evidence": "进货日期显示为序列号"
+      },
+      {
+        "record_id": "R0271",
+        "behavior": "进货日期显示为序列号，而不是日期。",
+        "evidence": "进货日期显示为序列号"
+      }
+    ],
+    "candidate_id": "C00119"
+  },
+  {
+    "key": "Excel / 单元格格式 / 日期格式",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0263",
+        "behavior": "进货日期显示成序列号。",
+        "evidence": "进货日期显示为序列号"
+      },
+      {
+        "record_id": "R0302",
+        "behavior": "进货日期显示为序列号",
+        "evidence": "进货日期显示为序列号"
+      },
+      {
+        "record_id": "R0319",
+        "behavior": "进货日期显示为序列号。",
+        "evidence": "进货日期显示为序列号"
+      }
+    ],
+    "candidate_id": "C00120"
+  },
+  {
+    "key": "Excel / 单元格格式 / 标题与样式",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0340",
+        "behavior": "标题内容或样式存在错误，原文未说明具体是哪一项或具体偏差。",
+        "evidence": "验证出错标题或样式错误"
+      }
+    ],
+    "candidate_id": "C00121"
+  },
+  {
+    "key": "Excel / 单元格格式 / 标题格式",
+    "count": 6,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "成绩单标题的格式未按要求设置。",
+        "evidence": "成绩单标题格式未按要求设置"
+      },
+      {
+        "record_id": "R0273",
+        "behavior": "成绩单标题格式未按要求设置。",
+        "evidence": "成绩单标题格式未按要求设置"
+      },
+      {
+        "record_id": "R0282",
+        "behavior": "成绩单标题的格式没有按要求设置。",
+        "evidence": "成绩单标题格式未按要求设置"
+      }
+    ],
+    "candidate_id": "C00122"
+  },
+  {
+    "key": "Excel / 单元格格式 / 标题格式设置",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0270",
+        "behavior": "成绩单标题的格式没有按要求设置。",
+        "evidence": "成绩单标题格式未按要求设置"
+      },
+      {
+        "record_id": "R0279",
+        "behavior": "成绩单标题的格式没有按要求设置。",
+        "evidence": "成绩单标题格式未按要求设置"
+      },
+      {
+        "record_id": "R0328",
+        "behavior": "成绩单标题的格式没有按要求设置。",
+        "evidence": "成绩单标题格式未按要求设置"
+      }
+    ],
+    "candidate_id": "C00123"
+  },
+  {
+    "key": "Excel / 单元格格式 / 货币格式与小数位数",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0341",
+        "behavior": "进货价的货币格式或两位小数未设置，原文未明确是哪项格式要求未满足。",
+        "evidence": "进货价货币格式或两位小数未设置"
+      }
+    ],
+    "candidate_id": "C00124"
+  },
+  {
+    "key": "Excel / 单元格格式 / 货币格式和小数位数",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0337",
+        "behavior": "进货价未设置货币格式或未设置为保留两位小数。",
+        "evidence": "进货价货币格式或两位小数未设置"
+      }
+    ],
+    "candidate_id": "C00125"
+  },
+  {
+    "key": "Excel / 单元格格式 / 边框",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0262",
+        "behavior": "表格没有设置黑色粗外边框。",
+        "evidence": "表格未设置黑色粗外边框"
+      },
+      {
+        "record_id": "R0263",
+        "behavior": "表格没有设置黑色粗外边框。",
+        "evidence": "表格未设置黑色粗外边框"
+      },
+      {
+        "record_id": "R0340",
+        "behavior": "表格未设置黑色粗外边框。",
+        "evidence": "表格未设置黑色粗外边框"
+      }
+    ],
+    "candidate_id": "C00126"
+  },
+  {
+    "key": "Excel / 单元格格式 / 边框设置",
+    "count": 5,
+    "examples": [
+      {
+        "record_id": "R0287",
+        "behavior": "表格没有设置黑色粗外边框。",
+        "evidence": "表格未设置黑色粗外边框"
+      },
+      {
+        "record_id": "R0302",
+        "behavior": "未设置黑色粗外边框",
+        "evidence": "表格未设置黑色粗外边框"
+      },
+      {
+        "record_id": "R0318",
+        "behavior": "表格未设置黑色粗外边框。",
+        "evidence": "表格未设置黑色粗外边框"
+      }
+    ],
+    "candidate_id": "C00127"
+  },
+  {
+    "key": "Excel / 单元格格式 / 边框颜色和粗细",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0268",
+        "behavior": "表格未设置黑色粗外边框，原文未分别说明颜色、粗细和外边框各自的符合情况。",
+        "evidence": "表格未设置黑色粗外边框"
+      }
+    ],
+    "candidate_id": "C00128"
+  },
+  {
+    "key": "Excel / 图表 / 创建柱形图",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0273",
+        "behavior": "未创建销售收入与销售成本柱形图。",
+        "evidence": "未创建销售收入与销售成本柱形图"
+      },
+      {
+        "record_id": "R0273",
+        "behavior": "未创建学生成绩比较柱形图。",
+        "evidence": "未创建学生成绩比较柱形图"
+      }
+    ],
+    "candidate_id": "C00129"
+  },
+  {
+    "key": "Excel / 图表 / 创建饼图",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0273",
+        "behavior": "未创建平均值饼图。",
+        "evidence": "未创建平均值饼图"
+      }
+    ],
+    "candidate_id": "C00130"
+  },
+  {
+    "key": "Excel / 图表 / 图表数据源设置",
+    "count": 5,
+    "examples": [
+      {
+        "record_id": "R0269",
+        "behavior": "柱形图使用的数据源不正确。",
+        "evidence": "柱形图数据源错误"
+      },
+      {
+        "record_id": "R0270",
+        "behavior": "学生成绩图表使用的数据源不正确。",
+        "evidence": "学生成绩图表数据源错误"
+      },
+      {
+        "record_id": "R0272",
+        "behavior": "柱形图使用的数据源不正确。",
+        "evidence": "柱形图数据源错误"
+      }
+    ],
+    "candidate_id": "C00131"
+  },
+  {
+    "key": "Excel / 图表 / 坐标轴刻度设置",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0286",
+        "behavior": "纵轴最大刻度没有设置为1400。",
+        "evidence": "纵轴最大刻度未设置为1400"
+      },
+      {
+        "record_id": "R0287",
+        "behavior": "纵轴最大刻度没有设置为1400。",
+        "evidence": "纵轴最大刻度未设置为1400"
+      },
+      {
+        "record_id": "R0318",
+        "behavior": "纵轴最大刻度未设置为1400。",
+        "evidence": "纵轴最大刻度未设置为1400"
+      }
+    ],
+    "candidate_id": "C00132"
+  },
+  {
+    "key": "Excel / 图表 / 数据标签显示",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0317",
+        "behavior": "饼图没有显示数据标签。",
+        "evidence": "饼图未显示数据标签"
+      }
+    ],
+    "candidate_id": "C00133"
+  },
+  {
+    "key": "Excel / 图表 / 数据系列与计算",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0318",
+        "behavior": "合计公式缺失或错误。",
+        "evidence": "合计公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00134"
+  },
+  {
+    "key": "Excel / 图表 / 柱形图",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0302",
+        "behavior": "未创建学生成绩比较柱形图",
+        "evidence": "未创建学生成绩比较柱形图"
+      }
+    ],
+    "candidate_id": "C00135"
+  },
+  {
+    "key": "Excel / 图表 / 柱形图数据源设置",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0335",
+        "behavior": "柱形图使用的数据源错误。",
+        "evidence": "柱形图数据源错误"
+      },
+      {
+        "record_id": "R0339",
+        "behavior": "柱形图使用的数据源不正确。",
+        "evidence": "柱形图数据源错误"
+      }
+    ],
+    "candidate_id": "C00136"
+  },
+  {
+    "key": "Excel / 图表制作 / 创建柱形图",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "未创建展示销售收入与销售成本的柱形图。",
+        "evidence": "未创建销售收入与销售成本柱形图"
+      },
+      {
+        "record_id": "R0261",
+        "behavior": "未创建用于比较学生成绩的柱形图。",
+        "evidence": "未创建学生成绩比较柱形图"
+      }
+    ],
+    "candidate_id": "C00137"
+  },
+  {
+    "key": "Excel / 图表制作 / 创建饼图",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "未创建展示平均值的饼图。",
+        "evidence": "未创建平均值饼图"
+      }
+    ],
+    "candidate_id": "C00138"
+  },
+  {
+    "key": "Excel / 图表设置 / 纵轴最大刻度设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0295",
+        "behavior": "纵轴最大刻度没有设置为1400。",
+        "evidence": "纵轴最大刻度未设置为1400"
+      }
+    ],
+    "candidate_id": "C00139"
+  },
+  {
+    "key": "Excel / 字体格式 / 字体与加粗统一设置",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0306",
+        "behavior": "表头文字没有统一设置为楷体加粗。",
+        "evidence": "表头未统一设置楷体加粗"
+      },
+      {
+        "record_id": "R0307",
+        "behavior": "表头文字没有统一设置为楷体加粗。",
+        "evidence": "表头未统一设置楷体加粗"
+      }
+    ],
+    "candidate_id": "C00140"
+  },
+  {
+    "key": "Excel / 工作表布局 / 字段标题所在行",
+    "count": 12,
+    "examples": [
+      {
+        "record_id": "R0348",
+        "behavior": "字段标题放在第3行，应放在第1行。",
+        "evidence": "Sheet2字段标题在第3行，应在第1行。"
+      },
+      {
+        "record_id": "R0349",
+        "behavior": "字段标题放在第2行，应放在第1行。",
+        "evidence": "Sheet2字段标题在第2行，应在第1行。"
+      },
+      {
+        "record_id": "R0354",
+        "behavior": "字段标题放在了第2行，应放在第1行。",
+        "evidence": "Sheet2字段标题在第2行，应在第1行。"
+      }
+    ],
+    "candidate_id": "C00141"
+  },
+  {
+    "key": "Excel / 工作表布局 / 字段标题的行位置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0417",
+        "behavior": "字段标题放在了第5行，应放在第1行。",
+        "evidence": "Sheet2字段标题在第5行，应在第1行。"
+      }
+    ],
+    "candidate_id": "C00142"
+  },
+  {
+    "key": "Excel / 工作表布局 / 字段标题行位置",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0350",
+        "behavior": "字段标题放在了第2行，应放在第1行。",
+        "evidence": "Sheet2字段标题在第2行，应在第1行。"
+      },
+      {
+        "record_id": "R0351",
+        "behavior": "字段标题放在了第2行，应放在第1行。",
+        "evidence": "Sheet2字段标题在第2行，应在第1行。"
+      },
+      {
+        "record_id": "R0424",
+        "behavior": "字段标题放在了第5行，应放在第1行。",
+        "evidence": "Sheet2字段标题在第5行，应在第1行。"
+      }
+    ],
+    "candidate_id": "C00143"
+  },
+  {
+    "key": "Excel / 工作表结构 / 插入列和标题行",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0273",
+        "behavior": "商品类别列及标题行未正确插入。",
+        "evidence": "未正确插入商品类别列及标题行"
+      }
+    ],
+    "candidate_id": "C00144"
+  },
+  {
+    "key": "Excel / 工作表编辑 / 列标题",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0263",
+        "behavior": "新增列标题与要求不符，要求的标题是“商品类别”。原文没有写明实际标题。",
+        "evidence": "新增列标题应为商品类别"
+      }
+    ],
+    "candidate_id": "C00145"
+  },
+  {
+    "key": "Excel / 工作表编辑 / 列的添加与位置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0394",
+        "behavior": "“金额”列后面缺少“新单价”列。",
+        "evidence": "“金额”后缺少“新单价”列。"
+      }
+    ],
+    "candidate_id": "C00146"
+  },
+  {
+    "key": "Excel / 工作表编辑 / 删除指定行",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0282",
+        "behavior": "采购表没有正确完成指定行的删除。",
+        "evidence": "采购表未正确删除指定行"
+      },
+      {
+        "record_id": "R0317",
+        "behavior": "采购表中指定行的删除操作未正确完成。",
+        "evidence": "采购表未正确删除指定行"
+      }
+    ],
+    "candidate_id": "C00147"
+  },
+  {
+    "key": "Excel / 工作表编辑 / 删除行",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0273",
+        "behavior": "采购表未正确删除指定行。",
+        "evidence": "采购表未正确删除指定行"
+      }
+    ],
+    "candidate_id": "C00148"
+  },
+  {
+    "key": "Excel / 工作表编辑 / 字段标题行位置",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0408",
+        "behavior": "字段标题放在了第2行，应放在第1行。",
+        "evidence": "Sheet2字段标题在第2行，应在第1行。"
+      },
+      {
+        "record_id": "R0409",
+        "behavior": "字段标题放在了第5行，应放在第1行。",
+        "evidence": "Sheet2字段标题在第5行，应在第1行。"
+      }
+    ],
+    "candidate_id": "C00149"
+  },
+  {
+    "key": "Excel / 工资计算 / 取整后工资结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0352",
+        "behavior": "取整后的工资数值错误，例如G5填了2500.2，应为2500。",
+        "evidence": "取整后工资有4处错误，如G5填了2500.2，应为2500。"
+      }
+    ],
+    "candidate_id": "C00150"
+  },
+  {
+    "key": "Excel / 工资计算 / 工资取整结果",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0428",
+        "behavior": "取整后的工资数值错误，如G4填了3000.01，应为3000。",
+        "evidence": "取整后工资有9处错误，如G4填了3000.01，应为3000。"
+      },
+      {
+        "record_id": "R0429",
+        "behavior": "取整后的工资数值错误，如G5填了2500.2，应为2500。",
+        "evidence": "取整后工资有4处错误，如G5填了2500.2，应为2500。"
+      }
+    ],
+    "candidate_id": "C00151"
+  },
+  {
+    "key": "Excel / 工资计算 / 工资总额",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0428",
+        "behavior": "工资总额数值错误，如H6填了830，应为780。",
+        "evidence": "工资总额有5处错误，如H6填了830，应为780。"
+      },
+      {
+        "record_id": "R0429",
+        "behavior": "工资总额数值错误，如H6填了830，应为780。",
+        "evidence": "工资总额有5处错误，如H6填了830，应为780。"
+      }
+    ],
+    "candidate_id": "C00152"
+  },
+  {
+    "key": "Excel / 工资计算 / 按职务调整补贴的结果",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0428",
+        "behavior": "仅高工加50元这一条件下的补贴金额错误，如G6填了200，应为150。",
+        "evidence": "补贴（仅高工加50元）有5处错误，如G6填了200，应为150。"
+      },
+      {
+        "record_id": "R0429",
+        "behavior": "仅高工加50元这一条件下的补贴金额错误，如G6填了200，应为150。",
+        "evidence": "补贴（仅高工加50元）有5处错误，如G6填了200，应为150。"
+      }
+    ],
+    "candidate_id": "C00153"
+  },
+  {
+    "key": "Excel / 工资计算 / 职务补贴结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0352",
+        "behavior": "职务补贴数值错误，例如H5填了500.04，应为500。",
+        "evidence": "职务补贴有4处错误，如H5填了500.04，应为500。"
+      }
+    ],
+    "candidate_id": "C00154"
+  },
+  {
+    "key": "Excel / 工资计算 / 职务补贴金额",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0428",
+        "behavior": "职务补贴金额错误，如H4填了600.002，应为600。",
+        "evidence": "职务补贴有9处错误，如H4填了600.002，应为600。"
+      },
+      {
+        "record_id": "R0429",
+        "behavior": "职务补贴金额错误，如H5填了500.04，应为500。",
+        "evidence": "职务补贴有4处错误，如H5填了500.04，应为500。"
+      }
+    ],
+    "candidate_id": "C00155"
+  },
+  {
+    "key": "Excel / 工资计算 / 补贴后工资结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0352",
+        "behavior": "补贴后的工资数值错误，例如I5填了3000.24，应为3000。",
+        "evidence": "补贴后工资有4处错误，如I5填了3000.24，应为3000。"
+      }
+    ],
+    "candidate_id": "C00156"
+  },
+  {
+    "key": "Excel / 工资计算 / 补贴后工资金额",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0428",
+        "behavior": "补贴后的工资金额错误，如I4填了3600.01，应为3600。",
+        "evidence": "补贴后工资有9处错误，如I4填了3600.01，应为3600。"
+      },
+      {
+        "record_id": "R0429",
+        "behavior": "补贴后的工资金额错误，如I5填了3000.24，应为3000。",
+        "evidence": "补贴后工资有4处错误，如I5填了3000.24，应为3000。"
+      }
+    ],
+    "candidate_id": "C00157"
+  },
+  {
+    "key": "Excel / 成绩统计 / 最高分、最低分与平均分",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0296",
+        "behavior": "最高分、最低分或平均分统计存在未完成或错误的情况，原文未明确涉及哪些统计项。",
+        "evidence": "最高分、最低分或平均分统计未完成或错误"
+      }
+    ],
+    "candidate_id": "C00158"
+  },
+  {
+    "key": "Excel / 数字格式 / 小数位数",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "平均分未保留两位小数。",
+        "evidence": "平均分未保留两位小数"
+      },
+      {
+        "record_id": "R0261",
+        "behavior": "平均值未保留两位小数。",
+        "evidence": "平均值未保留两位小数"
+      }
+    ],
+    "candidate_id": "C00159"
+  },
+  {
+    "key": "Excel / 数字格式 / 日期显示格式",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0307",
+        "behavior": "进货日期显示为序列号，而不是日期形式。",
+        "evidence": "进货日期显示为序列号"
+      }
+    ],
+    "candidate_id": "C00160"
+  },
+  {
+    "key": "Excel / 数据分类 / 奖品名称判定结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0351",
+        "behavior": "奖品名称有1处错误，D10填了“福”，应为“福字”。",
+        "evidence": "“年会抽奖”奖品有1处错误，如D10填了福，应为福字。"
+      }
+    ],
+    "candidate_id": "C00161"
+  },
+  {
+    "key": "Excel / 数据分类 / 工资层次分类结果",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0349",
+        "behavior": "工资层次有2处错误，例如J5填了高，正确值应为中。",
+        "evidence": "工资层次有2处错误，如J5填了高，应为中。"
+      },
+      {
+        "record_id": "R0366",
+        "behavior": "工资层次有10处错误，例如J4填了“高收入”，应为“高”。",
+        "evidence": "工资层次有10处错误，如J4填了高收入，应为高。"
+      }
+    ],
+    "candidate_id": "C00162"
+  },
+  {
+    "key": "Excel / 数据分类 / 工资层次判定",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0350",
+        "behavior": "工资层次有2处判定结果错误，例如J5填了高，应为中。",
+        "evidence": "工资层次有2处错误，如J5填了高，应为中。"
+      },
+      {
+        "record_id": "R0351",
+        "behavior": "工资层次有2处判定结果错误，例如J5填了高，应为中。",
+        "evidence": "工资层次有2处错误，如J5填了高，应为中。"
+      }
+    ],
+    "candidate_id": "C00163"
+  },
+  {
+    "key": "Excel / 数据分类 / 工资层次判定结果",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0352",
+        "behavior": "工资层次判定结果错误，J11填了低，应为中。",
+        "evidence": "工资层次有1处错误，如J11填了低，应为中。"
+      },
+      {
+        "record_id": "R0392",
+        "behavior": "工资层次有2处分类错误，例如J5填了“高”，正确分类为“中”。",
+        "evidence": "工资层次有2处错误，如J5填了高，应为中。"
+      },
+      {
+        "record_id": "R0397",
+        "behavior": "工资层次有2处判定结果错误，例如J5填了高，正确值为中。",
+        "evidence": "工资层次有2处错误，如J5填了高，应为中。"
+      }
+    ],
+    "candidate_id": "C00164"
+  },
+  {
+    "key": "Excel / 数据分类 / 工资层次结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0360",
+        "behavior": "工资层次有错误，例如J4为空，应填“高”。",
+        "evidence": "工资层次有10处错误，如J4为空，应为高。"
+      }
+    ],
+    "candidate_id": "C00165"
+  },
+  {
+    "key": "Excel / 数据填充 / 日期序列填充",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0296",
+        "behavior": "进货日期序列填错或没有填完。",
+        "evidence": "进货日期序列错误或未填完"
+      }
+    ],
+    "candidate_id": "C00166"
+  },
+  {
+    "key": "Excel / 数据填充 / 自定义序列",
+    "count": 8,
+    "examples": [
+      {
+        "record_id": "R0262",
+        "behavior": "商品类别没有按自定义序列正确填充。",
+        "evidence": "商品类别自定义序列未正确填充"
+      },
+      {
+        "record_id": "R0263",
+        "behavior": "商品类别没有按自定义序列正确填充。",
+        "evidence": "商品类别自定义序列未正确填充"
+      },
+      {
+        "record_id": "R0274",
+        "behavior": "商品类别自定义序列未正确填充。",
+        "evidence": "商品类别自定义序列未正确填充"
+      }
+    ],
+    "candidate_id": "C00167"
+  },
+  {
+    "key": "Excel / 数据填充 / 自定义序列填充",
+    "count": 41,
+    "examples": [
+      {
+        "record_id": "R0268",
+        "behavior": "商品类别未按自定义序列正确填充。",
+        "evidence": "商品类别自定义序列未正确填充"
+      },
+      {
+        "record_id": "R0269",
+        "behavior": "商品类别没有按自定义序列正确填充。",
+        "evidence": "商品类别自定义序列未正确填充"
+      },
+      {
+        "record_id": "R0270",
+        "behavior": "商品类别没有按自定义序列正确填充。",
+        "evidence": "商品类别自定义序列未正确填充"
+      }
+    ],
+    "candidate_id": "C00168"
+  },
+  {
+    "key": "Excel / 数据填写 / 内容完整性",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0281",
+        "behavior": "库存情况没有填写完整。",
+        "evidence": "库存情况未完整填写"
+      },
+      {
+        "record_id": "R0282",
+        "behavior": "库存情况没有填写完整。",
+        "evidence": "库存情况未完整填写"
+      }
+    ],
+    "candidate_id": "C00169"
+  },
+  {
+    "key": "Excel / 数据处理 / 个人成绩数据核对",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0420",
+        "behavior": "田伯光的成绩记录需更正为50、70、63。",
+        "evidence": "Sheet2中田伯光的成绩应为50、70、63。"
+      },
+      {
+        "record_id": "R0420",
+        "behavior": "上官云的成绩记录需更正为56、78、89。",
+        "evidence": "Sheet2中上官云的成绩应为56、78、89。"
+      }
+    ],
+    "candidate_id": "C00170"
+  },
+  {
+    "key": "Excel / 数据处理 / 单价结果填写",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0354",
+        "behavior": "单价有11处错误，例如C5填了10，应为8。",
+        "evidence": "单价有11处错误，如C5填了10，应为8。"
+      }
+    ],
+    "candidate_id": "C00171"
+  },
+  {
+    "key": "Excel / 数据处理 / 奖品名称的准确性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0377",
+        "behavior": "奖品名称有1处错误，D10填了“福”，应为“福字”。",
+        "evidence": "“年会抽奖”奖品有1处错误，如D10填了福，应为福字。"
+      }
+    ],
+    "candidate_id": "C00172"
+  },
+  {
+    "key": "Excel / 数据处理 / 奖品结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0398",
+        "behavior": "奖品有6处错误，例如D3填了平板电脑，正确奖品是自行车。",
+        "evidence": "“年会抽奖”奖品有6处错误，如D3填了平板电脑，应为自行车。"
+      }
+    ],
+    "candidate_id": "C00173"
+  },
+  {
+    "key": "Excel / 数据处理 / 奖品结果填写",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0354",
+        "behavior": "奖品结果有1处错误，D10为空，应填福字。",
+        "evidence": "“年会抽奖”奖品有1处错误，如D10为空，应为福字。"
+      },
+      {
+        "record_id": "R0355",
+        "behavior": "奖品结果有1处错误，D10填了“福”，应填“福字”。",
+        "evidence": "“年会抽奖”奖品有1处错误，如D10填了福，应为福字。"
+      }
+    ],
+    "candidate_id": "C00174"
+  },
+  {
+    "key": "Excel / 数据处理 / 实付金额结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0398",
+        "behavior": "实付金额有错误，例如H4填了360，正确金额是10。",
+        "evidence": "实付金额（条件2）有错误，如H4填了360，应为10。"
+      }
+    ],
+    "candidate_id": "C00175"
+  },
+  {
+    "key": "Excel / 数据处理 / 实付金额计算结果",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0354",
+        "behavior": "条件2下的实付金额有11处错误，例如H5填了60，应为48。",
+        "evidence": "实付金额（条件2）有11处错误，如H5填了60，应为48。"
+      },
+      {
+        "record_id": "R0355",
+        "behavior": "条件2下的实付金额有31处错误，例如H3为空，应为5。",
+        "evidence": "实付金额（条件2）有31处错误，如H3为空，应为5。"
+      }
+    ],
+    "candidate_id": "C00176"
+  },
+  {
+    "key": "Excel / 数据处理 / 工资层次划分",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0398",
+        "behavior": "工资层次有2处错误，例如J5填了高，正确层次是中。",
+        "evidence": "工资层次有2处错误，如J5填了高，应为中。"
+      },
+      {
+        "record_id": "R0420",
+        "behavior": "工资层次有2处填错，例如J5填成了高，正确值是中。",
+        "evidence": "工资层次有2处错误，如J5填了高，应为中。"
+      },
+      {
+        "record_id": "R0421",
+        "behavior": "工资层次有2处填错，例如J5填成了高，正确值是中。",
+        "evidence": "工资层次有2处错误，如J5填了高，应为中。"
+      }
+    ],
+    "candidate_id": "C00177"
+  },
+  {
+    "key": "Excel / 数据处理 / 工资层次划分结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0355",
+        "behavior": "工资层次有2处错误，例如J5填了“高”，应为“中”。",
+        "evidence": "工资层次有2处错误，如J5填了高，应为中。"
+      }
+    ],
+    "candidate_id": "C00178"
+  },
+  {
+    "key": "Excel / 数据处理 / 工资层次判断结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0401",
+        "behavior": "工资层次有2处判断结果错误，如J5填成了高，正确结果应为中。",
+        "evidence": "工资层次有2处错误，如J5填了高，应为中。"
+      }
+    ],
+    "candidate_id": "C00179"
+  },
+  {
+    "key": "Excel / 数据处理 / 工资总额结果",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0398",
+        "behavior": "工资总额有6处错误，例如H5填了830，正确金额是780。",
+        "evidence": "工资总额有6处错误，如H5填了830，应为780。"
+      },
+      {
+        "record_id": "R0399",
+        "behavior": "工资总额有5处错误，例如H6填了830，正确金额是780。",
+        "evidence": "工资总额有5处错误，如H6填了830，应为780。"
+      }
+    ],
+    "candidate_id": "C00180"
+  },
+  {
+    "key": "Excel / 数据处理 / 工资总额结果核对",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0420",
+        "behavior": "工资总额有6处错误，例如H6填成了830，正确值是780。",
+        "evidence": "工资总额有6处错误，如H6填了830，应为780。"
+      },
+      {
+        "record_id": "R0421",
+        "behavior": "工资总额有6处错误，例如H6填成了830，正确值是780。",
+        "evidence": "工资总额有6处错误，如H6填了830，应为780。"
+      }
+    ],
+    "candidate_id": "C00181"
+  },
+  {
+    "key": "Excel / 数据处理 / 工资总额计算结果",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0354",
+        "behavior": "工资总额有5处错误，例如H6填了830，应为780。",
+        "evidence": "工资总额有5处错误，如H6填了830，应为780。"
+      },
+      {
+        "record_id": "R0401",
+        "behavior": "工资总额有6处错误，如H6填成了830，正确金额应为780。",
+        "evidence": "工资总额有6处错误，如H6填了830，应为780。"
+      }
+    ],
+    "candidate_id": "C00182"
+  },
+  {
+    "key": "Excel / 数据处理 / 应付金额结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0398",
+        "behavior": "应付金额有26处错误，例如G3填了5，正确金额是0。",
+        "evidence": "应付金额（条件1）有26处错误，如G3填了5，应为0。"
+      }
+    ],
+    "candidate_id": "C00183"
+  },
+  {
+    "key": "Excel / 数据处理 / 应付金额计算结果",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0354",
+        "behavior": "条件1下的应付金额有16处错误，例如G5填了70，应为48。",
+        "evidence": "应付金额（条件1）有16处错误，如G5填了70，应为48。"
+      },
+      {
+        "record_id": "R0355",
+        "behavior": "条件1下的应付金额有31处错误，例如G3为空，应为0。",
+        "evidence": "应付金额（条件1）有31处错误，如G3为空，应为0。"
+      }
+    ],
+    "candidate_id": "C00184"
+  },
+  {
+    "key": "Excel / 数据处理 / 成绩记录完整性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0377",
+        "behavior": "成绩表漏了4条记录，其中包括刘建国的记录。",
+        "evidence": "成绩表漏了4条，如刘建国。"
+      }
+    ],
+    "candidate_id": "C00185"
+  },
+  {
+    "key": "Excel / 数据处理 / 按条件删除记录并保留原单价",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0360",
+        "behavior": "有9条记录存在未按条件删除或原单价被改动的问题，举例涉及单价15.8元的2级提子。",
+        "evidence": "有9条记录仍未按条件删除或原单价被改动，如2级提子（单价15.8元）。"
+      }
+    ],
+    "candidate_id": "C00186"
+  },
+  {
+    "key": "Excel / 数据处理 / 按条件调整补贴的结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0354",
+        "behavior": "按仅高工增加50元的要求调整后的补贴有5处错误，例如G6填了200，应为150。",
+        "evidence": "补贴（仅高工加50元）有5处错误，如G6填了200，应为150。"
+      }
+    ],
+    "candidate_id": "C00187"
+  },
+  {
+    "key": "Excel / 数据处理 / 按职称调整补贴的结果",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0398",
+        "behavior": "补贴金额有6处错误，例如G5填了200，正确金额是150。",
+        "evidence": "补贴（仅高工加50元）有6处错误，如G5填了200，应为150。"
+      },
+      {
+        "record_id": "R0399",
+        "behavior": "补贴金额有5处错误，例如G6填了200，正确金额是150。",
+        "evidence": "补贴（仅高工加50元）有5处错误，如G6填了200，应为150。"
+      }
+    ],
+    "candidate_id": "C00188"
+  },
+  {
+    "key": "Excel / 数据处理 / 按职称调整补贴金额",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0420",
+        "behavior": "按仅高工加50元的要求，补贴金额有6处错误，例如G6填成了200，正确值是150。",
+        "evidence": "补贴（仅高工加50元）有6处错误，如G6填了200，应为150。"
+      },
+      {
+        "record_id": "R0421",
+        "behavior": "按仅高工加50元的要求，补贴金额有6处错误，例如G6填成了200，正确值是150。",
+        "evidence": "补贴（仅高工加50元）有6处错误，如G6填了200，应为150。"
+      }
+    ],
+    "candidate_id": "C00189"
+  },
+  {
+    "key": "Excel / 数据处理 / 条件分类结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0372",
+        "behavior": "有2处工资层次分类错误，例如J5填了高，应为中。",
+        "evidence": "工资层次有2处错误，如J5填了高，应为中。"
+      }
+    ],
+    "candidate_id": "C00190"
+  },
+  {
+    "key": "Excel / 数据处理 / 条件对应的金额结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0408",
+        "behavior": "实付金额有5处错误，例如H14填了5，正确金额应为10。",
+        "evidence": "实付金额（条件2）有5处错误，如H14填了5，应为10。"
+      }
+    ],
+    "candidate_id": "C00191"
+  },
+  {
+    "key": "Excel / 数据处理 / 条件补贴金额计算结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0401",
+        "behavior": "补贴金额有6处错误，如G6填成了200，正确金额应为150。",
+        "evidence": "补贴（仅高工加50元）有6处错误，如G6填了200，应为150。"
+      }
+    ],
+    "candidate_id": "C00192"
+  },
+  {
+    "key": "Excel / 数据处理 / 水果调价后的金额结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0399",
+        "behavior": "一级水果调价后的金额有9处错误，例如H3填了200，正确金额是237。",
+        "evidence": "一级水果调价后的金额有9处错误，如H3填了200，应为237。"
+      }
+    ],
+    "candidate_id": "C00193"
+  },
+  {
+    "key": "Excel / 数据处理 / 油费结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0398",
+        "behavior": "油费有4处错误，例如B8为空，正确金额是9500。",
+        "evidence": "“油品价格计算”油费有4处错误，如B8为空，应为9500。"
+      }
+    ],
+    "candidate_id": "C00194"
+  },
+  {
+    "key": "Excel / 数据处理 / 清单记录完整性",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0420",
+        "behavior": "不及格清单漏了4条记录，例如漏了余沧海的记录。",
+        "evidence": "Sheet2不及格清单漏了4条，如余沧海。"
+      },
+      {
+        "record_id": "R0421",
+        "behavior": "成绩表漏了4条记录，例如漏了刘建国的记录。",
+        "evidence": "成绩表漏了4条，如刘建国。"
+      }
+    ],
+    "candidate_id": "C00195"
+  },
+  {
+    "key": "Excel / 数据处理 / 符合指定条件时保留原值",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0387",
+        "behavior": "非一级水果的金额有3处未按要求保留原值，例如H4填了0，正确值为68。",
+        "evidence": "非一级水果的金额应保留原值有3处错误，如H4填了0，应为68。"
+      }
+    ],
+    "candidate_id": "C00196"
+  },
+  {
+    "key": "Excel / 数据处理 / 筛选结果完整性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0373",
+        "behavior": "不及格清单漏了1条，例如胡斐。",
+        "evidence": "Sheet2不及格清单漏了1条，如胡斐。"
+      }
+    ],
+    "candidate_id": "C00197"
+  },
+  {
+    "key": "Excel / 数据处理 / 职务补贴金额",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0386",
+        "behavior": "职务补贴金额有10处错误，例如H4填了6000，正确值为600。",
+        "evidence": "职务补贴有10处错误，如H4填了6000，应为600。"
+      }
+    ],
+    "candidate_id": "C00198"
+  },
+  {
+    "key": "Excel / 数据处理 / 补贴后工资金额",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0386",
+        "behavior": "补贴后工资金额有10处错误，例如I4填了9000，正确值为3600。",
+        "evidence": "补贴后工资有10处错误，如I4填了9000，应为3600。"
+      }
+    ],
+    "candidate_id": "C00199"
+  },
+  {
+    "key": "Excel / 数据处理 / 计算结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0385",
+        "behavior": "H6填了830，应为780",
+        "evidence": "工资总额有5处错误，如H6填了830，应为780。"
+      }
+    ],
+    "candidate_id": "C00200"
+  },
+  {
+    "key": "Excel / 数据处理 / 调价后的金额结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0409",
+        "behavior": "调价后的金额有9处错误，例如H3填了200，正确金额应为237。",
+        "evidence": "一级水果调价后的金额有9处错误，如H3填了200，应为237。"
+      }
+    ],
+    "candidate_id": "C00201"
+  },
+  {
+    "key": "Excel / 数据处理 / 调价后金额计算结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0354",
+        "behavior": "一级水果调价后的金额有9处错误，例如H3填了200，应为237。",
+        "evidence": "一级水果调价后的金额有9处错误，如H3填了200，应为237。"
+      }
+    ],
+    "candidate_id": "C00202"
+  },
+  {
+    "key": "Excel / 数据处理 / 调价金额结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0427",
+        "behavior": "调价后的金额有9处错误，其中H3填了200，正确金额应为237。",
+        "evidence": "一级水果调价后的金额有9处错误，如H3填了200，应为237。"
+      }
+    ],
+    "candidate_id": "C00203"
+  },
+  {
+    "key": "Excel / 数据处理 / 限定调价对象",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0399",
+        "behavior": "I4等3条非一级水果记录也被改了价格。",
+        "evidence": "I4等3条非一级水果记录被改价。"
+      }
+    ],
+    "candidate_id": "C00204"
+  },
+  {
+    "key": "Excel / 数据处理 / 高级筛选条件区域字段标题位置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0372",
+        "behavior": "字段标题放在第2行，应放在第1行。",
+        "evidence": "Sheet2字段标题在第2行，应在第1行。"
+      }
+    ],
+    "candidate_id": "C00205"
+  },
+  {
+    "key": "Excel / 数据复制与粘贴 / 数值粘贴完整性",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0281",
+        "behavior": "H列的进货价数值没有粘贴完整。",
+        "evidence": "H列未完整粘贴进货价数值"
+      },
+      {
+        "record_id": "R0337",
+        "behavior": "进货价数值没有完整粘贴到H列。",
+        "evidence": "H列未完整粘贴进货价数值"
+      }
+    ],
+    "candidate_id": "C00206"
+  },
+  {
+    "key": "Excel / 数据复制与粘贴 / 日期序列值粘贴",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0281",
+        "behavior": "I列的日期序列值没有正确粘贴。",
+        "evidence": "I列未正确粘贴日期序列值"
+      }
+    ],
+    "candidate_id": "C00207"
+  },
+  {
+    "key": "Excel / 数据录入 / 信息填写完整性",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0296",
+        "behavior": "库存情况没有填写完整。",
+        "evidence": "库存情况未完整填写"
+      },
+      {
+        "record_id": "R0308",
+        "behavior": "库存情况填写不完整。",
+        "evidence": "库存情况未完整填写"
+      },
+      {
+        "record_id": "R0309",
+        "behavior": "库存情况填写不完整。",
+        "evidence": "库存情况未完整填写"
+      }
+    ],
+    "candidate_id": "C00208"
+  },
+  {
+    "key": "Excel / 数据录入 / 内容填写完整性",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0268",
+        "behavior": "库存情况填写不完整。",
+        "evidence": "库存情况未完整填写"
+      },
+      {
+        "record_id": "R0290",
+        "behavior": "库存情况没有填写完整。",
+        "evidence": "库存情况未完整填写"
+      },
+      {
+        "record_id": "R0291",
+        "behavior": "库存情况没有填写完整。",
+        "evidence": "库存情况未完整填写"
+      }
+    ],
+    "candidate_id": "C00209"
+  },
+  {
+    "key": "Excel / 数据录入 / 内容完整性",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0262",
+        "behavior": "库存情况填写不完整，原文未说明缺少哪些内容。",
+        "evidence": "库存情况未完整填写"
+      },
+      {
+        "record_id": "R0263",
+        "behavior": "库存情况填写不完整，原文未说明缺少哪些内容。",
+        "evidence": "库存情况未完整填写"
+      },
+      {
+        "record_id": "R0332",
+        "behavior": "库存情况填写不完整。",
+        "evidence": "库存情况未完整填写"
+      }
+    ],
+    "candidate_id": "C00210"
+  },
+  {
+    "key": "Excel / 数据录入 / 单元格数值",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0385",
+        "behavior": "G6填了200，应为150",
+        "evidence": "补贴（仅高工加50元）有5处错误，如G6填了200，应为150。"
+      }
+    ],
+    "candidate_id": "C00211"
+  },
+  {
+    "key": "Excel / 数据录入 / 填写完整性",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0325",
+        "behavior": "库存情况没有填写完整。",
+        "evidence": "库存情况未完整填写"
+      },
+      {
+        "record_id": "R0326",
+        "behavior": "库存情况没有填写完整。",
+        "evidence": "库存情况未完整填写"
+      }
+    ],
+    "candidate_id": "C00212"
+  },
+  {
+    "key": "Excel / 数据录入 / 填写数据",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0273",
+        "behavior": "库存情况未完整填写。",
+        "evidence": "库存情况未完整填写"
+      }
+    ],
+    "candidate_id": "C00213"
+  },
+  {
+    "key": "Excel / 数据录入 / 库存信息填写",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0286",
+        "behavior": "库存情况未完整填写。",
+        "evidence": "库存情况未完整填写"
+      },
+      {
+        "record_id": "R0287",
+        "behavior": "库存情况未完整填写。",
+        "evidence": "库存情况未完整填写"
+      },
+      {
+        "record_id": "R0303",
+        "behavior": "库存情况未完整填写",
+        "evidence": "库存情况未完整填写"
+      }
+    ],
+    "candidate_id": "C00214"
+  },
+  {
+    "key": "Excel / 数据录入 / 库存信息填写完整性",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0304",
+        "behavior": "库存情况填写不完整。",
+        "evidence": "库存情况未完整填写"
+      },
+      {
+        "record_id": "R0315",
+        "behavior": "库存情况填写不完整。",
+        "evidence": "库存情况未完整填写"
+      },
+      {
+        "record_id": "R0329",
+        "behavior": "库存情况未完整填写",
+        "evidence": "库存情况未完整填写"
+      }
+    ],
+    "candidate_id": "C00215"
+  },
+  {
+    "key": "Excel / 数据录入 / 库存情况填写",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0312",
+        "behavior": "库存情况没有填写完整。",
+        "evidence": "库存情况未完整填写"
+      },
+      {
+        "record_id": "R0313",
+        "behavior": "库存情况没有填写完整。",
+        "evidence": "库存情况未完整填写"
+      }
+    ],
+    "candidate_id": "C00216"
+  },
+  {
+    "key": "Excel / 数据录入 / 录入数据",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0273",
+        "behavior": "苏氨酸数据未正确插入。",
+        "evidence": "未正确插入苏氨酸数据"
+      }
+    ],
+    "candidate_id": "C00217"
+  },
+  {
+    "key": "Excel / 数据录入 / 按要求完整填写数据",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0283",
+        "behavior": "库存情况没有完整填写。",
+        "evidence": "库存情况未完整填写"
+      },
+      {
+        "record_id": "R0285",
+        "behavior": "库存情况没有完整填写。",
+        "evidence": "库存情况未完整填写"
+      }
+    ],
+    "candidate_id": "C00218"
+  },
+  {
+    "key": "Excel / 数据录入 / 数据填写完整性",
+    "count": 26,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "库存情况填写不完整。",
+        "evidence": "库存情况未完整填写"
+      },
+      {
+        "record_id": "R0269",
+        "behavior": "库存情况没有填写完整。",
+        "evidence": "库存情况未完整填写"
+      },
+      {
+        "record_id": "R0270",
+        "behavior": "库存情况没有填写完整。",
+        "evidence": "库存情况未完整填写"
+      }
+    ],
+    "candidate_id": "C00219"
+  },
+  {
+    "key": "Excel / 数据录入与编辑 / 插入记录并填写成绩",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0373",
+        "behavior": "评语要求在上官云下一行插入胡斐，并录入成绩70、90、56；未明确说明当前表中实际缺少哪些内容。",
+        "evidence": "应在上官云下一行插入胡斐，成绩依次为70、90、56。"
+      }
+    ],
+    "candidate_id": "C00220"
+  },
+  {
+    "key": "Excel / 数据整理 / 表格记录完整性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0385",
+        "behavior": "成绩表漏了2条记录，其中包括杨庆义",
+        "evidence": "成绩表漏了2条，如杨庆义。"
+      }
+    ],
+    "candidate_id": "C00221"
+  },
+  {
+    "key": "Excel / 数据有效性 / 数据验证规则及范围设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0285",
+        "behavior": "类别数据验证缺失，或者验证范围设置错误。",
+        "evidence": "类别数据验证缺失或范围错误"
+      }
+    ],
+    "candidate_id": "C00222"
+  },
+  {
+    "key": "Excel / 数据核对 / 工资总额",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0404",
+        "behavior": "工资总额有5处金额错误，例如H6填了830，正确金额为780。",
+        "evidence": "工资总额有5处错误，如H6填了830，应为780。"
+      },
+      {
+        "record_id": "R0405",
+        "behavior": "工资总额有6处金额错误，例如H6填了830，正确金额为780。",
+        "evidence": "工资总额有6处错误，如H6填了830，应为780。"
+      }
+    ],
+    "candidate_id": "C00223"
+  },
+  {
+    "key": "Excel / 数据核对 / 按职务调整补贴金额",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0404",
+        "behavior": "补贴有5处金额错误，例如G6填了200，正确金额为150。",
+        "evidence": "补贴（仅高工加50元）有5处错误，如G6填了200，应为150。"
+      },
+      {
+        "record_id": "R0405",
+        "behavior": "补贴有6处金额错误，例如G6填了200，正确金额为150。",
+        "evidence": "补贴（仅高工加50元）有6处错误，如G6填了200，应为150。"
+      }
+    ],
+    "candidate_id": "C00224"
+  },
+  {
+    "key": "Excel / 数据核对 / 职务补贴金额",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0404",
+        "behavior": "职务补贴有10处金额错误，例如H4填了600.002，正确金额为600。",
+        "evidence": "职务补贴有10处错误，如H4填了600.002，应为600。"
+      }
+    ],
+    "candidate_id": "C00225"
+  },
+  {
+    "key": "Excel / 数据核对 / 补贴后工资金额",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0404",
+        "behavior": "评语指出补贴后工资有10处错误，但所举I4的填写值和应填值均为3600，无法确定具体偏差。",
+        "evidence": "补贴后工资有10处错误，如I4填了3600，应为3600。"
+      }
+    ],
+    "candidate_id": "C00226"
+  },
+  {
+    "key": "Excel / 数据清单 / 清单记录完整性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0351",
+        "behavior": "不及格清单漏了4条记录，其中包括上官云。",
+        "evidence": "Sheet2不及格清单漏了4条，如上官云。"
+      }
+    ],
+    "candidate_id": "C00227"
+  },
+  {
+    "key": "Excel / 数据清单 / 职工记录完整性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0394",
+        "behavior": "职工表漏了1条记录，缺少金成安的记录。",
+        "evidence": "职工表漏了1条，如金成安。"
+      }
+    ],
+    "candidate_id": "C00228"
+  },
+  {
+    "key": "Excel / 数据筛选 / 不及格清单的记录范围",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0394",
+        "behavior": "不及格清单多保留了15条记录，例如东方不败的记录不应保留。",
+        "evidence": "Sheet2不及格清单多保留15条，如东方不败。"
+      }
+    ],
+    "candidate_id": "C00229"
+  },
+  {
+    "key": "Excel / 数据筛选 / 按条件保留记录",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0360",
+        "behavior": "成绩表多保留了2条记录，例如张林艳的记录。",
+        "evidence": "成绩表多保留2条，如张林艳。"
+      },
+      {
+        "record_id": "R0360",
+        "behavior": "职工表多保留了4条记录，例如夏勇的记录。",
+        "evidence": "职工表多保留4条，如夏勇。"
+      }
+    ],
+    "candidate_id": "C00230"
+  },
+  {
+    "key": "Excel / 数据筛选 / 筛选任一条件成立的记录",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0360",
+        "behavior": "Sheet2未生成任意一科成绩低于60分的学生清单。",
+        "evidence": "Sheet2未生成任一科低于60分的学生清单。"
+      }
+    ],
+    "candidate_id": "C00231"
+  },
+  {
+    "key": "Excel / 数据筛选 / 筛选结果保留",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0378",
+        "behavior": "成绩表多保留了2条记录，示例为张林艳",
+        "evidence": "成绩表多保留2条，如张林艳。"
+      }
+    ],
+    "candidate_id": "C00232"
+  },
+  {
+    "key": "Excel / 数据筛选 / 筛选结果保留范围",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0348",
+        "behavior": "不及格清单多保留了15条记录，东方不败是其中一例。",
+        "evidence": "Sheet2不及格清单多保留15条，如东方不败。"
+      },
+      {
+        "record_id": "R0349",
+        "behavior": "不及格清单多保留了15条记录，东方不败是其中一例。",
+        "evidence": "Sheet2不及格清单多保留15条，如东方不败。"
+      }
+    ],
+    "candidate_id": "C00233"
+  },
+  {
+    "key": "Excel / 数据筛选 / 筛选结果准确性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0389",
+        "behavior": "成绩表多保留了1条记录，即金鼎的记录。",
+        "evidence": "成绩表多保留1条，如金鼎。"
+      }
+    ],
+    "candidate_id": "C00234"
+  },
+  {
+    "key": "Excel / 数据筛选 / 筛选结果多选",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0354",
+        "behavior": "成绩表多保留了2条记录，例如张林艳的记录。",
+        "evidence": "成绩表多保留2条，如张林艳。"
+      }
+    ],
+    "candidate_id": "C00235"
+  },
+  {
+    "key": "Excel / 数据筛选 / 筛选结果完整性",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0389",
+        "behavior": "成绩表漏了4条记录，其中包括刘建国的记录。",
+        "evidence": "成绩表漏了4条，如刘建国。"
+      },
+      {
+        "record_id": "R0413",
+        "behavior": "不及格清单漏了4条记录，其中包括余沧海。",
+        "evidence": "Sheet2不及格清单漏了4条，如余沧海。"
+      }
+    ],
+    "candidate_id": "C00236"
+  },
+  {
+    "key": "Excel / 数据筛选 / 筛选结果漏选",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0354",
+        "behavior": "成绩表漏了2条应保留的记录，例如张红的记录。",
+        "evidence": "成绩表漏了2条，如张红。"
+      }
+    ],
+    "candidate_id": "C00237"
+  },
+  {
+    "key": "Excel / 数据筛选 / 筛选结果的准确性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0425",
+        "behavior": "不及格清单多保留了1条记录，即胡裴的记录。",
+        "evidence": "Sheet2不及格清单多保留1条，如胡裴。"
+      }
+    ],
+    "candidate_id": "C00238"
+  },
+  {
+    "key": "Excel / 数据筛选 / 筛选结果的完整性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0425",
+        "behavior": "不及格清单漏了1条应保留的记录，即胡斐的记录。",
+        "evidence": "Sheet2不及格清单漏了1条，如胡斐。"
+      }
+    ],
+    "candidate_id": "C00239"
+  },
+  {
+    "key": "Excel / 数据筛选 / 筛选结果的记录范围",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0366",
+        "behavior": "成绩表多保留了2条记录，例如张林艳的记录。",
+        "evidence": "成绩表多保留2条，如张林艳。"
+      },
+      {
+        "record_id": "R0375",
+        "behavior": "不及格清单多保留了15条记录，例如东方不败。",
+        "evidence": "Sheet2不及格清单多保留15条，如东方不败。"
+      },
+      {
+        "record_id": "R0386",
+        "behavior": "不及格清单多保留了15条记录，例如东方不败。",
+        "evidence": "Sheet2不及格清单多保留15条，如东方不败。"
+      }
+    ],
+    "candidate_id": "C00240"
+  },
+  {
+    "key": "Excel / 数据筛选 / 筛选记录的保留",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0406",
+        "behavior": "误删了1条应保留的记录，即单价1.8元的2级西瓜记录。",
+        "evidence": "误删1条应保留记录，如2级西瓜（单价1.8元）。"
+      }
+    ],
+    "candidate_id": "C00241"
+  },
+  {
+    "key": "Excel / 数据筛选 / 高级筛选结果范围",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0357",
+        "behavior": "不及格清单多保留了15条记录，示例提到东方不败。",
+        "evidence": "Sheet2不及格清单多保留15条，如东方不败。"
+      }
+    ],
+    "candidate_id": "C00242"
+  },
+  {
+    "key": "Excel / 数据筛选与删除 / 按条件保留记录",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0363",
+        "behavior": "误删了1条应保留的记录，列举的是单价0.68元的3级苹果。",
+        "evidence": "误删1条应保留记录，如3级苹果（单价0.68元）。"
+      }
+    ],
+    "candidate_id": "C00243"
+  },
+  {
+    "key": "Excel / 数据筛选与编辑 / 按条件删除记录并保留原单价",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0363",
+        "behavior": "有3条记录存在未按条件删除或原单价被改动的问题，列举的是单价15.8元的2级提子。",
+        "evidence": "有3条记录仍未按条件删除或原单价被改动，如2级提子（单价15.8元）。"
+      },
+      {
+        "record_id": "R0375",
+        "behavior": "有3条记录未按条件删除或原单价被改动，例如单价15.8元的2级提子。",
+        "evidence": "有3条记录仍未按条件删除或原单价被改动，如2级提子（单价15.8元）。"
+      }
+    ],
+    "candidate_id": "C00244"
+  },
+  {
+    "key": "Excel / 数据管理 / 字段标题所在行",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0413",
+        "behavior": "字段标题放在第2行，应放在第1行。",
+        "evidence": "Sheet2字段标题在第2行，应在第1行。"
+      },
+      {
+        "record_id": "R0418",
+        "behavior": "字段标题放在了第2行，应放在第1行。",
+        "evidence": "Sheet2字段标题在第2行，应在第1行。"
+      }
+    ],
+    "candidate_id": "C00245"
+  },
+  {
+    "key": "Excel / 数据管理 / 字段标题设置",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0415",
+        "behavior": "缺少“姓名”字段标题。",
+        "evidence": "Sheet2缺少姓名、语文、数学、英语字段标题。"
+      },
+      {
+        "record_id": "R0415",
+        "behavior": "缺少“语文”字段标题。",
+        "evidence": "Sheet2缺少姓名、语文、数学、英语字段标题。"
+      },
+      {
+        "record_id": "R0415",
+        "behavior": "缺少“数学”字段标题。",
+        "evidence": "Sheet2缺少姓名、语文、数学、英语字段标题。"
+      }
+    ],
+    "candidate_id": "C00246"
+  },
+  {
+    "key": "Excel / 数据管理 / 记录的删除与保留",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0401",
+        "behavior": "误删了2条应保留的记录，其中一条是单价30元的1级桂圆。",
+        "evidence": "误删2条应保留记录，如1级桂圆（单价30元）。"
+      }
+    ],
+    "candidate_id": "C00247"
+  },
+  {
+    "key": "Excel / 数据统计 / 不及格门数统计",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0291",
+        "behavior": "不及格门数公式缺失或公式错误，原文没有明确是哪一种。",
+        "evidence": "不及格门数公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00248"
+  },
+  {
+    "key": "Excel / 数据统计 / 最高分、最低分与平均分统计",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "最高分、最低分或平均分的统计存在未完成或错误的情况。",
+        "evidence": "最高分、最低分或平均分统计未完成或错误"
+      },
+      {
+        "record_id": "R0315",
+        "behavior": "最高分、最低分或平均分的统计未完成或有错误。",
+        "evidence": "最高分、最低分或平均分统计未完成或错误"
+      },
+      {
+        "record_id": "R0328",
+        "behavior": "最高分、最低分或平均分的统计存在未完成或统计错误的情况。",
+        "evidence": "最高分、最低分或平均分统计未完成或错误"
+      }
+    ],
+    "candidate_id": "C00249"
+  },
+  {
+    "key": "Excel / 数据统计 / 最高分、最低分和平均分统计",
+    "count": 5,
+    "examples": [
+      {
+        "record_id": "R0292",
+        "behavior": "最高分、最低分或平均分的统计存在未完成或错误的情况。",
+        "evidence": "最高分、最低分或平均分统计未完成或错误"
+      },
+      {
+        "record_id": "R0304",
+        "behavior": "最高分、最低分或平均分统计存在未完成或统计错误的情况，具体涉及哪些统计项未说明。",
+        "evidence": "最高分、最低分或平均分统计未完成或错误"
+      },
+      {
+        "record_id": "R0317",
+        "behavior": "最高分、最低分或平均分的统计存在未完成或错误的情况。",
+        "evidence": "最高分、最低分或平均分统计未完成或错误"
+      }
+    ],
+    "candidate_id": "C00250"
+  },
+  {
+    "key": "Excel / 数据统计 / 最高分最低分与平均分统计",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0291",
+        "behavior": "最高分、最低分或平均分统计存在未完成或错误的情况，未明确具体涉及哪些统计项。",
+        "evidence": "最高分、最低分或平均分统计未完成或错误"
+      },
+      {
+        "record_id": "R0347",
+        "behavior": "最高分、最低分或平均分的统计存在未完成或结果错误的情况。",
+        "evidence": "最高分、最低分或平均分统计未完成或错误"
+      }
+    ],
+    "candidate_id": "C00251"
+  },
+  {
+    "key": "Excel / 数据统计 / 最高分最低分及平均分统计",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0326",
+        "behavior": "最高分、最低分或平均分的统计存在未完成或错误的情况。",
+        "evidence": "最高分、最低分或平均分统计未完成或错误"
+      }
+    ],
+    "candidate_id": "C00252"
+  },
+  {
+    "key": "Excel / 数据统计 / 统计公式与结果",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0290",
+        "behavior": "M5的统计公式缺失或统计结果错误，原文没有明确是哪一种。",
+        "evidence": "统计公式缺失或结果错误（M5,M13,M16）"
+      },
+      {
+        "record_id": "R0290",
+        "behavior": "M13的统计公式缺失或统计结果错误，原文没有明确是哪一种。",
+        "evidence": "统计公式缺失或结果错误（M5,M13,M16）"
+      },
+      {
+        "record_id": "R0290",
+        "behavior": "M16的统计公式缺失或统计结果错误，原文没有明确是哪一种。",
+        "evidence": "统计公式缺失或结果错误（M5,M13,M16）"
+      }
+    ],
+    "candidate_id": "C00253"
+  },
+  {
+    "key": "Excel / 数据统计 / 统计结果的完成与正确性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0283",
+        "behavior": "最高分、最低分或平均分统计没有完成，或者统计结果错误。",
+        "evidence": "最高分、最低分或平均分统计未完成或错误"
+      }
+    ],
+    "candidate_id": "C00254"
+  },
+  {
+    "key": "Excel / 数据编辑 / 删除行",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0302",
+        "behavior": "未正确删除指定行",
+        "evidence": "采购表未正确删除指定行"
+      }
+    ],
+    "candidate_id": "C00255"
+  },
+  {
+    "key": "Excel / 数据编辑 / 原始数据保留",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0270",
+        "behavior": "S900原有的进货日期被修改。",
+        "evidence": "原S900进货日期被修改"
+      }
+    ],
+    "candidate_id": "C00256"
+  },
+  {
+    "key": "Excel / 数据编辑 / 按条件修改数据",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0389",
+        "behavior": "I4等3条非一级水果记录的价格被修改。",
+        "evidence": "I4等3条非一级水果记录被改价。"
+      }
+    ],
+    "candidate_id": "C00257"
+  },
+  {
+    "key": "Excel / 数据编辑 / 插入数据",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "未正确插入苏氨酸数据。",
+        "evidence": "未正确插入苏氨酸数据"
+      }
+    ],
+    "candidate_id": "C00258"
+  },
+  {
+    "key": "Excel / 数据编辑 / 日期序列值的粘贴",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0342",
+        "behavior": "I列的日期序列值没有正确粘贴。",
+        "evidence": "I列未正确粘贴日期序列值"
+      }
+    ],
+    "candidate_id": "C00259"
+  },
+  {
+    "key": "Excel / 数据表 / 列设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0378",
+        "behavior": "成绩表缺少“总分”列",
+        "evidence": "缺少“总分”列。"
+      }
+    ],
+    "candidate_id": "C00260"
+  },
+  {
+    "key": "Excel / 数据表管理 / 保留原有字段标题",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0398",
+        "behavior": "原数据表的字段标题被删改，没有保留原样。",
+        "evidence": "原数据表的字段标题被删改。"
+      }
+    ],
+    "candidate_id": "C00261"
+  },
+  {
+    "key": "Excel / 数据表管理 / 字段标题",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0388",
+        "behavior": "缺少姓名字段标题。",
+        "evidence": "Sheet2缺少姓名、语文、数学、英语字段标题。"
+      },
+      {
+        "record_id": "R0388",
+        "behavior": "缺少语文字段标题。",
+        "evidence": "Sheet2缺少姓名、语文、数学、英语字段标题。"
+      },
+      {
+        "record_id": "R0388",
+        "behavior": "缺少数学字段标题。",
+        "evidence": "Sheet2缺少姓名、语文、数学、英语字段标题。"
+      }
+    ],
+    "candidate_id": "C00262"
+  },
+  {
+    "key": "Excel / 数据表管理 / 字段标题位置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0389",
+        "behavior": "字段标题放在第2行，应放在第1行。",
+        "evidence": "Sheet2字段标题在第2行，应在第1行。"
+      }
+    ],
+    "candidate_id": "C00263"
+  },
+  {
+    "key": "Excel / 数据表管理 / 字段标题所在行",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0398",
+        "behavior": "字段标题放在了第5行，正确位置是第1行。",
+        "evidence": "Sheet2字段标题在第5行，应在第1行。"
+      }
+    ],
+    "candidate_id": "C00264"
+  },
+  {
+    "key": "Excel / 数据表管理 / 新增列字段标题",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0398",
+        "behavior": "新增列缺少“总分”标题。",
+        "evidence": "新增列缺少“总分”标题。"
+      }
+    ],
+    "candidate_id": "C00265"
+  },
+  {
+    "key": "Excel / 数据表管理 / 记录完整性",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0398",
+        "behavior": "成绩表漏了1条记录，漏掉的是张红。",
+        "evidence": "成绩表漏了1条，如张红。"
+      },
+      {
+        "record_id": "R0398",
+        "behavior": "职工表漏了1条记录，漏掉的是金成安。",
+        "evidence": "职工表漏了1条，如金成安。"
+      }
+    ],
+    "candidate_id": "C00266"
+  },
+  {
+    "key": "Excel / 数据计算 / 仅高工增加50元的补贴计算结果",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0394",
+        "behavior": "按仅高工增加50元的要求，补贴金额有5处错误，例如G5填成了200，正确值为150。",
+        "evidence": "补贴（仅高工加50元）有5处错误，如G5填了200，应为150。"
+      },
+      {
+        "record_id": "R0395",
+        "behavior": "按仅高工增加50元的要求，补贴金额有5处错误，例如G6填成了200，正确值为150。",
+        "evidence": "补贴（仅高工加50元）有5处错误，如G6填了200，应为150。"
+      }
+    ],
+    "candidate_id": "C00267"
+  },
+  {
+    "key": "Excel / 数据计算 / 奖品结果填写",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0360",
+        "behavior": "奖品结果有错误，例如D3为空，应填自行车。",
+        "evidence": "“年会抽奖”奖品有11处错误，如D3为空，应为自行车。"
+      }
+    ],
+    "candidate_id": "C00268"
+  },
+  {
+    "key": "Excel / 数据计算 / 实付金额结果",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0360",
+        "behavior": "实付金额有错误，例如H3为空，应为5。",
+        "evidence": "实付金额（条件2）有错误，如H3为空，应为5。"
+      },
+      {
+        "record_id": "R0369",
+        "behavior": "实付金额有1处错误，H3填成了0，正确值应为5。",
+        "evidence": "实付金额（条件2）有1处错误，如H3填了0，应为5。"
+      },
+      {
+        "record_id": "R0381",
+        "behavior": "实付金额（条件2）有22处错误，其中H5填成50，应为48。",
+        "evidence": "实付金额（条件2）有22处错误，如H5填了50，应为48。"
+      }
+    ],
+    "candidate_id": "C00269"
+  },
+  {
+    "key": "Excel / 数据计算 / 实付金额计算结果",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0413",
+        "behavior": "条件2下的实付金额有5处错误，其中H14填了5，应为10。",
+        "evidence": "实付金额（条件2）有5处错误，如H14填了5，应为10。"
+      },
+      {
+        "record_id": "R0433",
+        "behavior": "实付金额有1处结果错误，H11填成了24，正确值为15。",
+        "evidence": "实付金额（条件2）有1处错误，如H11填了24，应为15。"
+      }
+    ],
+    "candidate_id": "C00270"
+  },
+  {
+    "key": "Excel / 数据计算 / 工资取整结果",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0360",
+        "behavior": "取整后工资有错误，例如G4为空，应为3000。",
+        "evidence": "取整后工资有10处错误，如G4为空，应为3000。"
+      },
+      {
+        "record_id": "R0375",
+        "behavior": "取整后工资有2处错误，例如G7填了1200，应为1201。",
+        "evidence": "取整后工资有2处错误，如G7填了1200，应为1201。"
+      },
+      {
+        "record_id": "R0377",
+        "behavior": "取整后工资有4处结果错误，例如G5填了2500.2，应为2500。",
+        "evidence": "取整后工资有4处错误，如G5填了2500.2，应为2500。"
+      }
+    ],
+    "candidate_id": "C00271"
+  },
+  {
+    "key": "Excel / 数据计算 / 工资层次判定",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0433",
+        "behavior": "工资层次有2处填写错误，例如J5填成了高，正确值为中。",
+        "evidence": "工资层次有2处错误，如J5填了高，应为中。"
+      }
+    ],
+    "candidate_id": "C00272"
+  },
+  {
+    "key": "Excel / 数据计算 / 工资层次判定结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0415",
+        "behavior": "工资层次有10处错误，例如J4为空，正确结果应为“高”。",
+        "evidence": "工资层次有10处错误，如J4为空，应为高。"
+      }
+    ],
+    "candidate_id": "C00273"
+  },
+  {
+    "key": "Excel / 数据计算 / 工资层次结果",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0368",
+        "behavior": "工资层次有2处填写错误，其中J5填成了“高”，正确值应为“中”。",
+        "evidence": "工资层次有2处错误，如J5填了高，应为中。"
+      },
+      {
+        "record_id": "R0369",
+        "behavior": "工资层次有2处填写错误，其中J5填成了“高”，正确值应为“中”。",
+        "evidence": "工资层次有2处错误，如J5填了高，应为中。"
+      },
+      {
+        "record_id": "R0380",
+        "behavior": "工资层次有2处填写错误，其中J5填成“高”，应为“中”。",
+        "evidence": "工资层次有2处错误，如J5填了高，应为中。"
+      }
+    ],
+    "candidate_id": "C00274"
+  },
+  {
+    "key": "Excel / 数据计算 / 工资总额",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0390",
+        "behavior": "工资总额有5处错误。例如H6填了830，应为780。",
+        "evidence": "工资总额有5处错误，如H6填了830，应为780。"
+      },
+      {
+        "record_id": "R0425",
+        "behavior": "工资总额有5处错误，例如H6填了830，正确金额应为780。",
+        "evidence": "工资总额有5处错误，如H6填了830，应为780。"
+      }
+    ],
+    "candidate_id": "C00275"
+  },
+  {
+    "key": "Excel / 数据计算 / 工资总额核对",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0359",
+        "behavior": "工资总额有5处错误，例如H6填了830，应为780。",
+        "evidence": "工资总额有5处错误，如H6填了830，应为780。"
+      }
+    ],
+    "candidate_id": "C00276"
+  },
+  {
+    "key": "Excel / 数据计算 / 工资总额结果",
+    "count": 5,
+    "examples": [
+      {
+        "record_id": "R0360",
+        "behavior": "工资总额有错误，例如H2为空，应为668。",
+        "evidence": "工资总额有16处错误，如H2为空，应为668。"
+      },
+      {
+        "record_id": "R0368",
+        "behavior": "工资总额有5处错误，其中H6填成了830，正确值应为780。",
+        "evidence": "工资总额有5处错误，如H6填了830，应为780。"
+      },
+      {
+        "record_id": "R0369",
+        "behavior": "工资总额有5处错误，其中H6填成了830，正确值应为780。",
+        "evidence": "工资总额有5处错误，如H6填了830，应为780。"
+      }
+    ],
+    "candidate_id": "C00277"
+  },
+  {
+    "key": "Excel / 数据计算 / 工资总额计算结果",
+    "count": 11,
+    "examples": [
+      {
+        "record_id": "R0348",
+        "behavior": "工资总额有7处错误，例如H2填了718，正确值应为668。",
+        "evidence": "工资总额有7处错误，如H2填了718，应为668。"
+      },
+      {
+        "record_id": "R0349",
+        "behavior": "工资总额有6处错误，例如H6填了830，正确值应为780。",
+        "evidence": "工资总额有6处错误，如H6填了830，应为780。"
+      },
+      {
+        "record_id": "R0350",
+        "behavior": "工资总额有6处结果错误，例如H6填了830，正确值为780。",
+        "evidence": "工资总额有6处错误，如H6填了830，应为780。"
+      }
+    ],
+    "candidate_id": "C00278"
+  },
+  {
+    "key": "Excel / 数据计算 / 应付金额结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0360",
+        "behavior": "应付金额有错误，例如G3为空，应为0。",
+        "evidence": "应付金额（条件1）有错误，如G3为空，应为0。"
+      }
+    ],
+    "candidate_id": "C00279"
+  },
+  {
+    "key": "Excel / 数据计算 / 应付金额计算结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0433",
+        "behavior": "应付金额有1处结果错误，G11填成了24，正确值为15。",
+        "evidence": "应付金额（条件1）有1处错误，如G11填了24，应为15。"
+      }
+    ],
+    "candidate_id": "C00280"
+  },
+  {
+    "key": "Excel / 数据计算 / 抽奖奖品结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0381",
+        "behavior": "奖品有10处填写错误，其中D3填成“蓝牙耳机”，应为“自行车”。",
+        "evidence": "“年会抽奖”奖品有10处错误，如D3填了蓝牙耳机，应为自行车。"
+      }
+    ],
+    "candidate_id": "C00281"
+  },
+  {
+    "key": "Excel / 数据计算 / 按指定条件确定实付金额",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0425",
+        "behavior": "条件2下的实付金额有8处错误，例如H5填了112，正确金额应为48。",
+        "evidence": "实付金额（条件2）有8处错误，如H5填了112，应为48。"
+      }
+    ],
+    "candidate_id": "C00282"
+  },
+  {
+    "key": "Excel / 数据计算 / 按条件计算实付金额的结果",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0366",
+        "behavior": "实付金额有30处错误，例如H3填了10，应为5。",
+        "evidence": "实付金额（条件2）有30处错误，如H3填了10，应为5。"
+      },
+      {
+        "record_id": "R0367",
+        "behavior": "实付金额有8处错误，例如H5填了56，应为48。",
+        "evidence": "实付金额（条件2）有8处错误，如H5填了56，应为48。"
+      },
+      {
+        "record_id": "R0375",
+        "behavior": "条件2下的实付金额有错误，例如H3填了1.25，应为5。",
+        "evidence": "实付金额（条件2）有错误，如H3填了1.25，应为5。"
+      }
+    ],
+    "candidate_id": "C00283"
+  },
+  {
+    "key": "Excel / 数据计算 / 按条件计算应付金额的结果",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0366",
+        "behavior": "应付金额有30处错误，例如G3填了10，应为0。",
+        "evidence": "应付金额（条件1）有30处错误，如G3填了10，应为0。"
+      },
+      {
+        "record_id": "R0367",
+        "behavior": "应付金额有9处错误，例如G3填了5，应为0。",
+        "evidence": "应付金额（条件1）有9处错误，如G3填了5，应为0。"
+      }
+    ],
+    "candidate_id": "C00284"
+  },
+  {
+    "key": "Excel / 数据计算 / 按条件计算补贴",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0389",
+        "behavior": "仅高工加50元的补贴有6处错误，其中G6填了200，应为150。",
+        "evidence": "补贴（仅高工加50元）有6处错误，如G6填了200，应为150。"
+      }
+    ],
+    "candidate_id": "C00285"
+  },
+  {
+    "key": "Excel / 数据计算 / 按职务确定补贴金额",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0376",
+        "behavior": "补贴金额有6处错误，只有高工应加50元，例如G6填了200，应为150。",
+        "evidence": "补贴（仅高工加50元）有6处错误，如G6填了200，应为150。"
+      }
+    ],
+    "candidate_id": "C00286"
+  },
+  {
+    "key": "Excel / 数据计算 / 按职务调整补贴的结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0360",
+        "behavior": "补贴结果有错误，例如G4填了200，应为250。",
+        "evidence": "补贴（仅高工加50元）有7处错误，如G4填了200，应为250。"
+      }
+    ],
+    "candidate_id": "C00287"
+  },
+  {
+    "key": "Excel / 数据计算 / 按职称确定补贴金额",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0411",
+        "behavior": "仅高工加50元的补贴有5处错误，例如G6填了200，正确值应为150。",
+        "evidence": "补贴（仅高工加50元）有5处错误，如G6填了200，应为150。"
+      },
+      {
+        "record_id": "R0418",
+        "behavior": "补贴金额有5处错误，例如G6填了200，应为150。",
+        "evidence": "补贴（仅高工加50元）有5处错误，如G6填了200，应为150。"
+      }
+    ],
+    "candidate_id": "C00288"
+  },
+  {
+    "key": "Excel / 数据计算 / 按职称计算补贴",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0350",
+        "behavior": "仅高工加50元的补贴计算结果有6处错误，例如G6填了200，正确值为150。",
+        "evidence": "补贴（仅高工加50元）有6处错误，如G6填了200，应为150。"
+      }
+    ],
+    "candidate_id": "C00289"
+  },
+  {
+    "key": "Excel / 数据计算 / 按职称计算补贴的结果",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0366",
+        "behavior": "补贴有6处错误，例如G6填了200，应为150。",
+        "evidence": "补贴（仅高工加50元）有6处错误，如G6填了200，应为150。"
+      },
+      {
+        "record_id": "R0367",
+        "behavior": "补贴有5处错误，例如G6填了200，应为150。",
+        "evidence": "补贴（仅高工加50元）有5处错误，如G6填了200，应为150。"
+      }
+    ],
+    "candidate_id": "C00290"
+  },
+  {
+    "key": "Excel / 数据计算 / 按职称调整补贴金额",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0425",
+        "behavior": "按仅高工加50元的要求确定的补贴金额有5处错误，例如G6填了200，正确金额应为150。",
+        "evidence": "补贴（仅高工加50元）有5处错误，如G6填了200，应为150。"
+      }
+    ],
+    "candidate_id": "C00291"
+  },
+  {
+    "key": "Excel / 数据计算 / 条件1下的应付金额计算结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0395",
+        "behavior": "应付金额有8处错误，例如G5填成了56，正确值为48。",
+        "evidence": "应付金额（条件1）有8处错误，如G5填了56，应为48。"
+      }
+    ],
+    "candidate_id": "C00292"
+  },
+  {
+    "key": "Excel / 数据计算 / 条件2下的实付金额计算结果",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0392",
+        "behavior": "条件2下的实付金额有23处数值错误，例如H4填了20，正确值为10。",
+        "evidence": "实付金额（条件2）有23处错误，如H4填了20，应为10。"
+      },
+      {
+        "record_id": "R0393",
+        "behavior": "条件2下的实付金额有5处数值错误，例如H14填了5，正确值为10。",
+        "evidence": "实付金额（条件2）有5处错误，如H14填了5，应为10。"
+      },
+      {
+        "record_id": "R0395",
+        "behavior": "实付金额有11处错误，例如H3填成了0，正确值为5。",
+        "evidence": "实付金额（条件2）有11处错误，如H3填了0，应为5。"
+      }
+    ],
+    "candidate_id": "C00293"
+  },
+  {
+    "key": "Excel / 数据计算 / 油费结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0403",
+        "behavior": "油费有4处错误，原文举例为B8为空，应为9500。",
+        "evidence": "“油品价格计算”油费有4处错误，如B8为空，应为9500。"
+      }
+    ],
+    "candidate_id": "C00294"
+  },
+  {
+    "key": "Excel / 数据计算 / 油费结果填写",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0360",
+        "behavior": "油费结果有错误，例如B8为空，应为9500。",
+        "evidence": "“油品价格计算”油费有4处错误，如B8为空，应为9500。"
+      }
+    ],
+    "candidate_id": "C00295"
+  },
+  {
+    "key": "Excel / 数据计算 / 油费计算结果",
+    "count": 14,
+    "examples": [
+      {
+        "record_id": "R0350",
+        "behavior": "油费有2处结果错误，例如B8填了8000，正确值为9500。",
+        "evidence": "“油品价格计算”油费有2处错误，如B8填了8000，应为9500。"
+      },
+      {
+        "record_id": "R0366",
+        "behavior": "油费有4处错误，例如B8为空，应为9500。",
+        "evidence": "“油品价格计算”油费有4处错误，如B8为空，应为9500。"
+      },
+      {
+        "record_id": "R0375",
+        "behavior": "油费有4处错误，例如B8为空，应为9500。",
+        "evidence": "“油品价格计算”油费有4处错误，如B8为空，应为9500。"
+      }
+    ],
+    "candidate_id": "C00296"
+  },
+  {
+    "key": "Excel / 数据计算 / 统计结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0340",
+        "behavior": "最高分、最低分或平均分统计未完成或存在错误，原文未明确具体是哪项统计或具体偏差。",
+        "evidence": "最高分、最低分或平均分统计未完成或错误"
+      }
+    ],
+    "candidate_id": "C00297"
+  },
+  {
+    "key": "Excel / 数据计算 / 职务补贴结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0360",
+        "behavior": "职务补贴有错误，例如H4为空，应为600。",
+        "evidence": "职务补贴有10处错误，如H4为空，应为600。"
+      }
+    ],
+    "candidate_id": "C00298"
+  },
+  {
+    "key": "Excel / 数据计算 / 职务补贴计算结果",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0366",
+        "behavior": "职务补贴有7处错误，例如H4填了800，应为600。",
+        "evidence": "职务补贴有7处错误，如H4填了800，应为600。"
+      },
+      {
+        "record_id": "R0375",
+        "behavior": "职务补贴有2处错误，例如H7填了240，应为240.2。",
+        "evidence": "职务补贴有2处错误，如H7填了240，应为240.2。"
+      },
+      {
+        "record_id": "R0377",
+        "behavior": "职务补贴有4处结果错误，例如H5填了500.04，应为500。",
+        "evidence": "职务补贴有4处错误，如H5填了500.04，应为500。"
+      }
+    ],
+    "candidate_id": "C00299"
+  },
+  {
+    "key": "Excel / 数据计算 / 职务补贴金额",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0390",
+        "behavior": "按仅高工加50元的规则，补贴金额有5处错误。例如G6填了200，应为150。",
+        "evidence": "补贴（仅高工加50元）有5处错误，如G6填了200，应为150。"
+      },
+      {
+        "record_id": "R0425",
+        "behavior": "职务补贴金额有10处错误，例如H4填了6000，正确金额应为600。",
+        "evidence": "职务补贴有10处错误，如H4填了6000，应为600。"
+      }
+    ],
+    "candidate_id": "C00300"
+  },
+  {
+    "key": "Excel / 数据计算 / 补贴后工资",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0425",
+        "behavior": "补贴后工资有10处错误，例如I4填了9000，正确金额应为3600。",
+        "evidence": "补贴后工资有10处错误，如I4填了9000，应为3600。"
+      }
+    ],
+    "candidate_id": "C00301"
+  },
+  {
+    "key": "Excel / 数据计算 / 补贴后工资结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0360",
+        "behavior": "补贴后工资有错误，例如I4为空，应为3600。",
+        "evidence": "补贴后工资有10处错误，如I4为空，应为3600。"
+      }
+    ],
+    "candidate_id": "C00302"
+  },
+  {
+    "key": "Excel / 数据计算 / 补贴后工资计算结果",
+    "count": 5,
+    "examples": [
+      {
+        "record_id": "R0366",
+        "behavior": "补贴后工资有7处错误，例如I4填了3800，应为3600。",
+        "evidence": "补贴后工资有7处错误，如I4填了3800，应为3600。"
+      },
+      {
+        "record_id": "R0375",
+        "behavior": "补贴后工资有2处错误，例如I7填了1440，应为1441.2。",
+        "evidence": "补贴后工资有2处错误，如I7填了1440，应为1441.2。"
+      },
+      {
+        "record_id": "R0377",
+        "behavior": "补贴后工资有4处结果错误，例如I5填了3000.24，应为3000。",
+        "evidence": "补贴后工资有4处错误，如I5填了3000.24，应为3000。"
+      }
+    ],
+    "candidate_id": "C00303"
+  },
+  {
+    "key": "Excel / 数据计算 / 补贴结果",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0368",
+        "behavior": "补贴结果有5处错误，其中G6填成了200，正确值应为150。",
+        "evidence": "补贴（仅高工加50元）有5处错误，如G6填了200，应为150。"
+      },
+      {
+        "record_id": "R0369",
+        "behavior": "补贴结果有5处错误，其中G6填成了200，正确值应为150。",
+        "evidence": "补贴（仅高工加50元）有5处错误，如G6填了200，应为150。"
+      }
+    ],
+    "candidate_id": "C00304"
+  },
+  {
+    "key": "Excel / 数据计算 / 补贴计算结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0349",
+        "behavior": "补贴金额有6处错误，例如G6填了200，正确值应为150。",
+        "evidence": "补贴（仅高工加50元）有6处错误，如G6填了200，应为150。"
+      }
+    ],
+    "candidate_id": "C00305"
+  },
+  {
+    "key": "Excel / 数据计算 / 补贴金额核对",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0359",
+        "behavior": "补贴金额有5处错误，例如G6填了200，应为150。",
+        "evidence": "补贴（仅高工加50元）有5处错误，如G6填了200，应为150。"
+      }
+    ],
+    "candidate_id": "C00306"
+  },
+  {
+    "key": "Excel / 数据计算 / 补贴金额结果",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0380",
+        "behavior": "补贴金额有7处错误，其中G5填成400，应为350。",
+        "evidence": "补贴（仅高工加50元）有7处错误，如G5填了400，应为350。"
+      },
+      {
+        "record_id": "R0403",
+        "behavior": "按仅高工加50元的要求，补贴金额有6处错误，原文举例为G6填了200，应为150。",
+        "evidence": "补贴（仅高工加50元）有6处错误，如G6填了200，应为150。"
+      }
+    ],
+    "candidate_id": "C00307"
+  },
+  {
+    "key": "Excel / 数据计算 / 调价后的单价计算结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0395",
+        "behavior": "一级水果的新单价有9处错误，例如I3填成了2.73，正确值为2.37。",
+        "evidence": "一级水果的新单价有9处错误，如I3填了2.73，应为2.37。"
+      }
+    ],
+    "candidate_id": "C00308"
+  },
+  {
+    "key": "Excel / 数据计算 / 调价后的金额结果",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0360",
+        "behavior": "调价后的金额有错误，例如H3填了200，应为237。",
+        "evidence": "一级水果调价后的金额有9处错误，如H3填了200，应为237。"
+      },
+      {
+        "record_id": "R0402",
+        "behavior": "调价后的金额有9处错误，原文举例为H3填了200，应为237。",
+        "evidence": "一级水果调价后的金额有9处错误，如H3填了200，应为237。"
+      },
+      {
+        "record_id": "R0417",
+        "behavior": "一级水果调价后的金额有9处错误，例如H3填了200，正确金额应为237。",
+        "evidence": "一级水果调价后的金额有9处错误，如H3填了200，应为237。"
+      }
+    ],
+    "candidate_id": "C00309"
+  },
+  {
+    "key": "Excel / 数据计算 / 调价后的金额计算结果",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0394",
+        "behavior": "一级水果调价后的金额有9处错误，例如H2填成了200，正确值为237。",
+        "evidence": "一级水果调价后的金额有9处错误，如H2填了200，应为237。"
+      },
+      {
+        "record_id": "R0395",
+        "behavior": "一级水果调价后的金额有9处错误，例如H3填成了273，正确值为237。",
+        "evidence": "一级水果调价后的金额有9处错误，如H3填了273，应为237。"
+      },
+      {
+        "record_id": "R0397",
+        "behavior": "一级水果调价后的金额有9处结果错误，例如H3填了200，正确值为237。",
+        "evidence": "一级水果调价后的金额有9处错误，如H3填了200，应为237。"
+      }
+    ],
+    "candidate_id": "C00310"
+  },
+  {
+    "key": "Excel / 数据计算 / 调价后金额",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0424",
+        "behavior": "一级水果调价后的金额有9处错误，例如H3填了200，正确金额应为237。",
+        "evidence": "一级水果调价后的金额有9处错误，如H3填了200，应为237。"
+      }
+    ],
+    "candidate_id": "C00311"
+  },
+  {
+    "key": "Excel / 数据计算 / 金额计算结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0348",
+        "behavior": "调价后的金额有9处错误，例如H3填了200，正确值应为237。",
+        "evidence": "一级水果调价后的金额有9处错误，如H3填了200，应为237。"
+      }
+    ],
+    "candidate_id": "C00312"
+  },
+  {
+    "key": "Excel / 数据输入 / 按要求填写完整数据",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0265",
+        "behavior": "库存情况填写不完整",
+        "evidence": "库存情况未完整填写"
+      },
+      {
+        "record_id": "R0266",
+        "behavior": "库存情况填写不完整",
+        "evidence": "库存情况未完整填写"
+      }
+    ],
+    "candidate_id": "C00313"
+  },
+  {
+    "key": "Excel / 数据输入 / 表格内容填写",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0340",
+        "behavior": "库存情况没有完整填写，原文未指出缺少哪些内容。",
+        "evidence": "库存情况未完整填写"
+      },
+      {
+        "record_id": "R0341",
+        "behavior": "库存情况没有完整填写，原文未指出缺少哪些内容。",
+        "evidence": "库存情况未完整填写"
+      }
+    ],
+    "candidate_id": "C00314"
+  },
+  {
+    "key": "Excel / 数据输入与填充 / 序列填充",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0318",
+        "behavior": "进货日期序列错误或未填完。",
+        "evidence": "进货日期序列错误或未填完"
+      }
+    ],
+    "candidate_id": "C00315"
+  },
+  {
+    "key": "Excel / 数据输入与填充 / 数据完整性",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0318",
+        "behavior": "库存情况未完整填写。",
+        "evidence": "库存情况未完整填写"
+      },
+      {
+        "record_id": "R0319",
+        "behavior": "库存情况未完整填写。",
+        "evidence": "库存情况未完整填写"
+      }
+    ],
+    "candidate_id": "C00316"
+  },
+  {
+    "key": "Excel / 数据输入与填充 / 自定义序列填充",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0318",
+        "behavior": "商品类别自定义序列未正确填充。",
+        "evidence": "商品类别自定义序列未正确填充"
+      },
+      {
+        "record_id": "R0319",
+        "behavior": "商品类别自定义序列未正确填充。",
+        "evidence": "商品类别自定义序列未正确填充"
+      }
+    ],
+    "candidate_id": "C00317"
+  },
+  {
+    "key": "Excel / 数据输入与编辑 / 单元格内容填写",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0264",
+        "behavior": "库存情况未完整填写，具体缺少哪些内容未说明。",
+        "evidence": "库存情况未完整填写"
+      }
+    ],
+    "candidate_id": "C00318"
+  },
+  {
+    "key": "Excel / 数据验证 / 出错提示标题与样式",
+    "count": 5,
+    "examples": [
+      {
+        "record_id": "R0263",
+        "behavior": "数据验证的出错标题或样式存在错误，原文没有说明具体是哪一项或具体偏差。",
+        "evidence": "验证出错标题或样式错误"
+      },
+      {
+        "record_id": "R0281",
+        "behavior": "数据验证出错提示的标题或样式设置错误。",
+        "evidence": "验证出错标题或样式错误"
+      },
+      {
+        "record_id": "R0307",
+        "behavior": "数据验证的出错提示标题或样式设置错误。",
+        "evidence": "验证出错标题或样式错误"
+      }
+    ],
+    "candidate_id": "C00319"
+  },
+  {
+    "key": "Excel / 数据验证 / 出错提示标题和样式",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0296",
+        "behavior": "数据验证的出错提示标题或样式设置错误，原文未明确具体是哪一项。",
+        "evidence": "验证出错标题或样式错误"
+      }
+    ],
+    "candidate_id": "C00320"
+  },
+  {
+    "key": "Excel / 数据验证 / 出错警告与输入提示",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0273",
+        "behavior": "数据验证警告样式或提示文字错误。",
+        "evidence": "数据验证警告样式或提示文字错误"
+      }
+    ],
+    "candidate_id": "C00321"
+  },
+  {
+    "key": "Excel / 数据验证 / 出错警告标题与样式",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0275",
+        "behavior": "数据验证的出错警告标题或样式设置错误。",
+        "evidence": "验证出错标题或样式错误"
+      },
+      {
+        "record_id": "R0276",
+        "behavior": "数据验证的出错警告标题或样式设置错误。",
+        "evidence": "验证出错标题或样式错误"
+      },
+      {
+        "record_id": "R0321",
+        "behavior": "出错警告的标题或样式设置错误。",
+        "evidence": "验证出错标题或样式错误"
+      }
+    ],
+    "candidate_id": "C00322"
+  },
+  {
+    "key": "Excel / 数据验证 / 出错警告标题和样式",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0335",
+        "behavior": "出错提示的标题或样式设置错误。",
+        "evidence": "验证出错标题或样式错误"
+      },
+      {
+        "record_id": "R0337",
+        "behavior": "出错提示的标题或样式设置错误。",
+        "evidence": "验证出错标题或样式错误"
+      }
+    ],
+    "candidate_id": "C00323"
+  },
+  {
+    "key": "Excel / 数据验证 / 出错警告的标题和样式",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0322",
+        "behavior": "出错警告的标题或样式有误，原文未明确是哪一项。",
+        "evidence": "验证出错标题或样式错误"
+      }
+    ],
+    "candidate_id": "C00324"
+  },
+  {
+    "key": "Excel / 数据验证 / 数据验证设置及范围",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0313",
+        "behavior": "类别的数据验证缺失或范围设置有误，原文未明确是哪一种情况。",
+        "evidence": "类别数据验证缺失或范围错误"
+      }
+    ],
+    "candidate_id": "C00325"
+  },
+  {
+    "key": "Excel / 数据验证 / 文本长度限制",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0273",
+        "behavior": "文本长度为6的数据验证缺失或范围错误。",
+        "evidence": "文本长度6的数据验证缺失或范围错误"
+      }
+    ],
+    "candidate_id": "C00326"
+  },
+  {
+    "key": "Excel / 数据验证 / 文本长度限制及应用范围",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "限制文本长度为6的数据验证缺失，或验证的应用范围有误。",
+        "evidence": "文本长度6的数据验证缺失或范围错误"
+      },
+      {
+        "record_id": "R0267",
+        "behavior": "限制文本长度为6的数据验证缺失，或应用范围设置错误。",
+        "evidence": "文本长度6的数据验证缺失或范围错误"
+      },
+      {
+        "record_id": "R0333",
+        "behavior": "文本长度为6的数据验证没有设置，或设置的应用范围不正确。",
+        "evidence": "文本长度6的数据验证缺失或范围错误"
+      }
+    ],
+    "candidate_id": "C00327"
+  },
+  {
+    "key": "Excel / 数据验证 / 警告样式与提示文字",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "数据验证的警告样式或提示文字设置错误。",
+        "evidence": "数据验证警告样式或提示文字错误"
+      }
+    ],
+    "candidate_id": "C00328"
+  },
+  {
+    "key": "Excel / 数据验证 / 警告样式与提示文字设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0333",
+        "behavior": "数据验证的警告样式或提示文字设置错误。",
+        "evidence": "数据验证警告样式或提示文字错误"
+      }
+    ],
+    "candidate_id": "C00329"
+  },
+  {
+    "key": "Excel / 数据验证 / 错误提示标题设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0330",
+        "behavior": "验证出错标题错误",
+        "evidence": "验证出错标题或样式错误"
+      }
+    ],
+    "candidate_id": "C00330"
+  },
+  {
+    "key": "Excel / 数据验证 / 错误提示样式设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0330",
+        "behavior": "样式错误",
+        "evidence": "验证出错标题或样式错误"
+      }
+    ],
+    "candidate_id": "C00331"
+  },
+  {
+    "key": "Excel / 数据验证 / 错误提示设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0319",
+        "behavior": "验证出错标题或样式错误；原文未明确是哪一项出错。",
+        "evidence": "验证出错标题或样式错误"
+      }
+    ],
+    "candidate_id": "C00332"
+  },
+  {
+    "key": "Excel / 数据验证 / 错误警告标题和样式",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0268",
+        "behavior": "出错提示的标题或样式有误，原文未明确具体是哪一项。",
+        "evidence": "验证出错标题或样式错误"
+      }
+    ],
+    "candidate_id": "C00333"
+  },
+  {
+    "key": "Excel / 数据验证 / 错误警告样式和提示文字",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0267",
+        "behavior": "错误警告的样式或提示文字有误，原文未明确具体是哪一项。",
+        "evidence": "数据验证警告样式或提示文字错误"
+      }
+    ],
+    "candidate_id": "C00334"
+  },
+  {
+    "key": "Excel / 数据验证 / 验证条件与范围",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0341",
+        "behavior": "类别数据验证缺失或验证范围错误，原文未明确具体是哪种情况。",
+        "evidence": "类别数据验证缺失或范围错误"
+      }
+    ],
+    "candidate_id": "C00335"
+  },
+  {
+    "key": "Excel / 数据验证 / 验证规则与适用范围",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0287",
+        "behavior": "类别数据验证缺失或范围错误，原文未明确属于哪种情况。",
+        "evidence": "类别数据验证缺失或范围错误"
+      }
+    ],
+    "candidate_id": "C00336"
+  },
+  {
+    "key": "Excel / 数据验证 / 验证设置与范围",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0298",
+        "behavior": "类别的数据验证缺失或设置的范围不正确。",
+        "evidence": "类别数据验证缺失或范围错误"
+      },
+      {
+        "record_id": "R0345",
+        "behavior": "类别数据验证未设置，或验证范围不正确。",
+        "evidence": "类别数据验证缺失或范围错误"
+      }
+    ],
+    "candidate_id": "C00337"
+  },
+  {
+    "key": "Excel / 数据验证 / 验证设置及应用范围",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0268",
+        "behavior": "类别的数据验证缺失，或应用范围设置错误。",
+        "evidence": "类别数据验证缺失或范围错误"
+      },
+      {
+        "record_id": "R0346",
+        "behavior": "类别的数据验证没有设置，或应用范围设置错误。",
+        "evidence": "类别数据验证缺失或范围错误"
+      }
+    ],
+    "candidate_id": "C00338"
+  },
+  {
+    "key": "Excel / 数据验证 / 验证设置及范围",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0337",
+        "behavior": "类别数据验证缺失或验证范围设置错误。",
+        "evidence": "类别数据验证缺失或范围错误"
+      },
+      {
+        "record_id": "R0343",
+        "behavior": "类别的数据验证缺失，或者验证范围设置错误。",
+        "evidence": "类别数据验证缺失或范围错误"
+      }
+    ],
+    "candidate_id": "C00339"
+  },
+  {
+    "key": "Excel / 数据验证 / 验证错误提示",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0286",
+        "behavior": "验证出错标题或样式存在错误，原文未明确具体错在标题还是样式。",
+        "evidence": "验证出错标题或样式错误"
+      }
+    ],
+    "candidate_id": "C00340"
+  },
+  {
+    "key": "Excel / 条件格式 / 不及格分数的红色加粗显示",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0333",
+        "behavior": "不及格分数的红色加粗条件格式没有正确设置。",
+        "evidence": "不及格分数红色加粗条件格式未正确设置"
+      }
+    ],
+    "candidate_id": "C00341"
+  },
+  {
+    "key": "Excel / 条件格式 / 低于指定数值时填充颜色",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0354",
+        "behavior": "缺少将低于2000元的工资单元格填充为黄色的条件格式。",
+        "evidence": "取整后工资缺少“低于2000元填黄色”的条件格式。"
+      },
+      {
+        "record_id": "R0355",
+        "behavior": "缺少将低于2000元的工资单元格填充为黄色的条件格式。",
+        "evidence": "取整后工资缺少“低于2000元填黄色”的条件格式。"
+      },
+      {
+        "record_id": "R0360",
+        "behavior": "缺少将低于2000元的取整后工资填为黄色的条件格式。",
+        "evidence": "取整后工资缺少“低于2000元填黄色”的条件格式。"
+      }
+    ],
+    "candidate_id": "C00342"
+  },
+  {
+    "key": "Excel / 条件格式 / 低于指定数值的填充颜色",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0387",
+        "behavior": "缺少将低于2000元的取整后工资填充为黄色的条件格式。",
+        "evidence": "取整后工资缺少“低于2000元填黄色”的条件格式。"
+      }
+    ],
+    "candidate_id": "C00343"
+  },
+  {
+    "key": "Excel / 条件格式 / 填充色与文本颜色组合",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "未采用绿填充色、深绿色文本的格式组合。",
+        "evidence": "未采用绿填充色深绿色文本"
+      }
+    ],
+    "candidate_id": "C00344"
+  },
+  {
+    "key": "Excel / 条件格式 / 填充色与文本颜色组合样式",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0333",
+        "behavior": "没有采用绿填充色深绿色文本的组合样式。",
+        "evidence": "未采用绿填充色深绿色文本"
+      }
+    ],
+    "candidate_id": "C00345"
+  },
+  {
+    "key": "Excel / 条件格式 / 大于指定数值的规则",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "贷款额大于1500的条件格式规则未正确设置。",
+        "evidence": "贷款额>1500条件格式未正确设置"
+      }
+    ],
+    "candidate_id": "C00346"
+  },
+  {
+    "key": "Excel / 条件格式 / 大于指定数值的规则设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0333",
+        "behavior": "贷款额大于1500的条件格式规则设置不正确。",
+        "evidence": "贷款额>1500条件格式未正确设置"
+      }
+    ],
+    "candidate_id": "C00347"
+  },
+  {
+    "key": "Excel / 条件格式 / 字体与填充颜色",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0273",
+        "behavior": "未采用绿填充色和深绿色文本。",
+        "evidence": "未采用绿填充色深绿色文本"
+      }
+    ],
+    "candidate_id": "C00348"
+  },
+  {
+    "key": "Excel / 条件格式 / 字体格式规则",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0273",
+        "behavior": "成绩>=85的粗体双下划线条件格式未正确设置。",
+        "evidence": "成绩>=85的粗体双下划线条件格式未正确设置"
+      },
+      {
+        "record_id": "R0273",
+        "behavior": "不及格分数红色加粗条件格式未正确设置。",
+        "evidence": "不及格分数红色加粗条件格式未正确设置"
+      },
+      {
+        "record_id": "R0287",
+        "behavior": "不及格分数的红色加粗条件格式未正确设置。",
+        "evidence": "不及格分数红色加粗条件格式未正确设置"
+      }
+    ],
+    "candidate_id": "C00349"
+  },
+  {
+    "key": "Excel / 条件格式 / 字体颜色与加粗",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0302",
+        "behavior": "不及格分数红色加粗条件格式未正确设置",
+        "evidence": "不及格分数红色加粗条件格式未正确设置"
+      }
+    ],
+    "candidate_id": "C00350"
+  },
+  {
+    "key": "Excel / 条件格式 / 小于指定数值时填充颜色",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0366",
+        "behavior": "缺少将低于2000元的取整后工资填充为黄色的条件格式。",
+        "evidence": "取整后工资缺少“低于2000元填黄色”的条件格式。"
+      },
+      {
+        "record_id": "R0367",
+        "behavior": "缺少将低于2000元的取整后工资填充为黄色的条件格式。",
+        "evidence": "取整后工资缺少“低于2000元填黄色”的条件格式。"
+      }
+    ],
+    "candidate_id": "C00351"
+  },
+  {
+    "key": "Excel / 条件格式 / 小于指定数值时设置填充颜色",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0420",
+        "behavior": "缺少工资低于2000元时填充黄色的条件格式。",
+        "evidence": "取整后工资缺少“低于2000元填黄色”的条件格式。"
+      }
+    ],
+    "candidate_id": "C00352"
+  },
+  {
+    "key": "Excel / 条件格式 / 按分数条件设置红色加粗显示",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0328",
+        "behavior": "没有正确设置让不及格分数显示为红色加粗的条件格式。",
+        "evidence": "不及格分数红色加粗条件格式未正确设置"
+      }
+    ],
+    "candidate_id": "C00353"
+  },
+  {
+    "key": "Excel / 条件格式 / 按分数设置字体颜色和加粗",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0279",
+        "behavior": "没有正确设置将不及格分数显示为红色加粗的条件格式。",
+        "evidence": "不及格分数红色加粗条件格式未正确设置"
+      }
+    ],
+    "candidate_id": "C00354"
+  },
+  {
+    "key": "Excel / 条件格式 / 按分数设置字体颜色和粗细",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0314",
+        "behavior": "未正确设置将不及格分数显示为红色加粗的条件格式。",
+        "evidence": "不及格分数红色加粗条件格式未正确设置"
+      }
+    ],
+    "candidate_id": "C00355"
+  },
+  {
+    "key": "Excel / 条件格式 / 按分数设置红色加粗格式",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0291",
+        "behavior": "不及格分数的红色加粗条件格式没有正确设置，未明确是条件、颜色还是加粗设置有误。",
+        "evidence": "不及格分数红色加粗条件格式未正确设置"
+      }
+    ],
+    "candidate_id": "C00356"
+  },
+  {
+    "key": "Excel / 条件格式 / 按及格条件设置红色加粗字体",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "针对不及格分数的红色加粗条件格式未正确设置。",
+        "evidence": "不及格分数红色加粗条件格式未正确设置"
+      }
+    ],
+    "candidate_id": "C00357"
+  },
+  {
+    "key": "Excel / 条件格式 / 按工资数值设置黄色格式",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0368",
+        "behavior": "缺少将低于2000元的取整后工资填为黄色的条件格式。",
+        "evidence": "取整后工资缺少“低于2000元填黄色”的条件格式。"
+      },
+      {
+        "record_id": "R0369",
+        "behavior": "缺少将低于2000元的取整后工资填为黄色的条件格式。",
+        "evidence": "取整后工资缺少“低于2000元填黄色”的条件格式。"
+      }
+    ],
+    "candidate_id": "C00358"
+  },
+  {
+    "key": "Excel / 条件格式 / 按成绩设置粗体和双下划线",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "针对成绩大于或等于85的粗体、双下划线条件格式未正确设置。",
+        "evidence": "成绩>=85的粗体双下划线条件格式未正确设置"
+      }
+    ],
+    "candidate_id": "C00359"
+  },
+  {
+    "key": "Excel / 条件格式 / 按成绩设置红色加粗",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0296",
+        "behavior": "未正确设置将不及格分数显示为红色加粗的条件格式。",
+        "evidence": "不及格分数红色加粗条件格式未正确设置"
+      }
+    ],
+    "candidate_id": "C00360"
+  },
+  {
+    "key": "Excel / 条件格式 / 按成绩阈值设置粗体和双下划线",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0345",
+        "behavior": "成绩大于或等于85时应显示粗体和双下划线的条件格式未正确设置。",
+        "evidence": "成绩>=85的粗体双下划线条件格式未正确设置"
+      }
+    ],
+    "candidate_id": "C00361"
+  },
+  {
+    "key": "Excel / 条件格式 / 按数值大小设置填充颜色",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0409",
+        "behavior": "缺少工资低于2000元时填充黄色的条件格式。",
+        "evidence": "取整后工资缺少“低于2000元填黄色”的条件格式。"
+      },
+      {
+        "record_id": "R0424",
+        "behavior": "缺少将低于2000元的取整后工资填充为黄色的条件格式。",
+        "evidence": "取整后工资缺少“低于2000元填黄色”的条件格式。"
+      },
+      {
+        "record_id": "R0425",
+        "behavior": "缺少将低于2000元的取整后工资填充为黄色的条件格式。",
+        "evidence": "取整后工资缺少“低于2000元填黄色”的条件格式。"
+      }
+    ],
+    "candidate_id": "C00362"
+  },
+  {
+    "key": "Excel / 条件格式 / 按数值条件填充颜色",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0382",
+        "behavior": "缺少工资低于2000元时填充黄色的条件格式。",
+        "evidence": "取整后工资缺少“低于2000元填黄色”的条件格式。"
+      },
+      {
+        "record_id": "R0417",
+        "behavior": "缺少将低于2000元的工资单元格填充为黄色的条件格式。",
+        "evidence": "取整后工资缺少“低于2000元填黄色”的条件格式。"
+      }
+    ],
+    "candidate_id": "C00363"
+  },
+  {
+    "key": "Excel / 条件格式 / 按数值设置填充颜色",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0378",
+        "behavior": "没有设置低于2000元时填黄色的条件格式",
+        "evidence": "取整后工资缺少“低于2000元填黄色”的条件格式。"
+      },
+      {
+        "record_id": "R0379",
+        "behavior": "没有设置低于2000元时填黄色的条件格式",
+        "evidence": "取整后工资缺少“低于2000元填黄色”的条件格式。"
+      },
+      {
+        "record_id": "R0394",
+        "behavior": "缺少工资低于2000元时填充黄色的条件格式。",
+        "evidence": "取整后工资缺少“低于2000元填黄色”的条件格式。"
+      }
+    ],
+    "candidate_id": "C00364"
+  },
+  {
+    "key": "Excel / 条件格式 / 按数值设置颜色",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0431",
+        "behavior": "缺少将低于2000元的取整后工资标为黄色的条件格式。",
+        "evidence": "取整后工资缺少“低于2000元填黄色”的条件格式。"
+      }
+    ],
+    "candidate_id": "C00365"
+  },
+  {
+    "key": "Excel / 条件格式 / 按数值阈值设置填充颜色",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0393",
+        "behavior": "缺少将低于2000元的取整后工资填充为黄色的条件格式。",
+        "evidence": "取整后工资缺少“低于2000元填黄色”的条件格式。"
+      }
+    ],
+    "candidate_id": "C00366"
+  },
+  {
+    "key": "Excel / 条件格式 / 按金额设置填充颜色",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0427",
+        "behavior": "缺少将低于2000元的取整后工资填为黄色的条件格式。",
+        "evidence": "取整后工资缺少“低于2000元填黄色”的条件格式。"
+      }
+    ],
+    "candidate_id": "C00367"
+  },
+  {
+    "key": "Excel / 条件格式 / 按金额设置黄色格式",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0362",
+        "behavior": "缺少将低于2000元的取整后工资填为黄色的条件格式。",
+        "evidence": "取整后工资缺少“低于2000元填黄色”的条件格式。"
+      },
+      {
+        "record_id": "R0363",
+        "behavior": "缺少将低于2000元的取整后工资填为黄色的条件格式。",
+        "evidence": "取整后工资缺少“低于2000元填黄色”的条件格式。"
+      }
+    ],
+    "candidate_id": "C00368"
+  },
+  {
+    "key": "Excel / 条件格式 / 数值条件规则",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0273",
+        "behavior": "贷款额>1500的条件格式未正确设置。",
+        "evidence": "贷款额>1500条件格式未正确设置"
+      }
+    ],
+    "candidate_id": "C00369"
+  },
+  {
+    "key": "Excel / 条件格式 / 条件格式及填充色和文字颜色",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0267",
+        "behavior": "条件格式设置不正确，未采用绿填充色深绿色文本。",
+        "evidence": "贷款额>1500条件格式未正确设置"
+      }
+    ],
+    "candidate_id": "C00370"
+  },
+  {
+    "key": "Excel / 标题设置 / 标题内容与单元格合并范围",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0276",
+        "behavior": "标题文字或标题所在的单元格合并区域有误。",
+        "evidence": "标题文字或合并区域错误"
+      }
+    ],
+    "candidate_id": "C00371"
+  },
+  {
+    "key": "Excel / 标题设置 / 标题文字与单元格合并区域",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0345",
+        "behavior": "标题文字有误，或标题单元格的合并区域不正确。",
+        "evidence": "标题文字或合并区域错误"
+      }
+    ],
+    "candidate_id": "C00372"
+  },
+  {
+    "key": "Excel / 格式设置 / 条件格式规则",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0357",
+        "behavior": "评语要求条件格式设为严格小于2000元，但没有说明当前规则设置，无法确认具体偏差。",
+        "evidence": "取整后工资的条件格式应设为严格小于2000元。"
+      }
+    ],
+    "candidate_id": "C00373"
+  },
+  {
+    "key": "Excel / 油费计算 / 油费结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0429",
+        "behavior": "油费有错误，如B8为空，应为9500。",
+        "evidence": "“油品价格计算”油费有4处错误，如B8为空，应为9500。"
+      }
+    ],
+    "candidate_id": "C00374"
+  },
+  {
+    "key": "Excel / 统计函数 / COUNT函数",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0389",
+        "behavior": "统计员工人数时未使用COUNT函数。",
+        "evidence": "员工人数未用COUNT统计。"
+      }
+    ],
+    "candidate_id": "C00375"
+  },
+  {
+    "key": "Excel / 统计函数 / COUNT函数统计人数",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0354",
+        "behavior": "统计员工人数时未使用COUNT函数。",
+        "evidence": "员工人数未用COUNT统计。"
+      }
+    ],
+    "candidate_id": "C00376"
+  },
+  {
+    "key": "Excel / 统计函数 / COUNT函数计数",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0367",
+        "behavior": "统计员工人数时未使用COUNT函数。",
+        "evidence": "员工人数未用COUNT统计。"
+      },
+      {
+        "record_id": "R0415",
+        "behavior": "统计员工人数时未使用COUNT函数。",
+        "evidence": "员工人数未用COUNT统计。"
+      }
+    ],
+    "candidate_id": "C00377"
+  },
+  {
+    "key": "Excel / 统计函数 / 使用COUNT函数计数",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0377",
+        "behavior": "统计员工人数时未使用COUNT函数。",
+        "evidence": "员工人数未用COUNT统计。"
+      }
+    ],
+    "candidate_id": "C00378"
+  },
+  {
+    "key": "Excel / 自动填充 / 自定义序列填充",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0281",
+        "behavior": "商品类别没有按自定义序列正确填充。",
+        "evidence": "商品类别自定义序列未正确填充"
+      },
+      {
+        "record_id": "R0282",
+        "behavior": "商品类别没有按自定义序列正确填充。",
+        "evidence": "商品类别自定义序列未正确填充"
+      }
+    ],
+    "candidate_id": "C00379"
+  },
+  {
+    "key": "Excel / 行列操作 / 删除指定行",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "采购表中指定的行未正确删除。",
+        "evidence": "采购表未正确删除指定行"
+      },
+      {
+        "record_id": "R0279",
+        "behavior": "采购表中要求删除的行没有正确删除。",
+        "evidence": "采购表未正确删除指定行"
+      },
+      {
+        "record_id": "R0314",
+        "behavior": "未正确删除采购表中指定的行。",
+        "evidence": "采购表未正确删除指定行"
+      }
+    ],
+    "candidate_id": "C00380"
+  },
+  {
+    "key": "Excel / 行列操作 / 插入列",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "未正确插入商品类别列。",
+        "evidence": "未正确插入商品类别列及标题行"
+      },
+      {
+        "record_id": "R0288",
+        "behavior": "未正确插入商品类别列。",
+        "evidence": "未正确插入商品类别列及标题行"
+      }
+    ],
+    "candidate_id": "C00381"
+  },
+  {
+    "key": "Excel / 行列操作 / 插入行",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "未正确插入标题行。",
+        "evidence": "未正确插入商品类别列及标题行"
+      },
+      {
+        "record_id": "R0288",
+        "behavior": "未正确插入标题行。",
+        "evidence": "未正确插入商品类别列及标题行"
+      }
+    ],
+    "candidate_id": "C00382"
+  },
+  {
+    "key": "Excel / 行列设置 / 行高",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0296",
+        "behavior": "标题行的行高没有设为20磅。",
+        "evidence": "标题行高未设为20磅"
+      }
+    ],
+    "candidate_id": "C00383"
+  },
+  {
+    "key": "Excel / 行列设置 / 行高设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0307",
+        "behavior": "标题行的行高没有设置为20磅。",
+        "evidence": "标题行高未设为20磅"
+      }
+    ],
+    "candidate_id": "C00384"
+  },
+  {
+    "key": "Excel / 表格内容 / 内容填写完整性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0346",
+        "behavior": "库存情况没有填写完整。",
+        "evidence": "库存情况未完整填写"
+      }
+    ],
+    "candidate_id": "C00385"
+  },
+  {
+    "key": "Excel / 表格样式 / 内置表样式应用",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0328",
+        "behavior": "采购表没有使用指定的蓝色表样式浅色9。",
+        "evidence": "采购表未使用蓝色表样式浅色9"
+      }
+    ],
+    "candidate_id": "C00386"
+  },
+  {
+    "key": "Excel / 表格样式 / 应用指定表样式",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0261",
+        "behavior": "采购表未使用蓝色表样式浅色9。",
+        "evidence": "采购表未使用蓝色表样式浅色9"
+      },
+      {
+        "record_id": "R0279",
+        "behavior": "采购表没有使用指定的蓝色表样式浅色9。",
+        "evidence": "采购表未使用蓝色表样式浅色9"
+      },
+      {
+        "record_id": "R0315",
+        "behavior": "采购表未使用指定的蓝色表样式浅色9。",
+        "evidence": "采购表未使用蓝色表样式浅色9"
+      }
+    ],
+    "candidate_id": "C00387"
+  },
+  {
+    "key": "Excel / 表格格式 / 套用表样式",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0282",
+        "behavior": "采购表没有使用要求的蓝色“表样式浅色9”。",
+        "evidence": "采购表未使用蓝色表样式浅色9"
+      },
+      {
+        "record_id": "R0322",
+        "behavior": "采购表未使用要求的蓝色表样式浅色9。",
+        "evidence": "采购表未使用蓝色表样式浅色9"
+      }
+    ],
+    "candidate_id": "C00388"
+  },
+  {
+    "key": "Excel / 表格格式 / 表样式",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0302",
+        "behavior": "未使用蓝色表样式浅色9",
+        "evidence": "采购表未使用蓝色表样式浅色9"
+      },
+      {
+        "record_id": "R0340",
+        "behavior": "采购表未使用蓝色表样式浅色9。",
+        "evidence": "采购表未使用蓝色表样式浅色9"
+      }
+    ],
+    "candidate_id": "C00389"
+  },
+  {
+    "key": "Excel / 表格格式 / 表样式应用",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0318",
+        "behavior": "采购表未使用蓝色表样式浅色9。",
+        "evidence": "采购表未使用蓝色表样式浅色9"
+      }
+    ],
+    "candidate_id": "C00390"
+  },
+  {
+    "key": "Excel / 表格格式 / 表格样式",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0273",
+        "behavior": "采购表未使用蓝色表样式浅色9。",
+        "evidence": "采购表未使用蓝色表样式浅色9"
+      },
+      {
+        "record_id": "R0286",
+        "behavior": "采购表没有使用蓝色表样式浅色9。",
+        "evidence": "采购表未使用蓝色表样式浅色9"
+      },
+      {
+        "record_id": "R0287",
+        "behavior": "采购表没有使用蓝色表样式浅色9。",
+        "evidence": "采购表未使用蓝色表样式浅色9"
+      }
+    ],
+    "candidate_id": "C00391"
+  },
+  {
+    "key": "Excel / 表格结构 / 所需列及其位置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0360",
+        "behavior": "“金额”列后缺少“新单价”列。",
+        "evidence": "“金额”后缺少“新单价”列。"
+      }
+    ],
+    "candidate_id": "C00392"
+  },
+  {
+    "key": "Excel / 表格结构 / 所需列的设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0360",
+        "behavior": "表中缺少“总分”列。",
+        "evidence": "缺少“总分”列。"
+      }
+    ],
+    "candidate_id": "C00393"
+  },
+  {
+    "key": "Excel / 计算结果 / 停车实付金额",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0362",
+        "behavior": "实付金额有8处错误，列举的H5填了56，正确金额为48。",
+        "evidence": "实付金额（条件2）有8处错误，如H5填了56，应为48。"
+      },
+      {
+        "record_id": "R0363",
+        "behavior": "实付金额有21处错误，列举的H5填了8，正确金额为48。",
+        "evidence": "实付金额（条件2）有21处错误，如H5填了8，应为48。"
+      }
+    ],
+    "candidate_id": "C00394"
+  },
+  {
+    "key": "Excel / 计算结果 / 停车应付金额",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0362",
+        "behavior": "应付金额有9处错误，列举的G3填了5，正确金额为0。",
+        "evidence": "应付金额（条件1）有9处错误，如G3填了5，应为0。"
+      },
+      {
+        "record_id": "R0363",
+        "behavior": "应付金额有30处错误，列举的G4填了0，正确金额为10。",
+        "evidence": "应付金额（条件1）有30处错误，如G4填了0，应为10。"
+      }
+    ],
+    "candidate_id": "C00395"
+  },
+  {
+    "key": "Excel / 计算结果 / 工资总额",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0363",
+        "behavior": "工资总额有5处错误，列举的H6填了830，正确金额为780。",
+        "evidence": "工资总额有5处错误，如H6填了830，应为780。"
+      }
+    ],
+    "candidate_id": "C00396"
+  },
+  {
+    "key": "Excel / 计算结果 / 水果调价后金额",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0363",
+        "behavior": "一级水果调价后的金额有9处错误，列举的H3填了200，正确金额为237。",
+        "evidence": "一级水果调价后的金额有9处错误，如H3填了200，应为237。"
+      }
+    ],
+    "candidate_id": "C00397"
+  },
+  {
+    "key": "Excel / 计算结果 / 油费金额",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0363",
+        "behavior": "油费有4处错误，列举的B8为空，应填写9500。",
+        "evidence": "“油品价格计算”油费有4处错误，如B8为空，应为9500。"
+      }
+    ],
+    "candidate_id": "C00398"
+  },
+  {
+    "key": "Excel / 计算结果 / 职务补贴金额",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0362",
+        "behavior": "职务补贴有8处错误，列举的H4填了1000，正确金额为600。",
+        "evidence": "职务补贴有8处错误，如H4填了1000，应为600。"
+      }
+    ],
+    "candidate_id": "C00399"
+  },
+  {
+    "key": "Excel / 计算结果 / 补贴后工资金额",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0362",
+        "behavior": "补贴后工资有8处错误，列举的I4填了4000，正确金额为3600。",
+        "evidence": "补贴后工资有8处错误，如I4填了4000，应为3600。"
+      }
+    ],
+    "candidate_id": "C00400"
+  },
+  {
+    "key": "Excel / 计算结果 / 高工补贴金额",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0363",
+        "behavior": "补贴有5处错误，列举的G6填了200，正确金额为150。",
+        "evidence": "补贴（仅高工加50元）有5处错误，如G6填了200，应为150。"
+      }
+    ],
+    "candidate_id": "C00401"
+  },
+  {
+    "key": "Excel / 调价计算 / 一级水果调价结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0428",
+        "behavior": "一级水果调价后的金额错误，如H3填了200，应为237。",
+        "evidence": "一级水果调价后的金额有9处错误，如H3填了200，应为237。"
+      }
+    ],
+    "candidate_id": "C00402"
+  },
+  {
+    "key": "Excel / 逻辑判断 / 通过条件判定",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0291",
+        "behavior": "通过判定公式缺失或公式错误，原文没有明确是哪一种。",
+        "evidence": "通过判定公式缺失或错误"
+      }
+    ],
+    "candidate_id": "C00403"
+  },
+  {
+    "key": "Excel / 金额计算 / 条件2下的实付金额结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0352",
+        "behavior": "条件2下的实付金额结果错误，例如H3为空，应为5。",
+        "evidence": "实付金额（条件2）有31处错误，如H3为空，应为5。"
+      }
+    ],
+    "candidate_id": "C00404"
+  },
+  {
+    "key": "Excel / 金额计算 / 油费计算结果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0353",
+        "behavior": "油费结果错误，例如B8为空，应为9500。",
+        "evidence": "“油品价格计算”油费有4处错误，如B8为空，应为9500。"
+      }
+    ],
+    "candidate_id": "C00405"
+  },
+  {
+    "key": "Excel / 高级筛选 / 字段标题行设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0379",
+        "behavior": "字段标题放在第2行，正确位置应为第1行",
+        "evidence": "Sheet2字段标题在第2行，应在第1行。"
+      }
+    ],
+    "candidate_id": "C00406"
+  }
+]

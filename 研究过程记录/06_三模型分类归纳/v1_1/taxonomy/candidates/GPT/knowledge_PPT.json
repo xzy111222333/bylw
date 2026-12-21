@@ -1,0 +1,2643 @@
+[
+  {
+    "key": "PPT / 内容编辑 / 副标题完整性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0675",
+        "behavior": "漏掉“企业宣讲&产品推介”副标题。",
+        "evidence": "封面漏“企业宣讲&产品推介”副标题"
+      }
+    ],
+    "candidate_id": "C00001"
+  },
+  {
+    "key": "PPT / 内容编辑 / 图示内容完整性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0696",
+        "behavior": "演示文稿中缺少年代顺序图。",
+        "evidence": "未包含年代顺序图。"
+      }
+    ],
+    "candidate_id": "C00002"
+  },
+  {
+    "key": "PPT / 内容编辑 / 数据说明保留",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0652",
+        "behavior": "没有保留模拟投票数据的说明文字。",
+        "evidence": "6-1 第5页未保留模拟投票数据说明"
+      }
+    ],
+    "candidate_id": "C00003"
+  },
+  {
+    "key": "PPT / 内容编辑 / 目录条目文字",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0696",
+        "behavior": "目录只有编号，缺少四个条目的文字。",
+        "evidence": "目录只有编号，缺四个条目文字。"
+      }
+    ],
+    "candidate_id": "C00004"
+  },
+  {
+    "key": "PPT / 内容编辑 / 说明文字完整性",
+    "count": 5,
+    "examples": [
+      {
+        "record_id": "R0672",
+        "behavior": "缺少编钟说明。",
+        "evidence": "第3页缺编钟说明"
+      },
+      {
+        "record_id": "R0672",
+        "behavior": "缺少课堂模拟数据说明。",
+        "evidence": "第5页缺课堂模拟数据说明"
+      },
+      {
+        "record_id": "R0675",
+        "behavior": "缺少两行业务说明。",
+        "evidence": "第3页缺两行业务说明。"
+      }
+    ],
+    "candidate_id": "C00005"
+  },
+  {
+    "key": "PPT / 图形与图示 / 年代顺序图添加",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0629",
+        "behavior": "演示文稿中缺少年代顺序图。",
+        "evidence": "未包含年代顺序图"
+      }
+    ],
+    "candidate_id": "C00006"
+  },
+  {
+    "key": "PPT / 图形排版 / 图形大小与文字可读性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0643",
+        "behavior": "年代图较小，图中的节点文字不易辨认。",
+        "evidence": "年代图较小，节点文字不易辨认"
+      }
+    ],
+    "candidate_id": "C00007"
+  },
+  {
+    "key": "PPT / 图形排版 / 节点文字换行",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0618",
+        "behavior": "年代图中的文字跨行显示。",
+        "evidence": "第6页年代图文字跨行"
+      }
+    ],
+    "candidate_id": "C00008"
+  },
+  {
+    "key": "PPT / 图形文字排版 / 文字换行",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0625",
+        "behavior": "节点名称出现了换行。",
+        "evidence": "第6页年代图节点文字偏小，名称换行"
+      }
+    ],
+    "candidate_id": "C00009"
+  },
+  {
+    "key": "PPT / 图形文字排版 / 节点文字换行",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0639",
+        "behavior": "年代图节点中的文字出现跨行。",
+        "evidence": "结束页前的年代图节点文字跨行，可加宽节点。"
+      }
+    ],
+    "candidate_id": "C00010"
+  },
+  {
+    "key": "PPT / 图片效果 / 发光效果设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0637",
+        "behavior": "图片未设置要求的18磅黄色发光效果。",
+        "evidence": "第8页图片宽约12.58厘米、左边距约2.92厘米，应为13.5厘米、2厘米，且未设置18磅黄色发光。"
+      }
+    ],
+    "candidate_id": "C00011"
+  },
+  {
+    "key": "PPT / 图片格式 / 图片宽度",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0637",
+        "behavior": "图片宽度约为12.58厘米，未达到要求的13.5厘米。",
+        "evidence": "第8页图片宽约12.58厘米、左边距约2.92厘米，应为13.5厘米、2厘米"
+      }
+    ],
+    "candidate_id": "C00012"
+  },
+  {
+    "key": "PPT / 图片格式 / 图片水平位置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0637",
+        "behavior": "图片左边距约为2.92厘米，而要求为2厘米。",
+        "evidence": "第8页图片宽约12.58厘米、左边距约2.92厘米，应为13.5厘米、2厘米"
+      }
+    ],
+    "candidate_id": "C00013"
+  },
+  {
+    "key": "PPT / 图片设置 / 图片素材选择",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0700",
+        "behavior": "封面误用了章节配图2.png，应使用建筑照片1.png。",
+        "evidence": "封面误用章节配图2.png，应使用建筑照片1.png。"
+      }
+    ],
+    "candidate_id": "C00014"
+  },
+  {
+    "key": "PPT / 图示制作 / 年代顺序图的添加",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0634",
+        "behavior": "演示文稿中缺少年代顺序图。",
+        "evidence": "未包含年代顺序图。"
+      },
+      {
+        "record_id": "R0636",
+        "behavior": "演示文稿中缺少年代顺序图。",
+        "evidence": "未包含年代顺序图。"
+      }
+    ],
+    "candidate_id": "C00015"
+  },
+  {
+    "key": "PPT / 图表 / 分类轴设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0645",
+        "behavior": "横坐标类别只有“票数”，应使用三个文物类别。",
+        "evidence": "横坐标仅为“票数”，\n应改为三个文物类别和一个票数系列。"
+      }
+    ],
+    "candidate_id": "C00016"
+  },
+  {
+    "key": "PPT / 图表 / 删除示例数据系列",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0676",
+        "behavior": "保留了应删除的两组示例数据系列，分别为2.4、4.4、1.8和2、2、3。",
+        "evidence": "投票图保留了2.4、4.4、1.8及2、2、3两组示例系列，应删除。"
+      }
+    ],
+    "candidate_id": "C00017"
+  },
+  {
+    "key": "PPT / 图表 / 图例显示与删除",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0665",
+        "behavior": "未删除图例。",
+        "evidence": "面积图多了全0系列，图例未删除。"
+      }
+    ],
+    "candidate_id": "C00018"
+  },
+  {
+    "key": "PPT / 图表 / 图表数据完整性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0665",
+        "behavior": "漏掉了数据23.72。",
+        "evidence": "预测图数据为0、17.82、19.60、21.56，和年份错位，漏23.72。"
+      }
+    ],
+    "candidate_id": "C00019"
+  },
+  {
+    "key": "PPT / 图表 / 图表数据设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0641",
+        "behavior": "把金瓯永固杯的票数写成了25票，正确票数为20票，导致合计105票，与共100票不一致。",
+        "evidence": "投票表和图把金瓯永固杯写为25票，导致合计105票，与“共100票”不一致，应为20票。"
+      }
+    ],
+    "candidate_id": "C00020"
+  },
+  {
+    "key": "PPT / 图表 / 图表标题设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0656",
+        "behavior": "图表标题仍为“系列1”，没有说明投票内容。",
+        "evidence": "第5页图表标题仍为“系列1”，应改为能说明投票内容的标题。"
+      }
+    ],
+    "candidate_id": "C00021"
+  },
+  {
+    "key": "PPT / 图表 / 图表添加",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0629",
+        "behavior": "第5页缺少图表。",
+        "evidence": "第5页只有评选标题，缺表格和图表"
+      }
+    ],
+    "candidate_id": "C00022"
+  },
+  {
+    "key": "PPT / 图表 / 图表类别设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0665",
+        "behavior": "把“票数”设为唯一类别，没有按三件文物划分类别。",
+        "evidence": "投票图以“票数”为唯一类别并分成三个系列，应改为三件文物类别。"
+      }
+    ],
+    "candidate_id": "C00023"
+  },
+  {
+    "key": "PPT / 图表 / 数据与类别对应关系",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0665",
+        "behavior": "图中的0、17.82、19.60、21.56与年份对应错位。",
+        "evidence": "预测图数据为0、17.82、19.60、21.56，和年份错位，漏23.72。"
+      }
+    ],
+    "candidate_id": "C00024"
+  },
+  {
+    "key": "PPT / 图表 / 数据系列划分",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0665",
+        "behavior": "将投票数据分成了三个系列。",
+        "evidence": "投票图以“票数”为唯一类别并分成三个系列，应改为三件文物类别。"
+      }
+    ],
+    "candidate_id": "C00025"
+  },
+  {
+    "key": "PPT / 图表 / 数据系列管理",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0665",
+        "behavior": "多出了全为0的数据系列。",
+        "evidence": "面积图多了全0系列"
+      },
+      {
+        "record_id": "R0688",
+        "behavior": "投票图中仍保留两个没有数据的多余系列。",
+        "evidence": "投票图仍保留两个无数据的额外系列"
+      }
+    ],
+    "candidate_id": "C00026"
+  },
+  {
+    "key": "PPT / 图表 / 数据系列设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0645",
+        "behavior": "把三件文物分别设成了三个系列，应设为一个票数系列。",
+        "evidence": "投票图把三件文物分为三个系列"
+      }
+    ],
+    "candidate_id": "C00027"
+  },
+  {
+    "key": "PPT / 图表 / 空缺数据处理",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0665",
+        "behavior": "把应留空的2019年增长率设为了0。",
+        "evidence": "交易规模表把2019年增长率填为“空白”，折线图又将其设为0，应真正留空。"
+      }
+    ],
+    "candidate_id": "C00028"
+  },
+  {
+    "key": "PPT / 图表 / 类别名称与数值分离",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0693",
+        "behavior": "把票数45写进类别名称，写成了“千里江山图45”。",
+        "evidence": "图表类别写成“千里江山图45”“曾侯乙编钟35”，把票数混进名称，应把名称与数值分开。"
+      },
+      {
+        "record_id": "R0693",
+        "behavior": "把票数35写进类别名称，写成了“曾侯乙编钟35”。",
+        "evidence": "图表类别写成“千里江山图45”“曾侯乙编钟35”，把票数混进名称，应把名称与数值分开。"
+      }
+    ],
+    "candidate_id": "C00029"
+  },
+  {
+    "key": "PPT / 图表与数据 / 图表数据录入及一致性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0631",
+        "behavior": "图中录入为54票，与表格中的45票不一致，导致图表合计为109票",
+        "evidence": "投票图把《千里江山图》录为54票，表格为45票，图表合计也因此变为109票。"
+      }
+    ],
+    "candidate_id": "C00030"
+  },
+  {
+    "key": "PPT / 图表编辑 / 删除多余数据系列",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0675",
+        "behavior": "投票图除45、35、20外，还保留了2.4、4.4、1.8及2、2、3两组应删除的示例系列。",
+        "evidence": "投票图除45、35、20外，还保留2.4、4.4、1.8及2、2、3两组示例系列，应删除。"
+      }
+    ],
+    "candidate_id": "C00031"
+  },
+  {
+    "key": "PPT / 图表编辑 / 删除多余的数据系列",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0680",
+        "behavior": "投票图中仍保留了两组默认示例系列。",
+        "evidence": "投票图还保留了两组默认示例系列，\n应删除。"
+      }
+    ],
+    "candidate_id": "C00032"
+  },
+  {
+    "key": "PPT / 图表编辑 / 图例位置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0652",
+        "behavior": "图例放在了图表底部，没有放在顶部。",
+        "evidence": "第5页组合图图例在底部，应置顶"
+      }
+    ],
+    "candidate_id": "C00033"
+  },
+  {
+    "key": "PPT / 图表编辑 / 数据标签显示",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0652",
+        "behavior": "预测柱形没有显示数值标签，要求显示保留两位小数的数值标签。",
+        "evidence": "第9页预测柱形为黄色且无数值标签，应为RGB(0,112,96)并显示两位小数标签。"
+      }
+    ],
+    "candidate_id": "C00034"
+  },
+  {
+    "key": "PPT / 图表编辑 / 数据系列划分",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0703",
+        "behavior": "把三件文物拆成了三个数据系列。",
+        "evidence": "投票图把三件文物拆成三个系列"
+      }
+    ],
+    "candidate_id": "C00035"
+  },
+  {
+    "key": "PPT / 图表编辑 / 数据系列删除",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0651",
+        "behavior": "投票图中多保留了两个不需要的数据系列。",
+        "evidence": "投票图还保留了两个不需要的额外系列，应删去。"
+      }
+    ],
+    "candidate_id": "C00036"
+  },
+  {
+    "key": "PPT / 图表编辑 / 数据系列填充颜色",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0652",
+        "behavior": "预测柱形使用了黄色，没有使用指定的RGB(0,112,96)颜色。",
+        "evidence": "第9页预测柱形为黄色且无数值标签，应为RGB(0,112,96)并显示两位小数标签。"
+      }
+    ],
+    "candidate_id": "C00037"
+  },
+  {
+    "key": "PPT / 图表编辑 / 文物名称准确性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0662",
+        "behavior": "把“金瓯永固杯”写成了“金瓯永固瓶”。",
+        "evidence": "第4页和图表把“金瓯永固杯”写成“金瓯永固瓶”"
+      }
+    ],
+    "candidate_id": "C00038"
+  },
+  {
+    "key": "PPT / 图表编辑 / 横坐标分类标签",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0703",
+        "behavior": "横坐标只有“票数”这一项。",
+        "evidence": "横坐标仅为“票数”。"
+      }
+    ],
+    "candidate_id": "C00039"
+  },
+  {
+    "key": "PPT / 图表编辑 / 次坐标轴主要单位设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0652",
+        "behavior": "次纵坐标的主要刻度间隔没有固定为5%。",
+        "evidence": "次纵坐标未固定0～30%及5%主要单位。"
+      }
+    ],
+    "candidate_id": "C00040"
+  },
+  {
+    "key": "PPT / 图表编辑 / 次坐标轴范围设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0652",
+        "behavior": "次纵坐标的范围没有固定为0～30%。",
+        "evidence": "次纵坐标未固定0～30%及5%主要单位。"
+      }
+    ],
+    "candidate_id": "C00041"
+  },
+  {
+    "key": "PPT / 图表编辑 / 类别名称与数值的区分",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0634",
+        "behavior": "把票数20写进了文物名称，类别名称写成了“金瓯永固杯20”。",
+        "evidence": "图表第三个类别写成“金瓯永固杯20”，把票数混进名称。"
+      }
+    ],
+    "candidate_id": "C00042"
+  },
+  {
+    "key": "PPT / 图表编辑 / 类别名称的设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0636",
+        "behavior": "三个类别都写成了“票数”，没有分别填写三件文物的名称。",
+        "evidence": "第5页图表的三个类别均写成“票数”，应分别为三件文物的名称。"
+      }
+    ],
+    "candidate_id": "C00043"
+  },
+  {
+    "key": "PPT / 图表设置 / 次纵坐标轴主要单位",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0619",
+        "behavior": "次纵坐标的主要单位未按5%固定设置。",
+        "evidence": "第5页组合图次纵坐标未固定为0～30%、主要单位5%。"
+      }
+    ],
+    "candidate_id": "C00044"
+  },
+  {
+    "key": "PPT / 图表设置 / 次纵坐标轴范围",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0619",
+        "behavior": "次纵坐标的范围未固定为0～30%。",
+        "evidence": "第5页组合图次纵坐标未固定为0～30%、主要单位5%。"
+      }
+    ],
+    "candidate_id": "C00045"
+  },
+  {
+    "key": "PPT / 图表设置 / 纵坐标轴主要单位",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0619",
+        "behavior": "纵坐标的主要单位未按5固定设置。",
+        "evidence": "第9页纵坐标未固定为0～25、主要单位5。"
+      }
+    ],
+    "candidate_id": "C00046"
+  },
+  {
+    "key": "PPT / 图表设置 / 纵坐标轴范围",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0619",
+        "behavior": "纵坐标的范围未固定为0～25。",
+        "evidence": "第9页纵坐标未固定为0～25、主要单位5。"
+      }
+    ],
+    "candidate_id": "C00047"
+  },
+  {
+    "key": "PPT / 多媒体 / 音频添加",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0642",
+        "behavior": "第2页未附音频。",
+        "evidence": "第2页未附音频"
+      }
+    ],
+    "candidate_id": "C00048"
+  },
+  {
+    "key": "PPT / 字体格式 / 字号",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0676",
+        "behavior": "字号设置为96磅，应为88磅。",
+        "evidence": "封面COMPANY和PROFILE为96、80磅，应为88、72磅。"
+      },
+      {
+        "record_id": "R0676",
+        "behavior": "字号设置为80磅，应为72磅。",
+        "evidence": "封面COMPANY和PROFILE为96、80磅，应为88、72磅。"
+      },
+      {
+        "record_id": "R0676",
+        "behavior": "字号设置为24磅，应为20磅。",
+        "evidence": "章节说明24磅、标题54磅，应为20、60磅。"
+      }
+    ],
+    "candidate_id": "C00049"
+  },
+  {
+    "key": "PPT / 字体格式 / 字号设置",
+    "count": 10,
+    "examples": [
+      {
+        "record_id": "R0694",
+        "behavior": "应设为88磅的英文设成了60磅。",
+        "evidence": "封面英文统一为60磅，应分别为88、72磅"
+      },
+      {
+        "record_id": "R0694",
+        "behavior": "应设为72磅的英文设成了60磅。",
+        "evidence": "封面英文统一为60磅，应分别为88、72磅"
+      },
+      {
+        "record_id": "R0703",
+        "behavior": "字号设为24磅，应为28磅。",
+        "evidence": "副标题“产品推介”写成“产品介绍”，字号24磅，应为28磅。"
+      }
+    ],
+    "candidate_id": "C00050"
+  },
+  {
+    "key": "PPT / 对象排版 / 对象拆分",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0667",
+        "behavior": "将主讲人和部门写在同一个圆角矩形中，应分成两个圆角矩形。",
+        "evidence": "封面主讲人和部门写在同一圆角矩形中，应按要求分成两个。"
+      }
+    ],
+    "candidate_id": "C00051"
+  },
+  {
+    "key": "PPT / 对象排版 / 文字与图片的位置安排",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0630",
+        "behavior": "说明文字压在两张图片上，文字与图片发生重叠。",
+        "evidence": "第4页说明文字压在两张图片上。"
+      }
+    ],
+    "candidate_id": "C00052"
+  },
+  {
+    "key": "PPT / 对象格式 / 对象宽度",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0658",
+        "behavior": "蓝色标题区宽度约为15.85厘米，应为21.61厘米。",
+        "evidence": "蓝色标题区约15.85×3.86厘米，\n应按要求设为21.61×6.42厘米。"
+      }
+    ],
+    "candidate_id": "C00053"
+  },
+  {
+    "key": "PPT / 对象格式 / 对象高度",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0658",
+        "behavior": "蓝色标题区高度约为3.86厘米，应为6.42厘米。",
+        "evidence": "蓝色标题区约15.85×3.86厘米，\n应按要求设为21.61×6.42厘米。"
+      }
+    ],
+    "candidate_id": "C00054"
+  },
+  {
+    "key": "PPT / 幻灯片内容 / 分栏说明文字完整性",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0641",
+        "behavior": "缺少左栏的业务说明文字。",
+        "evidence": "第4页缺左右两栏业务说明，仅保留标题及图片。"
+      },
+      {
+        "record_id": "R0641",
+        "behavior": "缺少右栏的业务说明文字。",
+        "evidence": "第4页缺左右两栏业务说明，仅保留标题及图片。"
+      }
+    ],
+    "candidate_id": "C00055"
+  },
+  {
+    "key": "PPT / 幻灯片内容 / 图示内容完整性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0680",
+        "behavior": "演示文稿中缺少年代顺序图。",
+        "evidence": "未包含年代顺序图。"
+      }
+    ],
+    "candidate_id": "C00056"
+  },
+  {
+    "key": "PPT / 幻灯片内容 / 图示完整性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0662",
+        "behavior": "未包含年代顺序图。",
+        "evidence": "未包含年代顺序图。"
+      }
+    ],
+    "candidate_id": "C00057"
+  },
+  {
+    "key": "PPT / 幻灯片内容 / 封面文字完整性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0630",
+        "behavior": "封面缺少PROFILE文字。",
+        "evidence": "封面缺PROFILE"
+      }
+    ],
+    "candidate_id": "C00058"
+  },
+  {
+    "key": "PPT / 幻灯片内容 / 封面标题填写",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0629",
+        "behavior": "封面没有填写标题。",
+        "evidence": "封面没有填写标题"
+      },
+      {
+        "record_id": "R0630",
+        "behavior": "封面没有填写标题。",
+        "evidence": "封面没有填写标题。"
+      },
+      {
+        "record_id": "R0657",
+        "behavior": "封面没有填写标题。",
+        "evidence": "封面未填写标题。"
+      }
+    ],
+    "candidate_id": "C00059"
+  },
+  {
+    "key": "PPT / 幻灯片内容 / 数据说明填写",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0630",
+        "behavior": "第5页缺少模拟投票数据说明。",
+        "evidence": "第5页缺模拟投票数据说明。"
+      }
+    ],
+    "candidate_id": "C00060"
+  },
+  {
+    "key": "PPT / 幻灯片内容 / 数据说明完整性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0658",
+        "behavior": "缺少课堂模拟数据说明。",
+        "evidence": "第5页缺课堂模拟数据说明。"
+      }
+    ],
+    "candidate_id": "C00061"
+  },
+  {
+    "key": "PPT / 幻灯片内容 / 文字内容准确性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0665",
+        "behavior": "把“企业宣讲”写成了“企业产品”。",
+        "evidence": "封面“企业宣讲”写成“企业产品”。"
+      }
+    ],
+    "candidate_id": "C00062"
+  },
+  {
+    "key": "PPT / 幻灯片内容 / 标题填写",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0645",
+        "behavior": "封面标题为空，缺少标题内容。",
+        "evidence": "封面标题为空。"
+      }
+    ],
+    "candidate_id": "C00063"
+  },
+  {
+    "key": "PPT / 幻灯片内容 / 正文与图表完整性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0630",
+        "behavior": "第5～9页存在正文或图表缺失的问题。",
+        "evidence": "第5～9页缺正文或图表"
+      }
+    ],
+    "candidate_id": "C00064"
+  },
+  {
+    "key": "PPT / 幻灯片内容 / 母版提示文字清理",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0665",
+        "behavior": "正文中保留了母版提示文字。",
+        "evidence": "第2、5、6页正文中保留了“单击此处编辑母版标题样式”等提示文字"
+      },
+      {
+        "record_id": "R0665",
+        "behavior": "正文中保留了母版提示文字。",
+        "evidence": "第2、5、6页正文中保留了“单击此处编辑母版标题样式”等提示文字"
+      },
+      {
+        "record_id": "R0665",
+        "behavior": "正文中保留了母版提示文字。",
+        "evidence": "第2、5、6页正文中保留了“单击此处编辑母版标题样式”等提示文字"
+      }
+    ],
+    "candidate_id": "C00065"
+  },
+  {
+    "key": "PPT / 幻灯片内容 / 页面内容完整性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0630",
+        "behavior": "第4页只有标题，缺少标题以外的内容。",
+        "evidence": "《作业1》第4页只有标题"
+      }
+    ],
+    "candidate_id": "C00066"
+  },
+  {
+    "key": "PPT / 幻灯片内容 / 页面标题填写",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0665",
+        "behavior": "缺少实际页面标题。",
+        "evidence": "第5、6页缺实际页面标题"
+      },
+      {
+        "record_id": "R0665",
+        "behavior": "缺少实际页面标题。",
+        "evidence": "第5、6页缺实际页面标题"
+      }
+    ],
+    "candidate_id": "C00067"
+  },
+  {
+    "key": "PPT / 幻灯片切换 / 淡出切换统一应用",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0665",
+        "behavior": "没有统一应用淡出切换效果。",
+        "evidence": "未统一应用模板背景和淡出切换。"
+      }
+    ],
+    "candidate_id": "C00068"
+  },
+  {
+    "key": "PPT / 幻灯片切换 / 统一设置淡出切换",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0652",
+        "behavior": "全稿没有统一设置为淡出切换效果。",
+        "evidence": "全稿未统一设置淡出切换。"
+      }
+    ],
+    "candidate_id": "C00069"
+  },
+  {
+    "key": "PPT / 幻灯片切换 / 统一设置淡出效果",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0630",
+        "behavior": "没有统一设置淡出切换效果。",
+        "evidence": "也未统一设置淡出切换。"
+      }
+    ],
+    "candidate_id": "C00070"
+  },
+  {
+    "key": "PPT / 幻灯片制作 / 业务内容的完整性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0636",
+        "behavior": "缺少第4页的两栏业务内容。",
+        "evidence": "缺第4页两栏业务内容和第11页结束页。"
+      }
+    ],
+    "candidate_id": "C00071"
+  },
+  {
+    "key": "PPT / 幻灯片制作 / 结束页的添加",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0636",
+        "behavior": "缺少第11页结束页。",
+        "evidence": "缺第4页两栏业务内容和第11页结束页。"
+      }
+    ],
+    "candidate_id": "C00072"
+  },
+  {
+    "key": "PPT / 幻灯片母版 / 标题区保存到对应母版",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0686",
+        "behavior": "蓝色标题区直接放在各页面中，没有保存到对应母版。",
+        "evidence": "6-2 第3、4页及结束页的背景、蓝色标题区和正文角标直接放在页面中，未保存到对应母版。"
+      }
+    ],
+    "candidate_id": "C00073"
+  },
+  {
+    "key": "PPT / 幻灯片母版 / 标题区设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0637",
+        "behavior": "蓝色标题区直接放在幻灯片页面中，没有按要求在母版中设置。",
+        "evidence": "章节背景、蓝色标题区及正文角标均直接放在页面中，\n未按要求编辑章节和正文母版。"
+      }
+    ],
+    "candidate_id": "C00074"
+  },
+  {
+    "key": "PPT / 幻灯片母版 / 标题字号",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0658",
+        "behavior": "标题字号设为44磅，应为60磅。",
+        "evidence": "章节母版标题为44磅、说明为18磅，应分别为60磅、20磅。"
+      }
+    ],
+    "candidate_id": "C00075"
+  },
+  {
+    "key": "PPT / 幻灯片母版 / 正文母版编辑",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0694",
+        "behavior": "装饰直接放在幻灯片页面中，未完成正文母版编辑。",
+        "evidence": "第3、4页及结束页装饰直接放在页面中，未完成章节和正文母版编辑。"
+      }
+    ],
+    "candidate_id": "C00076"
+  },
+  {
+    "key": "PPT / 幻灯片母版 / 正文角标保存到对应母版",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0686",
+        "behavior": "正文角标直接放在各页面中，没有保存到对应母版。",
+        "evidence": "6-2 第3、4页及结束页的背景、蓝色标题区和正文角标直接放在页面中，未保存到对应母版。"
+      }
+    ],
+    "candidate_id": "C00077"
+  },
+  {
+    "key": "PPT / 幻灯片母版 / 正文角标设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0637",
+        "behavior": "正文角标直接放在幻灯片页面中，没有按要求在正文母版中设置。",
+        "evidence": "章节背景、蓝色标题区及正文角标均直接放在页面中，\n未按要求编辑章节和正文母版。"
+      }
+    ],
+    "candidate_id": "C00078"
+  },
+  {
+    "key": "PPT / 幻灯片母版 / 正文页母版装饰设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0696",
+        "behavior": "把正文页装饰直接放在页面中，没有在对应母版中完成装饰设置。",
+        "evidence": "章节和正文装饰直接放在页面中，未完成对应母版编辑"
+      }
+    ],
+    "candidate_id": "C00079"
+  },
+  {
+    "key": "PPT / 幻灯片母版 / 母版中的图片设置",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0655",
+        "behavior": "图片直接放在第3页中，未按要求保存到母版中。",
+        "evidence": "第3页、正文页及结束页的图片和装饰均直接放在页面中，未保存为要求的章节和正文母版。"
+      },
+      {
+        "record_id": "R0655",
+        "behavior": "图片直接放在正文页中，未按要求保存到母版中。",
+        "evidence": "第3页、正文页及结束页的图片和装饰均直接放在页面中，未保存为要求的章节和正文母版。"
+      },
+      {
+        "record_id": "R0655",
+        "behavior": "图片直接放在结束页中，未按要求保存到母版中。",
+        "evidence": "第3页、正文页及结束页的图片和装饰均直接放在页面中，未保存为要求的章节和正文母版。"
+      }
+    ],
+    "candidate_id": "C00080"
+  },
+  {
+    "key": "PPT / 幻灯片母版 / 母版中的装饰设置",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0655",
+        "behavior": "装饰直接放在第3页中，未按要求保存到母版中。",
+        "evidence": "第3页、正文页及结束页的图片和装饰均直接放在页面中，未保存为要求的章节和正文母版。"
+      },
+      {
+        "record_id": "R0655",
+        "behavior": "装饰直接放在正文页中，未按要求保存到母版中。",
+        "evidence": "第3页、正文页及结束页的图片和装饰均直接放在页面中，未保存为要求的章节和正文母版。"
+      },
+      {
+        "record_id": "R0655",
+        "behavior": "装饰直接放在结束页中，未按要求保存到母版中。",
+        "evidence": "第3页、正文页及结束页的图片和装饰均直接放在页面中，未保存为要求的章节和正文母版。"
+      }
+    ],
+    "candidate_id": "C00081"
+  },
+  {
+    "key": "PPT / 幻灯片母版 / 母版图片设置",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0665",
+        "behavior": "图片直接放在页面中，没有保存到章节母版。",
+        "evidence": "章节和正文的图片、蓝色标题区、角标直接放在页面中，未保存到对应母版。"
+      },
+      {
+        "record_id": "R0665",
+        "behavior": "图片直接放在页面中，没有保存到正文母版。",
+        "evidence": "章节和正文的图片、蓝色标题区、角标直接放在页面中，未保存到对应母版。"
+      },
+      {
+        "record_id": "R0666",
+        "behavior": "图片直接放在页面中，未在对应母版中完成设置。",
+        "evidence": "图片、标题区及角标直接放在页面中，\n未完成章节和正文母版编辑。"
+      }
+    ],
+    "candidate_id": "C00082"
+  },
+  {
+    "key": "PPT / 幻灯片母版 / 母版标题区设置",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0665",
+        "behavior": "蓝色标题区直接放在页面中，没有保存到章节母版。",
+        "evidence": "章节和正文的图片、蓝色标题区、角标直接放在页面中，未保存到对应母版。"
+      },
+      {
+        "record_id": "R0665",
+        "behavior": "蓝色标题区直接放在页面中，没有保存到正文母版。",
+        "evidence": "章节和正文的图片、蓝色标题区、角标直接放在页面中，未保存到对应母版。"
+      },
+      {
+        "record_id": "R0666",
+        "behavior": "标题区直接放在页面中，未在对应母版中完成设置。",
+        "evidence": "图片、标题区及角标直接放在页面中，\n未完成章节和正文母版编辑。"
+      }
+    ],
+    "candidate_id": "C00083"
+  },
+  {
+    "key": "PPT / 幻灯片母版 / 母版角标设置",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0665",
+        "behavior": "角标直接放在页面中，没有保存到章节母版。",
+        "evidence": "章节和正文的图片、蓝色标题区、角标直接放在页面中，未保存到对应母版。"
+      },
+      {
+        "record_id": "R0665",
+        "behavior": "角标直接放在页面中，没有保存到正文母版。",
+        "evidence": "章节和正文的图片、蓝色标题区、角标直接放在页面中，未保存到对应母版。"
+      },
+      {
+        "record_id": "R0666",
+        "behavior": "角标直接放在页面中，未在对应母版中完成设置。",
+        "evidence": "图片、标题区及角标直接放在页面中，\n未完成章节和正文母版编辑。"
+      }
+    ],
+    "candidate_id": "C00084"
+  },
+  {
+    "key": "PPT / 幻灯片母版 / 版式图片设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0639",
+        "behavior": "图片直接放在幻灯片页面中，没有保存在对应的母版版式中。",
+        "evidence": "第3、4页和结束页的图片、蓝色标题区、角标均直接放在页面中，对应版式未保存这些装饰，\n未完成要求的母版编辑。"
+      }
+    ],
+    "candidate_id": "C00085"
+  },
+  {
+    "key": "PPT / 幻灯片母版 / 版式应用",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0622",
+        "behavior": "使用了封面版式。",
+        "evidence": "章节页和结束页用了封面版式"
+      }
+    ],
+    "candidate_id": "C00086"
+  },
+  {
+    "key": "PPT / 幻灯片母版 / 版式标题区设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0639",
+        "behavior": "蓝色标题区直接放在幻灯片页面中，没有保存在对应的母版版式中。",
+        "evidence": "第3、4页和结束页的图片、蓝色标题区、角标均直接放在页面中，对应版式未保存这些装饰，\n未完成要求的母版编辑。"
+      }
+    ],
+    "candidate_id": "C00087"
+  },
+  {
+    "key": "PPT / 幻灯片母版 / 版式编辑",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0622",
+        "behavior": "角标直接放在页面上，未按要求编辑“节标题”和“仅标题”版式。",
+        "evidence": "正文角标直接放在页面上，\n未按要求编辑“节标题”和“仅标题”版式。"
+      }
+    ],
+    "candidate_id": "C00088"
+  },
+  {
+    "key": "PPT / 幻灯片母版 / 版式角标设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0639",
+        "behavior": "角标直接放在幻灯片页面中，没有保存在对应的母版版式中。",
+        "evidence": "第3、4页和结束页的图片、蓝色标题区、角标均直接放在页面中，对应版式未保存这些装饰，\n未完成要求的母版编辑。"
+      }
+    ],
+    "candidate_id": "C00089"
+  },
+  {
+    "key": "PPT / 幻灯片母版 / 章节母版编辑",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0694",
+        "behavior": "装饰直接放在幻灯片页面中，未完成章节母版编辑。",
+        "evidence": "第3、4页及结束页装饰直接放在页面中，未完成章节和正文母版编辑。"
+      }
+    ],
+    "candidate_id": "C00090"
+  },
+  {
+    "key": "PPT / 幻灯片母版 / 章节背景设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0637",
+        "behavior": "章节背景直接放在幻灯片页面中，没有按要求在母版中设置。",
+        "evidence": "章节背景、蓝色标题区及正文角标均直接放在页面中，\n未按要求编辑章节和正文母版。"
+      }
+    ],
+    "candidate_id": "C00091"
+  },
+  {
+    "key": "PPT / 幻灯片母版 / 章节页母版装饰设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0696",
+        "behavior": "把章节页装饰直接放在页面中，没有在对应母版中完成装饰设置。",
+        "evidence": "章节和正文装饰直接放在页面中，未完成对应母版编辑"
+      }
+    ],
+    "candidate_id": "C00092"
+  },
+  {
+    "key": "PPT / 幻灯片母版 / 背景保存到对应母版",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0686",
+        "behavior": "背景直接放在各页面中，没有保存到对应母版。",
+        "evidence": "6-2 第3、4页及结束页的背景、蓝色标题区和正文角标直接放在页面中，未保存到对应母版。"
+      }
+    ],
+    "candidate_id": "C00093"
+  },
+  {
+    "key": "PPT / 幻灯片母版 / 说明文字字号",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0658",
+        "behavior": "说明文字字号设为18磅，应为20磅。",
+        "evidence": "章节母版标题为44磅、说明为18磅，应分别为60磅、20磅。"
+      }
+    ],
+    "candidate_id": "C00094"
+  },
+  {
+    "key": "PPT / 幻灯片母版 / 通过指定母版设置角标",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0672",
+        "behavior": "角标直接放在幻灯片页面中，没有编辑要求的“仅标题”母版。",
+        "evidence": "第4页角标直接放在页面中，未编辑要求的“仅标题”母版。"
+      }
+    ],
+    "candidate_id": "C00095"
+  },
+  {
+    "key": "PPT / 幻灯片版式 / 定制版式应用",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0666",
+        "behavior": "使用了未定制的“标题和内容”版式。",
+        "evidence": "第3、4页及结束页均使用未定制的“标题和内容”版式"
+      },
+      {
+        "record_id": "R0666",
+        "behavior": "使用了未定制的“标题和内容”版式。",
+        "evidence": "第3、4页及结束页均使用未定制的“标题和内容”版式"
+      },
+      {
+        "record_id": "R0666",
+        "behavior": "使用了未定制的“标题和内容”版式。",
+        "evidence": "第3、4页及结束页均使用未定制的“标题和内容”版式"
+      }
+    ],
+    "candidate_id": "C00096"
+  },
+  {
+    "key": "PPT / 幻灯片版式 / 版式选择",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0637",
+        "behavior": "指定页面全部使用了Blank空白版式。",
+        "evidence": "指定页面主要内容齐全，但全部使用Blank版式"
+      },
+      {
+        "record_id": "R0639",
+        "behavior": "结束页套用了正文的“仅标题”版式。",
+        "evidence": "结束页套用了正文“仅标题”版式。"
+      },
+      {
+        "record_id": "R0655",
+        "behavior": "结束页错误地使用了正文版式。",
+        "evidence": "结束页用了正文版式"
+      }
+    ],
+    "candidate_id": "C00097"
+  },
+  {
+    "key": "PPT / 幻灯片版式 / 章节样式套用",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0696",
+        "behavior": "结束页没有套用蓝白章节样式。",
+        "evidence": "结束页也未套用蓝白章节样式。"
+      }
+    ],
+    "candidate_id": "C00098"
+  },
+  {
+    "key": "PPT / 幻灯片管理 / 幻灯片排序",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0665",
+        "behavior": "第5页和第6页的先后顺序颠倒了。",
+        "evidence": "第5、6页顺序颠倒。"
+      }
+    ],
+    "candidate_id": "C00099"
+  },
+  {
+    "key": "PPT / 幻灯片管理 / 结束页完整性",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0630",
+        "behavior": "缺少要求中的第11页“感谢观看”结束页。",
+        "evidence": "缺要求中的第11页“感谢观看”结束页。"
+      },
+      {
+        "record_id": "R0678",
+        "behavior": "缺少要求中的第11页“感谢观看”结束页。",
+        "evidence": "缺要求中的第11页“感谢观看”结束页。"
+      },
+      {
+        "record_id": "R0685",
+        "behavior": "缺少要求中的第11页“感谢观看”结束页。",
+        "evidence": "6-2 已完成第1～4页，缺要求中的第11页“感谢观看”结束页。"
+      }
+    ],
+    "candidate_id": "C00100"
+  },
+  {
+    "key": "PPT / 幻灯片组织 / 内容顺序",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0667",
+        "behavior": "把“感谢观看”排在评选及年代图之前，应移到最后。",
+        "evidence": "“感谢观看”排在评选及年代图之前，应移到最后。"
+      }
+    ],
+    "candidate_id": "C00101"
+  },
+  {
+    "key": "PPT / 幻灯片编辑 / 页面顺序",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0633",
+        "behavior": "年代图放在“感谢观看”页面之后，页面顺序不正确",
+        "evidence": "年代图放在“感谢观看”之后，应调整页面顺序。"
+      }
+    ],
+    "candidate_id": "C00102"
+  },
+  {
+    "key": "PPT / 幻灯片设计 / 模板背景应用",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0665",
+        "behavior": "没有统一应用模板背景。",
+        "evidence": "未统一应用模板背景和淡出切换。"
+      }
+    ],
+    "candidate_id": "C00103"
+  },
+  {
+    "key": "PPT / 形状格式 / 形状填充的RGB颜色设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0644",
+        "behavior": "矩形填充颜色为RGB(0,176,240)，与要求的RGB(143,170,220)不符。",
+        "evidence": "章节页蓝色矩形填充为RGB(0,176,240)，应按要求改为RGB(143,170,220)。"
+      }
+    ],
+    "candidate_id": "C00104"
+  },
+  {
+    "key": "PPT / 放映与预览 / 放映效果核对",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0627",
+        "behavior": "预览中缺少“万事通”和“企业宣讲＆产品推介”。",
+        "evidence": "预览缺“万事通”和“企业宣讲＆产品推介”"
+      }
+    ],
+    "candidate_id": "C00105"
+  },
+  {
+    "key": "PPT / 数据录入 / 票数准确性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0662",
+        "behavior": "票数录为3.5，应为20。",
+        "evidence": "该文物票数录为3.5，应为20。"
+      }
+    ],
+    "candidate_id": "C00106"
+  },
+  {
+    "key": "PPT / 文字内容 / 内容说明",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0671",
+        "behavior": "第5页缺少课堂模拟数据说明。",
+        "evidence": "第5页缺课堂模拟数据说明。"
+      }
+    ],
+    "candidate_id": "C00107"
+  },
+  {
+    "key": "PPT / 文字排版 / 标题换行",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0619",
+        "behavior": "长标题的最后一个字单独排在下一行。",
+        "evidence": "封面长标题末字单独换行。"
+      }
+    ],
+    "candidate_id": "C00108"
+  },
+  {
+    "key": "PPT / 文字排版 / 英文单词换行",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0618",
+        "behavior": "英文单词COMPANY被拆到不同行显示。",
+        "evidence": "封面 COMPANY 断行。"
+      }
+    ],
+    "candidate_id": "C00109"
+  },
+  {
+    "key": "PPT / 文字格式 / 字体",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0625",
+        "behavior": "标题用了微软雅黑，应使用黑体。",
+        "evidence": "第3页标题用了微软雅黑、说明文字17磅，应为黑体60磅、微软雅黑20磅。"
+      }
+    ],
+    "candidate_id": "C00110"
+  },
+  {
+    "key": "PPT / 文字格式 / 字体与字号设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0626",
+        "behavior": "使用了Candara Light，标题和副标题应分别设为Calibri Light 88磅、72磅。",
+        "evidence": "并用了Candara Light，应分别设Calibri Light 88磅、72磅。"
+      }
+    ],
+    "candidate_id": "C00111"
+  },
+  {
+    "key": "PPT / 文字格式 / 字体颜色",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0701",
+        "behavior": "文字设为黑色，应为白色。",
+        "evidence": "章节和结束页标题为黑色54磅，应为白色黑体60磅。"
+      },
+      {
+        "record_id": "R0701",
+        "behavior": "文字设为黑色，应为白色。",
+        "evidence": "章节和结束页标题为黑色54磅，应为白色黑体60磅。"
+      }
+    ],
+    "candidate_id": "C00112"
+  },
+  {
+    "key": "PPT / 文字格式 / 字号",
+    "count": 7,
+    "examples": [
+      {
+        "record_id": "R0625",
+        "behavior": "年代图的节点文字偏小。",
+        "evidence": "第6页年代图节点文字偏小"
+      },
+      {
+        "record_id": "R0625",
+        "behavior": "说明文字用了17磅，应为20磅。",
+        "evidence": "第3页标题用了微软雅黑、说明文字17磅，应为黑体60磅、微软雅黑20磅。"
+      },
+      {
+        "record_id": "R0701",
+        "behavior": "字号设为54磅，应为36磅。",
+        "evidence": "目录标题54磅、编号32磅，应为36、20磅。"
+      }
+    ],
+    "candidate_id": "C00113"
+  },
+  {
+    "key": "PPT / 文字格式 / 字号设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0700",
+        "behavior": "主标题字号偏小，未达到要求的60磅。",
+        "evidence": "封面主标题偏小，应按要求设为微软雅黑60磅。"
+      }
+    ],
+    "candidate_id": "C00114"
+  },
+  {
+    "key": "PPT / 文字格式 / 英文字体设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0675",
+        "behavior": "英文使用了微软雅黑，要求使用Calibri Light。",
+        "evidence": "封面英文用了微软雅黑，\n应改为Calibri Light。"
+      }
+    ],
+    "candidate_id": "C00115"
+  },
+  {
+    "key": "PPT / 文字编辑 / 书名号",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0672",
+        "behavior": "《千里江山图》漏加书名号。",
+        "evidence": "第2页《千里江山图》漏书名号"
+      }
+    ],
+    "candidate_id": "C00116"
+  },
+  {
+    "key": "PPT / 文字编辑 / 书名号使用",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0618",
+        "behavior": "《千里江山图》的名称漏了书名号。",
+        "evidence": "第2页《千里江山图》漏书名号。"
+      },
+      {
+        "record_id": "R0695",
+        "behavior": "作品名称缺少书名号。",
+        "evidence": "第2页《千里江山图》漏书名号"
+      }
+    ],
+    "candidate_id": "C00117"
+  },
+  {
+    "key": "PPT / 文字编辑 / 引号使用",
+    "count": 6,
+    "examples": [
+      {
+        "record_id": "R0643",
+        "behavior": "业务说明缺少左引号。",
+        "evidence": "第3页业务说明缺左引号"
+      },
+      {
+        "record_id": "R0643",
+        "behavior": "第4页末尾多了一个右引号。",
+        "evidence": "第4页末尾多右引号"
+      },
+      {
+        "record_id": "R0645",
+        "behavior": "第一条业务说明缺少左引号。",
+        "evidence": "6-2 第3页第一条业务说明缺左引号。"
+      }
+    ],
+    "candidate_id": "C00118"
+  },
+  {
+    "key": "PPT / 文字编辑 / 引号完整性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0672",
+        "behavior": "多处业务名称缺少左引号。",
+        "evidence": "第3、4页多处业务名称缺左引号。"
+      }
+    ],
+    "candidate_id": "C00119"
+  },
+  {
+    "key": "PPT / 文字编辑 / 文字内容准确性",
+    "count": 6,
+    "examples": [
+      {
+        "record_id": "R0618",
+        "behavior": "把“互联网+教育+产业”写成了“互联网+教育+企业”。",
+        "evidence": "第3页将“互联网+教育+产业”写成“互联网+教育+企业”。"
+      },
+      {
+        "record_id": "R0643",
+        "behavior": "把“产品推介”写成了“文化推荐”。",
+        "evidence": "封面把“产品推介”写成“文化推荐”"
+      },
+      {
+        "record_id": "R0667",
+        "behavior": "把“最高成就”写成了“最高技术”。",
+        "evidence": "“最高成就”写成“最高技术”"
+      }
+    ],
+    "candidate_id": "C00120"
+  },
+  {
+    "key": "PPT / 文字编辑 / 文字准确性",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0650",
+        "behavior": "把“铸造”写成了“锻造”。",
+        "evidence": "编钟说明中“铸造”写成“锻造”"
+      },
+      {
+        "record_id": "R0650",
+        "behavior": "把“器物”写成了“信物”。",
+        "evidence": "金瓯永固杯说明中“器物”写成“信物”。"
+      },
+      {
+        "record_id": "R0696",
+        "behavior": "把“技术的最高成就”写成了“技术在最高成就”，将“的”错写为“在”。",
+        "evidence": "第3页“技术的最高成就”写成“技术在最高成就”"
+      }
+    ],
+    "candidate_id": "C00121"
+  },
+  {
+    "key": "PPT / 文字编辑 / 文字完整性",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0650",
+        "behavior": "“三位一体解决方案”中漏写了“解决”二字。",
+        "evidence": "6-2 第3页“三位一体解决方案”漏“解决”二字"
+      },
+      {
+        "record_id": "R0689",
+        "behavior": "“互联网+实践”后漏写了“教学”二字。",
+        "evidence": "第3页“互联网+实践”后漏“教学”二字"
+      },
+      {
+        "record_id": "R0696",
+        "behavior": "说明文字写到“国泰民安的”就结束了，漏掉了“祖传器物”。",
+        "evidence": "第4页说明停在“国泰民安的”，漏“祖传器物”。"
+      }
+    ],
+    "candidate_id": "C00122"
+  },
+  {
+    "key": "PPT / 文字编辑 / 标点符号",
+    "count": 5,
+    "examples": [
+      {
+        "record_id": "R0623",
+        "behavior": "两条业务说明末尾各多了一个右引号。",
+        "evidence": "第4页两条业务说明末尾各多一个右引号。"
+      },
+      {
+        "record_id": "R0625",
+        "behavior": "两条业务说明末尾各多了一个右引号。",
+        "evidence": "第4页两条业务说明末尾各多一个右引号。"
+      },
+      {
+        "record_id": "R0671",
+        "behavior": "两条业务说明均缺少左引号。",
+        "evidence": "第4页两条业务说明均缺左引号。"
+      }
+    ],
+    "candidate_id": "C00123"
+  },
+  {
+    "key": "PPT / 文字编辑 / 标题文字准确性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0689",
+        "behavior": "标题末尾多写了字母g。",
+        "evidence": "评选页标题末尾多字母g"
+      }
+    ],
+    "candidate_id": "C00124"
+  },
+  {
+    "key": "PPT / 文字编辑 / 正文内容筛选",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0619",
+        "behavior": "把制作提示“分两行排布。”误复制到了正文中。",
+        "evidence": "第3页误把制作提示“分两行排布。”复制到正文中"
+      }
+    ],
+    "candidate_id": "C00125"
+  },
+  {
+    "key": "PPT / 文字编辑 / 英文拼写",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0689",
+        "behavior": "将CONTENTS错写成了CONTETS。",
+        "evidence": "目录CONTETS应为CONTENTS"
+      }
+    ],
+    "candidate_id": "C00126"
+  },
+  {
+    "key": "PPT / 文字编辑 / 装饰文字完整性",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0643",
+        "behavior": "封面缺少COMPANY装饰字。",
+        "evidence": "缺COMPANY、PROFILE装饰字"
+      },
+      {
+        "record_id": "R0643",
+        "behavior": "封面缺少PROFILE装饰字。",
+        "evidence": "缺COMPANY、PROFILE装饰字"
+      }
+    ],
+    "candidate_id": "C00127"
+  },
+  {
+    "key": "PPT / 文本排版 / 对象对齐与间距",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0622",
+        "behavior": "编号与条目文字发生重叠。",
+        "evidence": "目录编号与条目文字重叠"
+      }
+    ],
+    "candidate_id": "C00128"
+  },
+  {
+    "key": "PPT / 文本排版 / 文字换行",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0637",
+        "behavior": "业务名称在一个词的中间换行，导致词语被拆到不同行。",
+        "evidence": "第3页业务名称在词内换行，需调整说明框。"
+      }
+    ],
+    "candidate_id": "C00129"
+  },
+  {
+    "key": "PPT / 文本排版 / 文本换行",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0620",
+        "behavior": "书名末字和右书名号被拆到下一行。",
+        "evidence": "第6页年代图把《千里江山图》的末字和右书名号拆到下一行"
+      },
+      {
+        "record_id": "R0622",
+        "behavior": "多处名称在词语内部断行。",
+        "evidence": "第6页年代图多处文物名称在词内断行"
+      },
+      {
+        "record_id": "R0622",
+        "behavior": "文字发生断行。",
+        "evidence": "封面 COMPANY 断行"
+      }
+    ],
+    "candidate_id": "C00130"
+  },
+  {
+    "key": "PPT / 文本排版 / 英文换行",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0639",
+        "behavior": "封面英文文字出现断行。",
+        "evidence": "封面英文断行。"
+      },
+      {
+        "record_id": "R0642",
+        "behavior": "封面的英文在单词内部换行，把一个单词拆到了不同行。",
+        "evidence": "封面英文在词内换行，应加宽文本框。"
+      }
+    ],
+    "candidate_id": "C00131"
+  },
+  {
+    "key": "PPT / 文本排版 / 词内断行控制",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0666",
+        "behavior": "部分文物名称在一个词的中间断行。",
+        "evidence": "年代图部分文物名称在词内断行"
+      }
+    ],
+    "candidate_id": "C00132"
+  },
+  {
+    "key": "PPT / 文本格式 / 字号",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0620",
+        "behavior": "字号设置为66.65磅，应为60磅。",
+        "evidence": "第3页标题字号为66.65磅、说明文字19磅，应分别为60磅、20磅"
+      },
+      {
+        "record_id": "R0620",
+        "behavior": "字号设置为19磅，应为20磅。",
+        "evidence": "第3页标题字号为66.65磅、说明文字19磅，应分别为60磅、20磅"
+      },
+      {
+        "record_id": "R0663",
+        "behavior": "封面“万事通”标题字号设置为66.65磅，应为60磅。",
+        "evidence": "封面“万事通”标题字号为66.65磅，应为60磅。"
+      }
+    ],
+    "candidate_id": "C00133"
+  },
+  {
+    "key": "PPT / 文本格式设置 / 字体、字号和字形",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0631",
+        "behavior": "目录编号使用了14磅华文中宋，未按要求使用20磅微软雅黑加粗",
+        "evidence": "目录编号为14磅华文中宋，\n应为20磅微软雅黑加粗。"
+      }
+    ],
+    "candidate_id": "C00134"
+  },
+  {
+    "key": "PPT / 文本框 / 文本框拆分",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0626",
+        "behavior": "标题和副标题合并在同一文本框中，应分别放入文本框。",
+        "evidence": "封面英文合并为同一文本框"
+      }
+    ],
+    "candidate_id": "C00135"
+  },
+  {
+    "key": "PPT / 文本编辑 / 书名号使用",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0685",
+        "behavior": "作品名称漏加书名号。",
+        "evidence": "第2页《千里江山图》漏书名号"
+      }
+    ],
+    "candidate_id": "C00136"
+  },
+  {
+    "key": "PPT / 文本编辑 / 书名号内的标点",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0654",
+        "behavior": "书名号内多写了一个破折号，把书名写成了《千里江山图—》。",
+        "evidence": "第2页将书名写成《千里江山图—》，书名号内多了破折号。"
+      }
+    ],
+    "candidate_id": "C00137"
+  },
+  {
+    "key": "PPT / 文本编辑 / 书名号内的标点符号",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0698",
+        "behavior": "书名号内的书名末尾多了破折号。",
+        "evidence": "第2页书名写成《千里江山图—》，书名号内多破折号。"
+      }
+    ],
+    "candidate_id": "C00138"
+  },
+  {
+    "key": "PPT / 文本编辑 / 书名号的使用",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0634",
+        "behavior": "作品名称漏写了书名号。",
+        "evidence": "第2页《千里江山图》漏书名号。"
+      }
+    ],
+    "candidate_id": "C00139"
+  },
+  {
+    "key": "PPT / 文本编辑 / 句号使用",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0693",
+        "behavior": "第二条说明末尾多了句号。",
+        "evidence": "第4页两条说明末尾均多右引号，第二条还多句号。"
+      }
+    ],
+    "candidate_id": "C00140"
+  },
+  {
+    "key": "PPT / 文本编辑 / 名称录入",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0651",
+        "behavior": "把“金瓯永固杯”写成了“金瓯永固定”。",
+        "evidence": "第4页“金瓯永固杯”写成“金瓯永固定”"
+      }
+    ],
+    "candidate_id": "C00141"
+  },
+  {
+    "key": "PPT / 文本编辑 / 名称文字及标点的准确性",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0634",
+        "behavior": "把“互联网+实践”教学平台写成了“互联网＋实践＋教学平台”。",
+        "evidence": "第3、4页“互联网＋实践＋教学平台”应为“互联网+实践”教学平台。"
+      },
+      {
+        "record_id": "R0634",
+        "behavior": "把“互联网+实践”教学平台写成了“互联网＋实践＋教学平台”。",
+        "evidence": "第3、4页“互联网＋实践＋教学平台”应为“互联网+实践”教学平台。"
+      }
+    ],
+    "candidate_id": "C00142"
+  },
+  {
+    "key": "PPT / 文本编辑 / 多余标点",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0702",
+        "behavior": "末尾多了右引号。",
+        "evidence": "第二条末尾多右引号。"
+      }
+    ],
+    "candidate_id": "C00143"
+  },
+  {
+    "key": "PPT / 文本编辑 / 姓名录入",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0651",
+        "behavior": "把作者姓名“王希孟”写成了“王孟希”。",
+        "evidence": "第2页作者“王希孟”写成“王孟希”"
+      }
+    ],
+    "candidate_id": "C00144"
+  },
+  {
+    "key": "PPT / 文本编辑 / 封面文字内容",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0634",
+        "behavior": "把“产品推介”写成了“产品推广”。",
+        "evidence": "封面“产品推介”写成“产品推广”"
+      }
+    ],
+    "candidate_id": "C00145"
+  },
+  {
+    "key": "PPT / 文本编辑 / 引号使用",
+    "count": 5,
+    "examples": [
+      {
+        "record_id": "R0642",
+        "behavior": "“互联网+教育+产业”这段文字缺少左引号。",
+        "evidence": "第3页“互联网+教育+产业”缺左引号。"
+      },
+      {
+        "record_id": "R0652",
+        "behavior": "在应使用右引号的位置误用了左引号。",
+        "evidence": "第4页“互联网+实践”的右引号误用左引号。"
+      },
+      {
+        "record_id": "R0693",
+        "behavior": "两条说明末尾都多了右引号。",
+        "evidence": "第4页两条说明末尾均多右引号"
+      }
+    ],
+    "candidate_id": "C00146"
+  },
+  {
+    "key": "PPT / 文本编辑 / 引号完整性",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0666",
+        "behavior": "第一条业务说明缺少左引号。",
+        "evidence": "第3、4页第一条业务说明缺左引号。"
+      },
+      {
+        "record_id": "R0666",
+        "behavior": "第一条业务说明缺少左引号。",
+        "evidence": "第3、4页第一条业务说明缺左引号。"
+      },
+      {
+        "record_id": "R0686",
+        "behavior": "两条说明缺少左引号。",
+        "evidence": "第4页两条说明缺左引号。"
+      }
+    ],
+    "candidate_id": "C00147"
+  },
+  {
+    "key": "PPT / 文本编辑 / 引号方向",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0665",
+        "behavior": "业务名称的左右引号用反了。",
+        "evidence": "第3、4页业务名称左右引号用反。"
+      },
+      {
+        "record_id": "R0665",
+        "behavior": "业务名称的左右引号用反了。",
+        "evidence": "第3、4页业务名称左右引号用反。"
+      }
+    ],
+    "candidate_id": "C00148"
+  },
+  {
+    "key": "PPT / 文本编辑 / 引号的使用",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0636",
+        "behavior": "在“部门：宣传部”后面多写了右引号。",
+        "evidence": "封面“部门：宣传部”后多右引号。"
+      }
+    ],
+    "candidate_id": "C00149"
+  },
+  {
+    "key": "PPT / 文本编辑 / 引号的完整使用",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0679",
+        "behavior": "第一条业务说明缺少左引号。",
+        "evidence": "第3页第一条业务说明、第4页两条业务说明缺左引号。"
+      },
+      {
+        "record_id": "R0679",
+        "behavior": "两条业务说明都缺少左引号。",
+        "evidence": "第4页两条业务说明缺左引号。"
+      }
+    ],
+    "candidate_id": "C00150"
+  },
+  {
+    "key": "PPT / 文本编辑 / 引号的完整性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0636",
+        "behavior": "章节页说明文字有多处漏写左引号。",
+        "evidence": "章节页说明多处缺左引号"
+      }
+    ],
+    "candidate_id": "C00151"
+  },
+  {
+    "key": "PPT / 文本编辑 / 引号输入",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0626",
+        "behavior": "文字缺少右引号。",
+        "evidence": "第3、4页“互联网+实践”缺右引号。"
+      },
+      {
+        "record_id": "R0626",
+        "behavior": "文字缺少右引号。",
+        "evidence": "第3、4页“互联网+实践”缺右引号。"
+      },
+      {
+        "record_id": "R0627",
+        "behavior": "业务名称缺少左引号。",
+        "evidence": "第3、4页两组业务名称均缺左引号。"
+      }
+    ],
+    "candidate_id": "C00152"
+  },
+  {
+    "key": "PPT / 文本编辑 / 文字内容",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0676",
+        "behavior": "把“企业宣讲”写成了“企业宣传”。",
+        "evidence": "封面“企业宣讲”写成“企业宣传”"
+      },
+      {
+        "record_id": "R0678",
+        "behavior": "把“祖传器物”写成了“祖传信物”。",
+        "evidence": "第4页“祖传器物”写成“祖传信物”。"
+      },
+      {
+        "record_id": "R0703",
+        "behavior": "把“铸造”写成了“锻造”。",
+        "evidence": "编钟说明中“铸造”写成“锻造”"
+      }
+    ],
+    "candidate_id": "C00153"
+  },
+  {
+    "key": "PPT / 文本编辑 / 文字内容准确性",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0630",
+        "behavior": "把“产品推介”写成了“商品推介”。",
+        "evidence": "“产品推介”写成“商品推介”"
+      },
+      {
+        "record_id": "R0633",
+        "behavior": "把“近年业绩”写成了“近年业务”",
+        "evidence": "把“近年业绩”写为“近年业务”"
+      },
+      {
+        "record_id": "R0639",
+        "behavior": "将“祖传器物”错写成了“祖传器具”。",
+        "evidence": "第4页将“祖传器物”写成“祖传器具”。"
+      }
+    ],
+    "candidate_id": "C00154"
+  },
+  {
+    "key": "PPT / 文本编辑 / 文字内容完整性",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0631",
+        "behavior": "只写了“互联网+实践”，漏写“教学平台”",
+        "evidence": "6-2 第4页右栏只写“互联网+实践”，漏“教学平台”。"
+      },
+      {
+        "record_id": "R0633",
+        "behavior": "编钟说明被改写为“ 中国先秦文明礼器与铸造最高巅峰”这一表意不完整的内容",
+        "evidence": "编钟说明被改成“中国先秦文明礼器与铸造最高巅峰”，表意不完整。"
+      },
+      {
+        "record_id": "R0703",
+        "behavior": "漏写了“清·乾隆”。",
+        "evidence": "金瓯永固杯页漏“清·乾隆”"
+      }
+    ],
+    "candidate_id": "C00155"
+  },
+  {
+    "key": "PPT / 文本编辑 / 文字准确性",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0694",
+        "behavior": "把“国泰民安”中的“民”写成了“明”。",
+        "evidence": "把“国泰民安”写成“国泰明安”。"
+      },
+      {
+        "record_id": "R0701",
+        "behavior": "把“金瓯永固杯”写成了“京瓯永固杯”。",
+        "evidence": "第4页“金瓯永固杯”写成“京瓯永固杯”"
+      },
+      {
+        "record_id": "R0701",
+        "behavior": "把“国泰民安”写成了“国泰明安”。",
+        "evidence": "“国泰民安”写成“国泰明安”。"
+      }
+    ],
+    "candidate_id": "C00156"
+  },
+  {
+    "key": "PPT / 文本编辑 / 文字末尾标点",
+    "count": 3,
+    "examples": [
+      {
+        "record_id": "R0654",
+        "behavior": "说明末尾多了右引号。",
+        "evidence": "第3页第二条说明、第4页两条说明末尾多右引号。"
+      },
+      {
+        "record_id": "R0654",
+        "behavior": "两条说明末尾都多了右引号。",
+        "evidence": "第3页第二条说明、第4页两条说明末尾多右引号。"
+      },
+      {
+        "record_id": "R0655",
+        "behavior": "两条说明末尾各多了右引号。",
+        "evidence": "第4页两条说明末尾各多右引号。"
+      }
+    ],
+    "candidate_id": "C00157"
+  },
+  {
+    "key": "PPT / 文本编辑 / 文物名称准确性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0662",
+        "behavior": "把“金瓯永固杯”写成了“金瓯永固瓶”。",
+        "evidence": "第4页和图表把“金瓯永固杯”写成“金瓯永固瓶”"
+      }
+    ],
+    "candidate_id": "C00158"
+  },
+  {
+    "key": "PPT / 文本编辑 / 标点完整性",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0702",
+        "behavior": "两组业务名称的引号不完整。",
+        "evidence": "第3页两组业务名称引号不完整"
+      },
+      {
+        "record_id": "R0702",
+        "behavior": "缺少左引号。",
+        "evidence": "第4页第一条缺左引号"
+      }
+    ],
+    "candidate_id": "C00159"
+  },
+  {
+    "key": "PPT / 文本编辑 / 标点符号",
+    "count": 4,
+    "examples": [
+      {
+        "record_id": "R0631",
+        "behavior": "多处缺少左引号",
+        "evidence": "第3、4页多处缺左引号。"
+      },
+      {
+        "record_id": "R0633",
+        "behavior": "业务名称的引号没有成对出现",
+        "evidence": "第3、4页业务名称引号不成对"
+      },
+      {
+        "record_id": "R0656",
+        "behavior": "业务说明末尾多了右引号和句号。",
+        "evidence": "第4页第二条业务说明末尾多了右引号和句号。"
+      }
+    ],
+    "candidate_id": "C00160"
+  },
+  {
+    "key": "PPT / 文本编辑 / 标点符号配对",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0630",
+        "behavior": "第3页的引号没有成对出现。",
+        "evidence": "第3、4页引号不成对。"
+      },
+      {
+        "record_id": "R0630",
+        "behavior": "第4页的引号没有成对出现。",
+        "evidence": "第3、4页引号不成对。"
+      }
+    ],
+    "candidate_id": "C00161"
+  },
+  {
+    "key": "PPT / 文本编辑 / 标题内容",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0631",
+        "behavior": "封面没有填写标题",
+        "evidence": "6-1 封面标题为空。"
+      }
+    ],
+    "candidate_id": "C00162"
+  },
+  {
+    "key": "PPT / 文本编辑 / 标题完整性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0686",
+        "behavior": "缺少“年代顺序图”标题。",
+        "evidence": "6-1 第6页缺“年代顺序图”标题"
+      }
+    ],
+    "candidate_id": "C00163"
+  },
+  {
+    "key": "PPT / 文本编辑 / 标题文字准确性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0680",
+        "behavior": "把“金瓯永固杯”写成了“金瓶永固杯”。",
+        "evidence": "第4页标题把“金瓯永固杯”写成“金瓶永固杯”"
+      }
+    ],
+    "candidate_id": "C00164"
+  },
+  {
+    "key": "PPT / 文本编辑 / 标题文字完整性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0658",
+        "behavior": "标题漏写“北宋”。",
+        "evidence": "第2页标题漏“北宋”。"
+      }
+    ],
+    "candidate_id": "C00165"
+  },
+  {
+    "key": "PPT / 文本编辑 / 目录内容",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0676",
+        "behavior": "第四项重复写了“主要业务”，漏掉了“未来展望”。",
+        "evidence": "目录第四项重复“主要业务”，漏“未来展望”。"
+      }
+    ],
+    "candidate_id": "C00166"
+  },
+  {
+    "key": "PPT / 文本编辑 / 目录文字内容",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0634",
+        "behavior": "把“近年业绩”写成了“今年业绩”。",
+        "evidence": "目录“近年业绩”写成“今年业绩”。"
+      }
+    ],
+    "candidate_id": "C00167"
+  },
+  {
+    "key": "PPT / 文本编辑 / 编号",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0633",
+        "behavior": "缺少01～04编号",
+        "evidence": "缺01～04编号。"
+      }
+    ],
+    "candidate_id": "C00168"
+  },
+  {
+    "key": "PPT / 文本编辑 / 英文单词中的空格",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0698",
+        "behavior": "PROFILE单词内部有多余空格。",
+        "evidence": "封面PROFILE内部有多余空格。"
+      }
+    ],
+    "candidate_id": "C00169"
+  },
+  {
+    "key": "PPT / 文本编辑 / 英文单词拼写",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0633",
+        "behavior": "把CONTENTS拼写成了contants",
+        "evidence": "目录把CONTENTS写为contants"
+      }
+    ],
+    "candidate_id": "C00170"
+  },
+  {
+    "key": "PPT / 文本编辑 / 英文拼写",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0641",
+        "behavior": "把CONTENTS拼写成了CONTENTES。",
+        "evidence": "目录英文CONTENTES应为CONTENTS。"
+      },
+      {
+        "record_id": "R0652",
+        "behavior": "把PROFILE写成了PROFLE，漏掉了字母I。",
+        "evidence": "封面PROFILE写成PROFLE"
+      }
+    ],
+    "candidate_id": "C00171"
+  },
+  {
+    "key": "PPT / 文本编辑 / 英文文字空格",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0654",
+        "behavior": "PROFILE内部多了空格。",
+        "evidence": "封面PROFILE内部有多余空格。"
+      }
+    ],
+    "candidate_id": "C00172"
+  },
+  {
+    "key": "PPT / 文本编辑 / 说明文字末尾的引号",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0698",
+        "behavior": "说明文字末尾多了右引号。",
+        "evidence": "第3页第二条说明、第4页两条说明末尾多右引号。"
+      },
+      {
+        "record_id": "R0698",
+        "behavior": "两条说明文字末尾都多了右引号。",
+        "evidence": "第3页第二条说明、第4页两条说明末尾多右引号。"
+      }
+    ],
+    "candidate_id": "C00173"
+  },
+  {
+    "key": "PPT / 文本编辑 / 重复内容检查",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0686",
+        "behavior": "重复填写了“主要业务”。",
+        "evidence": "第3页重复填写“主要业务”"
+      }
+    ],
+    "candidate_id": "C00174"
+  },
+  {
+    "key": "PPT / 文本编辑 / 页面标题完整性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0662",
+        "behavior": "评选页缺少标题。",
+        "evidence": "评选页缺表格和标题"
+      }
+    ],
+    "candidate_id": "C00175"
+  },
+  {
+    "key": "PPT / 段落排版 / 标题前空格与居中对齐",
+    "count": 2,
+    "examples": [
+      {
+        "record_id": "R0657",
+        "behavior": "章节页标题前保留了多个空格，影响标题的居中位置。",
+        "evidence": "章节页和结束页标题前保留多个空格，影响居中位置"
+      },
+      {
+        "record_id": "R0657",
+        "behavior": "结束页标题前保留了多个空格，影响标题的居中位置。",
+        "evidence": "章节页和结束页标题前保留多个空格，影响居中位置"
+      }
+    ],
+    "candidate_id": "C00176"
+  },
+  {
+    "key": "PPT / 母版与版式 / 仅标题母版应用",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0630",
+        "behavior": "第4页没有应用要求的“仅标题”母版。",
+        "evidence": "第4页未应用要求的“仅标题”母版。"
+      }
+    ],
+    "candidate_id": "C00177"
+  },
+  {
+    "key": "PPT / 母版与版式 / 母版应用",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0633",
+        "behavior": "章节页和正文页的装饰没有写入对应母版",
+        "evidence": "章节页和正文页装饰均未写入对应母版。"
+      }
+    ],
+    "candidate_id": "C00178"
+  },
+  {
+    "key": "PPT / 版式与占位符 / 页面占位符填充",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0627",
+        "behavior": "页面占位符为空，文字填在版式占位符中。",
+        "evidence": "封面标题、副标题的页面占位符为空，文字填在版式占位符中，"
+      }
+    ],
+    "candidate_id": "C00179"
+  },
+  {
+    "key": "PPT / 表格 / 空白单元格处理",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0665",
+        "behavior": "在应留空的位置填入了“空白”字样。",
+        "evidence": "交易规模表把2019年增长率填为“空白”，折线图又将其设为0，应真正留空。"
+      }
+    ],
+    "candidate_id": "C00180"
+  },
+  {
+    "key": "PPT / 表格 / 表格内容完整性",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0662",
+        "behavior": "评选页缺少表格。",
+        "evidence": "评选页缺表格和标题"
+      }
+    ],
+    "candidate_id": "C00181"
+  },
+  {
+    "key": "PPT / 表格 / 表格数据填写",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0641",
+        "behavior": "把金瓯永固杯的票数写成了25票，正确票数为20票，导致合计105票，与共100票不一致。",
+        "evidence": "投票表和图把金瓯永固杯写为25票，导致合计105票，与“共100票”不一致，应为20票。"
+      }
+    ],
+    "candidate_id": "C00182"
+  },
+  {
+    "key": "PPT / 表格 / 表格添加",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0629",
+        "behavior": "第5页缺少表格。",
+        "evidence": "第5页只有评选标题，缺表格和图表"
+      }
+    ],
+    "candidate_id": "C00183"
+  },
+  {
+    "key": "PPT / 表格编辑 / 文本内容录入",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0627",
+        "behavior": "名称漏写“曾”字，将“战国曾侯乙编钟”写成“战国乙编钟”。",
+        "evidence": "第5页投票表把“战国曾侯乙编钟”写成“战国乙编钟”。"
+      }
+    ],
+    "candidate_id": "C00184"
+  },
+  {
+    "key": "PPT / 超链接与导航 / 返回目录链接设置",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0630",
+        "behavior": "第3～9页缺少返回目录的链接。",
+        "evidence": "第3～9页缺返回目录链接"
+      }
+    ],
+    "candidate_id": "C00185"
+  },
+  {
+    "key": "PPT / 音视频 / 音频插入",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0666",
+        "behavior": "第2页没有附音频。",
+        "evidence": "第2页未附音频"
+      }
+    ],
+    "candidate_id": "C00186"
+  },
+  {
+    "key": "PPT / 页面排版 / 标题区布局",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0672",
+        "behavior": "章节标题区的布局与参考相差较大。",
+        "evidence": "章节标题区和说明的布局与参考相差较大，说明折行。"
+      }
+    ],
+    "candidate_id": "C00187"
+  },
+  {
+    "key": "PPT / 页面排版 / 说明文字布局与折行",
+    "count": 1,
+    "examples": [
+      {
+        "record_id": "R0672",
+        "behavior": "说明文字的布局与参考相差较大，并出现折行。",
+        "evidence": "章节标题区和说明的布局与参考相差较大，说明折行。"
+      }
+    ],
+    "candidate_id": "C00188"
+  }
+]

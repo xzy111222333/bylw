@@ -1,0 +1,44 @@
+{
+  "checked_at": "2026-12-13T15:16:54.096485+08:00",
+  "records": 650,
+  "students_in_650_nonempty": 172,
+  "students_in_704_all_records": 177,
+  "modules": {
+    "Word": 425,
+    "Excel": 171,
+    "PPT": 54
+  },
+  "pilot_modules": {
+    "Word": 15,
+    "Excel": 6,
+    "PPT": 3
+  },
+  "pilot_ids": [
+    "R0066",
+    "R0059",
+    "R0060",
+    "R0147",
+    "R0171",
+    "R0132",
+    "R0207",
+    "R0192",
+    "R0225",
+    "R0270",
+    "R0317",
+    "R0278",
+    "R0430",
+    "R0423",
+    "R0428",
+    "R0463",
+    "R0447",
+    "R0489",
+    "R0601",
+    "R0553",
+    "R0562",
+    "R0694",
+    "R0658",
+    "R0622"
+  ],
+  "privacy_pattern_findings": 0,
+  "source_hash_verified": 3
+}

@@ -1,0 +1,47 @@
+{
+  "requested_model": "deepseek-v4.1-flash",
+  "prompt_sha256": "008485def17cf3671b6bf50483a7bdebc56ab7a11d071587ea3d7e02d45c199b",
+  "result": {
+    "http_status": 200,
+    "seconds": 29.171,
+    "body": {
+      "id": "803d12c3-6dc8-97d3-b378-c3a26a46079b",
+      "model": "deepseek-v4.1-flash",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"records\":[{\"record_id\":\"R0059\",\"items\":[{\"id\":\"I1\",\"object\":\"文档首页页眉\",\"knowledge\":[\"Word\",\"页眉和页脚\",\"首页页眉文字\"],\"behavior\":\"首页页眉文字设置错误，写成了“宋词三百首”，而要求是“小山文选”\",\"evidence\":[\"首页页眉为“宋词三百首”，要求为“小山文选”\"],\"quantity\":null},{\"id\":\"I2\",\"object\":\"文档偶数页页眉\",\"knowledge\":[\"Word\",\"页眉和页脚\",\"偶数页页眉文字\"],\"behavior\":\"偶数页页眉没有设置成“唐宋诗词欣赏”\",\"evidence\":[\"偶数页页眉未设置“唐宋诗词欣赏”\"],\"quantity\":null},{\"id\":\"I3\",\"object\":\"文档奇数页页眉\",\"knowledge\":[\"Word\",\"页眉和页脚\",\"奇数页页眉文字\"],\"behavior\":\"奇数页页眉没有设置成“宋词三百首”\",\"evidence\":[\"奇数页页眉未设置“宋词三百首”\"],\"quantity\":null},{\"id\":\"I4\",\"object\":\"文档偶数页页码\",\"knowledge\":[\"Word\",\"页眉和页脚\",\"偶数页插入页码\"],\"behavior\":\"偶数页没有插入页码\",\"evidence\":[\"偶数页未插入页码\"],\"quantity\":null},{\"id\":\"I5\",\"object\":\"另一文档页眉日期\",\"knowledge\":[\"Word\",\"页眉和页脚\",\"自动更新日期域\"],\"behavior\":\"页眉中的日期没有设置为可自动更新的日期域\",\"evidence\":[\"页眉日期未设置为自动更新的日期域\"],\"quantity\":null}],\"states\":[{\"status\":\"表扬\",\"evidence\":[\"6-2 指定页面内容齐全。\"]},{\"status\":\"建议待确认\",\"evidence\":[\"少量错误，不扣分。\",\"少量格式问题不扣分。\"]}],\"deductions\":[{\"amount\":1,\"evidence\":[\"错误较多，合计扣1分。\"],\"item_ids\":[\"I1\",\"I2\",\"I3\",\"I4\"],\"scope\":\"古诗词-实验1-2.docx\"},{\"amount\":0,\"evidence\":[\"少量错误，不扣分。\"],\"item_ids\":[\"I5\"],\"scope\":\"新闻图文混排.docx\"},{\"amount\":0,\"evidence\":[\"少量格式问题不扣分。\"],\"item_ids\":[],\"scope\":\"6-2\"}],\"uncertain\":[\"R0059中“错误较多，合计扣1分”是四项页眉页码问题合计扣分还是仅部分问题扣分，无法确定各问题对应的扣分范围\",\"“少量格式问题不扣分”未指明具体格式问题关联对象，无法确定是否与封面标题字号问题对应\"]},{\"record_id\":\"R0264\",\"items\":[{\"id\":\"I1\",\"object\":\"库存情况填写内容\",\"knowledge\":[\"Excel\",\"数据录入\",\"库存情况完整填写\"],\"behavior\":\"库存情况没有完整填写，存在遗漏内容\",\"evidence\":[\"库存情况未完整填写\"],\"quantity\":null}],\"states\":[],\"deductions\":[{\"amount\":1,\"evidence\":[\"库存情况未完整填写，-1\"],\"item_ids\":[\"I1\"],\"scope\":\"excel1-2小张网店.xlsx\"}],\"uncertain\":[\"评语只写“库存情况未完整填写”，未说明具体缺少哪些库存数据或单元格，无法确定具体遗漏项数量\"]},{\"record_id\":\"R0663\",\"items\":[{\"id\":\"I1\",\"object\":\"封面“万事通”标题字号\",\"knowledge\":[\"PPT\",\"字符格式\",\"字号设置\"],\"behavior\":\"封面“万事通”标题字号设置成了66.65磅，而要求是60磅\",\"evidence\":[\"封面“万事通”标题字号为66.65磅，应为60磅\"],\"quantity\":null}],\"states\":[{\"status\":\"表扬\",\"evidence\":[\"6-2 指定页面内容齐全。\"]},{\"status\":\"建议待确认\",\"evidence\":[\"少量格式问题不扣分。\"]}],\"deductions\":[{\"amount\":0,\"evidence\":[\"少量格式问题不扣分。\"],\"item_ids\":[\"I1\"],\"scope\":\"6-2\"}],\"uncertain\":[\"“少量格式问题不扣分”是否仅指封面标题字号问题无法确定\"]}]}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "completion_tokens": 894,
+        "prompt_tokens": 668,
+        "total_tokens": 1562,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "text_tokens": 894
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 668,
+          "image_tokens": 0
+        }
+      }
+    },
+    "headers": {
+      "Content-Type": "text/event-stream",
+      "x-request-id": "aa6f75ff-70a5-463e-97ea-4cbcf4a20685",
+      "CF-RAY": "a6cd2399fada26da-SIN"
+    },
+    "stream_complete": true,
+    "first_event_seconds": 8.078,
+    "stream_events": 217,
+    "stream_error": null,
+    "events_file": "C:\\Users\\Lenovo\\Desktop\\毕业论文\\研究过程记录\\06_三模型分类归纳\\outputs\\DeepSeek\\extract_000\\events_1.jsonl"
+  },
+  "validation_error": "证据必须为原文连续引文"
+}

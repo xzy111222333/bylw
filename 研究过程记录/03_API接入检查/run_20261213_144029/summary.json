@@ -1,0 +1,65 @@
+[
+  {
+    "label": "GPT",
+    "requested_model": "gpt-6.3-astra",
+    "listed": true,
+    "list_http_status": 200,
+    "successful_tasks": 2,
+    "status": "两次合成调用通过",
+    "protocol": "openai_chat_completions"
+  },
+  {
+    "label": "Claude",
+    "requested_model": "claude-opus-5-5",
+    "listed": true,
+    "list_http_status": 200,
+    "successful_tasks": 2,
+    "status": "两次合成调用通过",
+    "protocol": "openai_chat_completions"
+  },
+  {
+    "label": "Gemini",
+    "requested_model": "gemini-4-neon",
+    "listed": true,
+    "list_http_status": 200,
+    "successful_tasks": 2,
+    "status": "两次合成调用通过",
+    "protocol": "openai_chat_completions"
+  },
+  {
+    "label": "Kimi",
+    "requested_model": "kimi-k3.1-pro",
+    "listed": true,
+    "list_http_status": 200,
+    "successful_tasks": 2,
+    "status": "两次合成调用通过",
+    "protocol": "openai_chat_completions"
+  },
+  {
+    "label": "DeepSeek",
+    "requested_model": "deepseek-v4-pro",
+    "listed": true,
+    "list_http_status": 200,
+    "successful_tasks": 0,
+    "status": "调用未通过",
+    "protocol": "openai_responses"
+  },
+  {
+    "label": "Grok",
+    "requested_model": "grok-4.7",
+    "listed": true,
+    "list_http_status": 200,
+    "successful_tasks": 2,
+    "status": "两次合成调用通过",
+    "protocol": "openai_chat_completions"
+  },
+  {
+    "label": "GLM",
+    "requested_model": "glm-5.4",
+    "listed": false,
+    "list_http_status": 200,
+    "successful_tasks": 0,
+    "status": "调用未通过",
+    "protocol": "openai_chat_completions"
+  }
+]

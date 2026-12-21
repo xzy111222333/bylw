@@ -1,0 +1,123 @@
+{
+  "at": "2026-12-14T01:00:04.800428+08:00",
+  "models": {
+    "GPT": {
+      "coverage": {
+        "valid": 129,
+        "failed": 1,
+        "not_started": 518,
+        "in_progress": 1,
+        "interrupted": 1
+      },
+      "reported_usage": {
+        "prompt_tokens": 391089,
+        "completion_tokens": 147958,
+        "total_tokens": 539047
+      },
+      "paused": false
+    },
+    "Claude": {
+      "coverage": {
+        "valid": 8,
+        "failed": 0,
+        "not_started": 642,
+        "in_progress": 0,
+        "interrupted": 0
+      },
+      "reported_usage": {
+        "prompt_tokens": 125406,
+        "completion_tokens": 43728,
+        "total_tokens": 169134
+      },
+      "paused": true
+    },
+    "Gemini": {
+      "coverage": {
+        "valid": 139,
+        "failed": 0,
+        "not_started": 509,
+        "in_progress": 1,
+        "interrupted": 1
+      },
+      "reported_usage": {
+        "prompt_tokens": 200015,
+        "completion_tokens": 234442,
+        "total_tokens": 434457
+      },
+      "paused": false
+    },
+    "Kimi": {
+      "coverage": {
+        "valid": 133,
+        "failed": 0,
+        "not_started": 515,
+        "in_progress": 1,
+        "interrupted": 1
+      },
+      "reported_usage": {
+        "completion_tokens": 156943,
+        "prompt_tokens": 112671,
+        "total_tokens": 269614
+      },
+      "paused": false
+    },
+    "DeepSeek": {
+      "coverage": {
+        "valid": 142,
+        "failed": 2,
+        "not_started": 504,
+        "in_progress": 1,
+        "interrupted": 1
+      },
+      "reported_usage": {
+        "prompt_tokens": 119834,
+        "completion_tokens": 501163,
+        "total_tokens": 620997,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 1024,
+        "cached_tokens": 1024,
+        "completion_thinking_tokens": 300798,
+        "credit": 0,
+        "original_credit": 24.47,
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 40175,
+        "prompt_cache_write_tokens": 0
+      },
+      "paused": false
+    },
+    "Grok": {
+      "coverage": {
+        "valid": 29,
+        "failed": 6,
+        "not_started": 613,
+        "in_progress": 1,
+        "interrupted": 1
+      },
+      "reported_usage": {
+        "prompt_tokens": 58536,
+        "completion_tokens": 30635,
+        "total_tokens": 296656,
+        "num_sources_used": 0,
+        "cost_in_usd_ticks": 14599620000
+      },
+      "paused": false
+    },
+    "GLM": {
+      "coverage": {
+        "valid": 134,
+        "failed": 2,
+        "not_started": 512,
+        "in_progress": 1,
+        "interrupted": 1
+      },
+      "reported_usage": {
+        "completion_tokens": 170502,
+        "prompt_tokens": 122666,
+        "total_tokens": 293168
+      },
+      "paused": false
+    }
+  },
+  "actual_cost_verified": false,
+  "boundary": "各路报告用量原样分列，不推算实际扣费；全部650条用于开发"
+}

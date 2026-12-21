@@ -1,0 +1,4480 @@
+[
+  {
+    "model_label": "DeepSeek",
+    "batch_id": "P01",
+    "knowledge": "Word/页面与图文排版/页眉页脚/指定页眉文本与奇偶页设置",
+    "definition": "按首页、奇数页、偶数页分别设置指定页眉文本。",
+    "boundary": "仅涵盖页眉文本和奇偶页分配，不涵盖页码或日期域。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "首页页眉为“宋词三百首”，要求为“小山文选”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0059",
+        "quote": "偶数页页眉未设置“唐宋诗词欣赏”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0059",
+        "quote": "奇数页页眉未设置“宋词三百首”",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "DeepSeek",
+    "batch_id": "P01",
+    "knowledge": "Word/页面与图文排版/页码/偶数页页码插入",
+    "definition": "在偶数页插入页码，满足页码覆盖要求。",
+    "boundary": "仅判断偶数页页码是否存在，不涉及页码格式或起始编号。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "偶数页未插入页码",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "DeepSeek",
+    "batch_id": "P01",
+    "knowledge": "Word/页面与图文排版/页眉页脚/日期域自动更新",
+    "definition": "在页眉中使用可自动更新的日期域。",
+    "boundary": "仅涉及日期域属性，不涉及页眉其他文本或版式。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "页眉日期未设置为自动更新的日期域",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "DeepSeek",
+    "batch_id": "P02",
+    "knowledge": "Word/表格与计算/表格边框格式",
+    "definition": "按指定线型、磅值和颜色统一设置表格外边框及标题行内部竖边框。",
+    "boundary": "针对表格边框线型、粗细与颜色，不涉及表格居中等其他表格属性。",
+    "support": [
+      {
+        "record_id": "R0147",
+        "quote": "表格外边框未统一设置红色双线1.5磅",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0171",
+        "quote": "标题行内部竖边框未统一设为红色双线1.5磅",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "DeepSeek",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/节与页眉页脚",
+    "definition": "在指定节的页眉或页脚放置对象，并正确设置节间链接状态。",
+    "boundary": "针对页眉页脚归属和链接，不涉及正文中普通图片位置。",
+    "support": [
+      {
+        "record_id": "R0147",
+        "quote": "蝴蝶背景插在页眉，未按要求插在第2、3节页脚",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0132",
+        "quote": "蝴蝶背景插在正文，未按要求通过第2、3节页脚设置",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "DeepSeek",
+    "batch_id": "P02",
+    "knowledge": "Word/样式、目录与长文档/标题样式设置",
+    "definition": "将指定标题或作者应用样式的字号、居中、段前段后和行距按要求修改。",
+    "boundary": "针对样式参数组合，不涉及目录页码或分节符。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "DeepSeek",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/分节与页码编排",
+    "definition": "用分节符分隔封面、目录与正文，并让目录页码独立以大写罗马数字从I起编。",
+    "boundary": "针对节划分与页码格式起始，不涉及标题样式本身。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "目录与正文之间未插入下一页分节符，未独立分节",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0132",
+        "quote": "目录页码未设置为大写罗马数字",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "DeepSeek",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/文本框与艺术字",
+    "definition": "封面按要求保留单个竖排文本框、设置填充，并将艺术字按指定横竖数量排布。",
+    "boundary": "针对文本框数量文字方向填充及艺术字方向，不涉及背景页脚归属。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "封面文本框未设置宽下对角线图案填充",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0132",
+        "quote": "4个艺术字未设置为2个横排、2个竖排",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "DeepSeek",
+    "batch_id": "P05",
+    "knowledge": "Excel/公式与函数/嵌套IF",
+    "definition": "按分层条件使用嵌套IF返回对应层次或补贴。",
+    "boundary": "与取整、COUNT统计及筛选条件计算区分。",
+    "support": [
+      {
+        "record_id": "R0430",
+        "quote": "工资层次有2处错误",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0428",
+        "quote": "职务补贴有9处错误",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "DeepSeek",
+    "batch_id": "P05",
+    "knowledge": "Excel/公式与函数/取整",
+    "definition": "对计算结果按题目要求取整。",
+    "boundary": "不包括金额条件判断或计数函数。",
+    "support": [
+      {
+        "record_id": "R0428",
+        "quote": "取整后工资有9处错误",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "DeepSeek",
+    "batch_id": "P05",
+    "knowledge": "Excel/公式与函数/COUNT函数",
+    "definition": "使用COUNT统计指定区域人数。",
+    "boundary": "与条件求和或嵌套IF区分。",
+    "support": [
+      {
+        "record_id": "R0428",
+        "quote": "C2员工人数应使用COUNT统计，结果应为10",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "DeepSeek",
+    "batch_id": "P05",
+    "knowledge": "Excel/查找、排序与筛选/多条件筛选与调价计算",
+    "definition": "按多条件筛选后正确计算调价金额。",
+    "boundary": "不包括取整工资或嵌套IF层次。",
+    "support": [
+      {
+        "record_id": "R0428",
+        "quote": "一级水果调价后的金额有9处错误",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P01",
+    "knowledge": "Word/页面与图文排版/页眉与页脚/首页与奇偶页页眉设置",
+    "definition": "在Word文档中按首页不同或奇偶页不同规则为对应页面配置指定页眉文字内容。",
+    "boundary": "仅涵盖首页、奇数页或偶数页的静态页眉文本设置与区分，不含页码插入及动态日期域设置。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "首页页眉为“宋词三百首”，要求为“小山文选”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0059",
+        "quote": "偶数页页眉未设置“唐宋诗词欣赏”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0059",
+        "quote": "奇数页页眉未设置“宋词三百首”",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P01",
+    "knowledge": "Word/页面与图文排版/页眉与页脚/页码插入",
+    "definition": "在Word文档指定页面范围（如偶数页、奇数页或特定节）中插入页码对象。",
+    "boundary": "仅针对页码是否按页面奇偶或分节要求插入，不含页眉文字内容及日期域等其他页眉页脚元素。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "偶数页未插入页码",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P01",
+    "knowledge": "Word/页面与图文排版/页眉与页脚/自动更新日期域",
+    "definition": "在Word页眉等位置插入可随时间自动更新的日期域对象。",
+    "boundary": "仅关注日期是否以自动更新域形式插入，不涵盖普通静态页眉文本或页码插入。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "页眉日期未设置为自动更新的日期域",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P02",
+    "knowledge": "Word/表格与计算/表格边框设置",
+    "definition": "对表格外边框及内部特定行或列边框的线型、颜色与磅值进行统一设置。",
+    "boundary": "仅包含表格边框线型、颜色、粗细的设置偏差，不含表格整体对齐方式或单元格底纹。",
+    "support": [
+      {
+        "record_id": "R0147",
+        "quote": "表格外边框未统一设置红色双线1.5磅",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0171",
+        "quote": "标题行内部竖边框未统一设为红色双线1.5磅",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P02",
+    "knowledge": "Word/表格与计算/表格对齐方式",
+    "definition": "设置整个表格在页面中的水平对齐方式（如居中对齐）。",
+    "boundary": "仅针对表格整体的水平位置对齐，不含单元格内部文字对齐或表格边框样式。",
+    "support": [
+      {
+        "record_id": "R0171",
+        "quote": "表格未居中",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0132",
+        "quote": "表格未居中",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/页脚背景插入",
+    "definition": "将背景图片按节插入并放置在指定节的页脚区域中。",
+    "boundary": "聚焦背景图片所在的载体区域（页脚与页眉、正文之分）及所属节，不含页眉页脚分节链接断开操作。",
+    "support": [
+      {
+        "record_id": "R0147",
+        "quote": "蝴蝶背景插在页眉，未按要求插在第2、3节页脚",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0132",
+        "quote": "蝴蝶背景插在正文，未按要求通过第2、3节页脚设置",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P02",
+    "knowledge": "Word/样式、目录与长文档/页眉页脚分节链接",
+    "definition": "在多节文档中控制各节页眉或页脚是否与前一节断开链接。",
+    "boundary": "仅指“链接到前一节”开关状态，不含分节符本身的插入或页眉页脚中的图片位置。",
+    "support": [
+      {
+        "record_id": "R0147",
+        "quote": "正文页眉仍链接前一节",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/艺术字内容设置",
+    "definition": "按任务要求准确输入或修改艺术字中的文字内容。",
+    "boundary": "仅关注艺术字显示的文本字符串是否准确，不含艺术字文字方向、字体或外观效果。",
+    "support": [
+      {
+        "record_id": "R0171",
+        "quote": "封面艺术字文字未全部按要求写为“唐宋诗词欣赏”",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/艺术字文字方向",
+    "definition": "按要求设置多个艺术字的横排与竖排文字方向组合。",
+    "boundary": "仅针对艺术字的文字排列方向及横竖排配置，不含艺术字文本内容或文本框文字方向。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "4个艺术字未设置为2个横排、2个竖排",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P02",
+    "knowledge": "Word/文字与段落格式/标题文字内容",
+    "definition": "按要求准确设置文档中普通标题的文字内容。",
+    "boundary": "仅涉及正文或模板标题的文本内容准确性，不含样式应用、字号段落格式或艺术字内容。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "成绩单标题文字未按“体能测试成绩报告单”设置",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P02",
+    "knowledge": "Word/样式、目录与长文档/标题样式与段落格式",
+    "definition": "对指定文本批量应用标题样式并按要求设置字号、对齐、段前段后间距及行距。",
+    "boundary": "涵盖标题级别样式及其关联的字体段落参数设置，不含标题文字内容本身或目录生成。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0132",
+        "quote": "作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P02",
+    "knowledge": "Word/样式、目录与长文档/分节符设置",
+    "definition": "在封面、目录、正文等不同部分之间插入下一页分节符以划分独立节。",
+    "boundary": "仅指文档结构上的分节符插入与独立分节划分，不含分节后的页码格式或页眉页脚链接设置。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "目录与正文之间未插入下一页分节符，未独立分节",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0132",
+        "quote": "封面与目录未分为独立节",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P02",
+    "knowledge": "Word/样式、目录与长文档/页码格式与独立编排",
+    "definition": "为不同节设置独立的页码编号格式（如大写罗马数字）及独立起始页码。",
+    "boundary": "仅包含页码数字格式与起始编号编排，不含分节符插入本身或页眉页脚背景插入。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "目录页码未设置为大写罗马数字",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0132",
+        "quote": "目录页码未独立从I开始",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/文本框对象布局",
+    "definition": "按页面布局要求保留或清理指定数量的文本框及其他标题对象。",
+    "boundary": "仅涉及文本框及同类对象的数量增删与保留，不含文本框内部的文字方向或填充样式。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "封面未按实验2要求保留单个竖排文本框，仍有多个标题对象",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/文本框文字方向",
+    "definition": "设置文本框内文字的排列方向（如竖排文字）。",
+    "boundary": "仅针对文本框内文字方向属性，不含文本框对象数量、填充外观或艺术字方向。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "封面文本框未设置竖排文字",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/文本框填充设置",
+    "definition": "为文本框设置指定的背景填充样式（如图案填充）。",
+    "boundary": "仅针对文本框形状的背景填充属性，不含文本框文字方向、边框或页面背景图片。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "封面文本框未设置宽下对角线图案填充",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P03",
+    "knowledge": "Word/页面与图文排版/页边距设置",
+    "definition": "在页面设置中配置文档上下左右页边距数值。",
+    "boundary": "仅覆盖页边距参数，不含装订线宽度或纸张方向等其他页面参数。",
+    "support": [
+      {
+        "record_id": "R0207",
+        "quote": "页边距未全部设为2.54厘米",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0192",
+        "quote": "页边距未全部设为2.54厘米",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P03",
+    "knowledge": "Word/页面与图文排版/装订线设置",
+    "definition": "在页面设置中配置装订线宽度或位置参数。",
+    "boundary": "仅针对装订线参数，与上下左右页边距分开记录。",
+    "support": [
+      {
+        "record_id": "R0207",
+        "quote": "装订线未设为1厘米",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0225",
+        "quote": "装订线未设为1厘米",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P03",
+    "knowledge": "Word/表格与计算/表格对齐方式",
+    "definition": "设置整个表格在页面水平方向上的对齐方式（如居中对齐）。",
+    "boundary": "仅针对表格整体对齐，不涵盖单元格内文字对齐、边框或公式计算。",
+    "support": [
+      {
+        "record_id": "R0207",
+        "quote": "正文表格未全部设置为居中对齐",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P03",
+    "knowledge": "Word/样式、目录与长文档/分节设置",
+    "definition": "在长文档的不同逻辑部分（如目录、图表目录及正文各章）之间插入分节符以形成独立节。",
+    "boundary": "仅关注节的划分是否完整，不含分节后页眉页脚链接断开或奇数页起始规则。",
+    "support": [
+      {
+        "record_id": "R0207",
+        "quote": "正文各章未全部分成独立节",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0192",
+        "quote": "目录、图目录、表目录及正文各章未完整分节",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P03",
+    "knowledge": "Word/样式、目录与长文档/奇数页分节与章起始页",
+    "definition": "通过奇数页分节符等设置使各章首页从奇数页开始。",
+    "boundary": "特指章起始页码奇偶性控制，区别于普通分节完整性或页码编号格式。",
+    "support": [
+      {
+        "record_id": "R0192",
+        "quote": "第2、4章章首页页码为偶数，未从奇数页开始",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P03",
+    "knowledge": "Word/样式、目录与长文档/页眉页脚分节断开链接",
+    "definition": "取消节间页眉页脚的“链接到前一节”以实现不同节页眉页脚独立显示。",
+    "boundary": "仅针对节间页眉页脚链接是否断开，不涵盖奇偶页各自页脚漏设。",
+    "support": [
+      {
+        "record_id": "R0225",
+        "quote": "第4节的偶数页页眉仍链接到第3节，未取消“链接到前一节”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0225",
+        "quote": "图目录页有页眉，未与正文页眉断开",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P03",
+    "knowledge": "Word/样式、目录与长文档/奇偶页页眉页脚与页码",
+    "definition": "在启用奇偶页不同时分别完整配置奇数页与偶数页页脚及页码显示。",
+    "boundary": "聚焦奇偶页页脚配置缺失导致的漏显页码，区别于页码数字格式或连续起算错误。",
+    "support": [
+      {
+        "record_id": "R0207",
+        "quote": "正文多页未显示页码，奇偶页页脚设置不完整",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0225",
+        "quote": "正文多页未显示页码，奇偶页页脚设置不完整",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P03",
+    "knowledge": "Word/样式、目录与长文档/页码编排",
+    "definition": "设置各节页码的编号格式、起始页码及续前节连续编排。",
+    "boundary": "仅涵盖页码数字格式、起始值与连续性，不含因奇偶页脚缺失导致的页码未显示。",
+    "support": [
+      {
+        "record_id": "R0207",
+        "quote": "正文页码重复或重新起算：文档第7页为3，之后第9页又为1",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0225",
+        "quote": "正文首页页码仍为罗马数字i，未从阿拉伯数字1开始",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P03",
+    "knowledge": "Word/样式、目录与长文档/标题样式应用",
+    "definition": "为各级标题段落正确应用对应的内置或自定义标题样式（如标题1、标题3）。",
+    "boundary": "仅判断标题是否应用对应样式，区别于标题是否关联自动多级编号。",
+    "support": [
+      {
+        "record_id": "R0207",
+        "quote": "部分1级标题未使用标题1样式（如“系统分析”）",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0225",
+        "quote": "部分3级标题未使用标题3样式（如“购物流程”）",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P03",
+    "knowledge": "Word/样式、目录与长文档/自动多级编号",
+    "definition": "将各级标题与自动多级列表关联并避免与手工编号叠加重复。",
+    "boundary": "涵盖多级编号关联及手工编号残留冲突，不含单纯缺少标题样式应用。",
+    "support": [
+      {
+        "record_id": "R0207",
+        "quote": "标题保留手工章或节编号，叠加自动编号，出现重复",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0225",
+        "quote": "二、三级小节未关联自动多级编号",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P03",
+    "knowledge": "Word/样式、目录与长文档/大纲级别与自动目录",
+    "definition": "控制段落大纲级别以保证仅标题内容进入自动目录、正文段落不误入目录。",
+    "boundary": "针对正文段落误设标题大纲级别污染主目录，区别于图表目录缺失。",
+    "support": [
+      {
+        "record_id": "R0207",
+        "quote": "正文段落被设为标题大纲级别，误入目录（如“随着Internet和电子商务的迅速”）",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P03",
+    "knowledge": "Word/样式、目录与长文档/自动图表目录",
+    "definition": "基于题注自动生成图目录或表目录。",
+    "boundary": "特指图目录或表目录的自动生成，区别于正文标题自动目录。",
+    "support": [
+      {
+        "record_id": "R0192",
+        "quote": "未生成自动表目录",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P03",
+    "knowledge": "Word/样式、目录与长文档/交叉引用",
+    "definition": "在正文中使用交叉引用域动态关联参考文献编号等文档对象。",
+    "boundary": "仅针对交叉引用域插入与关联，不含普通手工输入编号或目录域。",
+    "support": [
+      {
+        "record_id": "R0207",
+        "quote": "正文第一段未插入参考文献编号的交叉引用域",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P04",
+    "knowledge": "Excel/基本输入与格式/原始数据保持与编辑",
+    "definition": "在不应变更的原始数据单元格中保持原值不变。",
+    "boundary": "仅涵盖既有基础数据被误改，不含新增数据漏填或格式设置。",
+    "support": [
+      {
+        "record_id": "R0270",
+        "quote": "原S900进货日期被修改",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P04",
+    "knowledge": "Excel/基本输入与格式/自定义序列填充",
+    "definition": "使用自定义序列规则对指定列或区域进行顺序填充。",
+    "boundary": "特指依赖自定义序列的自动填充，不含普通公式下拉或单格手输。",
+    "support": [
+      {
+        "record_id": "R0270",
+        "quote": "商品类别自定义序列未正确填充",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0278",
+        "quote": "商品类别自定义序列未正确填充",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P04",
+    "knowledge": "Excel/基本输入与格式/单元格边框设置",
+    "definition": "为指定表格区域设置符合线条粗细与颜色要求的边框。",
+    "boundary": "仅限边框样式与位置，不含字体、对齐或底纹填充。",
+    "support": [
+      {
+        "record_id": "R0270",
+        "quote": "表格未设置黑色粗外边框",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P04",
+    "knowledge": "Excel/基本输入与格式/数据填写完整性",
+    "definition": "按要求将表格指定栏目中的全部记录填写完整。",
+    "boundary": "仅针对未明确归因于公式的缺漏填写，若明确指向公式缺失或错误则归入公式类。",
+    "support": [
+      {
+        "record_id": "R0270",
+        "quote": "库存情况未完整填写",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0317",
+        "quote": "库存情况未完整填写",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P04",
+    "knowledge": "Excel/基本输入与格式/标题格式设置",
+    "definition": "对表格标题区域应用指定的字体、对齐、合并或外观格式。",
+    "boundary": "限定于标题区格式外观，不含正文数据边框或数值计算。",
+    "support": [
+      {
+        "record_id": "R0270",
+        "quote": "成绩单标题格式未按要求设置",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P04",
+    "knowledge": "Excel/基本输入与格式/行列删除与编辑",
+    "definition": "在工作表中准确删除指定的整行或整列结构。",
+    "boundary": "仅涉及行列增删结构操作，不含单元格内容清空或筛选隐藏。",
+    "support": [
+      {
+        "record_id": "R0317",
+        "quote": "采购表未正确删除指定行",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P04",
+    "knowledge": "Excel/公式与函数/条件判断公式",
+    "definition": "使用逻辑判断公式根据条件输出对应判定结果。",
+    "boundary": "侧重判定逻辑本身缺失或错误，若仅明确指出单元格引用错位则归入公式单元格引用。",
+    "support": [
+      {
+        "record_id": "R0270",
+        "quote": "通过判定公式缺失或错误",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P04",
+    "knowledge": "Excel/公式与函数/公式单元格引用",
+    "definition": "在公式中正确引用目标行、列或单元格地址。",
+    "boundary": "专指引用位置错行或错列问题，不含函数选型或条件逻辑错误。",
+    "support": [
+      {
+        "record_id": "R0278",
+        "quote": "库存判断公式引用错行",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P04",
+    "knowledge": "Excel/公式与函数/分类汇总与统计公式",
+    "definition": "按分组或区间条件计算各分类总量的公式编写。",
+    "boundary": "针对带分组或条件维度的总量汇总，区别于无分组的极值或均值统计。",
+    "support": [
+      {
+        "record_id": "R0317",
+        "quote": "各年龄段总量公式缺失或错误",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P04",
+    "knowledge": "Excel/公式与函数/常用统计函数",
+    "definition": "使用最大值、最小值、平均值等基础统计函数完成指标计算。",
+    "boundary": "限定于单列或区域的基础描述性统计，不含条件分组汇总与逻辑判定。",
+    "support": [
+      {
+        "record_id": "R0317",
+        "quote": "最高分、最低分或平均分统计未完成或错误",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P04",
+    "knowledge": "Excel/图表制作/图表数据源设置",
+    "definition": "为图表选择或绑定正确的数据区域与系列来源。",
+    "boundary": "仅涵盖图表底层数据区域选取，不含图表标题、图例或数据标签等显示元素。",
+    "support": [
+      {
+        "record_id": "R0270",
+        "quote": "学生成绩图表数据源错误",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P04",
+    "knowledge": "Excel/图表制作/图表元素与数据标签",
+    "definition": "在图表中开启并正确显示数据标签等可视化元素。",
+    "boundary": "仅针对图表附加显示元素的设置，不含图表数据源选取与图表类型选择。",
+    "support": [
+      {
+        "record_id": "R0317",
+        "quote": "饼图未显示数据标签",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P05",
+    "knowledge": "Excel/公式与函数/条件判断",
+    "definition": "依据条件规则输出对应等级或文本类别的公式计算。",
+    "boundary": "仅涵盖按条件输出分类标签或分支判断的结果偏差，不包含单纯数值取整或常规加减汇总。",
+    "support": [
+      {
+        "record_id": "R0430",
+        "quote": "2工资-嵌套if.xlsx：工资层次有2处错误，如J5填了高，应为中。",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P05",
+    "knowledge": "Excel/公式与函数/数值取整",
+    "definition": "对工资等数值结果执行取整处理以消除小数部分的计算。",
+    "boundary": "仅涵盖因未取整或取整结果偏差导致的小数错误，不包含其他列的派生汇总运算。",
+    "support": [
+      {
+        "record_id": "R0428",
+        "quote": "2工资-嵌套if.xlsx：取整后工资有9处错误，如G4填了3000.01，应为3000。",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P05",
+    "knowledge": "Excel/公式与函数/常规数值运算与汇总",
+    "definition": "在工作表计算列中依据基础数据或上游列进行比例计算、加总等数值运算。",
+    "boundary": "适用于未指明专用统计函数或筛选限定动作的衍生数值列错误，区别于取整、COUNT计数及筛选后定向调价/加补。",
+    "support": [
+      {
+        "record_id": "R0428",
+        "quote": "职务补贴有9处错误，如H4填了600.002，应为600。",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0428",
+        "quote": "补贴后工资有9处错误，如I4填了3600.01，应为3600。",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0428",
+        "quote": "工资总额有5处错误，如H6填了830，应为780。",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P05",
+    "knowledge": "Excel/公式与函数/计数函数（COUNT）",
+    "definition": "使用COUNT函数统计指定区域内有效数值条目数量。",
+    "boundary": "仅针对明确要求使用COUNT类计数函数的条目统计，不包含金额求和或条件分级。",
+    "support": [
+      {
+        "record_id": "R0428",
+        "quote": "C2员工人数应使用COUNT统计，结果应为10。",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P05",
+    "knowledge": "Excel/查找、排序与筛选/筛选后条件计算",
+    "definition": "在筛选任务中针对符合特定条件的记录子集执行调价或补贴金额更新。",
+    "boundary": "仅涵盖需先按条件筛选目标子集再局部修改或计算的偏差，区别于全表无筛选条件的通用列运算。",
+    "support": [
+      {
+        "record_id": "R0428",
+        "quote": "5多条件筛选-水果.xlsx：一级水果调价后的金额有9处错误，如H3填了200，应为237。",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0428",
+        "quote": "6筛选-补贴.xlsx：补贴（仅高工加50元）有5处错误，如G6填了200，应为150。",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P06",
+    "knowledge": "Word/文字与段落格式/指定文本内容",
+    "definition": "核对文档标题、封面标题或艺术字中的实际文字是否与任务规定字面一致。",
+    "boundary": "仅关注字面内容是否准确，不包含字体、字号、艺术字特效或文本框位置等格式问题。",
+    "support": [
+      {
+        "record_id": "R0463",
+        "quote": "成绩单标题文字未按“体能测试成绩报告单”设置",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0463",
+        "quote": "封面艺术字文字未全部按要求写为“唐宋诗词欣赏”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0489",
+        "quote": "封面标题文字未按要求写为“唐宋诗词欣赏”",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P06",
+    "knowledge": "Word/文字与段落格式/行距设置",
+    "definition": "为普通正文段落统一设置规定的行间距倍数或固定值。",
+    "boundary": "仅针对普通段落单独设置行距，不包含通过标题样式整体定义的复合段落格式。",
+    "support": [
+      {
+        "record_id": "R0463",
+        "quote": "正文未统一设置1.2倍行距",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0447",
+        "quote": "正文未统一设置1.2倍行距",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P06",
+    "knowledge": "Word/文字与段落格式/段落缩进",
+    "definition": "为指定段落设置首行缩进或左右缩进的字符数要求。",
+    "boundary": "仅涉及段落水平缩进距离，不包含行距、段前段后间距或对齐方式。",
+    "support": [
+      {
+        "record_id": "R0489",
+        "quote": "第2、3段未统一设置首行缩进2字符",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P06",
+    "knowledge": "Word/表格与计算/表格对齐方式",
+    "definition": "设置整个表格在页面中的水平对齐位置（如居中对齐）。",
+    "boundary": "仅指表格整体相对页边距的对齐，不包含单元格内文字对齐或表格边框线型设置。",
+    "support": [
+      {
+        "record_id": "R0463",
+        "quote": "表格未居中",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0447",
+        "quote": "表格未居中",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0489",
+        "quote": "表格未居中",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P06",
+    "knowledge": "Word/表格与计算/表格边框格式",
+    "definition": "对表格外框或特定行、列内部边框设置颜色、线型及磅值。",
+    "boundary": "仅涉及表格各类边框线属性，不包含表格整体对齐、底纹填充或公式计算。",
+    "support": [
+      {
+        "record_id": "R0447",
+        "quote": "表格外边框未统一设置红色双线1.5磅",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0447",
+        "quote": "标题行内部竖边框未统一设为红色双线1.5磅",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0489",
+        "quote": "标题行内部竖边框未统一设为红色双线1.5磅",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P06",
+    "knowledge": "Word/样式、目录与长文档/标题样式与段落格式",
+    "definition": "对多级标题（如词标题、作者）统一应用内置标题样式及其配套字号、对齐、段间距和行距设置。",
+    "boundary": "针对基于内置标题样式的复合排版规范，区别于普通正文段落的单项缩进或行距调整。",
+    "support": [
+      {
+        "record_id": "R0463",
+        "quote": "词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0447",
+        "quote": "作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0489",
+        "quote": "词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P06",
+    "knowledge": "Word/页面与图文排版/文本框位置对齐",
+    "definition": "调整文本框在页面中的相对定位与对齐方式（如页面顶端居中）。",
+    "boundary": "仅关注文本框在页面上的坐标或对齐位置，不包含文本框内部填充、轮廓或文字内容。",
+    "support": [
+      {
+        "record_id": "R0463",
+        "quote": "封面竖排文本框未置于页面顶端居中",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0447",
+        "quote": "封面竖排文本框未置于页面顶端居中",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0489",
+        "quote": "封面竖排文本框未置于页面顶端居中",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P06",
+    "knowledge": "Word/页面与图文排版/文本框填充格式",
+    "definition": "为文本框设置指定类型的背景填充样式（如宽下对角线图案填充）。",
+    "boundary": "仅关注文本框内部填充外观，不包含文本框的页面对齐位置或边框轮廓。",
+    "support": [
+      {
+        "record_id": "R0463",
+        "quote": "封面文本框未设置宽下对角线图案填充",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P06",
+    "knowledge": "Word/页面与图文排版/页眉页脚背景位置",
+    "definition": "将页面装饰背景图形按要求插入正确的页眉或页脚区域。",
+    "boundary": "仅区分背景元素位于页眉还是页脚容器，不包含图形环绕方式、尺寸或页码编排。",
+    "support": [
+      {
+        "record_id": "R0463",
+        "quote": "正文蝴蝶背景插在页眉，未按要求放在页脚",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P07",
+    "knowledge": "Word/样式、目录与长文档/自动正文目录",
+    "definition": "自动生成正文目录、纳入应包含的目录条目并及时更新目录页码。",
+    "boundary": "仅指正文目录的自动生成、条目完整性与更新维护，不包含基于题注生成的图目录和表目录。",
+    "support": [
+      {
+        "record_id": "R0601",
+        "quote": "目录中的部分章页码与正文不一致，未更新目录",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0601",
+        "quote": "未生成自动正文目录",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0553",
+        "quote": "正文目录中缺少“图目录”和“表目录”条目",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P07",
+    "knowledge": "Word/样式、目录与长文档/图表目录",
+    "definition": "基于文档中的图题注和表题注自动生成图目录与表目录。",
+    "boundary": "仅指独立图目录和表目录的自动生成，不包含正文目录及题注自身的格式设置。",
+    "support": [
+      {
+        "record_id": "R0601",
+        "quote": "未生成自动图目录",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0601",
+        "quote": "未生成自动表目录",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P07",
+    "knowledge": "Word/样式、目录与长文档/题注格式",
+    "definition": "设置图题注与表题注的字号、对齐方式等文字和段落格式。",
+    "boundary": "仅指图、表题注本身的格式规范，不包含正文样式设置或图表目录生成。",
+    "support": [
+      {
+        "record_id": "R0601",
+        "quote": "图题注说明文字未全部设为小四",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0601",
+        "quote": "表题注未全部居中",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P07",
+    "knowledge": "Word/样式、目录与长文档/分节设置",
+    "definition": "按目录、图表目录及正文各章等结构单元插入分节符划分独立节。",
+    "boundary": "仅指文档节结构的完整划分，不包含分节后的页眉链接控制或页码编排。",
+    "support": [
+      {
+        "record_id": "R0601",
+        "quote": "目录、图目录、表目录及正文各章未完整分节",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0562",
+        "quote": "正文各章未全部分成独立节",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P07",
+    "knowledge": "Word/样式、目录与长文档/页眉分节与链接控制",
+    "definition": "通过取消“同前节”断开相邻节页眉链接并隔离不应出现页眉的区域。",
+    "boundary": "仅指跨节页眉断开与页眉有无的隔离控制，不包含页眉内使用域引用章名或节名。",
+    "support": [
+      {
+        "record_id": "R0553",
+        "quote": "表目录页有页眉，未与正文页眉断开",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0553",
+        "quote": "第4节的奇数页、偶数页页眉仍链接到第3节，未取消“同前节”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0562",
+        "quote": "目录、图目录、表目录页有页眉，未与正文页眉断开",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P07",
+    "knowledge": "Word/样式、目录与长文档/页眉域引用",
+    "definition": "在奇偶页页眉中使用域动态引用当前章名或节名。",
+    "boundary": "仅指页眉内容通过域自动获取标题文本，不包含节间页眉断开或页脚页码设置。",
+    "support": [
+      {
+        "record_id": "R0601",
+        "quote": "正文页眉未用域引用奇数页章名和偶数页节名",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0553",
+        "quote": "正文页眉未用域引用奇数页章名和偶数页节名",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P07",
+    "knowledge": "Word/样式、目录与长文档/页码域与连续页码",
+    "definition": "使用页码域实现文档页码的自动连续编排。",
+    "boundary": "仅指页码域的使用与连续编号机制，不包含因奇偶页页脚未完整配置导致的缺页码问题。",
+    "support": [
+      {
+        "record_id": "R0601",
+        "quote": "未用页码域设置连续页码",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0553",
+        "quote": "未用页码域设置连续页码",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P07",
+    "knowledge": "Word/样式、目录与长文档/奇偶页页脚设置",
+    "definition": "在奇偶页不同模式下完整配置奇数页与偶数页页脚以正常显示页码。",
+    "boundary": "仅指奇偶页页脚配置的完整性与页码显示覆盖，不包含页码域类型或页眉设置。",
+    "support": [
+      {
+        "record_id": "R0601",
+        "quote": "正文多页未显示页码，奇偶页页脚设置不完整",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0553",
+        "quote": "正文多页未显示页码，奇偶页页脚设置不完整",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P07",
+    "knowledge": "Word/样式、目录与长文档/样式段落格式",
+    "definition": "通过修改样式的段前段后间距、首行缩进与左缩进等参数控制正文段落排版。",
+    "boundary": "仅指样式中段落间距与缩进参数的定义，不包含题注格式或分节页眉页脚设置。",
+    "support": [
+      {
+        "record_id": "R0562",
+        "quote": "“正文 毕业论文”样式段前、段后未均设为0.5行、首行缩进未设为2字符、另设了左缩进，正文整体右移",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P08",
+    "knowledge": "PPT/文本编辑/文字录入与错别字",
+    "definition": "幻灯片文本中出现字形或用字错误的文字录入偏差。",
+    "boundary": "仅指已有文字被错写为其他字，不包含整段或词语遗漏及标点符号缺失。",
+    "support": [
+      {
+        "record_id": "R0694",
+        "quote": "6-1 旧版《文物赏析.ppt》中把“国泰民安”写成“国泰明安”。",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P08",
+    "knowledge": "PPT/文本编辑/标点符号录入",
+    "definition": "幻灯片文本中标点符号缺失、多余或成对符号不完整的录入偏差。",
+    "boundary": "聚焦引号等标点符号本身的遗漏或误用，不包含汉字错别字或正文内容缺失。",
+    "support": [
+      {
+        "record_id": "R0694",
+        "quote": "第3、4页第一条说明缺左引号。",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P08",
+    "knowledge": "PPT/文本编辑/内容完整性",
+    "definition": "幻灯片标题、说明等必需文本要素出现遗漏或整项缺失。",
+    "boundary": "关注必需文字或说明内容未写入页面，区别于已录入文字的错别字或排版格式问题。",
+    "support": [
+      {
+        "record_id": "R0658",
+        "quote": "6-1 第2页标题漏“北宋”。",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0658",
+        "quote": "第5页缺课堂模拟数据说明。",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P08",
+    "knowledge": "PPT/文本格式/字号设置",
+    "definition": "普通页面或母版中的文字字号未按规定磅值设置。",
+    "boundary": "仅针对文字磅值与要求不符，不包含文本框宽度导致的断行或形状区域尺寸偏差。",
+    "support": [
+      {
+        "record_id": "R0694",
+        "quote": "封面英文统一为60磅，应分别为88、72磅",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0658",
+        "quote": "6-2 章节母版标题为44磅、说明为18磅，应分别为60磅、20磅。",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P08",
+    "knowledge": "PPT/母版与版式/幻灯片母版编辑",
+    "definition": "未在母版或指定版式中定义公共装饰、角标等元素，而是直接放在普通页面中。",
+    "boundary": "针对母版及版式本身的定义与编辑缺失，区别于页面套用已有版式时的选择错误。",
+    "support": [
+      {
+        "record_id": "R0694",
+        "quote": "第3、4页及结束页装饰直接放在页面中，未完成章节和正文母版编辑。",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0622",
+        "quote": "正文角标直接放在页面上，\n未按要求编辑“节标题”和“仅标题”版式。",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P08",
+    "knowledge": "PPT/母版与版式/幻灯片版式应用",
+    "definition": "具体幻灯片页面套用了不符合页面类型要求的版式。",
+    "boundary": "仅指普通页面选择或应用了错误版式，不包含母版或版式内部元素的编辑缺失。",
+    "support": [
+      {
+        "record_id": "R0622",
+        "quote": "章节页和结束页用了封面版式",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P08",
+    "knowledge": "PPT/对象排版/形状与区域尺寸设置",
+    "definition": "幻灯片中标题区、形状等图形区域的宽高尺寸未按规定数值设置。",
+    "boundary": "针对图形或占位区域的明确宽高参数偏差，区别于文字字号设置及元素重叠。",
+    "support": [
+      {
+        "record_id": "R0658",
+        "quote": "蓝色标题区约15.85×3.86厘米，\n应按要求设为21.61×6.42厘米。",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P08",
+    "knowledge": "PPT/对象排版/文本断行与容器宽度适配",
+    "definition": "词语或英文单词因容器或节点宽度不足在词内异常折行。",
+    "boundary": "聚焦文本容器尺寸与换行适配导致的词内断行，区别于不同对象之间的位置重叠。",
+    "support": [
+      {
+        "record_id": "R0622",
+        "quote": "6-1 第6页年代图多处文物名称在词内断行，可加宽节点。",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0622",
+        "quote": "封面 COMPANY 断行。",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Gemini",
+    "batch_id": "P08",
+    "knowledge": "PPT/对象排版/元素位置与重叠控制",
+    "definition": "幻灯片中不同文本或编号对象的位置排布不当导致相互遮挡或重叠。",
+    "boundary": "仅指多个页面对象空间位置冲突重叠，区别于单个文本内部的异常断行。",
+    "support": [
+      {
+        "record_id": "R0622",
+        "quote": "目录编号与条目文字重叠",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P01",
+    "knowledge": "作业提交状态/未提交",
+    "definition": "评语明确指出某作业文件未提交并被扣分。",
+    "boundary": "仅指提交状态缺失，不推断文件内部具体知识点错误；文件名仅为对象上下文。",
+    "support": [
+      {
+        "record_id": "R0066",
+        "quote": "古诗词-实验1-2.docx：未提交，扣10分。",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P01",
+    "knowledge": "Word/页面设置与页眉页脚/奇偶页及首页不同页眉内容",
+    "definition": "文档需按首页/奇数页/偶数页分别设置不同页眉文本，学生出现文本填错或缺失。",
+    "boundary": "仅涉及页眉分区内容与要求值不符，页码缺失属页码插入知识点。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "首页页眉为“宋词三百首”，要求为“小山文选”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0059",
+        "quote": "偶数页页眉未设置“唐宋诗词欣赏”",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P01",
+    "knowledge": "Word/页面设置与页眉页脚/页码插入",
+    "definition": "在指定页面位置（如偶数页）插入页码的要求未落实。",
+    "boundary": "仅指页码是否存在及位置的偏差，不含页码格式与起始编号。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "偶数页未插入页码",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P01",
+    "knowledge": "Word/页面设置与页眉页脚/自动更新的日期域",
+    "definition": "页眉中日期应使用可自动更新的日期域而非静态文本。",
+    "boundary": "仅涉及日期域的自动更新属性，不涉及日期显示格式。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "页眉日期未设置为自动更新的日期域",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P02",
+    "knowledge": "Word/表格与计算/表格边框设置",
+    "definition": "设置表格指定线型、颜色与磅值的边框（外边框或标题行内部竖边框）。",
+    "boundary": "只覆盖边框线型颜色磅值设置；表格对齐、公式计算另列。",
+    "support": [
+      {
+        "record_id": "R0147",
+        "quote": "表格外边框未统一设置红色双线1.5磅",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P02",
+    "knowledge": "Word/表格与计算/表格对齐",
+    "definition": "将表格整体设置为居中等对齐方式。",
+    "boundary": "仅指表格整体对齐，不含单元格内容对齐和边框。",
+    "support": [
+      {
+        "record_id": "R0171",
+        "quote": "表格未居中",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/页眉页脚插入图片",
+    "definition": "按指定位置在页眉或页脚插入背景图片并通过页眉页脚设置。",
+    "boundary": "只覆盖图片插入位置与载体（页眉/页脚/正文），不含页眉链接关系。",
+    "support": [
+      {
+        "record_id": "R0147",
+        "quote": "蝴蝶背景插在页眉，未按要求插在第2、3节页脚",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/分节与页眉页脚链接",
+    "definition": "通过取消“链接到前一节”使各节页眉页脚相互独立。",
+    "boundary": "仅指链接关系断开，不含分节符插入与页码格式。",
+    "support": [
+      {
+        "record_id": "R0147",
+        "quote": "正文页眉仍链接前一节",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/艺术字文字内容",
+    "definition": "封面或标题艺术字使用指定的文字内容。",
+    "boundary": "仅指文字内容，不含艺术字的排列方向数量。",
+    "support": [
+      {
+        "record_id": "R0171",
+        "quote": "封面艺术字文字未全部按要求写为“唐宋诗词欣赏”",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/艺术字排列方式",
+    "definition": "按要求数量分配设置艺术字的横排与竖排。",
+    "boundary": "仅指排列方向的数量分配，不含文字内容。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "4个艺术字未设置为2个横排、2个竖排",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P02",
+    "knowledge": "Word/邮件合并/主文档标题内容",
+    "definition": "邮件合并主文档中的标题使用指定文字。",
+    "boundary": "仅指标题文字内容，不含合并域和规则设置。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "成绩单标题文字未按“体能测试成绩报告单”设置",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P02",
+    "knowledge": "Word/样式、目录与长文档/标题样式设置",
+    "definition": "按指定样式及字体字号、对齐、段间距、行距参数设置各级标题或作者名称。",
+    "boundary": "覆盖样式与段落字体参数组合；页码与分节另列。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P02",
+    "knowledge": "Word/样式、目录与长文档/分节符应用",
+    "definition": "在目录与正文或封面与目录之间插入下一页分节符形成独立节。",
+    "boundary": "指分节符插入与独立分节，不含页眉链接和页码格式。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "目录与正文之间未插入下一页分节符，未独立分节",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P02",
+    "knowledge": "Word/样式、目录与长文档/分节与页码独立编排",
+    "definition": "各节独立编排页码，目录用大写罗马数字从I开始、正文用阿拉伯数字从1开始。",
+    "boundary": "指页码格式与独立起始，不含分节符插入本身。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "目录页码未设置为大写罗马数字",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/文本框竖排设置",
+    "definition": "封面保留单个文本框并设置文字竖排。",
+    "boundary": "指文本框数量与文字方向，不含填充效果。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "封面未按实验2要求保留单个竖排文本框，仍有多个标题对象；封面文本框未设置竖排文字",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/文本框填充效果",
+    "definition": "为文本框设置指定的图案填充效果。",
+    "boundary": "仅指填充图案类型，不含文本框方向和数量。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "封面文本框未设置宽下对角线图案填充",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P04",
+    "knowledge": "Excel.基本输入与格式.自定义序列填充",
+    "definition": "按自定义序列顺序填充商品类别等序列数据",
+    "boundary": "只涉及序列填充结果，不涉及公式与图表",
+    "support": [
+      {
+        "record_id": "R0270",
+        "quote": "商品类别自定义序列未正确填充",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0278",
+        "quote": "商品类别自定义序列未正确填充",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P04",
+    "knowledge": "Excel.基本输入与格式.边框设置",
+    "definition": "为表格区域设置指定颜色和粗细的边框",
+    "boundary": "仅限边框外观设置，不含字体与填充",
+    "support": [
+      {
+        "record_id": "R0270",
+        "quote": "表格未设置黑色粗外边框",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P04",
+    "knowledge": "Excel.基本输入与格式.数据填写完整性",
+    "definition": "按要求填写完整的工作表数据内容",
+    "boundary": "针对填写完整度，不评价公式结果",
+    "support": [
+      {
+        "record_id": "R0270",
+        "quote": "库存情况未完整填写",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0317",
+        "quote": "库存情况未完整填写",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P04",
+    "knowledge": "Excel.公式与函数.条件判断与统计公式",
+    "definition": "使用条件判断及最高分、最低分、平均分等统计函数计算结果",
+    "boundary": "涉及公式缺失或计算错误，不涉及引用位置",
+    "support": [
+      {
+        "record_id": "R0270",
+        "quote": "通过判定公式缺失或错误",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0317",
+        "quote": "最高分、最低分或平均分统计未完成或错误",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P04",
+    "knowledge": "Excel.公式与函数.单元格引用",
+    "definition": "公式中引用正确的单元格或行位置",
+    "boundary": "针对引用位置错误，不针对函数本身",
+    "support": [
+      {
+        "record_id": "R0278",
+        "quote": "库存判断公式引用错行",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P04",
+    "knowledge": "Excel.公式与函数.图表设置",
+    "definition": "图表的数据源选择与数据标签显示设置",
+    "boundary": "含数据源区域与数据标签，不含图表类型选择",
+    "support": [
+      {
+        "record_id": "R0270",
+        "quote": "学生成绩图表数据源错误",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0317",
+        "quote": "饼图未显示数据标签",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P04",
+    "knowledge": "Excel.查找、排序与筛选.行列编辑",
+    "definition": "按要求删除工作表中的指定行",
+    "boundary": "仅指行删除操作，不涉及筛选排序",
+    "support": [
+      {
+        "record_id": "R0317",
+        "quote": "采购表未正确删除指定行",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P05",
+    "knowledge": "Excel.公式与函数.取整函数应用",
+    "definition": "对工资、补贴等金额结果按要求正确取整，消除多余小数",
+    "boundary": "仅针对取整/精度问题，不含判断逻辑或求和错误",
+    "support": [
+      {
+        "record_id": "R0428",
+        "quote": "取整后工资有9处错误",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P05",
+    "knowledge": "Excel.公式与函数.嵌套IF工资层次判断",
+    "definition": "用嵌套IF按工资区间判定工资层次",
+    "boundary": "仅判断结果错误，不含取整",
+    "support": [
+      {
+        "record_id": "R0430",
+        "quote": "工资层次有2处错误",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P05",
+    "knowledge": "Excel.公式与函数.COUNT计数函数",
+    "definition": "按要求用COUNT统计人数并得到正确计数结果",
+    "boundary": "仅计数统计，不含求和",
+    "support": [
+      {
+        "record_id": "R0428",
+        "quote": "C2员工人数应使用COUNT统计",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P05",
+    "knowledge": "Excel.查找、排序与筛选.多条件筛选后金额计算",
+    "definition": "按多个条件筛选后计算调价金额",
+    "boundary": "涉及筛选与筛选后数值计算，区别于简单求和",
+    "support": [
+      {
+        "record_id": "R0428",
+        "quote": "一级水果调价后的金额有9处错误",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P05",
+    "knowledge": "Excel.公式与函数.条件补贴计算",
+    "definition": "按职称条件（如仅高工加50元）计算补贴",
+    "boundary": "仅条件加额计算，不含取整与汇总",
+    "support": [
+      {
+        "record_id": "R0428",
+        "quote": "补贴（仅高工加50元）有5处错误",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P05",
+    "knowledge": "Excel.公式与函数.求和汇总",
+    "definition": "对工资等列求和得到正确总额",
+    "boundary": "仅汇总求和结果错误",
+    "support": [
+      {
+        "record_id": "R0428",
+        "quote": "工资总额有5处错误",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P06",
+    "knowledge": "Word/样式、目录与长文档/标题2样式参数",
+    "definition": "词标题需设置为标题2样式及字号、对齐、段前段后距、行距等参数组合",
+    "boundary": "仅指标题2样式各参数的符合性，不含标题3及页码设置",
+    "support": [
+      {
+        "record_id": "R0463",
+        "quote": "词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P06",
+    "knowledge": "Word/样式、目录与长文档/标题3样式参数",
+    "definition": "作者名称需设置为标题3样式及字号、对齐、段前段后距、行距参数组合",
+    "boundary": "仅指标题3作者段设置，不含目录与页码",
+    "support": [
+      {
+        "record_id": "R0447",
+        "quote": "作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P06",
+    "knowledge": "Word/页面与图文排版/文本框位置",
+    "definition": "封面竖排文本框应置于页面顶端居中",
+    "boundary": "仅指文本框页面位置，不含其填充与文字",
+    "support": [
+      {
+        "record_id": "R0489",
+        "quote": "封面竖排文本框未置于页面顶端居中",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P06",
+    "knowledge": "Word/表格与计算/表格边框",
+    "definition": "表格边框按区域设置线型、颜色、磅值（外边框与标题行内部竖边框红色双线1.5磅）",
+    "boundary": "仅指边框设置，不含表格对齐与公式",
+    "support": [
+      {
+        "record_id": "R0447",
+        "quote": "表格外边框未统一设置红色双线1.5磅",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P06",
+    "knowledge": "Word/表格与计算/表格对齐",
+    "definition": "表格整体应居中",
+    "boundary": "仅指表格在页面中的对齐方式",
+    "support": [
+      {
+        "record_id": "R0463",
+        "quote": "表格未居中",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P06",
+    "knowledge": "Word/文字与段落格式/正文统一行距",
+    "definition": "正文行距需统一设置（如1.2倍）",
+    "boundary": "仅指正文行距，不含缩进",
+    "support": [
+      {
+        "record_id": "R0447",
+        "quote": "正文未统一设置1.2倍行距",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P06",
+    "knowledge": "Word/文字与段落格式/首行缩进",
+    "definition": "指定段落需设置首行缩进2字符",
+    "boundary": "仅指首行缩进，不含行距",
+    "support": [
+      {
+        "record_id": "R0489",
+        "quote": "第2、3段未统一设置首行缩进2字符",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P06",
+    "knowledge": "Word/页面与图文排版/艺术字与封面文字内容",
+    "definition": "封面艺术字/标题文字内容需与规定文本一致",
+    "boundary": "仅指文字内容，不含样式格式",
+    "support": [
+      {
+        "record_id": "R0463",
+        "quote": "封面艺术字文字未全部按要求写为“唐宋诗词欣赏”",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P06",
+    "knowledge": "Word/页面与图文排版/背景位置页眉页脚",
+    "definition": "装饰背景图片应插入指定位置（页脚）",
+    "boundary": "仅指插入位置，不含图片本身格式",
+    "support": [
+      {
+        "record_id": "R0463",
+        "quote": "正文蝴蝶背景插在页眉，未按要求放在页脚",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P06",
+    "knowledge": "Word/页面与图文排版/文本框图案填充",
+    "definition": "文本框需设置指定图案填充",
+    "boundary": "仅指填充类型，不含位置",
+    "support": [
+      {
+        "record_id": "R0463",
+        "quote": "封面文本框未设置宽下对角线图案填充",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P06",
+    "knowledge": "Word/邮件合并/成绩单模板标题文字",
+    "definition": "成绩单模板标题文字需与规定文本一致",
+    "boundary": "仅指标题文字内容",
+    "support": [
+      {
+        "record_id": "R0463",
+        "quote": "成绩单标题文字未按“体能测试成绩报告单”设置",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P07",
+    "knowledge": "Word/长文档/自动目录生成",
+    "definition": "在长文档中分别插入正文、图、表的自动目录。",
+    "boundary": "只涉及自动目录是否生成；目录页码过期或条目缺失不在此列。",
+    "support": [
+      {
+        "record_id": "R0601",
+        "quote": "未生成自动正文目录",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P07",
+    "knowledge": "Word/长文档/目录更新",
+    "definition": "更新目录域使目录页码与正文保持一致。",
+    "boundary": "限于已存在目录的页码刷新；不涉及目录是否生成或条目缺失。",
+    "support": [
+      {
+        "record_id": "R0601",
+        "quote": "目录中的部分章页码与正文不一致，未更新目录",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P07",
+    "knowledge": "Word/长文档/目录条目完整性",
+    "definition": "目录中应包含图目录、表目录等规定的条目。",
+    "boundary": "限于目录内条目缺失；不涉及目录生成与更新。",
+    "support": [
+      {
+        "record_id": "R0601",
+        "quote": "正文目录中缺少“图目录”和“表目录”条目",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0553",
+        "quote": "正文目录中缺少“图目录”和“表目录”条目",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P07",
+    "knowledge": "Word/长文档/分节",
+    "definition": "目录、图目录、表目录及正文各章用分节符划分为独立节。",
+    "boundary": "限于节的划分完整性；页眉链接关系属页眉设置。",
+    "support": [
+      {
+        "record_id": "R0601",
+        "quote": "目录、图目录、表目录及正文各章未完整分节",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0562",
+        "quote": "正文各章未全部分成独立节",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P07",
+    "knowledge": "Word/页码/页码域连续页码",
+    "definition": "通过页码域为正文设置连续页码。",
+    "boundary": "限于页码的实现方式；某几页不显示页码另属页脚设置。",
+    "support": [
+      {
+        "record_id": "R0601",
+        "quote": "未用页码域设置连续页码",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0553",
+        "quote": "未用页码域设置连续页码",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P07",
+    "knowledge": "Word/页脚/奇偶页页码显示",
+    "definition": "奇数页与偶数页页脚均完成设置并显示页码。",
+    "boundary": "限于页脚页码的显示完整性；页码域方法不在此列。",
+    "support": [
+      {
+        "record_id": "R0601",
+        "quote": "正文多页未显示页码，奇偶页页脚设置不完整",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0553",
+        "quote": "正文多页未显示页码，奇偶页页脚设置不完整",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P07",
+    "knowledge": "Word/页眉/域引用奇偶页标题",
+    "definition": "正文页眉用域分别引用奇数页章名和偶数页节名。",
+    "boundary": "限于页眉内容的来源方式；页眉与前节的链接关系不在此列。",
+    "support": [
+      {
+        "record_id": "R0601",
+        "quote": "正文页眉未用域引用奇数页章名和偶数页节名",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0553",
+        "quote": "正文页眉未用域引用奇数页章名和偶数页节名",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P07",
+    "knowledge": "Word/页眉/断开与前节链接",
+    "definition": "表目录页、正文第4节等位置的页眉取消同前节，与正文页眉断开链接。",
+    "boundary": "限于页眉链接关系是否断开；页眉显示内容不在此列。",
+    "support": [
+      {
+        "record_id": "R0553",
+        "quote": "表目录页有页眉，未与正文页眉断开",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0553",
+        "quote": "第4节的奇数页、偶数页页眉仍链接到第3节，未取消“同前节”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0562",
+        "quote": "目录、图目录、表目录页有页眉，未与正文页眉断开",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P07",
+    "knowledge": "Word/长文档/题注格式",
+    "definition": "图、表题注及其说明文字按规定设置字号和对齐方式。",
+    "boundary": "限于题注的格式属性；正文段落格式不在此列。",
+    "support": [
+      {
+        "record_id": "R0601",
+        "quote": "图题注说明文字未全部设为小四",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0601",
+        "quote": "表题注未全部居中",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GLM",
+    "batch_id": "P07",
+    "knowledge": "Word/样式/正文段落格式",
+    "definition": "正文样式按规定设置段前段后、首行缩进且不额外设置左缩进。",
+    "boundary": "限于通过样式设置的段落缩进与间距；题注格式另列。",
+    "support": [
+      {
+        "record_id": "R0562",
+        "quote": "首行缩进未设为2字符",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0562",
+        "quote": "另设了左缩进，正文整体右移",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GPT",
+    "batch_id": "P01",
+    "knowledge": "Word页面与图文排版：首页页眉内容设置",
+    "definition": "按页面位置设置首页指定文字的页眉。",
+    "boundary": "只涵盖首页页眉的文字内容，不涵盖奇偶页页眉或页码。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "首页页眉为“宋词三百首”，要求为“小山文选”",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GPT",
+    "batch_id": "P01",
+    "knowledge": "Word页面与图文排版：奇偶页页眉设置",
+    "definition": "分别为偶数页和奇数页设置要求的页眉内容。",
+    "boundary": "只涵盖奇偶页页眉的存在与文字，不涵盖首页页眉内容。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "偶数页页眉未设置“唐宋诗词欣赏”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0059",
+        "quote": "奇数页页眉未设置“宋词三百首”",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GPT",
+    "batch_id": "P01",
+    "knowledge": "Word页面与图文排版：页码插入",
+    "definition": "在要求的页面位置插入页码。",
+    "boundary": "只涵盖页码是否插入，不涵盖页码格式、起始编号或分节编排。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "偶数页未插入页码",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GPT",
+    "batch_id": "P01",
+    "knowledge": "Word页面与图文排版：日期域设置",
+    "definition": "将文档中的日期设置为可自动更新的日期域。",
+    "boundary": "只涵盖日期是否使用自动更新域，不涵盖普通静态日期文字。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "页眉日期未设置为自动更新的日期域",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GPT",
+    "batch_id": "P02",
+    "knowledge": "Word/表格/边框格式",
+    "definition": "表格指定边框的颜色、线型和线宽未满足评语要求。",
+    "boundary": "按外边框、标题行内部竖边框等对象分别记录，组合要求未全部符合时不拆断言参数错误。",
+    "support": [
+      {
+        "record_id": "R0147",
+        "quote": "表格外边框未统一设置红色双线1.5磅",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0171",
+        "quote": "标题行内部竖边框未统一设为红色双线1.5磅",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GPT",
+    "batch_id": "P02",
+    "knowledge": "Word/表格/整体对齐",
+    "definition": "表格整体未采用评语要求的对齐方式。",
+    "boundary": "仅涵盖表格整体位置，单元格内容对齐及边框格式另行记录。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "表格未居中",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GPT",
+    "batch_id": "P02",
+    "knowledge": "Word/页眉页脚/背景插入位置",
+    "definition": "背景对象未置于评语指定节的页眉或页脚位置。",
+    "boundary": "涵盖对象所在正文、页眉或页脚及指定节位置，节间链接单独记录。",
+    "support": [
+      {
+        "record_id": "R0147",
+        "quote": "蝴蝶背景插在页眉，未按要求插在第2、3节页脚",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0132",
+        "quote": "蝴蝶背景插在正文，未按要求通过第2、3节页脚设置",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GPT",
+    "batch_id": "P02",
+    "knowledge": "Word/页眉页脚/节间链接",
+    "definition": "页眉或页脚仍保留评语指出应断开的前节链接。",
+    "boundary": "记录链接状态，分节结构和背景插入位置分别归类。",
+    "support": [
+      {
+        "record_id": "R0147",
+        "quote": "正文页眉仍链接前一节",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GPT",
+    "batch_id": "P02",
+    "knowledge": "Word/文档内容/指定文字",
+    "definition": "标题或艺术字等对象的文字内容与评语指定文本不符。",
+    "boundary": "仅涵盖文字内容，字体、样式和文字方向不归入此类。",
+    "support": [
+      {
+        "record_id": "R0171",
+        "quote": "封面艺术字文字未全部按要求写为“唐宋诗词欣赏”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0132",
+        "quote": "成绩单标题文字未按“体能测试成绩报告单”设置",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GPT",
+    "batch_id": "P02",
+    "knowledge": "Word/样式与段落/标题和作者格式",
+    "definition": "词标题或作者名称未满足指定样式、字号及段落格式要求。",
+    "boundary": "按标题和作者分别记录，未全部符合的参数组合保留为一个复合事项。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0132",
+        "quote": "作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GPT",
+    "batch_id": "P02",
+    "knowledge": "Word/长文档/分节",
+    "definition": "封面、目录或正文之间未按评语要求建立独立节。",
+    "boundary": "不同分界分别记录，同一分界缺少分节符与未独立分节合并记录。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "目录与正文之间未插入下一页分节符，未独立分节",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0132",
+        "quote": "封面与目录未分为独立节",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GPT",
+    "batch_id": "P02",
+    "knowledge": "Word/页码/编号格式与起始值",
+    "definition": "页码的数字表示形式或独立起始设置未满足评语要求。",
+    "boundary": "编号格式与起始设置有独立断言时分别记录，分节和链接问题另行归类。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "目录页码未设置为大写罗马数字",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0132",
+        "quote": "目录页码未独立从I开始",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GPT",
+    "batch_id": "P02",
+    "knowledge": "Word/图文排版/封面对象数量",
+    "definition": "封面标题对象的保留数量未满足评语要求。",
+    "boundary": "仅记录对象数量或单一对象保留情况，文字方向及填充独立归类。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "封面未按实验2要求保留单个竖排文本框，仍有多个标题对象",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GPT",
+    "batch_id": "P02",
+    "knowledge": "Word/图文排版/文字方向",
+    "definition": "文本框或艺术字的横竖排方向及其配置未满足评语要求。",
+    "boundary": "单对象方向与多对象组合分别按证据记录，不由组合不符推断各对象均错。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "封面文本框未设置竖排文字",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0132",
+        "quote": "4个艺术字未设置为2个横排、2个竖排",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "GPT",
+    "batch_id": "P02",
+    "knowledge": "Word/图文排版/文本框填充",
+    "definition": "文本框未采用评语指定的填充方式或图案。",
+    "boundary": "仅涵盖文本框内部填充，边框、文字方向及对象数量分别归类。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "封面文本框未设置宽下对角线图案填充",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P01",
+    "knowledge": "Word/页面与图文排版/页眉/首页页眉",
+    "definition": "首页页眉应单独显示指定文字。",
+    "boundary": "只计首页页眉文字，不含奇偶页页眉、页码和日期域。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "首页页眉为“宋词三百首”，要求为“小山文选”",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P01",
+    "knowledge": "Word/页面与图文排版/页眉/奇偶页页眉",
+    "definition": "奇数页和偶数页页眉应分别设为各自指定文字。",
+    "boundary": "首页页眉另计；未写当前文字时不判断是空还是写错。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "偶数页页眉未设置“唐宋诗词欣赏”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0059",
+        "quote": "奇数页页眉未设置“宋词三百首”",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P01",
+    "knowledge": "Word/页面与图文排版/页码/偶数页页码",
+    "definition": "偶数页应插入页码。",
+    "boundary": "只计偶数页有没有页码，不含页眉文字和未说明的页码格式。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "偶数页未插入页码",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P01",
+    "knowledge": "Word/页面与图文排版/页眉/日期域",
+    "definition": "页眉日期应使用可自动更新的日期域。",
+    "boundary": "不把页眉其他文字或普通页码算进这一项。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "页眉日期未设置为自动更新的日期域",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P02",
+    "knowledge": "Word/表格与计算/表格边框",
+    "definition": "检查表格外边框或标题行内部边框是否统一使用指定颜色、线型和磅值。",
+    "boundary": "只记录边框外观；不包含表格居中，也不把颜色、线型、磅值拆成独立错误。",
+    "support": [
+      {
+        "record_id": "R0147",
+        "quote": "表格外边框未统一设置红色双线1.5磅",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0147",
+        "quote": "标题行内部竖边框未统一设为红色双线1.5磅",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P02",
+    "knowledge": "Word/表格与计算/表格对齐",
+    "definition": "检查整个表格是否按要求居中放置。",
+    "boundary": "只含表格整体对齐，不含单元格文字对齐或边框。",
+    "support": [
+      {
+        "record_id": "R0171",
+        "quote": "表格未居中",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0132",
+        "quote": "表格未居中",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/背景图所在节",
+    "definition": "检查背景图实际插入的是页眉、正文还是指定节页脚。",
+    "boundary": "只含背景图位置，不含页眉链接状态和页码格式。",
+    "support": [
+      {
+        "record_id": "R0147",
+        "quote": "蝴蝶背景插在页眉，未按要求插在第2、3节页脚",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0132",
+        "quote": "蝴蝶背景插在正文，未按要求通过第2、3节页脚设置",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/页眉链接前一节",
+    "definition": "检查当前节页眉是否仍然链接到前一节。",
+    "boundary": "只含页眉链接状态，不把背景图插错位置并入此项。",
+    "support": [
+      {
+        "record_id": "R0147",
+        "quote": "正文页眉仍链接前一节",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P02",
+    "knowledge": "Word/文字与段落格式/指定文字内容",
+    "definition": "检查标题或艺术字是否写成评语指定的文字。",
+    "boundary": "只含文字内容，不含字体、字号、段落样式或排版方向。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "成绩单标题文字未按“体能测试成绩报告单”设置",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0171",
+        "quote": "封面艺术字文字未全部按要求写为“唐宋诗词欣赏”",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P02",
+    "knowledge": "Word/样式、目录与长文档/标题与作者样式",
+    "definition": "检查词标题或作者是否全部符合指定样式、字号、对齐、段距和行距。",
+    "boundary": "多项参数未全部符合时只记一个复合事项；不含目录分节和页码。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0132",
+        "quote": "作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P02",
+    "knowledge": "Word/样式、目录与长文档/分节",
+    "definition": "检查封面、目录、正文之间是否建立要求的独立节。",
+    "boundary": "同一位置的未插入分节符与未独立分节合并；不同位置分开，且不含页码格式。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "目录与正文之间未插入下一页分节符，未独立分节",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0132",
+        "quote": "封面与目录未分为独立节",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P02",
+    "knowledge": "Word/样式、目录与长文档/目录页码",
+    "definition": "检查目录页码的数字形式及其是否独立从指定编号开始。",
+    "boundary": "数字形式与起始编号分别记录；缺少分节本身不重复记为页码错误。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "目录页码未设置为大写罗马数字",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0132",
+        "quote": "目录页码未独立从I开始",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/封面文本框对象",
+    "definition": "检查封面是否保留要求数量和类型的文本框对象。",
+    "boundary": "只含对象数量与保留形式，不含框内文字方向和填充图案。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "封面未按实验2要求保留单个竖排文本框，仍有多个标题对象",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/文本框文字方向",
+    "definition": "检查封面文本框中的文字是否设为竖排。",
+    "boundary": "不含文本框对象数量，也不含一组艺术字的横竖排数量。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "封面文本框未设置竖排文字",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/文本框填充",
+    "definition": "检查封面文本框是否使用指定图案填充。",
+    "boundary": "只含填充图案，不含文本框边框、文字方向或对象数量。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "封面文本框未设置宽下对角线图案填充",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/艺术字排版方向",
+    "definition": "检查一组艺术字是否形成指定数量的横排与竖排组合。",
+    "boundary": "未指明单个艺术字方向时保留复合事项，不按艺术字个数拆分错误。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "4个艺术字未设置为2个横排、2个竖排",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P03",
+    "knowledge": "样式、目录与长文档/分节",
+    "definition": "目录、图表目录和正文各章应分成彼此独立的节。",
+    "boundary": "只看分节是否完整，不判断页眉链接、页码格式或标题样式。",
+    "support": [
+      {
+        "record_id": "R0207",
+        "quote": "正文各章未全部分成独立节",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0192",
+        "quote": "目录、图目录、表目录及正文各章未完整分节",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P03",
+    "knowledge": "页面与图文排版/页边距与装订线",
+    "definition": "页边距应全部为2.54厘米，装订线应设为1厘米。",
+    "boundary": "两项尺寸未同时达到时记一个复合不符合，不拆成各自已证实的错误。",
+    "support": [
+      {
+        "record_id": "R0207",
+        "quote": "页边距未全部设为2.54厘米、装订线未设为1厘米",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P03",
+    "knowledge": "样式、目录与长文档/编号叠加",
+    "definition": "使用自动编号时不应再保留手工章或节编号。",
+    "boundary": "可观察表现是编号重复；标题完全没有关联多级编号不归此项。",
+    "support": [
+      {
+        "record_id": "R0225",
+        "quote": "标题保留手工章或节编号，叠加自动编号，出现重复",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P03",
+    "knowledge": "样式、目录与长文档/标题样式",
+    "definition": "相应级别的标题应使用对应的标题样式。",
+    "boundary": "只记录样式未用，同一标题的编号关联问题另记。",
+    "support": [
+      {
+        "record_id": "R0207",
+        "quote": "部分1级标题未使用标题1样式（如“系统分析”）",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0225",
+        "quote": "部分3级标题未使用标题3样式（如“购物流程”）",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P03",
+    "knowledge": "样式、目录与长文档/多级编号",
+    "definition": "一级标题及二、三级小节应关联自动多级编号。",
+    "boundary": "不同级别分开记录；手工编号叠加造成的重复不归此项。",
+    "support": [
+      {
+        "record_id": "R0207",
+        "quote": "1级标题未关联自动多级编号（如“系统分析”）",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0225",
+        "quote": "二、三级小节未关联自动多级编号",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P03",
+    "knowledge": "样式、目录与长文档/大纲级别",
+    "definition": "正文段落不应被设置成标题大纲级别并进入目录。",
+    "boundary": "对象是误入目录的正文，不是缺少标题样式的正式标题。",
+    "support": [
+      {
+        "record_id": "R0207",
+        "quote": "正文段落被设为标题大纲级别，误入目录（如“随着Internet和电子商务的迅速”）",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P03",
+    "knowledge": "样式、目录与长文档/交叉引用",
+    "definition": "正文指定位置的参考文献编号应插入交叉引用域。",
+    "boundary": "只看域是否插入，不评价参考文献条目本身。",
+    "support": [
+      {
+        "record_id": "R0207",
+        "quote": "正文第一段未插入参考文献编号的交叉引用域",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P03",
+    "knowledge": "样式、目录与长文档/页码",
+    "definition": "页码应连续编排、使用指定数字格式，章首页从奇数页开始。",
+    "boundary": "不包含页码未显示、奇偶页脚不完整和页眉链接。",
+    "support": [
+      {
+        "record_id": "R0207",
+        "quote": "正文页码重复或重新起算：文档第7页为3，之后第9页又为1",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0192",
+        "quote": "第2、4章章首页页码为偶数，未从奇数页开始",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0225",
+        "quote": "正文首页页码仍为罗马数字i，未从阿拉伯数字1开始",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P03",
+    "knowledge": "样式、目录与长文档/页脚",
+    "definition": "正文页脚应显示页码并完成奇偶页设置。",
+    "boundary": "页码重起、数字格式和页眉是否链接前节不归此项。",
+    "support": [
+      {
+        "record_id": "R0207",
+        "quote": "正文多页未显示页码",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0207",
+        "quote": "奇偶页页脚设置不完整",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P03",
+    "knowledge": "样式、目录与长文档/页眉链接",
+    "definition": "新节页眉应取消“链接到前一节”，并与正文页眉断开。",
+    "boundary": "以页眉是否仍链接为准，不能代替各章是否已经分节。",
+    "support": [
+      {
+        "record_id": "R0225",
+        "quote": "第4节的偶数页页眉仍链接到第3节，未取消“链接到前一节”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0225",
+        "quote": "图目录页有页眉，未与正文页眉断开",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P03",
+    "knowledge": "表格与计算/表格对齐",
+    "definition": "正文表格应全部设置为居中对齐。",
+    "boundary": "不涉及表格边框、公式或单元格内容。",
+    "support": [
+      {
+        "record_id": "R0207",
+        "quote": "正文表格未全部设置为居中对齐",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P03",
+    "knowledge": "样式、目录与长文档/自动表目录",
+    "definition": "文档应生成自动表目录。",
+    "boundary": "只指表目录未生成，不包含各类目录是否分节。",
+    "support": [
+      {
+        "record_id": "R0192",
+        "quote": "未生成自动表目录",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P04",
+    "knowledge": "Excel/原始数据保持",
+    "definition": "应保留的原始单元格数值被学生修改。",
+    "boundary": "只表示原值被改，不包括空白未填和公式计算错误。",
+    "support": [
+      {
+        "record_id": "R0270",
+        "quote": "原S900进货日期被修改",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P04",
+    "knowledge": "Excel/自定义序列填充",
+    "definition": "分类数据未按自定义序列正确填充。",
+    "boundary": "不同于普通复制、手工漏填或公式填充。",
+    "support": [
+      {
+        "record_id": "R0270",
+        "quote": "商品类别自定义序列未正确填充",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0278",
+        "quote": "商品类别自定义序列未正确填充",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P04",
+    "knowledge": "Excel/外边框",
+    "definition": "表格未按指定颜色和线宽设置外边框。",
+    "boundary": "不包含标题、底色或图表格式。",
+    "support": [
+      {
+        "record_id": "R0270",
+        "quote": "表格未设置黑色粗外边框",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P04",
+    "knowledge": "Excel/填写完整性",
+    "definition": "要求填写的数据区域没有填写完整。",
+    "boundary": "不能据此推断公式、格式或原值修改也错误。",
+    "support": [
+      {
+        "record_id": "R0270",
+        "quote": "库存情况未完整填写",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0317",
+        "quote": "库存情况未完整填写",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P04",
+    "knowledge": "Excel/标题格式",
+    "definition": "标题格式被明确判定为未按要求设置。",
+    "boundary": "未列出具体参数时，不把字号、颜色等分别记错。",
+    "support": [
+      {
+        "record_id": "R0270",
+        "quote": "成绩单标题格式未按要求设置",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P04",
+    "knowledge": "Excel/公式",
+    "definition": "公式缺失、结果错误或引用了错误单元格。",
+    "boundary": "“缺失或错误”只保留一处不确定偏差，不拆成两个已证实错误。",
+    "support": [
+      {
+        "record_id": "R0270",
+        "quote": "通过判定公式缺失或错误",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0317",
+        "quote": "各年龄段总量公式缺失或错误",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0278",
+        "quote": "库存判断公式引用错行",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P04",
+    "knowledge": "Excel/图表数据源",
+    "definition": "图表引用的数据区域不正确。",
+    "boundary": "不同于数据标签、图表类型等显示问题。",
+    "support": [
+      {
+        "record_id": "R0270",
+        "quote": "学生成绩图表数据源错误",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P04",
+    "knowledge": "Excel/图表数据标签",
+    "definition": "图表没有显示要求出现的数据标签。",
+    "boundary": "不表示图表数据源选择错误。",
+    "support": [
+      {
+        "record_id": "R0317",
+        "quote": "饼图未显示数据标签",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P04",
+    "knowledge": "Excel/极值与平均统计",
+    "definition": "最高分、最低分或平均分统计未完成或结果错误。",
+    "boundary": "评语用“或”连接时只记一个复合不符合，不认定三项都错。",
+    "support": [
+      {
+        "record_id": "R0317",
+        "quote": "最高分、最低分或平均分统计未完成或错误",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P04",
+    "knowledge": "Excel/删除指定行",
+    "definition": "没有按要求删除表中指定的行。",
+    "boundary": "不同于修改原有单元格或整表未填写。",
+    "support": [
+      {
+        "record_id": "R0317",
+        "quote": "采购表未正确删除指定行",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P05",
+    "knowledge": "Excel/公式与函数/嵌套IF工资层次",
+    "definition": "嵌套条件得到的工资层次文字应与评语要求的层次一致。",
+    "boundary": "只包含高、中等层次文字错误，不包含工资金额，也不包含未提交。",
+    "support": [
+      {
+        "record_id": "R0430",
+        "quote": "工资层次有2处错误，如J5填了高，应为中。",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P05",
+    "knowledge": "Excel/公式与函数/工资计算数值",
+    "definition": "取整后工资、职务补贴和补贴后工资应分别等于评语要求的数值。",
+    "boundary": "三列仍是各自的事项；不包含工资层次文字、COUNT要求或其他文件的金额。",
+    "support": [
+      {
+        "record_id": "R0428",
+        "quote": "取整后工资有9处错误，如G4填了3000.01，应为3000。",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0428",
+        "quote": "职务补贴有9处错误，如H4填了600.002，应为600。",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0428",
+        "quote": "补贴后工资有9处错误，如I4填了3600.01，应为3600。",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P05",
+    "knowledge": "Excel/公式与函数/COUNT/员工人数",
+    "definition": "员工人数应使用COUNT统计并得到评语指定的人数。",
+    "boundary": "评语未给实际值时只可待确认，不能据此认定具体函数或结果已经错误。",
+    "support": [
+      {
+        "record_id": "R0428",
+        "quote": "C2员工人数应使用COUNT统计，结果应为10。",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P05",
+    "knowledge": "Excel/公式与函数/调价后金额",
+    "definition": "一级水果调价后的金额应等于评语给出的要求值。",
+    "boundary": "只证明金额结果不符，评语没有证明筛选条件或调价操作步骤错误。",
+    "support": [
+      {
+        "record_id": "R0428",
+        "quote": "一级水果调价后的金额有9处错误，如H3填了200，应为237。",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P05",
+    "knowledge": "Excel/公式与函数/条件补贴",
+    "definition": "补贴应按仅高工加50元的规则得到评语要求的金额。",
+    "boundary": "只覆盖补贴结果，不把工资总额差额并入，也不推断筛选范围。",
+    "support": [
+      {
+        "record_id": "R0428",
+        "quote": "补贴（仅高工加50元）有5处错误，如G6填了200，应为150。",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P05",
+    "knowledge": "Excel/公式与函数/工资总额",
+    "definition": "工资总额应等于评语给出的要求值。",
+    "boundary": "只覆盖总额结果；评语未说明其是否由补贴错误造成，故不并入条件补贴。",
+    "support": [
+      {
+        "record_id": "R0428",
+        "quote": "工资总额有5处错误，如H6填了830，应为780。",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P06",
+    "knowledge": "Word/邮件合并/成绩单标题文字",
+    "definition": "成绩单标题文字应写成评语指定的名称。",
+    "boundary": "只核标题文字内容，不包含合并域、条件规则和装饰。",
+    "support": [
+      {
+        "record_id": "R0463",
+        "quote": "成绩单标题文字未按“体能测试成绩报告单”设置",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P06",
+    "knowledge": "Word/段落格式/正文行距",
+    "definition": "正文应统一设为评语要求的倍数行距。",
+    "boundary": "不包括首行缩进、段间距和标题样式中的行距。",
+    "support": [
+      {
+        "record_id": "R0463",
+        "quote": "正文未统一设置1.2倍行距",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0447",
+        "quote": "正文未统一设置1.2倍行距",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P06",
+    "knowledge": "Word/段落格式/首行缩进",
+    "definition": "指定段落应统一设置评语要求的首行缩进。",
+    "boundary": "不包括行距、段间距和标题样式。",
+    "support": [
+      {
+        "record_id": "R0489",
+        "quote": "第2、3段未统一设置首行缩进2字符",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P06",
+    "knowledge": "Word/表格排版/表格居中",
+    "definition": "表格应位于评语要求的居中位置。",
+    "boundary": "不包括单元格对齐、边框和表格公式。",
+    "support": [
+      {
+        "record_id": "R0463",
+        "quote": "表格未居中",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P06",
+    "knowledge": "Word/表格排版/外边框",
+    "definition": "表格外边框应统一设为评语指定的颜色、线型和磅值。",
+    "boundary": "只指外边界，不包括标题行内部竖边框及其他内边框。",
+    "support": [
+      {
+        "record_id": "R0447",
+        "quote": "表格外边框未统一设置红色双线1.5磅",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P06",
+    "knowledge": "Word/表格排版/标题行内部竖边框",
+    "definition": "标题行内部竖线应统一设为评语指定的颜色、线型和磅值。",
+    "boundary": "不包括外边框、横边框和非标题行边框。",
+    "support": [
+      {
+        "record_id": "R0447",
+        "quote": "标题行内部竖边框未统一设为红色双线1.5磅",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P06",
+    "knowledge": "Word/样式/词标题",
+    "definition": "词标题应全部使用标题2并同时满足指定字号、对齐、段间距和行距。",
+    "boundary": "多项参数未全部满足时记一个复合偏差，不包含作者的标题3。",
+    "support": [
+      {
+        "record_id": "R0463",
+        "quote": "词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P06",
+    "knowledge": "Word/样式/作者标题",
+    "definition": "作者应全部使用标题3并同时满足指定字号、对齐、段间距和行距。",
+    "boundary": "与词标题的标题2分开，多项参数不拆成多个错误。",
+    "support": [
+      {
+        "record_id": "R0463",
+        "quote": "作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P06",
+    "knowledge": "Word/文本框/竖排位置",
+    "definition": "封面竖排文本框应置于页面顶端居中。",
+    "boundary": "不包括文本框填充、文字内容和尺寸。",
+    "support": [
+      {
+        "record_id": "R0463",
+        "quote": "封面竖排文本框未置于页面顶端居中",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P06",
+    "knowledge": "Word/文本框/图案填充",
+    "definition": "封面文本框应使用评语指定的图案填充。",
+    "boundary": "不包括文本框位置、字体和文字内容。",
+    "support": [
+      {
+        "record_id": "R0463",
+        "quote": "封面文本框未设置宽下对角线图案填充",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P06",
+    "knowledge": "Word/封面/指定文字",
+    "definition": "封面标题或艺术字应写成评语指定的文字。",
+    "boundary": "只核文字内容；艺术字与普通封面标题按对象分别记录。",
+    "support": [
+      {
+        "record_id": "R0463",
+        "quote": "封面艺术字文字未全部按要求写为“唐宋诗词欣赏”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0489",
+        "quote": "封面标题文字未按要求写为“唐宋诗词欣赏”",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P06",
+    "knowledge": "Word/页面背景/页眉页脚",
+    "definition": "指定背景图应放在要求的页脚而不是页眉。",
+    "boundary": "不包括页码、页眉页脚链接和分节。",
+    "support": [
+      {
+        "record_id": "R0463",
+        "quote": "正文蝴蝶背景插在页眉，未按要求放在页脚",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P07",
+    "knowledge": "Word/长文档/目录更新",
+    "definition": "已有目录中的章页码应与正文一致，并应完成目录更新。",
+    "boundary": "只登记已有目录的页码未同步；目录未生成或目录缺少条目不归此项。",
+    "support": [
+      {
+        "record_id": "R0601",
+        "quote": "未更新目录",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P07",
+    "knowledge": "Word/长文档/自动目录",
+    "definition": "正文目录、图目录和表目录应分别通过自动目录生成。",
+    "boundary": "只登记相应目录对象未自动生成；已有目录的页码或条目问题不归此项。",
+    "support": [
+      {
+        "record_id": "R0601",
+        "quote": "未生成自动正文目录",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0601",
+        "quote": "未生成自动图目录",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0601",
+        "quote": "未生成自动表目录",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P07",
+    "knowledge": "Word/题注/题注格式",
+    "definition": "图题注、表题注说明文字的字号以及表题注对齐应符合指定格式。",
+    "boundary": "只登记题注文字的字号或对齐；图表目录是否生成不归此项。",
+    "support": [
+      {
+        "record_id": "R0601",
+        "quote": "图题注说明文字未全部设为小四",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0601",
+        "quote": "表题注未全部居中",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P07",
+    "knowledge": "Word/长文档/分节",
+    "definition": "目录、图表目录和正文各章应按要求划分为完整、独立的节。",
+    "boundary": "只登记节是否分全；页眉是否仍链接前节不归此项。",
+    "support": [
+      {
+        "record_id": "R0601",
+        "quote": "目录、图目录、表目录及正文各章未完整分节",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0562",
+        "quote": "正文各章未全部分成独立节",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P07",
+    "knowledge": "Word/页码/页码域",
+    "definition": "连续页码应使用页码域设置。",
+    "boundary": "只登记是否用页码域实现连续页码；页上是否显示页码以及奇偶页脚是否完整不归此项。",
+    "support": [
+      {
+        "record_id": "R0601",
+        "quote": "未用页码域设置连续页码",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0553",
+        "quote": "未用页码域设置连续页码",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P07",
+    "knowledge": "Word/页脚/页码显示与奇偶页",
+    "definition": "正文页面应显示页码，且奇数页与偶数页页脚设置应完整。",
+    "boundary": "只登记页码是否出现以及奇偶页脚是否完整；不判断连续页码是否通过页码域实现。",
+    "support": [
+      {
+        "record_id": "R0601",
+        "quote": "正文多页未显示页码",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0553",
+        "quote": "奇偶页页脚设置不完整",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P07",
+    "knowledge": "Word/页眉/域引用",
+    "definition": "正文奇数页页眉应用域引用章名，偶数页页眉应用域引用节名。",
+    "boundary": "只登记页眉内容是否由域按奇偶页分别引用；页眉与前节是否断开不归此项。",
+    "support": [
+      {
+        "record_id": "R0601",
+        "quote": "正文页眉未用域引用奇数页章名和偶数页节名",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P07",
+    "knowledge": "Word/页眉/同前节",
+    "definition": "指定目录页或指定节的页眉应取消同前节，不继续沿用前节或正文页眉。",
+    "boundary": "只登记页眉链接是否断开；页眉中引用章名还是节名，以及节是否已创建，不归此项。",
+    "support": [
+      {
+        "record_id": "R0553",
+        "quote": "未取消“同前节”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0562",
+        "quote": "目录、图目录、表目录页有页眉，未与正文页眉断开",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P07",
+    "knowledge": "Word/目录/目录条目",
+    "definition": "正文目录中应包含图目录和表目录条目。",
+    "boundary": "只登记正文目录中的条目缺失；图目录或表目录本身未生成不归此项。",
+    "support": [
+      {
+        "record_id": "R0601",
+        "quote": "正文目录中缺少“图目录”和“表目录”条目",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0553",
+        "quote": "正文目录中缺少“图目录”和“表目录”条目",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Grok",
+    "batch_id": "P07",
+    "knowledge": "Word/样式/段落间距与缩进",
+    "definition": "指定正文样式的段前、段后、首行缩进和左缩进应符合要求，且不应使正文整体右移。",
+    "boundary": "只登记该样式的段落间距和缩进；不涉及标题样式、目录样式或题注字号。",
+    "support": [
+      {
+        "record_id": "R0562",
+        "quote": "段前、段后未均设为0.5行",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0562",
+        "quote": "首行缩进未设为2字符",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0562",
+        "quote": "另设了左缩进",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P01",
+    "knowledge": "Word/页面与图文排版/页眉页脚/首页与奇偶页页眉分别设置",
+    "definition": "首页、奇数页、偶数页页眉需分别设置为任务指定的文字。",
+    "boundary": "仅指页眉文本内容与奇偶页/首页区分，不含页码和日期域。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "首页页眉为“宋词三百首”，要求为“小山文选”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0059",
+        "quote": "偶数页页眉未设置“唐宋诗词欣赏”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0059",
+        "quote": "奇数页页眉未设置“宋词三百首”",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P01",
+    "knowledge": "Word/页面与图文排版/页眉页脚/奇偶页页码插入",
+    "definition": "偶数页需按要求插入页码。",
+    "boundary": "仅指页码有无，不含编号格式与分节页码续编。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "偶数页未插入页码",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P01",
+    "knowledge": "Word/页面与图文排版/页眉页脚/日期域自动更新",
+    "definition": "页眉中的日期应插入自动更新的日期域而非静态文字。",
+    "boundary": "不含页眉文字排版与页码域。",
+    "support": [
+      {
+        "record_id": "R0059",
+        "quote": "页眉日期未设置为自动更新的日期域",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P02",
+    "knowledge": "Word/表格与计算/表格水平对齐",
+    "definition": "表格整体未按要求设置为水平居中。",
+    "boundary": "仅处理表格整体对齐，不含单元格内容对齐或边框。",
+    "support": [
+      {
+        "record_id": "R0171",
+        "quote": "表格未居中",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P02",
+    "knowledge": "Word/表格与计算/表格边框格式",
+    "definition": "指定表格边框未统一满足颜色、线型和粗细要求。",
+    "boundary": "针对边框属性，不含表格位置或底纹。",
+    "support": [
+      {
+        "record_id": "R0147",
+        "quote": "表格外边框未统一设置红色双线1.5磅",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/分节页眉页脚背景",
+    "definition": "背景对象未通过指定节的页眉或页脚放置。",
+    "boundary": "关注背景所在节及页眉页脚位置，不含页眉链接状态。",
+    "support": [
+      {
+        "record_id": "R0147",
+        "quote": "蝴蝶背景插在页眉，未按要求插在第2、3节页脚",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P02",
+    "knowledge": "Word/样式、目录与长文档/页眉节间链接",
+    "definition": "页眉仍与前一节链接，导致分节页眉未独立。",
+    "boundary": "仅处理链接状态，不含背景对象插入位置。",
+    "support": [
+      {
+        "record_id": "R0147",
+        "quote": "正文页眉仍链接前一节",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/艺术字文字内容",
+    "definition": "艺术字的文字内容未全部与指定文本一致。",
+    "boundary": "针对文字内容，不含艺术字方向、数量或外观。",
+    "support": [
+      {
+        "record_id": "R0171",
+        "quote": "封面艺术字文字未全部按要求写为“唐宋诗词欣赏”",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P02",
+    "knowledge": "Word/邮件合并/结果文档标题文本",
+    "definition": "邮件合并结果文档的标题未使用指定文字。",
+    "boundary": "仅指标题文本结果，不推断合并字段或数据源操作。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "成绩单标题文字未按“体能测试成绩报告单”设置",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P02",
+    "knowledge": "Word/样式、目录与长文档/词标题样式与段落格式",
+    "definition": "词标题未全部满足标题2及指定字号、对齐、段距和行距组合。",
+    "boundary": "保留组合不符合，不拆定未指明的单项参数错误。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "词标题未全部按标题2、15磅、居中、段前48磅段后18磅及2倍行距设置",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P02",
+    "knowledge": "Word/样式、目录与长文档/作者标题样式与段落格式",
+    "definition": "作者名称未全部满足标题3及指定字号、对齐、段距和行距组合。",
+    "boundary": "保留组合不符合，不拆定未指明的单项参数错误。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "作者未全部按标题3、12磅、居中、段前24磅段后12磅及单倍行距设置",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P02",
+    "knowledge": "Word/样式、目录与长文档/下一页分节符",
+    "definition": "目录与正文之间未插入下一页分节符并形成独立节。",
+    "boundary": "针对目录和正文的分隔，不含封面与目录分节。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "目录与正文之间未插入下一页分节符，未独立分节",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P02",
+    "knowledge": "Word/样式、目录与长文档/目录页码数字格式",
+    "definition": "目录页码未采用指定的大写罗马数字格式。",
+    "boundary": "仅处理数字样式，不含起始值和分节操作。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "目录页码未设置为大写罗马数字",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P02",
+    "knowledge": "Word/样式、目录与长文档/封面与目录独立分节",
+    "definition": "封面与目录未划分为独立节。",
+    "boundary": "针对封面和目录的节结构，不含页码格式。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "封面与目录未分为独立节",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P02",
+    "knowledge": "Word/样式、目录与长文档/目录页码独立起始值",
+    "definition": "目录页码未独立从指定的大写罗马数字I起编。",
+    "boundary": "仅处理起始值及独立编排，不含数字样式本身。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "目录页码未独立从I开始",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/封面文本框对象整理",
+    "definition": "封面仍保留多个标题对象，未整理为要求的单个竖排文本框。",
+    "boundary": "关注对象数量和保留结构，不含文字方向或填充。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "封面未按实验2要求保留单个竖排文本框，仍有多个标题对象",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/文本框文字方向",
+    "definition": "文本框内文字未设置为竖排。",
+    "boundary": "仅处理文字方向，不含文本框数量和艺术字方向。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "封面文本框未设置竖排文字",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/文本框图案填充",
+    "definition": "文本框未设置指定的宽下对角线图案填充。",
+    "boundary": "仅处理填充属性，不含边框和文字方向。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "封面文本框未设置宽下对角线图案填充",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P02",
+    "knowledge": "Word/页面与图文排版/艺术字排列方向",
+    "definition": "多个艺术字未形成指定的横排与竖排数量组合。",
+    "boundary": "保留方向组合不符合，不推断各艺术字的实际方向。",
+    "support": [
+      {
+        "record_id": "R0132",
+        "quote": "4个艺术字未设置为2个横排、2个竖排",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P03",
+    "knowledge": "Word／长文档／分节",
+    "definition": "检查正文各章及目录、图目录、表目录等部分是否按要求独立、完整分节。",
+    "boundary": "仅记录分节结果，不把页眉链接或奇数页起始问题并入。",
+    "support": [
+      {
+        "record_id": "R0207",
+        "quote": "目录、图目录、表目录及正文各章未完整分节",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P03",
+    "knowledge": "Word／页面设置／页边距与装订线",
+    "definition": "检查页边距和装订线是否达到评语明确给出的尺寸。",
+    "boundary": "只记录页面尺寸参数，不据此推断其他版式错误。",
+    "support": [
+      {
+        "record_id": "R0192",
+        "quote": "页边距未全部设为2.54厘米、装订线未设为1厘米",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P03",
+    "knowledge": "Word／样式与长文档／标题样式",
+    "definition": "检查相应级别标题是否实际应用标题1、标题3等指定样式。",
+    "boundary": "标题样式缺失与自动多级编号未关联分别记录。",
+    "support": [
+      {
+        "record_id": "R0225",
+        "quote": "部分3级标题未使用标题3样式（如“购物流程”）",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P03",
+    "knowledge": "Word／样式与自动编号／多级编号",
+    "definition": "检查各级标题是否关联自动多级编号，以及手工编号与自动编号是否叠加重复。",
+    "boundary": "不代替标题样式检查，也不把不同级别的编号偏差合并为同一事项。",
+    "support": [
+      {
+        "record_id": "R0207",
+        "quote": "标题保留手工章或节编号，叠加自动编号，出现重复",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0225",
+        "quote": "二、三级小节未关联自动多级编号",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P03",
+    "knowledge": "Word／目录与长文档／大纲级别",
+    "definition": "检查正文段落是否被错误设为标题大纲级别并因此进入目录。",
+    "boundary": "仅针对正文误入目录，不包括自动表目录未生成。",
+    "support": [
+      {
+        "record_id": "R0207",
+        "quote": "正文段落被设为标题大纲级别，误入目录",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P03",
+    "knowledge": "Word／目录与长文档／自动表目录",
+    "definition": "检查文档是否生成自动表目录。",
+    "boundary": "只记录表目录生成结果，不推断题注或分节操作。",
+    "support": [
+      {
+        "record_id": "R0192",
+        "quote": "未生成自动表目录",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P03",
+    "knowledge": "Word／引用／交叉引用域",
+    "definition": "检查指定正文位置是否插入参考文献编号的交叉引用域。",
+    "boundary": "仅依据明确缺失记录，不扩展到其他参考文献格式。",
+    "support": [
+      {
+        "record_id": "R0207",
+        "quote": "正文第一段未插入参考文献编号的交叉引用域",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P03",
+    "knowledge": "Word／页眉页脚／页码显示与编排",
+    "definition": "检查正文页码是否显示，以及格式、起始值和连续序列是否符合要求。",
+    "boundary": "不涵盖奇偶页页脚完整性或章首页必须位于奇数页。",
+    "support": [
+      {
+        "record_id": "R0207",
+        "quote": "正文页码重复或重新起算：文档第7页为3，之后第9页又为1",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0225",
+        "quote": "正文首页页码仍为罗马数字i，未从阿拉伯数字1开始",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P03",
+    "knowledge": "Word／页眉页脚／奇偶页页脚",
+    "definition": "检查奇数页和偶数页的页脚设置是否完整。",
+    "boundary": "页码序列异常与页脚设置不完整分别记录。",
+    "support": [
+      {
+        "record_id": "R0207",
+        "quote": "奇偶页页脚设置不完整",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P03",
+    "knowledge": "Word／页眉页脚／分节链接",
+    "definition": "检查不同节或目录与正文之间的页眉是否仍链接到前一节。",
+    "boundary": "页眉链接偏差不等同于未创建独立节。",
+    "support": [
+      {
+        "record_id": "R0225",
+        "quote": "第4节的偶数页页眉仍链接到第3节，未取消“链接到前一节”",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P03",
+    "knowledge": "Word／表格／对齐方式",
+    "definition": "检查正文表格是否按要求设置为居中对齐。",
+    "boundary": "仅记录表格对齐，不扩展到表格尺寸或边框。",
+    "support": [
+      {
+        "record_id": "R0207",
+        "quote": "正文表格未全部设置为居中对齐",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P03",
+    "knowledge": "Word／长文档／章首页奇数页起始",
+    "definition": "检查各章章首页是否从奇数页开始。",
+    "boundary": "仅记录章首页所在页的奇偶性，不泛化为所有页码错误。",
+    "support": [
+      {
+        "record_id": "R0192",
+        "quote": "第2、4章章首页页码为偶数，未从奇数页开始",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P04",
+    "knowledge": "Excel/基本输入与格式/原始数据保持",
+    "definition": "检查不应改动的原始单元格数据是否被修改。",
+    "boundary": "区别于标题、边框等显示格式及新数据填写。",
+    "support": [
+      {
+        "record_id": "R0270",
+        "quote": "原S900进货日期被修改",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P04",
+    "knowledge": "Excel/基本输入与格式/自定义序列填充",
+    "definition": "检查商品类别等内容是否按自定义序列正确填充。",
+    "boundary": "区别于普通公式计算和手工数据完整性。",
+    "support": [
+      {
+        "record_id": "R0270",
+        "quote": "商品类别自定义序列未正确填充",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P04",
+    "knowledge": "Excel/基本输入与格式/表格边框设置",
+    "definition": "检查表格外边框是否采用指定线型和颜色。",
+    "boundary": "区别于标题文字或单元格的其他格式。",
+    "support": [
+      {
+        "record_id": "R0270",
+        "quote": "表格未设置黑色粗外边框",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P04",
+    "knowledge": "Excel/基本输入与格式/数据完整填写",
+    "definition": "检查指定业务内容是否完整填写。",
+    "boundary": "仅依据完整性结论，不推定具体空缺位置或原因。",
+    "support": [
+      {
+        "record_id": "R0270",
+        "quote": "库存情况未完整填写",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P04",
+    "knowledge": "Excel/基本输入与格式/标题格式设置",
+    "definition": "检查标题格式是否符合任务要求。",
+    "boundary": "未给出参数时不拆分为字体、字号等具体错误。",
+    "support": [
+      {
+        "record_id": "R0270",
+        "quote": "成绩单标题格式未按要求设置",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P04",
+    "knowledge": "Excel/公式与函数/条件判定公式",
+    "definition": "检查通过等条件判定公式是否存在且正确。",
+    "boundary": "缺失或错误的选言表述保留，不擅自确定其中一种。",
+    "support": [
+      {
+        "record_id": "R0270",
+        "quote": "通过判定公式缺失或错误",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P04",
+    "knowledge": "Excel/图表/图表数据源选择",
+    "definition": "检查图表是否选用正确的数据区域作为数据源。",
+    "boundary": "区别于图表内数据标签的显示设置。",
+    "support": [
+      {
+        "record_id": "R0270",
+        "quote": "学生成绩图表数据源错误",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P04",
+    "knowledge": "Excel/公式与函数/分类汇总公式",
+    "definition": "检查按年龄段等类别计算总量的公式是否存在且正确。",
+    "boundary": "不将缺失或错误拆成两个已确认问题。",
+    "support": [
+      {
+        "record_id": "R0317",
+        "quote": "各年龄段总量公式缺失或错误",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P04",
+    "knowledge": "Excel/图表/数据标签显示",
+    "definition": "检查图表是否显示所需数据标签。",
+    "boundary": "区别于图表数据源及图表类型选择。",
+    "support": [
+      {
+        "record_id": "R0317",
+        "quote": "饼图未显示数据标签",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P04",
+    "knowledge": "Excel/公式与函数/成绩统计",
+    "definition": "检查最高分、最低分和平均分等统计是否完成且正确。",
+    "boundary": "合并评语不证明每项均错，也不确定未完成或错误。",
+    "support": [
+      {
+        "record_id": "R0317",
+        "quote": "最高分、最低分或平均分统计未完成或错误",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P04",
+    "knowledge": "Excel/基本输入与格式/指定行删除",
+    "definition": "检查表格中指定行是否被正确删除。",
+    "boundary": "区别于公式引用错行和一般数据填写问题。",
+    "support": [
+      {
+        "record_id": "R0317",
+        "quote": "采购表未正确删除指定行",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P04",
+    "knowledge": "Excel/公式与函数/公式单元格引用",
+    "definition": "检查公式引用的行或单元格是否正确。",
+    "boundary": "已明确错行时记录引用偏差，不泛化为公式整体缺失。",
+    "support": [
+      {
+        "record_id": "R0278",
+        "quote": "库存判断公式引用错行",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P05",
+    "knowledge": "Excel/公式与函数/嵌套IF分类判断",
+    "definition": "按工资条件生成分类结果时，单元格类别与要求不符。",
+    "boundary": "仅针对分类判断结果，不扩展到取整、补贴或汇总计算。",
+    "support": [
+      {
+        "record_id": "R0430",
+        "quote": "工资层次有2处错误，如J5填了高，应为中",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P05",
+    "knowledge": "Excel/公式与函数/工资及补贴数值计算",
+    "definition": "工资、职务补贴或补贴后工资的公式结果出现数值或取整偏差。",
+    "boundary": "以具体工资列结果错误为依据，不推断共同的函数操作原因。",
+    "support": [
+      {
+        "record_id": "R0428",
+        "quote": "取整后工资有9处错误，如G4填了3000.01，应为3000",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P05",
+    "knowledge": "Excel/公式与函数/COUNT统计人数",
+    "definition": "使用COUNT统计员工人数并得到指定人数结果。",
+    "boundary": "仅记录函数与结果要求，未说明实际情况时不得认定为错误。",
+    "support": [
+      {
+        "record_id": "R0428",
+        "quote": "C2员工人数应使用COUNT统计，结果应为10",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P05",
+    "knowledge": "Excel/公式与函数/筛选后的调价金额计算",
+    "definition": "对筛选指定的一级水果计算调价后金额，结果应与要求一致。",
+    "boundary": "针对筛选后的调价金额，不等同于一般排序筛选操作。",
+    "support": [
+      {
+        "record_id": "R0428",
+        "quote": "一级水果调价后的金额有9处错误，如H3填了200，应为237",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P05",
+    "knowledge": "Excel/公式与函数/条件补贴与工资汇总",
+    "definition": "按人员条件增加补贴并计算工资总额，补贴或汇总值可能与要求不符。",
+    "boundary": "分别依据补贴列和工资总额列判定，不把两者合并为一次错误。",
+    "support": [
+      {
+        "record_id": "R0428",
+        "quote": "工资总额有5处错误，如H6填了830，应为780",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P07",
+    "knowledge": "Word/样式、目录与长文档/自动目录与目录条目",
+    "definition": "检查正文、图、表目录是否自动生成、更新并包含规定条目。",
+    "boundary": "仅记录目录生成、更新或条目缺失，不混入分节和页码设置。",
+    "support": [
+      {
+        "record_id": "R0601",
+        "quote": "未生成自动正文目录",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0601",
+        "quote": "正文目录中缺少“图目录”和“表目录”条目",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P07",
+    "knowledge": "Word/文字与段落格式/题注格式",
+    "definition": "检查图题注和表题注的字号、对齐等格式。",
+    "boundary": "仅涉及题注本身，不涵盖图表目录生成。",
+    "support": [
+      {
+        "record_id": "R0601",
+        "quote": "图题注说明文字未全部设为小四",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0601",
+        "quote": "表题注未全部居中",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P07",
+    "knowledge": "Word/样式、目录与长文档/分节",
+    "definition": "检查目录与正文各章是否按要求完整、独立分节。",
+    "boundary": "仅记录节结构问题，不把页眉链接或页码结果作为分节本身。",
+    "support": [
+      {
+        "record_id": "R0562",
+        "quote": "正文各章未全部分成独立节",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P07",
+    "knowledge": "Word/样式、目录与长文档/页码域与页脚",
+    "definition": "检查连续页码是否使用页码域以及奇偶页页脚、页码显示是否完整。",
+    "boundary": "涵盖页码域和页脚结果，不涵盖页眉域引用。",
+    "support": [
+      {
+        "record_id": "R0601",
+        "quote": "未用页码域设置连续页码",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0601",
+        "quote": "正文多页未显示页码，奇偶页页脚设置不完整",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P07",
+    "knowledge": "Word/样式、目录与长文档/页眉域引用与分节链接",
+    "definition": "检查奇偶页页眉域引用及各节页眉是否取消同前节链接。",
+    "boundary": "仅记录页眉内容和链接，不混入页脚页码。",
+    "support": [
+      {
+        "record_id": "R0553",
+        "quote": "第4节的奇数页、偶数页页眉仍链接到第3节，未取消“同前节”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0601",
+        "quote": "正文页眉未用域引用奇数页章名和偶数页节名",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P07",
+    "knowledge": "Word/文字与段落格式/正文样式段落设置",
+    "definition": "检查正文样式的段前段后、首行缩进及左右缩进设置。",
+    "boundary": "针对正文样式段落参数及版面偏移，不涉及题注或目录。",
+    "support": [
+      {
+        "record_id": "R0562",
+        "quote": "“正文 毕业论文”样式段前、段后未均设为0.5行、首行缩进未设为2字符、另设了左缩进，正文整体右移",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P08",
+    "knowledge": "PPT/文本编辑/文字与标点完整性",
+    "definition": "检查标题、正文及标点是否出现错字、漏字或缺失。",
+    "boundary": "不包括整段说明内容缺失，也不涵盖字号、换行等格式问题。",
+    "support": [
+      {
+        "record_id": "R0694",
+        "quote": "把“国泰民安”写成“国泰明安”",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0658",
+        "quote": "第2页标题漏“北宋”",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P08",
+    "knowledge": "PPT/页面内容/说明信息完整性",
+    "definition": "检查页面是否包含任务所需的说明性内容。",
+    "boundary": "仅针对内容要素缺失，不处理文字本身的错漏或视觉排版。",
+    "support": [
+      {
+        "record_id": "R0658",
+        "quote": "第5页缺课堂模拟数据说明",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P08",
+    "knowledge": "PPT/幻灯片母版与版式/指定版式编辑和选用",
+    "definition": "检查装饰或角标是否通过指定母版版式实现，以及各页是否选用相应版式。",
+    "boundary": "不包括单纯字号、尺寸或页面元素重叠等具体格式参数。",
+    "support": [
+      {
+        "record_id": "R0694",
+        "quote": "第3、4页及结束页装饰直接放在页面中，未完成章节和正文母版编辑",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0622",
+        "quote": "章节页和结束页用了封面版式",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P08",
+    "knowledge": "PPT/文字格式/字号设置",
+    "definition": "核对封面文字或母版标题、说明的字号是否符合指定值。",
+    "boundary": "只处理字号参数，不扩展到文本内容或对象尺寸。",
+    "support": [
+      {
+        "record_id": "R0694",
+        "quote": "封面英文统一为60磅，应分别为88、72磅",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0658",
+        "quote": "章节母版标题为44磅、说明为18磅，应分别为60磅、20磅",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P08",
+    "knowledge": "PPT/页面对象/标题区尺寸设置",
+    "definition": "核对标题区等对象的实际宽高与要求值是否一致。",
+    "boundary": "不处理字号、位置重叠或文字断行。",
+    "support": [
+      {
+        "record_id": "R0658",
+        "quote": "蓝色标题区约15.85×3.86厘米，\n应按要求设为21.61×6.42厘米",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P08",
+    "knowledge": "PPT/文字排版/词内断行",
+    "definition": "检查中文词语或英文单词是否被不适当地拆到多行。",
+    "boundary": "不包括编号与文字重叠，也不把建议的节点加宽单列为偏差。",
+    "support": [
+      {
+        "record_id": "R0622",
+        "quote": "第6页年代图多处文物名称在词内断行",
+        "occurrence": 1
+      },
+      {
+        "record_id": "R0622",
+        "quote": "封面 COMPANY 断行",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "model_label": "Kimi",
+    "batch_id": "P08",
+    "knowledge": "PPT/页面排版/元素位置与重叠",
+    "definition": "检查编号、文字等页面元素是否因位置安排而相互重叠。",
+    "boundary": "不包括词内断行或母版版式选用错误。",
+    "support": [
+      {
+        "record_id": "R0622",
+        "quote": "目录编号与条目文字重叠",
+        "occurrence": 1
+      }
+    ]
+  }
+]

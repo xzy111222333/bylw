@@ -1,0 +1,322 @@
+[
+  {
+    "record_id": "R0270",
+    "path": "R0270I01",
+    "quote": "原S900进货日期被修改",
+    "occurrence": 1,
+    "start": 18,
+    "end": 30
+  },
+  {
+    "record_id": "R0270",
+    "path": "R0270I02",
+    "quote": "商品类别自定义序列未正确填充",
+    "occurrence": 1,
+    "start": 31,
+    "end": 45
+  },
+  {
+    "record_id": "R0270",
+    "path": "R0270I03",
+    "quote": "表格未设置黑色粗外边框",
+    "occurrence": 1,
+    "start": 46,
+    "end": 57
+  },
+  {
+    "record_id": "R0270",
+    "path": "R0270I04",
+    "quote": "库存情况未完整填写",
+    "occurrence": 1,
+    "start": 79,
+    "end": 88
+  },
+  {
+    "record_id": "R0270",
+    "path": "R0270I05",
+    "quote": "成绩单标题格式未按要求设置",
+    "occurrence": 1,
+    "start": 110,
+    "end": 123
+  },
+  {
+    "record_id": "R0270",
+    "path": "R0270I06",
+    "quote": "通过判定公式缺失或错误",
+    "occurrence": 1,
+    "start": 124,
+    "end": 135
+  },
+  {
+    "record_id": "R0270",
+    "path": "R0270I07",
+    "quote": "学生成绩图表数据源错误",
+    "occurrence": 1,
+    "start": 136,
+    "end": 147
+  },
+  {
+    "record_id": "R0270",
+    "path": "R0270D01",
+    "quote": "excel1-1基本操作.xlsx：原S900进货日期被修改；商品类别自定义序列未正确填充；表格未设置黑色粗外边框，-1",
+    "occurrence": 1,
+    "start": 0,
+    "end": 60
+  },
+  {
+    "record_id": "R0270",
+    "path": "R0270D02",
+    "quote": "excel1-2小张网店.xlsx：库存情况未完整填写，-1",
+    "occurrence": 1,
+    "start": 61,
+    "end": 91
+  },
+  {
+    "record_id": "R0270",
+    "path": "R0270D03",
+    "quote": "5excel1综合练习题.xlsx：成绩单标题格式未按要求设置；通过判定公式缺失或错误；学生成绩图表数据源错误，-1",
+    "occurrence": 1,
+    "start": 92,
+    "end": 150
+  },
+  {
+    "record_id": "R0317",
+    "path": "R0317I01",
+    "quote": "库存情况未完整填写",
+    "occurrence": 1,
+    "start": 18,
+    "end": 27
+  },
+  {
+    "record_id": "R0317",
+    "path": "R0317I02",
+    "quote": "各年龄段总量公式缺失或错误",
+    "occurrence": 1,
+    "start": 69,
+    "end": 82
+  },
+  {
+    "record_id": "R0317",
+    "path": "R0317I03",
+    "quote": "饼图未显示数据标签",
+    "occurrence": 1,
+    "start": 83,
+    "end": 92
+  },
+  {
+    "record_id": "R0317",
+    "path": "R0317I04",
+    "quote": "最高分、最低分或平均分统计未完成或错误",
+    "occurrence": 1,
+    "start": 114,
+    "end": 133
+  },
+  {
+    "record_id": "R0317",
+    "path": "R0317I05",
+    "quote": "采购表未正确删除指定行",
+    "occurrence": 1,
+    "start": 134,
+    "end": 145
+  },
+  {
+    "record_id": "R0317",
+    "path": "R0317.state",
+    "quote": "3条件格式数据验证.xlsx：未提交",
+    "occurrence": 1,
+    "start": 31,
+    "end": 49
+  },
+  {
+    "record_id": "R0317",
+    "path": "R0317.state",
+    "quote": "3条件格式数据验证.xlsx：未提交，-10",
+    "occurrence": 1,
+    "start": 31,
+    "end": 53
+  },
+  {
+    "record_id": "R0317",
+    "path": "R0317.state",
+    "quote": "3条件格式数据验证.xlsx：各年龄段总量公式缺失或错误；饼图未显示数据标签，-1",
+    "occurrence": 1,
+    "start": 54,
+    "end": 95
+  },
+  {
+    "record_id": "R0317",
+    "path": "R0317D01",
+    "quote": "excel1-2小张网店.xlsx：库存情况未完整填写，-1",
+    "occurrence": 1,
+    "start": 0,
+    "end": 30
+  },
+  {
+    "record_id": "R0317",
+    "path": "R0317D02",
+    "quote": "3条件格式数据验证.xlsx：未提交，-10",
+    "occurrence": 1,
+    "start": 31,
+    "end": 53
+  },
+  {
+    "record_id": "R0317",
+    "path": "R0317D03",
+    "quote": "3条件格式数据验证.xlsx：各年龄段总量公式缺失或错误；饼图未显示数据标签，-1",
+    "occurrence": 1,
+    "start": 54,
+    "end": 95
+  },
+  {
+    "record_id": "R0317",
+    "path": "R0317D04",
+    "quote": "5excel1综合练习题.xlsx：最高分、最低分或平均分统计未完成或错误；采购表未正确删除指定行，-1",
+    "occurrence": 1,
+    "start": 96,
+    "end": 148
+  },
+  {
+    "record_id": "R0278",
+    "path": "R0278I01",
+    "quote": "商品类别自定义序列未正确填充",
+    "occurrence": 1,
+    "start": 18,
+    "end": 32
+  },
+  {
+    "record_id": "R0278",
+    "path": "R0278I02",
+    "quote": "库存判断公式引用错行",
+    "occurrence": 1,
+    "start": 54,
+    "end": 64
+  },
+  {
+    "record_id": "R0278",
+    "path": "R0278D01",
+    "quote": "excel1-1基本操作.xlsx：商品类别自定义序列未正确填充，-1",
+    "occurrence": 1,
+    "start": 0,
+    "end": 35
+  },
+  {
+    "record_id": "R0278",
+    "path": "R0278D02",
+    "quote": "excel1-2小张网店.xlsx：库存判断公式引用错行，-1",
+    "occurrence": 1,
+    "start": 36,
+    "end": 67
+  },
+  {
+    "record_id": "R0270",
+    "path": "category.support",
+    "quote": "原S900进货日期被修改",
+    "occurrence": 1,
+    "start": 18,
+    "end": 30
+  },
+  {
+    "record_id": "R0270",
+    "path": "category.support",
+    "quote": "商品类别自定义序列未正确填充",
+    "occurrence": 1,
+    "start": 31,
+    "end": 45
+  },
+  {
+    "record_id": "R0278",
+    "path": "category.support",
+    "quote": "商品类别自定义序列未正确填充",
+    "occurrence": 1,
+    "start": 18,
+    "end": 32
+  },
+  {
+    "record_id": "R0270",
+    "path": "category.support",
+    "quote": "表格未设置黑色粗外边框",
+    "occurrence": 1,
+    "start": 46,
+    "end": 57
+  },
+  {
+    "record_id": "R0270",
+    "path": "category.support",
+    "quote": "库存情况未完整填写",
+    "occurrence": 1,
+    "start": 79,
+    "end": 88
+  },
+  {
+    "record_id": "R0317",
+    "path": "category.support",
+    "quote": "库存情况未完整填写",
+    "occurrence": 1,
+    "start": 18,
+    "end": 27
+  },
+  {
+    "record_id": "R0270",
+    "path": "category.support",
+    "quote": "成绩单标题格式未按要求设置",
+    "occurrence": 1,
+    "start": 110,
+    "end": 123
+  },
+  {
+    "record_id": "R0317",
+    "path": "category.support",
+    "quote": "采购表未正确删除指定行",
+    "occurrence": 1,
+    "start": 134,
+    "end": 145
+  },
+  {
+    "record_id": "R0270",
+    "path": "category.support",
+    "quote": "通过判定公式缺失或错误",
+    "occurrence": 1,
+    "start": 124,
+    "end": 135
+  },
+  {
+    "record_id": "R0278",
+    "path": "category.support",
+    "quote": "库存判断公式引用错行",
+    "occurrence": 1,
+    "start": 54,
+    "end": 64
+  },
+  {
+    "record_id": "R0317",
+    "path": "category.support",
+    "quote": "各年龄段总量公式缺失或错误",
+    "occurrence": 1,
+    "start": 69,
+    "end": 82
+  },
+  {
+    "record_id": "R0317",
+    "path": "category.support",
+    "quote": "最高分、最低分或平均分统计未完成或错误",
+    "occurrence": 1,
+    "start": 114,
+    "end": 133
+  },
+  {
+    "record_id": "R0270",
+    "path": "category.support",
+    "quote": "学生成绩图表数据源错误",
+    "occurrence": 1,
+    "start": 136,
+    "end": 147
+  },
+  {
+    "record_id": "R0317",
+    "path": "category.support",
+    "quote": "饼图未显示数据标签",
+    "occurrence": 1,
+    "start": 83,
+    "end": 92
+  }
+]
