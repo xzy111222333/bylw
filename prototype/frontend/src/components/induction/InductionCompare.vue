@@ -1,0 +1,442 @@
+<script setup>
+import { computed, ref, watch } from 'vue'
+import {
+  BarChart3, Clock3, ArrowRight, Columns2, FolderOpen,
+} from 'lucide-vue-next'
+import EChartBox from '../EChartBox.vue'
+import InfoTip from '../InfoTip.vue'
+import BlindReview from './BlindReview.vue'
+import { axisLabel, computeRunStats, isMixedCategory, moduleScopeLabel, routeMeta, runStateMeta } from '../../utils/induction'
+
+const props = defineProps({
+  api: { type: Function, required: true },
+  groups: { type: Array, default: () => [] },
+  activeGroupId: { type: String, default: '' },
+})
+const emit = defineEmits(['select-group', 'open-taxonomy', 'go-create'])
+
+const selectedAxis = ref('knowledge')
+const selectedModule = ref('all')
+const subTab = ref('structure') // 'structure' | 'sidebyside' | 'blind'
+const pairLeftId = ref('')
+const pairRightId = ref('')
+const diffOnly = ref(true)
+
+const round = ref(null)
+const stage = ref('latest')
+
+const activeGroup = computed(() =>
+  props.groups.find(g => g.id === props.activeGroupId) || props.groups[0] || null
+)
+
+const availableAxes = computed(() => {
+  const set = new Set((activeGroup.value?.runs || []).map(r => r.axis))
+  return ['knowledge', 'behavior'].filter(a => set.has(a))
+})
+
+const scopedRuns = computed(() => (activeGroup.value?.runs || [])
+  .filter(r => r.axis === selectedAxis.value && r.module === selectedModule.value)
+  .map(r => {
+    const version = stage.value === 'latest' ? r.versions.length : 1
+    const edition = r.versions[version - 1]
+    return { ...r, version, categories:edition.categories, memberships:edition.memberships }
+  }))
+const candidates = computed(() => (activeGroup.value?.snapshot?.units || []).filter(u =>
+  ['candidate', 'confirmed'].includes(u.status) && (selectedModule.value === 'all' || u.module === selectedModule.value)))
+const reviewKey = computed(() => JSON.stringify([activeGroup.value?.id, selectedAxis.value, selectedModule.value]))
+
+const availableModules = computed(() =>
+  Array.from(new Set((activeGroup.value?.runs || []).filter(r => r.axis === selectedAxis.value).map(r => r.module).filter(Boolean)))
+)
+
+watch([() => activeGroup.value?.id, selectedAxis, availableModules], () => {
+  if (!activeGroup.value) return
+  if (!availableAxes.value.includes(selectedAxis.value) && availableAxes.value.length) {
+    selectedAxis.value = availableAxes.value[0]
+  }
+  if (!availableModules.value.includes(selectedModule.value)) selectedModule.value = availableModules.value[0] || 'all'
+}, { immediate: true })
+
+const pairRuns = computed(() => scopedRuns.value.filter(r => r.categories.length && ['succeeded', 'completed', 'partial'].includes(r.state)))
+watch([pairRuns, pairLeftId], ([list]) => {
+  if (!list.some(r => r.run_id === pairLeftId.value)) pairLeftId.value = list[0]?.run_id || ''
+  if (list.length < 2 && subTab.value === 'sidebyside') subTab.value = 'structure'
+  const other = list.filter(r => r.run_id !== pairLeftId.value)
+  if (!other.some(r => r.run_id === pairRightId.value)) pairRightId.value = other[0]?.run_id || ''
+}, { immediate: true })
+
+const comparisonRows = computed(() =>
+  scopedRuns.value.map(r => {
+    const s = computeRunStats(r)
+    const review = round.value?.version === r.version && round.value.reviewers.length
+      ? round.value.rows.find(row => row.run_id === r.run_id) : null
+    return {
+      run_id: r.run_id,
+      version: r.version,
+      review,
+      route: r.route,
+      name: routeMeta(r.route).name,
+      family: routeMeta(r.route).family,
+      module: r.module,
+      state: r.state,
+      calls: r.calls || 0,
+      seconds: r.seconds || 0,
+      ...s,
+      coverage: candidates.value.length ? s.assignedUnits / candidates.value.length : null,
+      uncoveredUnits: Math.max(0, candidates.value.length - s.assignedUnits),
+      mixedSingletons: r.categories.filter(c => c.members?.length === 1 && isMixedCategory(c)).length,
+    }
+  })
+)
+
+// ECharts 1: Granularity breakdown per route
+const granularityOption = computed(() => {
+  const rows = comparisonRows.value
+  return {
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    legend: { bottom: 0, textStyle: { fontSize: 11, color: '#64748b' }, itemWidth: 10, itemHeight: 10 },
+    grid: { left: 42, right: 16, top: 14, bottom: 38 },
+    xAxis: {
+      type: 'category',
+      data: rows.map(r => r.route),
+      axisLine: { lineStyle: { color: '#dce6f2' } },
+      axisTick: { show: false },
+      axisLabel: { color: '#334155', fontSize: 11.5, fontWeight: 600 },
+    },
+    yAxis: {
+      type: 'value',
+      splitLine: { lineStyle: { color: '#eef3f9', type: 'dashed' } },
+      axisLabel: { color: '#64748b', fontSize: 11 },
+    },
+    series: [
+      {
+        name: '多例类',
+        type: 'bar',
+        stack: 'cats',
+        barMaxWidth: 26,
+        itemStyle: { color: '#2563eb', borderRadius: [0, 0, 3, 3] },
+        data: rows.map(r => r.categoryCount - r.singletonCount - r.mixedCount + r.mixedSingletons),
+      },
+      {
+        name: '单例类',
+        type: 'bar',
+        stack: 'cats',
+        barMaxWidth: 26,
+        itemStyle: { color: '#0ea5e9' },
+        data: rows.map(r => r.singletonCount - r.mixedSingletons),
+      },
+      {
+        name: '混杂提示',
+        type: 'bar',
+        stack: 'cats',
+        barMaxWidth: 26,
+        itemStyle: { color: '#f59e0b', borderRadius: [4, 4, 0, 0] },
+        data: rows.map(r => r.mixedCount),
+      },
+    ],
+  }
+})
+
+// ECharts 2: Runtime latency & call counts
+const runtimeOption = computed(() => {
+  const rows = comparisonRows.value
+  return {
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' },
+      formatter: params => {
+        const p = params[0]
+        const row = rows[p.dataIndex]
+        if (!row) return ''
+        return `<b>${row.route} · ${row.name}</b><br/>耗时：${row.seconds.toFixed(1)} s<br/>调用：${row.calls} 次<br/>类别：${row.categoryCount} 类`
+      },
+    },
+    grid: { left: 48, right: 56, top: 14, bottom: 26 },
+    xAxis: {
+      type: 'value',
+      name: '秒',
+      nameTextStyle: { color: '#94a3b8', fontSize: 11 },
+      splitLine: { lineStyle: { color: '#eef3f9', type: 'dashed' } },
+      axisLabel: { color: '#64748b', fontSize: 11 },
+    },
+    yAxis: {
+      type: 'category',
+      inverse: true,
+      data: rows.map(r => r.route),
+      axisLine: { show: false },
+      axisTick: { show: false },
+      axisLabel: { color: '#0f172a', fontSize: 11.5, fontWeight: 600 },
+    },
+    series: [
+      {
+        type: 'bar',
+        barMaxWidth: 16,
+        itemStyle: { color: '#14b8a6', borderRadius: [0, 5, 5, 0] },
+        data: rows.map(r => Math.round(r.seconds * 10) / 10),
+        label: { show: true, position: 'right', fontSize: 11, color: '#0f766e', formatter: '{c} s' },
+      },
+    ],
+  }
+})
+
+// Side-by-side 2-route unit diff
+const leftRun = computed(() => scopedRuns.value.find(r => r.run_id === pairLeftId.value) || null)
+const rightRun = computed(() => scopedRuns.value.find(r => r.run_id === pairRightId.value) || null)
+
+const sideBySideRows = computed(() => {
+  if (!leftRun.value || !rightRun.value) return []
+  const lCats = new Map((leftRun.value.categories || []).map(c => [c.id, c]))
+  const rCats = new Map((rightRun.value.categories || []).map(c => [c.id, c]))
+  const lMem = new Map(leftRun.value.memberships.map(m => [m.unit_id, m]))
+  const rMem = new Map(rightRun.value.memberships.map(m => [m.unit_id, m]))
+  const rows = candidates.value.map(unit => {
+    const lm = lMem.get(unit.id)
+    const rm = rMem.get(unit.id)
+    const lc = lm?.category_id ? lCats.get(lm.category_id) : null
+    const rc = rm?.category_id ? rCats.get(rm.category_id) : null
+    const sameName = lc?.name === rc?.name
+    return {
+      unit_id: unit.id,
+      evidence: unit.text,
+      leftName: lc?.name || '未覆盖',
+      leftId: lm?.category_id || '',
+      rightName: rc?.name || '未覆盖',
+      rightId: rm?.category_id || '',
+      sameName,
+    }
+  })
+  return diffOnly.value ? rows.filter(r => !r.sameName) : rows
+})
+
+function openPairFor(runId) {
+  pairLeftId.value = runId
+  const other = pairRuns.value.find(r => r.run_id !== runId)
+  if (other) pairRightId.value = other.run_id
+  subTab.value = 'sidebyside'
+}
+</script>
+
+<template>
+  <div class="ind-cmp">
+    <section v-if="!activeGroup || !activeGroup.runs?.length" class="card card-pad empty-box">
+      <FolderOpen :size="26" color="#94a3b8" style="margin-bottom:8px" />
+      <div>暂无可对比的建类实验结果</div>
+      <div class="empty-ops">
+        <button type="button" class="btn btn-primary btn-sm" @click="emit('go-create')">新建实验</button>
+      </div>
+    </section>
+
+    <template v-else>
+      <!-- Top 4 KPI Cards (mirrors MethodExperimentHub Tab 3) -->
+      <div class="eval-kpis">
+        <div class="card card-pad">
+          <div class="card-sub">脱敏评语记录</div>
+          <div class="ek-val num">{{ activeGroup.snapshot?.counts?.records || 0 }} <small>条</small></div>
+        </div>
+        <div class="card card-pad">
+          <div class="card-sub">本模块候选问题</div>
+          <div class="ek-val num">{{ candidates.length }} <small>项</small></div>
+        </div>
+        <div class="card card-pad">
+          <div class="card-sub">当前维度路线</div>
+          <div class="ek-val num">{{ comparisonRows.length }} <small>条</small></div>
+        </div>
+        <div class="card card-pad">
+          <div class="card-sub">{{ round?.mode === 'internal' ? '建类集内评' : '独立新题盲审' }}</div>
+          <div class="ek-val num">
+            <template v-if="round">{{ round.reviewers.length }} / {{ round.issued }} <small>份</small></template>
+            <span v-else class="ek-pending">未发起</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Context & Sub-view Bar -->
+      <section class="card cmp-bar">
+        <div class="cb-left">
+          <select class="select select-sm" :value="activeGroup.id" @change="emit('select-group', $event.target.value)">
+            <option v-for="g in groups" :key="g.id" :value="g.id">{{ g.name }}</option>
+          </select>
+          <div class="seg-tabs">
+            <button
+              v-for="a in availableAxes"
+              :key="a"
+              type="button"
+              class="seg-tab"
+              :class="{ active: selectedAxis === a }"
+              @click="selectedAxis = a"
+            >{{ axisLabel(a) }}</button>
+          </div>
+          <select v-model="selectedModule" class="select select-sm" aria-label="模块">
+            <option v-for="m in availableModules" :key="m" :value="m">{{ moduleScopeLabel(m) }}</option>
+          </select>
+          <select v-if="subTab !== 'blind'" v-model="stage" class="select select-sm" aria-label="版本">
+            <option value="latest">各路线最新版</option><option value="original">V1 自动手册</option>
+          </select>
+        </div>
+        <div class="seg-tabs">
+          <button type="button" class="seg-tab" :class="{ active: subTab === 'structure' }" @click="subTab = 'structure'">结构与成本</button>
+          <button type="button" class="seg-tab" :disabled="pairRuns.length < 2" :class="{ active: subTab === 'sidebyside' }" @click="subTab = 'sidebyside'">双路线对读</button>
+          <button type="button" class="seg-tab" :class="{ active: subTab === 'blind' }" @click="subTab = 'blind'">独立盲审</button>
+        </div>
+      </section>
+
+      <!-- SUBTAB 1: STRUCTURE & COST -->
+      <template v-if="subTab === 'structure'">
+        <div class="eval-charts">
+          <section class="card card-pad">
+            <div class="card-head">
+              <h3 class="card-title">
+                <BarChart3 :size="15" color="#2563eb" /> 各路线类别粒度分布
+                <InfoTip label="结构口径">类别数、单例数与混杂提示反映结构粒度，不代表分类准确率。</InfoTip>
+              </h3>
+              <span class="pill pill-blue num">{{ comparisonRows.length }} 条路线</span>
+            </div>
+            <EChartBox :option="granularityOption" height="250px" />
+          </section>
+
+          <section class="card card-pad">
+            <div class="card-head">
+              <h3 class="card-title"><Clock3 :size="15" color="#14b8a6" /> 各路线实测耗时</h3>
+              <span class="pill pill-slate num">合计 {{ comparisonRows.reduce((s, r) => s + r.calls, 0) }} 次调用</span>
+            </div>
+            <EChartBox :option="runtimeOption" height="250px" />
+          </section>
+        </div>
+
+        <section class="card card-pad">
+          <div class="card-head">
+            <h3 class="card-title"><span class="title-dot teal"></span> 多路线结构与成本对照表</h3>
+            <InfoTip label="分配覆盖">已分配数 / 本模块候选数，不代表准确率。</InfoTip>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>路线</th>
+                  <th>方法家族</th>
+                  <th>版本 / 状态</th>
+                  <th>类别数</th>
+                  <th>单例</th>
+                  <th>混杂提示</th>
+                  <th>分配覆盖</th>
+                  <th>未覆盖</th>
+                  <th>最大类占比</th>
+                  <th>调用</th>
+                  <th>耗时</th>
+                  <th>{{ round?.mode === 'internal' ? '内评' : '新题' }}有效覆盖</th>
+                  <th style="text-align:right">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="r in comparisonRows" :key="r.run_id">
+                  <td>
+                    <span class="pill pill-blue num">{{ r.route }}</span>
+                    <b style="margin-left:6px">{{ r.name }}</b>
+                  </td>
+                  <td><span class="card-sub">{{ r.family }}</span></td>
+                  <td>V{{ r.version }} · {{ runStateMeta(r.state).label }}</td>
+                  <template v-if="['succeeded','completed','partial'].includes(r.state)">
+                    <td class="num"><b>{{ r.categoryCount }}</b></td>
+                    <td class="num">{{ r.singletonCount }}</td>
+                    <td class="num">{{ r.mixedCount }}</td>
+                    <td class="num">{{ r.coverage == null ? '—' : `${r.assignedUnits}/${candidates.length}` }}</td>
+                    <td class="num">{{ r.uncoveredUnits }}</td>
+                    <td class="num">{{ r.maxShare == null ? '—' : `${Math.round(r.maxShare * 100)}%` }}</td>
+                  </template>
+                  <td v-else colspan="6">—</td>
+                  <td class="num">{{ r.calls }}</td>
+                  <td class="num">{{ r.seconds ? `${r.seconds.toFixed(1)} s` : '—' }}</td>
+                  <td>{{ r.review?.coverage == null ? '—' : `${r.review.coverage}%` }}</td>
+                  <td style="text-align:right">
+                    <div class="row-ops">
+                      <button v-if="pairRuns.length > 1 && pairRuns.some(p => p.run_id === r.run_id)" type="button" class="btn btn-sm" @click="openPairFor(r.run_id)"><Columns2 :size="12" /> 对读</button>
+                      <button type="button" class="btn btn-soft btn-sm" @click="emit('open-taxonomy', { groupId: activeGroup.id, runId: r.run_id })">
+                        体系 <ArrowRight :size="12" />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </template>
+
+      <!-- SUBTAB 2: SIDE-BY-SIDE 2-ROUTE COMPARISON -->
+      <section v-else-if="subTab === 'sidebyside'" class="card card-pad">
+        <div class="card-head">
+          <div class="pair-controls">
+            <select v-model="pairLeftId" class="select select-sm" aria-label="左侧手册">
+              <option v-for="r in pairRuns" :key="r.run_id" :value="r.run_id">{{ r.route }} · {{ routeMeta(r.route).name }} V{{ r.version }}</option>
+            </select>
+            <span class="card-sub">对比</span>
+            <select v-model="pairRightId" class="select select-sm" aria-label="右侧手册">
+              <option v-for="r in pairRuns" :key="r.run_id" :disabled="r.run_id === pairLeftId" :value="r.run_id">{{ r.route }} · {{ routeMeta(r.route).name }} V{{ r.version }}</option>
+            </select>
+          </div>
+          <label class="diff-toggle">
+            <input v-model="diffOnly" type="checkbox" />
+            <span>仅看类别名不同</span>
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>问题单元</th>
+                <th>原文证据</th>
+                <th>{{ leftRun?.route || '路线 A' }} 归类</th>
+                <th>{{ rightRun?.route || '路线 B' }} 归类</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="row in sideBySideRows" :key="row.unit_id">
+                <td class="num"><b>{{ row.unit_id }}</b></td>
+                <td>{{ row.evidence }}</td>
+                <td>
+                  <span class="pill pill-blue num">{{ row.leftId || '—' }}</span>
+                  <span style="margin-left:6px">{{ row.leftName }}</span>
+                </td>
+                <td>
+                  <span class="pill pill-violet num">{{ row.rightId || '—' }}</span>
+                  <span style="margin-left:6px">{{ row.rightName }}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <BlindReview v-show="subTab === 'blind'" :key="reviewKey" :api="api" :group="activeGroup"
+        :axis="selectedAxis" :module="selectedModule" :runs="scopedRuns" :count="candidates.length"
+        @summary="round = $event" />
+    </template>
+  </div>
+</template>
+
+<style scoped>
+.ind-cmp { display: flex; flex-direction: column; gap: 14px; }
+.empty-ops { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+
+.eval-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.ek-val { font-size: 24px; font-weight: 800; color: var(--ink); margin-top: 4px; }
+.ek-val small { font-size: 12px; font-weight: 500; color: var(--muted); }
+.ek-pending { font-size: 17px; font-weight: 700; color: var(--muted); }
+
+.cmp-bar { padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.cb-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.eval-charts { display: grid; grid-template-columns: 1.05fr 1fr; gap: 14px; }
+.row-ops { display: inline-flex; align-items: center; gap: 6px; }
+.pair-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.diff-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-2); cursor: pointer; }
+
+@media (max-width: 1024px) {
+  .eval-charts { grid-template-columns: 1fr; }
+  .eval-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .eval-kpis { grid-template-columns: 1fr; }
+}
+</style>

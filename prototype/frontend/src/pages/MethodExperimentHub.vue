@@ -1,19 +1,163 @@
 <script setup>
 import InfoTip from '../components/InfoTip.vue'
-import { computed, nextTick, onMounted, ref, shallowRef } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import {
   Play, Download, History, Clock3, Search, ShieldCheck, FlaskConical,
   BarChart3, SlidersHorizontal, FileJson, Plus, Trash2,
-  Layers, Cpu, Sparkles, ArrowRight
+  Layers, Cpu, ArrowRight, ChevronDown, Check
 } from 'lucide-vue-next'
 import EChartBox from '../components/EChartBox.vue'
+import InductionCreate from '../components/induction/InductionCreate.vue'
+import InductionRuns from '../components/induction/InductionRuns.vue'
+import InductionTaxonomy from '../components/induction/InductionTaxonomy.vue'
+import InductionCompare from '../components/induction/InductionCompare.vue'
 import { formatDateTime } from '../utils/format'
+import { normalizeHandbookPayload } from '../utils/induction'
 
 const props = defineProps({
   api: { type: Function, required: true },
 })
 
-const activeTab = ref('live') // 'live' | 'batch' | 'eval'
+// Persist only opaque UI navigation state (no comment content).
+const NAV_KEY = 'jiaoyantai_lab_nav_v1'
+function loadNavState() {
+  try {
+    return JSON.parse(sessionStorage.getItem(NAV_KEY) || '{}')
+  } catch {
+    return {}
+  }
+}
+const savedNav = loadNavState()
+const hubMode = ref(savedNav.hubMode === 'apply' ? 'apply' : 'build') // 'build' | 'apply'
+const buildTab = ref(['create', 'runs', 'taxonomy', 'compare'].includes(savedNav.buildTab) ? savedNav.buildTab : 'create')
+const activeTab = ref(['live', 'batch', 'eval'].includes(savedNav.activeTab) ? savedNav.activeTab : 'live')
+const modeMenuOpen = ref(false)
+const modeMenuRef = ref(null)
+
+watch([hubMode, buildTab, activeTab], () => {
+  try {
+    sessionStorage.setItem(NAV_KEY, JSON.stringify({ hubMode: hubMode.value, buildTab: buildTab.value, activeTab: activeTab.value }))
+  } catch {
+    // Ignore storage errors
+  }
+})
+
+function selectMode(mode) {
+  hubMode.value = mode
+  modeMenuOpen.value = false
+}
+
+function onDocClick(e) {
+  if (modeMenuOpen.value && modeMenuRef.value && !modeMenuRef.value.contains(e.target)) {
+    modeMenuOpen.value = false
+  }
+}
+
+// ==================== BUILD MODE (9-ROUTE TAXONOMY INDUCTION) ====================
+const inductionGroups = ref([])
+const activeInductionGroupId = ref('')
+const activeInductionRunId = ref('')
+const inductionImportBusy = ref(false)
+const inductionError = ref('')
+
+const historyRows = shallowRef([])
+let pollTimer
+let generation = 0
+let selection = 0
+const finishedGroups = computed(() => historyRows.value.filter(g => !['queued', 'running'].includes(g.status) && !g.error))
+const selectableGroups = computed(() => inductionGroups.value.length ? finishedGroups.value.map(g => inductionGroups.value.find(item => item.id === g.id) || { ...g, runs: [] }) : [])
+
+async function selectInduction(id, runId = '') {
+  const ticket = ++selection
+  inductionError.value = ''
+  inductionImportBusy.value = true
+  try {
+    let group = inductionGroups.value.find(g => g.id === id)
+    if (!group) {
+      const raw = await props.api(`/induction/groups/${id}`)
+      if (ticket !== selection) return
+      group = normalizeHandbookPayload(raw)
+      group.persisted = true
+      group.isLocalImport = raw.source === 'local-import'
+      const revisions = new Map(raw.runs.map(r => [r.run_id, r.revisions]))
+      for (const run of group.runs) run.versions.push(...(revisions.get(run.run_id) || []))
+      inductionGroups.value = [group]
+    }
+    activeInductionGroupId.value = id
+    activeInductionRunId.value = runId || group.runs.find(r => r.state === 'succeeded')?.run_id || ''
+    return true
+  } catch (e) {
+    if (ticket === selection) inductionError.value = e.message
+  } finally {
+    if (ticket === selection) inductionImportBusy.value = false
+  }
+}
+
+async function refreshInduction() {
+  const ticket = ++generation
+  clearTimeout(pollTimer)
+  try {
+    const { items } = await props.api('/induction/groups')
+    if (ticket !== generation) return
+    historyRows.value = items
+    if (items.some(g => ['queued', 'running'].includes(g.status))) pollTimer = setTimeout(refreshInduction, 1500)
+    await ensureSelected()
+  } catch (e) {
+    if (ticket === generation) inductionError.value = e.message
+  }
+}
+
+async function ensureSelected() {
+  if (!['taxonomy','compare'].includes(buildTab.value) || inductionImportBusy.value) return
+  const group = finishedGroups.value.find(g => g.id === activeInductionGroupId.value) || finishedGroups.value[0]
+  if (group && (group.id !== inductionGroups.value[0]?.id || group.id !== activeInductionGroupId.value)) await selectInduction(group.id)
+}
+watch(buildTab, ensureSelected)
+
+async function handleImportHandbook(file) {
+  if (inductionImportBusy.value) return
+  inductionImportBusy.value = true
+  inductionError.value = ''
+  try {
+    const raw = JSON.parse(await file.text())
+    const { id } = await props.api('/induction/import', {
+      method: 'POST', body: JSON.stringify({ ...raw, name: raw.name || file.name.replace(/\.json$/i, '') }),
+    })
+    await refreshInduction()
+    if (await selectInduction(id)) buildTab.value = 'taxonomy'
+  } catch (e) {
+    inductionError.value = e.message || '导入手册 JSON 失败'
+  } finally {
+    inductionImportBusy.value = false
+  }
+}
+
+function handlePlanCreated({ id }) {
+  activeInductionGroupId.value = id
+  activeInductionRunId.value = ''
+  buildTab.value = 'runs'
+  refreshInduction()
+}
+
+async function handleOpenTaxonomy({ groupId, runId }) {
+  if (await selectInduction(groupId, runId)) buildTab.value = 'taxonomy'
+}
+
+async function cancelInduction(id) {
+  try {
+    await props.api(`/induction/groups/${id}/cancel`, { method: 'POST' })
+    await refreshInduction()
+  } catch (e) { inductionError.value = e.message }
+}
+
+async function handleSaveRevision({ groupId, runId, version }) {
+  const run = inductionGroups.value.find(g => g.id === groupId)?.runs.find(r => r.run_id === runId)
+  if (!run) throw new Error('请重新选择手册')
+  const saved = await props.api(`/induction/groups/${groupId}/revisions/${runId}`, {
+    method: 'POST', body: JSON.stringify(version),
+  })
+  run.versions.push(saved.version)
+}
 
 // ==================== TAB 1: LIVE MULTI-METHOD COMPARE ====================
 const catalog = shallowRef(null)
@@ -612,21 +756,81 @@ const totalDecisions = computed(() => {
 })
 
 onMounted(async () => {
-  await Promise.all([loadLabCatalog(), loadBatch(), loadEval()])
+  document.addEventListener('click', onDocClick)
+  await Promise.all([loadLabCatalog(), loadBatch(), loadEval(), refreshInduction()])
+})
+
+onBeforeUnmount(() => {
+  document.removeEventListener('click', onDocClick)
+  generation++
+  selection++
+  clearTimeout(pollTimer)
 })
 </script>
 
 <template>
   <div class="lab-hub">
-    <!-- Top Hub Tab Switcher -->
+    <!-- Top Hub Mode & Tab Switcher -->
     <section class="card hub-bar">
-      <div class="hb-left">
+      <div ref="modeMenuRef" class="hb-left mode-wrap">
         <span class="hb-ico"><FlaskConical :size="17" /></span>
-        <div>
-          <strong class="hb-title">多方法抽取实验台</strong>
+        <button
+          id="lab-mode-trigger"
+          type="button"
+          class="mode-btn"
+          aria-haspopup="menu"
+          :aria-expanded="modeMenuOpen"
+          @click="modeMenuOpen = !modeMenuOpen"
+        >
+          <strong class="hb-title">{{ hubMode === 'build' ? '构建分类体系' : '应用已有体系' }}</strong>
+          <ChevronDown :size="15" class="mode-caret" :class="{ open: modeMenuOpen }" />
+        </button>
+        <div v-if="modeMenuOpen" class="card mode-dropdown" role="menu">
+          <button
+            type="button"
+            class="md-item"
+            :class="{ active: hubMode === 'build' }"
+            role="menuitem"
+            @click="selectMode('build')"
+          >
+            <div class="md-text">
+              <b>构建分类体系</b>
+              <span>从评语发现候选类别与标准</span>
+            </div>
+            <Check v-if="hubMode === 'build'" :size="14" color="#2563eb" />
+          </button>
+          <button
+            type="button"
+            class="md-item"
+            :class="{ active: hubMode === 'apply' }"
+            role="menuitem"
+            @click="selectMode('apply')"
+          >
+            <div class="md-text">
+              <b>应用已有体系</b>
+              <span>按固定标准抽取并对比评测</span>
+            </div>
+            <Check v-if="hubMode === 'apply'" :size="14" color="#2563eb" />
+          </button>
         </div>
       </div>
-      <div class="seg-tabs">
+
+      <div v-if="hubMode === 'build'" class="seg-tabs">
+        <button type="button" class="seg-tab" :class="{ active: buildTab === 'create' }" @click="buildTab = 'create'">
+          新建实验
+        </button>
+        <button type="button" class="seg-tab" :class="{ active: buildTab === 'runs' }" @click="buildTab = 'runs'">
+          运行记录
+        </button>
+        <button type="button" class="seg-tab" :class="{ active: buildTab === 'taxonomy' }" @click="buildTab = 'taxonomy'">
+          候选体系
+        </button>
+        <button type="button" class="seg-tab" :class="{ active: buildTab === 'compare' }" @click="buildTab = 'compare'">
+          评价与对比
+        </button>
+      </div>
+
+      <div v-else class="seg-tabs">
         <button type="button" class="seg-tab" :class="{ active: activeTab === 'live' }" @click="activeTab = 'live'">
           实时多方法对照
         </button>
@@ -639,6 +843,57 @@ onMounted(async () => {
       </div>
     </section>
 
+    <!-- ==================== MODE 1: BUILD TAXONOMY (9 ROUTES) ==================== -->
+    <template v-if="hubMode === 'build'">
+      <div v-if="inductionError" class="alert-box alert-error">
+        <span>{{ inductionError }}</span>
+        <button type="button" class="btn btn-sm" @click="inductionError = ''">关闭</button>
+      </div>
+
+      <InductionCreate
+        v-if="buildTab === 'create'"
+        :api="api"
+        @import-file="handleImportHandbook"
+        @plan-created="handlePlanCreated"
+      />
+      <InductionRuns
+        v-else-if="buildTab === 'runs'"
+        :groups="historyRows"
+        @refresh="refreshInduction"
+        @cancel="cancelInduction"
+        :active-group-id="activeInductionGroupId"
+        @import-file="handleImportHandbook"
+        @open-taxonomy="handleOpenTaxonomy"
+        @go-create="buildTab = 'create'"
+      />
+      <InductionTaxonomy
+        :key="activeInductionGroupId"
+        v-else-if="buildTab === 'taxonomy'"
+        :groups="selectableGroups"
+        :api="api"
+        :active-group-id="activeInductionGroupId"
+        :active-run-id="activeInductionRunId"
+        :import-busy="inductionImportBusy"
+        @select-group="selectInduction"
+        @select-run="id => activeInductionRunId = id"
+        @import-file="handleImportHandbook"
+        :save-revision="handleSaveRevision"
+        @go-create="buildTab = 'create'"
+      />
+      <InductionCompare
+        :key="activeInductionGroupId"
+        v-else
+        :groups="selectableGroups"
+        :api="api"
+        :active-group-id="activeInductionGroupId"
+        @select-group="selectInduction"
+        @open-taxonomy="handleOpenTaxonomy"
+        @go-create="buildTab = 'create'"
+      />
+    </template>
+
+    <!-- ==================== MODE 2: APPLY EXISTING TAXONOMY ==================== -->
+    <template v-else>
     <!-- ==================== TAB 1: LIVE COMPARE ==================== -->
     <div v-if="activeTab === 'live'" class="tab-live">
       <div v-if="liveError" class="alert-box alert-error">
@@ -1072,6 +1327,8 @@ onMounted(async () => {
       </template>
     </div>
 
+    </template>
+
     <!-- Raw JSON Archive Drawer -->
     <div v-if="jsonModalData" class="drawer-backdrop" @click.self="jsonModalData = null">
       <aside class="drawer-panel" role="dialog" aria-label="原始实验档案JSON">
@@ -1093,6 +1350,28 @@ onMounted(async () => {
 .hb-left { display: flex; align-items: center; gap: 10px; }
 .hb-ico { width: 34px; height: 34px; border-radius: 9px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; flex: none; }
 .hb-title { display: block; font-size: 15px; font-weight: 700; color: var(--ink); }
+.mode-wrap { position: relative; }
+.mode-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 7px;
+  border: 1px solid transparent; background: transparent; transition: background 0.15s, border-color 0.15s;
+}
+.mode-btn:hover { background: var(--surface-subtle); border-color: var(--border); }
+.mode-caret { color: var(--muted); transition: transform 0.15s; }
+.mode-caret.open { transform: rotate(180deg); }
+.mode-dropdown {
+  position: absolute; left: 0; top: calc(100% + 8px); width: 256px; padding: 6px;
+  box-shadow: var(--shadow-md); z-index: 45; display: flex; flex-direction: column; gap: 2px;
+}
+.md-item {
+  width: 100%; border: none; background: transparent; border-radius: 7px; padding: 9px 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left;
+}
+.md-item:hover { background: var(--surface-hover); }
+.md-item.active { background: var(--primary-soft); }
+.md-text { display: flex; flex-direction: column; gap: 2px; }
+.md-text b { font-size: 13.5px; color: var(--ink); }
+.md-item.active .md-text b { color: var(--primary); }
+.md-text span { font-size: 11.5px; color: var(--muted); }
 
 .live-setup { display: grid; grid-template-columns: 1.05fr 1fr; gap: 14px; align-items: start; }
 .custom-area { display: flex; flex-direction: column; gap: 10px; }
@@ -1192,5 +1471,7 @@ onMounted(async () => {
 }
 @media (max-width: 640px) {
   .fam-overview-grid, .eval-kpis, .bf-row-2 { grid-template-columns: 1fr; }
+  .hub-bar > .seg-tabs { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
+  .hub-bar > .seg-tabs .seg-tab { padding: 6px 3px; white-space: nowrap; }
 }
 </style>

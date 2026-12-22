@@ -113,8 +113,37 @@ async function main() {
     await page.locator('.b-include').waitFor()
     await page.screenshot({ path: path.join(outputDir, 'ui-v2-taxonomy.png'), fullPage: true })
 
-    // Page 6: 多方法实验台 (Free-text Compare + Eval Board)
+    // Page 6A: 多方法实验台 - 构建分类体系 (9-Route Build Mode)
     await page.locator('.sidebar-nav').getByRole('button', { name: '多方法实验台' }).click()
+    await page.locator('#lab-mode-trigger').waitFor()
+    await page.getByText('选择构建方法').waitFor()
+    await page.screenshot({ path: path.join(outputDir, 'ui-v2-build-create.png'), fullPage: true })
+
+    const realHandbook = path.resolve(process.cwd(), '..', 'data', 'induction', 'files', 'real-reviewed', '候选分类手册.json')
+    if (fs.existsSync(realHandbook)) {
+      await page.getByRole('button', { name: '导入手册', exact: true }).click()
+      await page.locator('input[type="file"][accept=".json"]').first().setInputFiles(realHandbook)
+      await page.getByText('筛选收件人').first().waitFor()
+      await page.screenshot({ path: path.join(outputDir, 'ui-v2-build-taxonomy.png'), fullPage: true })
+
+      await page.getByRole('button', { name: /看其他路线/ }).first().click()
+      await page.getByText('同题跨路线对齐').waitFor()
+      await page.screenshot({ path: path.join(outputDir, 'ui-v2-build-align.png'), fullPage: true })
+      await page.locator('.drawer-head .btn-icon').click()
+
+      await page.getByRole('button', { name: '运行记录', exact: true }).click()
+      await page.getByText('18 / 18 完成').waitFor()
+      await page.screenshot({ path: path.join(outputDir, 'ui-v2-build-runs.png'), fullPage: true })
+
+      await page.getByRole('button', { name: '评价与对比', exact: true }).click()
+      await page.getByText('多路线结构与成本对照表').waitFor()
+      await page.waitForTimeout(400)
+      await page.screenshot({ path: path.join(outputDir, 'ui-v2-build-compare.png'), fullPage: true })
+    }
+
+    // Page 6B: 多方法实验台 - 应用已有体系 (Free-text Compare + Eval Board)
+    await page.locator('#lab-mode-trigger').click()
+    await page.getByRole('menuitem', { name: /应用已有体系/ }).click()
     await page.locator('#lab-run').click()
     await page.locator('#lab-results [data-method]').first().waitFor()
     assert.ok(await page.locator('#lab-results [data-method]').count() >= 2)

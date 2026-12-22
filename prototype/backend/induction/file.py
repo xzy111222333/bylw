@@ -38,6 +38,12 @@ class FileContext(Context):
         self.folder = root / route / scope
         self.folder.mkdir(parents=True,exist_ok=True)
 
+    def explain(self, groups, hints):
+        if self.config.get('local_cards') and self.route[0] in 'AB':
+            from .local_cards import describe
+            return describe(self.units, groups, self.axis)
+        return super().explain(groups, hints)
+
     def ask(self,stage,instruction,data):
         return super().ask(self.scope + ':' + stage,instruction,data)
 
@@ -77,6 +83,14 @@ def reduce_cards(ctx, cards, stage):
 
 
 def build(ctx, window):
+    if ctx.config.get('predicate_view') and ctx.axis == 'behavior' and ctx.route[0] in 'AB':
+        from .discovery import cluster
+        from .local_cards import surface
+        view = [dict(u, text=surface(u['text'], ctx.axis)) for u in ctx.units]
+        groups, hints = cluster(ctx, view)
+        if not groups:
+            raise ValueError('没有形成有效类别，请查看原始聚类记录')
+        return ctx.publish(ctx.explain(groups, hints))
     if len(ctx.units)<=window or ctx.route.startswith(('A','B')):
         return ctx.execute()
     cards=[]
@@ -124,6 +138,10 @@ def run_one(ctx, module, window):
         if previous['state']=='succeeded':
             return previous
     method=METHOD[ctx.route]
+    if ctx.route[0] in 'AB':
+        if ctx.config.get('predicate_view') and ctx.axis == 'behavior':
+            method += ' · 偏差谓词视图'
+        method += ' · 本地代表句与对照词' if ctx.config.get('local_cards') else ' · GPT 命名'
     if len(ctx.units)>window and ctx.route[0] in 'CD':
         method+='（分块归并版）'
     run=dict(route=ctx.route,axis=ctx.axis,module=module,method=method,state='running',error='',
@@ -148,7 +166,7 @@ def run_one(ctx, module, window):
     return run
 
 
-def process(folder, snapshot, config, provider=None):
+def process(folder, snapshot, config, provider=None, progress=None):
     folder.mkdir(parents=True,exist_ok=True)
     with closing(sqlite3.connect(folder/'owner.db',timeout=0)) as lock:
         lock.execute('BEGIN EXCLUSIVE')
@@ -165,7 +183,11 @@ def process(folder, snapshot, config, provider=None):
             for i,(axis,module,units) in enumerate(scopes(snapshot,config['axis'])):
                 for route in config['routes']:
                     ctx=FileContext(folder,route,{**config,'axis':axis},units,db,provider,f'{i}-{axis}')
+                    if progress:
+                        progress(len(runs), {'state': 'running'})
                     run=run_one(ctx,module,config['window'])
+                    if progress:
+                        progress(len(runs), run)
                     runs.append(run)
                     print(axis,module,route,run['state'],len(run['categories']),run['calls'],run['error'],flush=True)
         return export(folder,snapshot,runs),runs

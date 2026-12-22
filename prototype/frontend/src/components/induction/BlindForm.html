@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>分类手册 · 独立盲审</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6fb;color:#162941;font:15px/1.6 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:18px}header,section{background:white;padding:20px;border:1px solid #d9e3ef;border-radius:14px}h1,h2,p{margin:0 0 12px}h1{font-size:20px}h2{font-size:17px}.line{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}section{min-width:0}input,select,textarea,button{max-width:100%;padding:9px;border:1px solid #bccbdf;border-radius:8px;font:inherit;color:inherit;background:white}button,select{cursor:pointer}button:hover{border-color:#2563eb}button:disabled{cursor:default;opacity:.5}button.primary{background:#2056c8;color:white}form label{display:block;margin-bottom:10px}form select,textarea,#search{width:100%;display:block}article{padding:12px 0;border-bottom:1px solid #d9e3ef}article button{font-weight:bold;text-align:left;color:#2056c8}#cards{max-height:65vh;overflow:auto}article div,small{color:#48607d}#question{font-weight:650;background:#eff6ff;padding:14px;border-radius:8px}#message{color:#a62a19}section{overflow-wrap:anywhere}progress{accent-color:#2563eb}@media(max-width:760px){.panels{grid-template-columns:1fr}#cards{max-height:36vh}main{padding:8px}}
+</style>
+<main>
+<header>
+<h1 id="heading"></h1>
+<div class="line">
+<label>评审代号 <input id="reviewer" maxlength="40" required autocomplete="off"></label>
+<label>看过已有分类草案？ <select required id="exposed"><option value="">请选择</option><option value="no">否</option><option value="yes">是</option></select></label>
+<progress id="progress"></progress><span id="count"></span>
+</div>
+</header>
+<div class="panels">
+<section><h2 id="manual"></h2><input id="search" type="search" placeholder="搜索类别与边界" aria-label="搜索类别与边界"><div id="cards"></div></section>
+<section>
+<div class="line"><h2 id="position"></h2></div><p id="question"></p>
+<form id="entry">
+<label>适配判断<select name="status" required><option value="">请选择</option><option value="fit">唯一适配</option><option value="ambiguous">多个类别适配</option><option value="unfit">无法归类</option><option value="skip">跳过（不计分）</option></select></label>
+<label>最适类别<select name="assigned_code" required></select></label>
+<label>分类粒度<select name="granularity" required><option value="">请选择</option><option value="ok">恰当</option><option value="too_broad">过宽</option><option value="too_narrow">过细</option></select></label>
+<label>能否据此安排针对性讲解？<select name="teaching" required><option value="">请选择</option><option value="yes">能</option><option value="no">不能</option></select></label>
+<label>判断依据或跳过原因<textarea required name="note" rows="2" maxlength="500"></textarea></label>
+<div class="line"><button type="button" id="back">上一题</button><button class="primary" id="next">下一题</button><button type="button" id="export">导出答卷 JSON</button></div>
+</form>
+<p role="alert" id="message"></p>
+</section>
+</div>
+<div class="line"><button id="save">保存草稿</button><label>继续填写 <input type="file" id="resume" accept=".json"></label></div>
+</main>
+<script id="packet" type="application/json">__BLIND_PACKET__</script>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+const packet = JSON.parse($('packet').textContent)
+const form = $('entry'), fields = form.elements
+const tasks = packet.manuals.flatMap((manual, m) => manual.units.map((unit, q) => ({manual, unit, m, q})))
+const answers = tasks.map(({manual,unit}) => ({blind_code: manual.blind_code, unit_code: unit.code, seconds: 0}))
+const names = ['status','assigned_code','granularity','teaching','note']
+let index = 0, started = performance.now(), current
+const completed = new Set()
+$('heading').textContent = `独立盲审 · ${packet.axis === 'knowledge' ? '知识点' : '错误表现'} · ${packet.module === 'all' ? '全部模块' : packet.module}`
+$('progress').max = tasks.length
+function controls() {
+  const value = fields.status.value
+  for (const key of ['assigned_code','granularity','teaching']) {
+    const disabled = key === 'teaching' ? value === 'skip' : ['unfit','skip'].includes(value)
+    fields[key].disabled = disabled
+    if (disabled) fields[key].value = ''
+  }
+}
+function cards() {
+  $('cards').replaceChildren()
+  current.categories.forEach((c, i) => {
+    if (![c.name,c.definition,c.include,c.exclude].some(v => v.includes($('search').value.trim()))) return
+    const card = document.createElement('article'), choose = document.createElement('button')
+    choose.textContent = `${i + 1}. ${c.parent ? c.parent + ' / ' : ''}${c.name}`
+    choose.onclick = () => {
+      if (fields.assigned_code.disabled) fields.status.value = ''
+      controls()
+      fields.assigned_code.value = c.code
+      fields.status.focus()
+    }
+    card.append(choose)
+    for (const value of [c.definition, `纳入：${c.include || '—'}`, `排除：${c.exclude || '—'}`]) {
+      const line = document.createElement('div')
+      line.textContent = value
+      card.append(line)
+    }
+    $('cards').append(card)
+  })
+}
+function collect() {
+  const row = answers[index], now = performance.now()
+  row.seconds += Math.round((now - started) / 1000)
+  started = now
+  for (const name of names) row[name] = fields[name].value.trim()
+  if (complete(row,index)) completed.add(index)
+  else completed.delete(index)
+}
+function complete(row, i) {
+  return row.status && row.note && (row.status === 'skip' || (row.teaching && (row.status === 'unfit' ||
+    (row.granularity && tasks[i].manual.categories.some(c => c.code === row.assigned_code)))))
+}
+function show(i) {
+  index = i
+  const {manual, unit, m, q} = tasks[i]
+  if (manual !== current) {
+    current = manual
+    $('search').value = ''
+    $('manual').textContent = `手册 ${m+1} / ${packet.manuals.length} · ${manual.categories.length} 类`
+    fields.assigned_code.replaceChildren(new Option('请选择',''), ...manual.categories.map((c,k) => new Option(`${k+1}. ${c.name}`, c.code)))
+    cards()
+  }
+  $('position').textContent = `问题 ${q+1} / ${manual.units.length}`
+  $('question').textContent = (unit.module === 'all' ? '' : `${unit.module} · `) + unit.text
+  for (const name of names) fields[name].value = answers[i][name] || ''
+  controls()
+  $('progress').value = completed.size
+  $('count').textContent = `已填 ${$('progress').value} / ${tasks.length}`
+  $('back').disabled = !i
+  $('next').textContent = i === tasks.length - 1 ? '完成并导出' : '下一题'
+  $('message').textContent = ''
+  started = performance.now()
+}
+function download(draft) {
+  collect()
+  const reviewer_id = $('reviewer').value.trim()
+  if (!draft) {
+    if (!reviewer_id || !$('exposed').reportValidity()) {
+      $('message').textContent = '请填写评审代号和草案阅读情况'
+      if (!reviewer_id) $('reviewer').focus()
+      return
+    }
+    const missing = answers.findIndex((row,i) => !complete(row,i))
+    if (missing !== -1) { show(missing); $('message').textContent = '请补全本题'; return }
+    show(index)
+  }
+  const data = {package_id:packet.package_id, reviewer_id, exposed:$('exposed').value === '' ? null : $('exposed').value === 'yes', judgments:answers}
+  if (draft) data.draft = index
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}))
+  a.download = `${draft ? '草稿' : '答卷'}-${packet.package_id}.json`
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+}
+$('resume').onchange = async e => {
+  const file = e.target.files[0]
+  if (!file) return
+  e.target.value = ''
+  try {
+    const d = JSON.parse(await file.text())
+    if (d.package_id !== packet.package_id || !Number.isInteger(d.draft) || !tasks[d.draft] ||
+        !Array.isArray(d.judgments) || d.judgments.length !== answers.length || d.judgments.some((r,i) =>
+          r.blind_code !== answers[i].blind_code || r.unit_code !== answers[i].unit_code)) throw Error()
+    if (!confirm('用该草稿替换当前填写内容？')) return
+    answers.splice(0,answers.length,...d.judgments)
+    completed.clear()
+    answers.forEach((row,i) => { if (complete(row,i)) completed.add(i) })
+    $('reviewer').value = d.reviewer_id
+    $('exposed').value = d.exposed == null ? '' : d.exposed ? 'yes' : 'no'
+    show(d.draft)
+  } catch { $('message').textContent = '请选择此包保存的草稿' }
+}
+fields.status.onchange = controls
+$('search').oninput = cards
+$('back').onclick = () => { collect(); show(index-1) }
+$('export').onclick = () => download(false)
+$('save').onclick = () => download(true)
+form.onsubmit = e => {
+  e.preventDefault()
+  if (!fields.note.value.trim()) { $('message').textContent = '请填写理由'; return }
+  if (index === tasks.length-1) return download(false)
+  collect(); show(index+1); $('position').scrollIntoView({block:'nearest'}); fields.status.focus()
+}
+show(0)
+</script>
+</html>

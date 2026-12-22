@@ -13,6 +13,9 @@ _AGENT = (
     'patch: version（当前整数版本）、patch（补丁对象）；finish: 无参数。' + _PATCH +
     '先阅读证据，只用读过的原文，读完全部且有有效类别后才可 finish。证据不足可不分配。'
     '优先用read一次读完next_ids。允许一次patch提交多个有证据的新类。按 remaining_calls 预留提交补丁和 finish 的步数。'
+    '本次调用无历史记忆，accepted_cards 是当前已保存的完整卡片。不要重复提交或逐个 inspect 已展示的卡片。'
+    '如果 next_action 是 finish，直接返回 {"tool":"finish","brief":"完成原文和归属核对"}。'
+    '若上一步被拒绝，请按 last_result 修改操作，不得重复无效调用。所有字段都直接写在顶层，不使用 arguments 包装。'
 )
 _TOOLS = {'read': {'ids'}, 'search': {'query'}, 'inspect': {'name'},
           'patch': {'version', 'patch'}, 'finish': set()}
@@ -72,11 +75,14 @@ def _agent(ctx):
         ctx.check()
         version = len(changes)
         unread = [uid for uid in units if uid not in seen]
+        unassigned = sorted(seen - _owners(cards).keys())
+        next_action = 'patch' if unassigned else 'read' if unread else 'finish'
         observation = {'version': version, 'remaining_calls': ctx.steps - step,
                        'limit': limit, 'unread_count': len(unread), 'next_ids': unread[:limit],
-                       'categories': [c['name'] for c in cards],
-                       'unassigned_seen': sorted(seen - _owners(cards).keys()),
-                       'unassigned_evidence': [units[i] for i in sorted(seen - _owners(cards).keys())[:2*limit]],
+                       'next_action': next_action, 'accepted_cards': cards,
+                       'recent_tools': [event['action'].get('tool') for event in trace[-3:]],
+                       'unassigned_seen': unassigned,
+                       'unassigned_evidence': [units[i] for i in unassigned[:2*limit]],
                        'last_result': trace[-1]['result'] if trace else None}
         action = ctx.ask(f'agent_{step}', _AGENT, observation)
         ctx.check()

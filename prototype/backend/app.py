@@ -6,6 +6,7 @@ from pathlib import Path
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 from auth import auth_api, init_auth
+from induction.web import induction_api
 from method_runner import run_experiment as execute_methods
 from teaching import init_teaching, teaching_api
 from lab import lab_api
@@ -83,6 +84,7 @@ def load_comments():
 
 
 app.register_blueprint(auth_api(db_session))
+app.register_blueprint(induction_api(db_session, lambda: DB_FILE.parent/'induction'/'web'/DB_FILE.stem, lambda: DATA_FILE))
 app.register_blueprint(teaching_api(load_comments, lambda: DATA_FILE, db_session))
 app.register_blueprint(lab_api(load_comments, db_session))
 app.register_blueprint(workspace_api(load_comments, lambda: DATA_FILE, db_session, lambda: TAXONOMY_DIR, lambda: get_reference_status()))

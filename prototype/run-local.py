@@ -32,6 +32,7 @@ def main() -> int:
     environment = os.environ.copy()
     environment['HOST'] = '127.0.0.1'
     environment['PORT'] = '5000'
+    environment['VITE_API_BASE'] = 'http://127.0.0.1:5000/api'
     api = subprocess.Popen([sys.executable, str(ROOT / 'prototype' / 'backend' / 'app.py')], cwd=ROOT, env=environment)
     web = subprocess.Popen([node, str(vite), '--host=127.0.0.1', '--port=5173'], cwd=FRONTEND, env=environment)
     try:

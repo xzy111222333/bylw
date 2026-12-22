@@ -67,7 +67,7 @@ class Context:
                 raise Stopped('本地执行到此，完整手册需要显式启用 GPT')
             with self.db:
                 self.db.execute('BEGIN IMMEDIATE')
-                if self.db.execute('SELECT count(*) FROM calls').fetchone()[0]>=self.config['max_calls']:
+                if self.config['max_calls'] is not None and self.db.execute('SELECT count(*) FROM calls').fetchone()[0]>=self.config['max_calls']:
                     raise Stopped('实验组调用预算耗尽')
                 self.db.execute('INSERT INTO calls(route,stage,hash,request,state) VALUES(?,?,?,?,?)',
                                 (self.route,stage,fingerprint,json.dumps(request,ensure_ascii=False),'outcome_unknown'))

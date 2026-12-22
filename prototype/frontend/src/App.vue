@@ -113,12 +113,13 @@ async function api(path, opts = {}) {
       throw new Error('无法连接分析服务，请确认后端已启动。')
     }
     if (res.status === 401) clearSession()
+    if (res.ok && opts.responseType === 'blob') return await res.blob()
     const ct = res.headers.get('content-type') || ''
     const data = ct.includes('application/json') ? await res.json() : await res.text()
     if (!res.ok) {
       throw new Error(typeof data === 'object' && data ? (data.error || data.message || `请求失败 (${res.status})`) : `请求失败 (${res.status})`)
     }
-    if (data?.token) sessionStorage.setItem('jiaoyantai_token', data.token)
+    if (path.startsWith('/auth/') && data?.token) sessionStorage.setItem('jiaoyantai_token', data.token)
     if (path !== '/health' && !path.startsWith('/auth/')) {
       lastSync.value = new Date().toLocaleString('zh-CN', { hour12: false })
     }

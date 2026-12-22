@@ -74,6 +74,14 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(session.native['changes'][1]['mapping'][1],
                          {'id': 'b', 'before': '格式', 'after': '颜色'})
 
+    def test_stateless_agent_receives_accepted_cards_and_remaining_work(self):
+        old = card('格式', 'a', 'b')
+        session = Session(action('read', ids=['a','b']), edit(0, [], old), action('finish'))
+        run(session)
+        self.assertEqual(session.requests['agent_1']['unassigned_evidence'], session.units)
+        self.assertEqual(session.requests['agent_2']['accepted_cards'], [old])
+        self.assertEqual(session.requests['agent_2']['next_action'], 'finish')
+
     def test_repeat_and_illegal_tools_cannot_finish(self):
         old = card('格式', 'a', 'b')
         session = Session(action('read', ids=['a', 'b']), edit(0, [], old),
