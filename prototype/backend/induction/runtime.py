@@ -9,8 +9,8 @@ from .corpus import digest
 
 ROUTES = ('A1','A2','B1','B2','C1','C2','C3','C4','D1')
 FIELDS = ('name', 'definition', 'include', 'exclude')
-AXES = {'knowledge':'归纳教师可以单独讲解的课程操作知识点，区分不同操作，不按作业文件名分。',
-        'behavior':'跨软件、跨知识点归纳可观察错误表现，不按操作对象或臆测心理原因分。'}
+AXES = {'knowledge':'归纳教师可以单独讲解的课程操作知识点。按可复用的操作步骤和判据归类，同一作业、同一对象的不同操作不得捆绑；相同操作仅题材、具体取值或对象实例不同不拆类。只给实际值与期望值时只能归纳结果核对，不得据此推断具体函数、公式、工具或实现步骤。',
+        'behavior':'跨软件归纳可观察的偏差机制。先去掉软件、对象与工具名称，再比较应有和实际结果的差异。用可跨任务复用的上位偏差命名，具体对象只做例证；不按操作知识点拆类，不推断原因。'}
 CARD = '只返回 {"categories":[{"name":"中文名","definition":"定义","include":"纳入条件","exclude":"排除条件及与邻类区别","members":["原文ID"]}]}。仅用输入ID，每类至少一个成员，每ID最多归一类，尽量覆盖全部，有疑问可留空不分配。'
 
 
@@ -79,7 +79,9 @@ class Context:
         self.check()
         if response.get('status','completed')!='completed':
             raise ValueError(f'{stage}: 模型未完整返回')
-        text = ''.join(p['text'] for item in response.get('output',[]) for p in item.get('content',[]) if p.get('type')=='output_text')
+        # Responses may carry progress messages before the final JSON payload.
+        text = ''.join(p['text'] for item in response.get('output', []) if item.get('phase') != 'commentary'
+                       for p in item.get('content', []) if p.get('type') == 'output_text')
         text = re.sub(r'^```(?:json)?\s*|\s*```$','',text.strip())
         try:
             obj = json.loads(text)

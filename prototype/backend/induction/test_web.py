@@ -1,4 +1,6 @@
 import io
+import json
+from unittest.mock import patch
 import tempfile
 import unittest
 from pathlib import Path
@@ -106,10 +108,89 @@ class WebInductionTests(unittest.TestCase):
         self.assertEqual(self.client.post(path+'/blind', json=dict(options,questions=['自选题'])).status_code,400)
         session = self.client.post(path+'/blind',json=options).json
         self.assertEqual(session['size'],manifest['holdout'])
+        audit = self.client.post(path+'/blind',json=dict(options,sample=1)).json
+        self.assertEqual(audit['size'],1)
+        self.assertEqual(self.client.post(path+'/blind',json=dict(options,sample=0)).status_code,400)
         packet = self.client.post(path+'/blind/'+session['session_id']+'/packages').json
         for u in packet['manuals'][0]['units']:
             self.assertNotIn(u['text'],str(group['snapshot']['records']))
             self.assertEqual(set(u), {'module','code','text'})
+
+    def test_local_representatives_and_immutable_manual_derivative(self):
+        source = '模块,评语\nWord,未提交；暂不评分\nWord,页码未插入\nWord,页码未插入\nWord,表格未居中\n'
+        preview = self.client.post(self.base+'/preview', data=dict(axis='knowledge', module='Word',
+            file=(io.BytesIO(source.encode()), 'r.csv'))).json
+        args = dict(preview_id=preview['preview_id'], routes=['A1'], granularity='auto', duplicates='unique')
+        groups = self.base+'/groups'
+        for wrong in [dict(preset='permissions'), dict(post='revise'), dict(p1=True), dict(p2=True), dict(duplicates='all')]:
+            self.assertEqual(self.client.post(groups,json=dict(args,**wrong)).status_code,400)
+        gid = self.client.post(groups,json=args).json['id']
+        _POOL.submit(bool).result(timeout=20)
+        parent = groups+'/'+gid
+        run = self.client.get(parent).json['runs'][0]
+        self.assertEqual(run['state'],'succeeded',run['error'])
+        self.assertEqual(run['research']['unique'],2)
+        self.assertEqual(len(run['memberships']),3)
+        self.assertEqual(run['quality']['parts']['state'],100)
+        owners = [m['category_id'] for m in run['memberships'] if m['evidence']=='页码未插入']
+        self.assertEqual(len(owners),2)
+        self.assertEqual(owners[0],owners[1])
+        version = dict(id='v2',label='审核',note='修正边界',base_version_id='v1',categories=run['categories'],memberships=run['memberships'])
+        version['categories'][0]['definition']='由原文核对显示情况'
+        self.assertEqual(self.client.post(parent+'/revisions/r0',json=version).status_code,201)
+        payload = dict(post='name',run_id='r0',version=1)
+        self.assertEqual(self.client.post(parent+'/derive',json=payload).status_code,400)
+        def answer(request, key):
+            data = json.loads(request['input'][0]['content'].split('输入数据：')[-1])
+            rows = [{'group':g['group'],'name':'操作'+str(g['group'])} for g in data['groups']]
+            return {'output':[dict(content=[dict(type='output_text',text=json.dumps(dict(cards=rows)))])]}
+        with patch('induction.web.get_key',return_value=True), patch('induction.web.send',side_effect=answer):
+            child = self.client.post(parent+'/derive',json=dict(payload,consent=True)).json['id']
+            _POOL.submit(bool).result(timeout=20)
+        derived = self.client.get(groups+'/'+child).json['runs'][0]
+        self.assertEqual(derived['state'],'succeeded',derived['error'])
+        self.assertEqual(derived['memberships'],run['memberships'])
+        self.assertEqual(derived['categories'][0]['definition'],version['categories'][0]['definition'])
+        self.assertEqual(derived['research']['partition_hash'],run['research']['partition_hash'])
+        self.assertEqual(derived['research']['parent']['version'],1)
+        self.assertNotEqual(derived['categories'][0]['name'],run['categories'][0]['name'])
+        self.assertNotEqual(self.client.get(parent).json['runs'][0]['categories'][0]['definition'],version['categories'][0]['definition'])
+
+    def test_factorial_design_and_permissions_share_parent(self):
+        base = dict(routes=['B1'], seed=15, ablation='none')
+        stages = [row for _,row in trials(dict(base,preset='stages'),1,False)]
+        self.assertEqual(len({(r['p1'],r['p2'],r['post']) for r in stages}),8)
+        for left,right in zip(stages[::2],stages[1::2]):
+            self.assertFalse(left['reuse'])
+            self.assertTrue(right['reuse'])
+            self.assertEqual((left['p1'],left['p2']),(right['p1'],right['p2']))
+        versions = [r for _,r in trials(dict(base,preset='permissions'),1,False)]
+        self.assertEqual([r['post'] for r in versions],['native','name','manual','revise'])
+        self.assertEqual([r['reuse'] for r in versions],[False,True,True,True])
+
+    def test_reference_template_rejects_changed_text_and_foreign_ids(self):
+        stream=io.BytesIO('评语\n正文字号未设置\n标题未加粗\n页码未插入'.encode())
+        preview=self.client.post(self.base+'/preview',data=dict(axis='knowledge',module='Word',file=(stream,'source.csv'))).json
+        gid=self.client.post(self.base+'/groups',json=dict(preview_id=preview['preview_id'],routes=['A1'])).json['id']
+        _POOL.submit(bool).result(timeout=20)
+        url=self.base+'/groups/'+gid+'/alignment?axis=knowledge&module=Word'
+        with patch('induction.reference.send',side_effect=AssertionError('GET must not send')):
+            self.assertEqual(self.client.get(url).json['missing'],3)
+            package=self.client.get(url+'&format=template').json
+        self.assertEqual(self.client.post(url,json=package).status_code,400)
+        package['human']['independent_human']=True
+        rows=package['human']['assignments']
+        for row in rows:
+            row['category_id']='KW003'
+        rows[-1]['category_id']='KE002'
+        self.assertEqual(self.client.post(url,json=package).status_code,400)
+        rows[-1]['category_id']=''
+        result=self.client.post(url,json=package).json
+        self.assertEqual(result['results'][0]['metrics']['n'],2)
+        self.assertEqual(result['uncertain'],1)
+        self.assertEqual(self.client.get(url).json['missing'],3)
+        rows[0]['text']='其他批次'
+        self.assertEqual(self.client.post(url,json=package).status_code,400)
 
     def test_unsplittable_duplicates_are_not_leaked(self):
         stream = io.BytesIO('评语\n页码错误\n页码 错误。\n'.encode())

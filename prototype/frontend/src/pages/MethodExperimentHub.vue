@@ -78,8 +78,6 @@ async function selectInduction(id, runId = '') {
       group = normalizeHandbookPayload(raw)
       group.persisted = true
       group.isLocalImport = raw.source === 'local-import'
-      const revisions = new Map(raw.runs.map(r => [r.run_id, r.revisions]))
-      for (const run of group.runs) run.versions.push(...(revisions.get(run.run_id) || []))
       inductionGroups.value = [group]
     }
     activeInductionGroupId.value = id
@@ -138,9 +136,14 @@ function handlePlanCreated({ id }) {
   refreshInduction()
 }
 
-async function handleOpenTaxonomy({ groupId, runId }) {
-  if (await selectInduction(groupId, runId)) buildTab.value = 'taxonomy'
+const taxonomyTarget = ref(null)
+async function handleOpenTaxonomy(target) {
+  if (await selectInduction(target.groupId, target.runId)) {
+    taxonomyTarget.value = target
+    buildTab.value = 'taxonomy'
+  }
 }
+watch(buildTab, tab => { if (tab !== 'taxonomy') taxonomyTarget.value = null })
 
 async function cancelInduction(id) {
   try {
@@ -680,6 +683,8 @@ onBeforeUnmount(() => {
         :api="api"
         :active-group-id="activeInductionGroupId"
         :active-run-id="activeInductionRunId"
+        :initial-target="taxonomyTarget"
+        @plan-created="handlePlanCreated"
         :import-busy="inductionImportBusy"
         @select-group="selectInduction"
         @select-run="id => activeInductionRunId = id"
@@ -688,7 +693,6 @@ onBeforeUnmount(() => {
         @go-create="buildTab = 'create'"
       />
       <InductionCompare
-        :key="activeInductionGroupId"
         v-else
         :groups="selectableGroups"
         :api="api"

@@ -100,8 +100,8 @@ def partition(snapshot, module):
         owner = owners.setdefault((u['module'], key), u['id'])
         if owner != u['id']:
             duplicates[u['id']] = owner
-            u.update(status='excluded', reason='重复问题 · ' + owner)
-            continue
+            if rid in hold_ids:
+                continue
         is_held = rid in hold_ids
         strata[u['module'], meta[rid]['batch']]['holdout' if is_held else 'build'] += 1
         if is_held:
@@ -117,9 +117,9 @@ def partition(snapshot, module):
                    components=len({root(rid) for rid in build_records} & held))
     if any(overlap.values()):
         raise ValueError('建类与留出集存在重叠')
-    manifest = dict(protocol='record-clause-v1', target_percent=20, module=module,
+    manifest = dict(protocol='record-clause-v2', target_percent=20, module=module,
                     source_hash=digest([records, meta]), source_records=len(records), unique_records=unique_records,
-                    build=len(owners)-len(holdout), holdout=len(holdout), duplicates=len(duplicates),
+                    build=sum(s['build'] for s in strata.values()), holdout=len(holdout), duplicates=len(duplicates),
                     strata=list(strata.values()), holdout_hash=digest(holdout), groups=allocation, overlap=overlap,
                     holdout_sources={rid:{k:meta[rid][k] for k in ('sheet','batch','row')} for rid in hold_ids},
                     duplicate_units=duplicates, build_ids=[u['id'] for u in retained if u['status']=='candidate'],

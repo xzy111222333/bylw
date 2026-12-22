@@ -27,7 +27,7 @@ export const INDUCTION_FAMILIES = [
     ['C4', '工具辅助建类智能体', ['window', 'batch', 'steps']],
   ]),
   family('D', '跨机制融合建类', '融合建类', [
-    ['D1', '抽象 + 聚类 + 证据修订', ['window', 'batch', 'k', 'seed', 'ablation']],
+    ['D1', '语义增强与证据修订', ['window', 'batch', 'k', 'seed', 'ablation']],
   ]),
 ]
 
@@ -106,7 +106,8 @@ export function computeRunStats(run) {
   const noiseUnits = memberships.filter(m => m.status === 'noise').length
   const uncoveredUnits = Math.max(0, totalUnits - assignedUnits)
   const singletonCount = categories.filter(c => (c.members?.length || 0) === 1).length
-  const mixedCount = categories.filter(isMixedCategory).length
+  const mixed = run?.quality?.items?.filter(it => it.type === 'mixed')
+  const mixedCount = mixed ? mixed.length : categories.filter(isMixedCategory).length
   const maxMembers = categories.reduce((acc, c) => Math.max(acc, c.members?.length || 0), 0)
   const maxShare = assignedUnits > 0 ? maxMembers / assignedUnits : null
   const coverage = totalUnits > 0 ? assignedUnits / totalUnits : null
@@ -125,6 +126,9 @@ export function computeRunStats(run) {
 }
 
 export function computeDiagnostics(run, snapshot) {
+  if (run?.quality?.items) return run.quality.items.map(it => ({
+    ...it, cls: { high:'pill-red', medium:'pill-amber', low:'pill-slate' }[it.priority],
+  }))
   const categories = Array.isArray(run?.categories) ? run.categories : []
   const memberships = Array.isArray(run?.memberships) ? run.memberships : []
   const records = snapshot?.records || {}
@@ -134,6 +138,7 @@ export function computeDiagnostics(run, snapshot) {
   const cats = new Map(categories.map(c => [c.id, c]))
   const byUnit = new Map()
   const members = new Map(categories.map(c => [c.id, new Set(c.members || [])]))
+  const parents = new Set(categories.map(c => c.parent_id))
   const add = (c, type, label, cls, detail, extra = {}) => items.push({
     id: `${type}-${items.length}`, type, label, cls, detail,
     categoryId: c?.id, categoryName: c?.name, ...extra,
@@ -153,7 +158,7 @@ export function computeDiagnostics(run, snapshot) {
   for (const c of categories) {
     const ids = members.get(c.id)
     const count = ids.size
-    if (!count) gap(c, null, '没有关联原文问题')
+    if (!count && !parents.has(c.id)) gap(c, null, '没有关联原文问题')
     if (count !== c.members?.length) gap(c, null, '成员清单不完整或有重复')
     const first = ids.values().next().value
     if (count === 1) add(c, 'singleton', '单例', 'pill-blue', '仅有 1 条问题支持', { unitId: first })
@@ -205,6 +210,7 @@ export function computeDiagnostics(run, snapshot) {
   }
   for (let i = 0; i < categories.length; i++) {
     for (let j = i + 1; j < categories.length; j++) {
+      if (!categories[i].members?.length || !categories[j].members?.length) continue
       const same = names[i] && names[i] === names[j]
       const nameSim = diceSimilarity(nameGrams[i], nameGrams[j])
       const ruleSim = diceSimilarity(grams[i], grams[j])
@@ -221,7 +227,7 @@ export function computeDiagnostics(run, snapshot) {
   for (const ids of members.values()) for (const uid of ids) check.add(uid)
   if (!run?.state || ['succeeded', 'completed', 'partial'].includes(run.state)) {
     for (const u of unitById.values()) {
-      if (u.status === 'candidate' && inModule(run, u)) check.add(u.id)
+      if (['candidate', 'confirmed'].includes(u.status) && inModule(run, u)) check.add(u.id)
     }
   }
   for (const uid of check) {
@@ -246,6 +252,62 @@ export function computeDiagnostics(run, snapshot) {
     if (assigned.has(uid) && m.evidence !== u.text) gap(c, uid, '归属证据缺失或与快照不符')
   }
   return items
+}
+
+// Only original evidence is distributed for independent coding, never predicted labels.
+export function referenceTemplate(units, axis, module) {
+  return {
+    axis, module, independent_human: false,
+    assignments: units.map(({ id, record_id, start, end, text }) => ({ unit_id:id, record_id, start, end, text, category_id:'' })),
+  }
+}
+
+export function parseReference(data, units, axis, module) {
+  if (data?.independent_human !== true) throw new Error('仅接受独立人工标注，请核实 independent_human')
+  const source = new Map(units.map(u => [u.id, u]))
+  if (data.axis !== axis || data.module !== module || !Array.isArray(data.assignments) ||
+      data.assignments.length !== source.size || source.size < 2) throw new Error('参考维度、模块或样本数不匹配')
+  const labels = new Map()
+  for (const row of data.assignments) {
+    const unit = source.get(row?.unit_id)
+    if (!unit || labels.has(unit.id) || ['record_id','start','end','text'].some(k => unit[k] !== row[k])) {
+      throw new Error('样本重复、来源或证据不匹配')
+    }
+    if (typeof row.category_id !== 'string' || !row.category_id.trim()) throw new Error('每个样本须有一个人工类别编号')
+    labels.set(unit.id, row.category_id.trim())
+  }
+  return labels
+}
+
+export function structureAgreement(run, labels) {
+  if (!labels || labels.size < 2 || labels.size !== run.memberships.length) return null
+  const remaining = new Set(labels.keys())
+  const counts = new Map(), reference = new Map(), cells = new Map()
+  const categories = new Set(run.categories.map(c => c.id))
+  const bump = (map, key) => map.set(key, (map.get(key) || 0) + 1)
+  for (const { unit_id:id, category_id:pred, status } of run.memberships) {
+    if (status !== 'assigned' || !categories.has(pred) || !remaining.delete(id)) return null
+    const expected = labels.get(id)
+    bump(counts, pred)
+    bump(reference, expected)
+    if (!cells.has(pred)) cells.set(pred, new Map())
+    bump(cells.get(pred), expected)
+  }
+  const n = labels.size
+  const pairs = count => count * (count - 1) / 2
+  const sumPairs = map => Array.from(map.values()).reduce((s, v) => s + pairs(v), 0)
+  const a = sumPairs(counts), b = sumPairs(reference)
+  const chance = a * b / pairs(n)
+  let common = 0, p = 0, r = 0
+  for (const [pred, row] of cells) {
+    for (const [expected, size] of row) {
+      common += pairs(size)
+      p += size * size / counts.get(pred)
+      r += size * size / reference.get(expected)
+    }
+  }
+  const ari = common === a && common === b ? 1 : (common - chance) / ((a + b) / 2 - chance)
+  return { ari, precision:p/n, recall:r/n, f1:2*p*r/((p+r)*n) }
 }
 
 // Accurate Unicode code-point highlighter supporting overlapping spans.
@@ -288,7 +350,7 @@ export function normalizeHandbookPayload(raw, sourceLabel = '本地导入手册'
     throw new Error('缺少 snapshot.units 字段，请导入由建类引擎导出的候选分类手册 JSON')
   }
 
-  const groupId = raw.group_id || `GRP-${Date.now().toString(36).toUpperCase()}`
+  const groupId = raw.group_id || raw.id || `GRP-${Date.now().toString(36).toUpperCase()}`
   const runs = rawRuns.map((r, idx) => {
     const route = r.route || `R${idx + 1}`
     const axis = r.axis || 'knowledge'
@@ -302,6 +364,7 @@ export function normalizeHandbookPayload(raw, sourceLabel = '本地导入手册'
     })) : []
     const memberships = Array.isArray(r.memberships) ? r.memberships.map(m => ({ ...m })) : []
     const baseRun = {
+      ...r,
       run_id: runId,
       route,
       axis,
@@ -318,11 +381,13 @@ export function normalizeHandbookPayload(raw, sourceLabel = '本地导入手册'
         {
           id: 'v1',
           label: 'V1 自动手册',
+          quality: r.quality,
           created_at: raw.created_at || new Date().toISOString(),
           categories: categories.map(c => ({ ...c, members: [...c.members] })),
           memberships: memberships.map(m => ({ ...m })),
           note: '算法自动生成原始版本',
         },
+        ...(r.revisions?.length ? r.revisions : r.versions?.slice(1) || []),
       ],
     }
     baseRun.stats = computeRunStats(baseRun)
@@ -338,6 +403,7 @@ export function normalizeHandbookPayload(raw, sourceLabel = '本地导入手册'
 
   return {
     id: groupId,
+    config: raw.config,
     name: raw.name || sourceLabel.replace(/\.json$/i, ''),
     source: raw.source || 'local-import',
     status: raw.status || 'candidate',

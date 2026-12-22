@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import {
   Search, Upload, Download, CheckCircle2, AlertTriangle, Layers,
   Edit3, Save, X, GitMerge, Scissors, Columns2, List, ChevronDown, ChevronRight, FolderOpen,
@@ -7,6 +7,7 @@ import {
 import InfoTip from '../InfoTip.vue'
 import UnitAlignmentDrawer from './UnitAlignmentDrawer.vue'
 import DiagnosisDrawer from './DiagnosisDrawer.vue'
+import TaxonomyDerivation from './TaxonomyDerivation.vue'
 import {
   axisLabel, computeDiagnostics, computeRunStats, detectCategoryTree,
   downloadJson, moduleScopeLabel, routeMeta, sliceUnicodeSpans, runStateMeta,
@@ -16,11 +17,12 @@ const props = defineProps({
   groups: { type: Array, default: () => [] },
   activeGroupId: { type: String, default: '' },
   activeRunId: { type: String, default: '' },
+  initialTarget: { type: Object, default: null },
   importBusy: { type: Boolean, default: false },
   api: { type: Function, required: true },
   saveRevision: { type: Function, required: true },
 })
-const emit = defineEmits(['select-group', 'select-run', 'import-file', 'go-create'])
+const emit = defineEmits(['select-group', 'select-run', 'import-file', 'go-create', 'plan-created'])
 
 const selectedAxis = ref('knowledge')
 const selectedModule = ref('all')
@@ -52,6 +54,7 @@ const revisionError = ref('')
 const artifactBusy = ref(false)
 const artifactError = ref('')
 const nativeData = ref('')
+const artifactTitle = ref('原始发现')
 const revisionNotice = ref('')
 
 const activeGroup = computed(() =>
@@ -94,6 +97,7 @@ const activeVersion = computed(() => {
   return list.find(v => v.id === selectedVersionId.value) || list[list.length - 1]
 })
 
+const versionIndex = computed(() => versions.value.indexOf(activeVersion.value))
 const activeCategories = computed(() => activeVersion.value?.categories || activeRun.value?.categories || [])
 const activeMemberships = computed(() => activeVersion.value?.memberships || activeRun.value?.memberships || [])
 
@@ -101,6 +105,7 @@ const activeRunView = computed(() => {
   if (!activeRun.value) return null
   return {
     ...activeRun.value,
+    quality: versionIndex.value > 0 ? activeVersion.value.quality : activeRun.value.quality,
     categories: activeCategories.value,
     memberships: activeMemberships.value,
   }
@@ -108,6 +113,18 @@ const activeRunView = computed(() => {
 
 const runStats = computed(() => computeRunStats(activeRunView.value))
 const diagnostics = computed(() => activeRunView.value ? computeDiagnostics(activeRunView.value, activeGroup.value?.snapshot) : [])
+const priorityItems = computed(() => diagnostics.value.filter(d => d.review))
+const detailPane = ref(null)
+const focusUnit = ref('')
+const domains = computed(() => {
+  const names = activeRun.value?.research?.metrics?.domains
+  const result = new Map()
+  if (!names) return result
+  for (const c of versions.value[0].categories) {
+    if (Object.hasOwn(names, c.name)) result.set(c.id, names[c.name])
+  }
+  return result
+})
 
 const unitMap = computed(() => new Map((activeGroup.value?.snapshot?.units || []).map(u => [u.id, u])))
 const recordMap = computed(() => activeGroup.value?.snapshot?.records || {})
@@ -133,18 +150,24 @@ const filteredCategories = computed(() => {
     if (catFilter.value === 'mixed' && !mixedIds.value.has(c.id)) return false
     if (catFilter.value === 'reviewed' && c.review_status === '待审核') return false
     if (!q) return true
-    return [c.id, c.name, c.definition, c.include, c.exclude]
+    return [c.id, c.name, c.definition, c.include, c.exclude, domains.value.get(c.id)]
       .some(v => String(v || '').toLowerCase().includes(q))
   })
 })
 
-const treeInfo = computed(() => detectCategoryTree(activeCategories.value, versions.value[0]?.categories))
+const treeInfo = computed(() => {
+  const categories = activeCategories.value
+  if (!domains.value.size || categories.some(c => c.parent_id)) {
+    return detectCategoryTree(categories, versions.value[0]?.categories)
+  }
+  return detectCategoryTree(categories.map(c => ({ ...c, group: domains.value.get(c.id) })))
+})
 const visibleGroups = computed(() => {
   if (filteredCategories.value.length === activeCategories.value.length) return treeInfo.value.groups
   const matches = new Set(filteredCategories.value.map(c => c.id))
   return treeInfo.value.groups.map(g => ({ ...g, items: g.items.filter(c => matches.has(c.id)) })).filter(g => g.items.length)
 })
-const treeLabel = computed(() => ({ native: '原生层级', manual: '人工整理', grouped: '原始分组' })[treeInfo.value.source])
+const treeLabel = computed(() => ({ native: '原生层级', manual: '人工整理', grouped: domains.value.size ? '领域层级' : '原始分组' })[treeInfo.value.source])
 
 const activeCat = computed(() =>
   filteredCategories.value.find(c => c.id === selectedCatId.value) || filteredCategories.value[0] || null
@@ -202,6 +225,8 @@ watch([() => props.activeRunId, () => activeGroup.value?.id], ([rid]) => {
 
 watch([() => activeGroup.value?.id, () => activeRun.value?.run_id], () => {
   selectedVersionId.value = versions.value.at(-1)?.id || 'v1'
+  viewMode.value = domains.value.size ? 'tree' : 'flat'
+  focusUnit.value = ''
   selectCategory(activeCategories.value[0]?.id || '')
   revisionNotice.value = ''
   nativeData.value = ''
@@ -210,12 +235,14 @@ watch([() => activeGroup.value?.id, () => activeRun.value?.run_id], () => {
 }, { immediate: true })
 
 watch(selectedVersionId, () => {
+  focusUnit.value = ''
   editing.value = false
   showUncoveredView.value = false
   expandedEvidence.value = false
   collapsedNodes.value.clear()
 })
 watch(() => activeCat.value?.id, () => {
+  focusUnit.value = ''
   expandedEvidence.value = false
   editing.value = false
 }, { flush: 'sync' })
@@ -251,6 +278,27 @@ function selectCategory(id) {
   editing.value = false
   collapsedNodes.value.clear()
 }
+
+async function inspect({ categoryId, unitId }) {
+  const id = categoryId || membershipMap.value.get(unitId)?.category_id
+  if (id) selectCategory(id)
+  else if (unitId) showUncoveredView.value = true
+  else { diagOpen.value = true; return }
+  focusUnit.value = unitId || ''
+  expandedEvidence.value = Boolean(id && unitId)
+  await nextTick()
+  const pane = detailPane.value
+  const target = pane?.querySelector('[data-focused]') || pane
+  target?.scrollIntoView({ block: 'nearest' })
+}
+
+onMounted(async () => {
+  const target = props.initialTarget
+  if (!target || target.groupId !== activeGroup.value?.id || target.runId !== activeRun.value?.run_id) return
+  if (target.versionId) selectedVersionId.value = target.versionId
+  await nextTick()
+  if (target.categoryId || target.unitId) inspect(target)
+})
 
 async function handleJumpFromAlign({ runId, categoryId, versionId }) {
   alignOpen.value = false
@@ -380,7 +428,7 @@ async function commitRevision() {
   }
 }
 
-async function loadArtifact(excel) {
+async function loadArtifact(excel, artifact = 'native') {
   const group = activeGroup.value
   const runId = activeRun.value.run_id
   const path = '/induction/groups/' + encodeURIComponent(group.id) + '/'
@@ -395,7 +443,8 @@ async function loadArtifact(excel) {
       link.click()
       setTimeout(() => URL.revokeObjectURL(link.href), 1000)
     } else {
-      const result = await props.api(path + 'native/' + encodeURIComponent(runId))
+      artifactTitle.value = artifact === 'native' ? '原始发现' : '证据与修订'
+      const result = await props.api(path + 'native/' + encodeURIComponent(runId) + '?artifact=' + artifact)
       if (activeGroup.value?.id === group.id && activeRun.value?.run_id === runId) nativeData.value = JSON.stringify(result, null, 2)
     }
   } catch (error) {
@@ -509,6 +558,7 @@ function toggleNode(key) {
             <Download :size="13" /> 原版 Excel
           </button>
           <button v-if="activeGroup.persisted && activeGroup.source !== 'local-import' && activeRun" type="button" class="btn btn-sm" :disabled="artifactBusy" @click="loadArtifact(false)">原始发现</button>
+          <button v-if="activeRun?.state === 'succeeded' && activeRun.research?.post && ['name','manual','revise'].includes(activeRun.research.post)" type="button" class="btn btn-sm" :disabled="artifactBusy" @click="loadArtifact(false,'intervention')">证据与修订</button>
           <button type="button" class="btn btn-sm" @click="exportCurrentRun">
             <Download :size="13" /> 导出当前
           </button>
@@ -526,7 +576,7 @@ function toggleNode(key) {
       <div v-if="nativeData" class="drawer-backdrop" @click.self="nativeData = ''" @keydown.esc="nativeData = ''">
         <aside class="drawer-panel" role="dialog" aria-label="原始发现">
           <div class="drawer-head">
-            <h2>{{ activeRun.route }} · 原始发现</h2>
+            <h2>{{ activeRun.route }} · {{ artifactTitle }}</h2>
             <button type="button" class="btn btn-sm" @click="nativeData = ''">关闭</button>
           </div>
           <div class="drawer-body"><pre class="native-json">{{ nativeData }}</pre></div>
@@ -545,10 +595,28 @@ function toggleNode(key) {
           >
             <span class="rs-code num">{{ r.route }}</span>
             <span class="rs-name">{{ routeMeta(r.route).name }}</span>
+            <span v-if="r.research?.variant || r.research?.level">{{ r.research.variant || r.research.level }}</span>
+            <span v-if="scopedRuns.length > 1" class="num">{{ r.run_id }}</span>
             <span class="rs-cnt num">{{ (r.versions?.[r.versions.length - 1]?.categories || r.categories || []).length }}</span>
           </button>
         </div>
       </section>
+
+      <TaxonomyDerivation
+        v-if="activeGroup.persisted && activeRun?.state === 'succeeded' && activeVersion && activeCategories.length"
+        :key="`${activeRun.run_id}:${activeVersion.id}`"
+        :api="api" :group="activeGroup" :run="activeRun" :version="versionIndex" :units="unitMap"
+        @plan-created="emit('plan-created', $event)" @inspect="inspect"
+      />
+
+      <details v-if="priorityItems.length" class="card priority-panel">
+        <summary>优先复核 · {{ priorityItems.length }} 项<span v-if="activeRunView.quality?.score != null">自动评分 {{ activeRunView.quality.score }}</span></summary>
+        <button v-for="item in priorityItems" :key="item.id" type="button" class="tt-item" @click="inspect(item)">
+          <span class="pill pill-amber">{{ item.label }}</span>
+          <b>{{ item.categoryName || item.unitId }}</b>
+          <span>{{ item.detail }}</span>
+        </button>
+      </details>
 
       <div v-if="revisionNotice" class="alert-box alert-success">
         <span>{{ revisionNotice }}</span>
@@ -653,7 +721,7 @@ function toggleNode(key) {
         </aside>
 
         <!-- Right Detail Column -->
-        <section class="tax-detail">
+        <section ref="detailPane" class="tax-detail">
           <div v-if="!activeCat || showUncoveredView" class="card card-pad">
             <span class="card-sub">{{ activeRun.error || runStateMeta(activeRun.state).label }}</span>
             <button type="button" class="btn btn-sm" @click="diagOpen = true">质量诊断 {{ diagnostics.length }}</button>
@@ -666,7 +734,7 @@ function toggleNode(key) {
             </div>
             <div v-if="!uncoveredMemberships.length" class="empty-box">当前路线无未覆盖或离群问题</div>
             <div v-else class="ex-list">
-              <article v-for="m in uncoveredMemberships" :key="m.unitId" class="ex-card">
+              <article v-for="m in uncoveredMemberships" :key="m.unitId" class="ex-card" :data-focused="focusUnit === m.unitId || undefined">
                 <div class="ex-top">
                   <span class="pill pill-blue num">{{ m.unitId }}</span>
                   <span class="pill pill-amber">{{ m.detail }}</span>
@@ -690,6 +758,7 @@ function toggleNode(key) {
                     <span class="pill pill-blue">{{ activeRun.route }} · {{ routeMeta(activeRun.route).name }}</span>
                     <span class="pill pill-slate">{{ moduleScopeLabel(activeRun.module) }}</span>
                     <span v-if="activeCat.parent_id" class="pill pill-slate">{{ treeLabel }} · 上级 {{ activeCat.parent_id }}</span>
+                    <span v-if="domains.has(activeCat.id)" class="pill pill-blue">领域 · {{ domains.get(activeCat.id) }}</span>
                     <span class="pill" :class="activeCat.review_status === '待审核' ? 'pill-amber' : 'pill-green'">
                       {{ activeCat.review_status || '待审核' }}
                     </span>
@@ -806,7 +875,7 @@ function toggleNode(key) {
 
                 <div v-if="!activeCatUnits.length" class="empty-box" style="padding:16px">该类别暂无原文证据</div>
                 <div v-else class="ex-list">
-                  <article v-for="u in visibleUnits" :key="u.id" class="ex-card">
+                  <article v-for="u in visibleUnits" :key="u.id" class="ex-card" :data-focused="focusUnit === u.id || undefined">
                     <div class="ex-top">
                       <span class="pill pill-blue num">{{ u.id }}</span>
                       <span class="pill pill-slate num">{{ u.record_id }}</span>
@@ -935,6 +1004,11 @@ function toggleNode(key) {
 
 <style scoped>
 .ind-tax { display: flex; flex-direction: column; gap: 12px; }
+.priority-panel { padding: 10px 14px; font-size: 12.5px; }
+.priority-panel summary { cursor: pointer; font-weight: 600; }
+.priority-panel summary span { margin-left: 12px; color: var(--ink-2); }
+.priority-panel .tt-item { flex-wrap: wrap; margin-top: 6px; overflow-wrap: anywhere; }
+.ex-card[data-focused] { outline: 2px solid var(--primary); scroll-margin: 80px; }
 .empty-ops { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
 
 .tax-bar { padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }

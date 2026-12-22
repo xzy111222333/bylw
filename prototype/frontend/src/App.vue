@@ -18,7 +18,7 @@ import StudentDrawer from './components/StudentDrawer.vue'
 import LessonPrepDrawer from './components/LessonPrepDrawer.vue'
 import { getCourseMeta } from './utils/format'
 
-const API_BASE = import.meta.env.VITE_API_BASE || `${window.location.protocol}//${window.location.hostname}:5057/api`
+const API_BASE = import.meta.env.VITE_API_BASE || `${window.location.protocol}//${window.location.hostname}:5000/api`
 
 const teacherNav = [
   { id: 'home', label: '教学工作台', icon: LayoutDashboard, group: '教学工作台' },

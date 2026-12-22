@@ -11,11 +11,14 @@ from uuid import uuid4
 from .corpus import ROOT, digest
 from .handbook import export
 from .ingest import load
+from .protocol import POST, effective
+from .pipeline import execute_study
+from .quality import assess
 from .runtime import Context, FIELDS, ROUTES, Stopped, read, write
 
 METHOD = dict(A1='字符或词 TF-IDF + K-means', A2='NMF 主题分解', B1='BGE + K-means',
               B2='BGE + BERTopic', C1='直接归纳', C2='TnT-LLM 第一阶段中文适配',
-              C3='TopicGPT 中文适配', C4='工具建类智能体', D1='抽象 + 语义聚类 + 证据修订')
+              C3='TopicGPT 中文适配', C4='工具建类智能体', D1='语义增强与证据修订')
 
 
 def scopes(snapshot, axis):
@@ -91,14 +94,24 @@ def build(ctx, window):
         if not groups:
             raise ValueError('没有形成有效类别，请查看原始聚类记录')
         return ctx.publish(ctx.explain(groups, hints))
-    if len(ctx.units)<=window or ctx.route.startswith(('A','B')):
-        return ctx.execute()
+    return _generate(ctx, window)
+
+
+def _generate(ctx, window, direct=False):
+    def execute(part):
+        if direct:
+            from .generative import _direct
+            return part.publish(_direct(part))
+        return part.execute()
+
+    if len(ctx.units)<=window or ctx.route.startswith(('A','B')) or (ctx.route=='C1' and ctx.prompt=='panorama'):
+        return execute(ctx)
     cards=[]
     history=[]
     for start in range(0,len(ctx.units),window):
         block=ctx.units[start:start+window]
         part=FileContext(ctx.root,ctx.route,ctx.config,block,ctx.db,ctx.provider,ctx.scope+f'/part-{start}')
-        part.execute()
+        execute(part)
         current=read(part.folder/'categories.json')
         for card in current:
             card.pop('id')
@@ -138,18 +151,33 @@ def run_one(ctx, module, window):
         if previous['state']=='succeeded':
             return previous
     method=METHOD[ctx.route]
-    if ctx.route[0] in 'AB':
+    if 'preset' in ctx.config:
+        if ctx.config.get('blind_manual'):
+            method += ' · 统一盲写手册'
+        elif ctx.route=='C1' and ctx.prompt=='panorama':
+            method += ' · 全景归纳与分批回填'
+        elif ctx.config.get('parent'):
+            method = '派生 · ' + POST[ctx.config['post']]
+        elif ctx.route[0] in 'AB':
+            method = ('等规模随机分组' if ctx.config.get('random_groups') else method) + ' · ' + POST[ctx.config['post']]
+    elif ctx.route[0] in 'AB':
         if ctx.config.get('predicate_view') and ctx.axis == 'behavior':
             method += ' · 偏差谓词视图'
         method += ' · 本地代表句与对照词' if ctx.config.get('local_cards') else ' · GPT 命名'
-    if len(ctx.units)>window and ctx.route[0] in 'CD':
+    if len(ctx.units)>window and ctx.route[0] in 'CD' and 'preset' not in ctx.config and not (ctx.route=='C1' and ctx.prompt=='panorama'):
         method+='（分块归并版）'
     run=dict(route=ctx.route,axis=ctx.axis,module=module,method=method,state='running',error='',
              categories=[],memberships=[],calls=0,seconds=0)
     write(result_path,run)
     start=time.monotonic()
     try:
-        build(ctx,window)
+        if 'preset' in ctx.config:
+            execute_study(ctx, window, _generate)
+            run['research'] = ctx.research
+            if ctx.metrics.get('windows', 1) > 1:
+                run['method'] += '（分块归并版）'
+        else:
+            build(ctx,window)
         run.update(state='succeeded',categories=read(ctx.folder/'categories.json'),
                    memberships=read(ctx.folder/'memberships.json'))
     except Stopped as exc:
@@ -162,6 +190,12 @@ def run_one(ctx, module, window):
             for s,t,sec,raw in rows]
     ctx.save('usage',ledger)
     run.update(seconds=round(time.monotonic()-start,3),calls=len(ledger))
+    if hasattr(ctx, 'research'):
+        run['research'] = ctx.research
+        usage = [row['usage'] for row in ledger if row['usage']]
+        for field in ('input_tokens', 'output_tokens'):
+            if len(usage) == len(ledger) and all(type(u.get(field)) is int for u in usage):
+                ctx.metrics[field] = sum(u[field] for u in usage)
     write(result_path,run)
     return run
 
@@ -182,10 +216,13 @@ def process(folder, snapshot, config, provider=None, progress=None):
             db.execute('CREATE TABLE IF NOT EXISTS calls(route TEXT,stage TEXT,hash TEXT,request TEXT,state TEXT,raw TEXT,seconds REAL,PRIMARY KEY(route,stage))')
             for i,(axis,module,units) in enumerate(scopes(snapshot,config['axis'])):
                 for route in config['routes']:
-                    ctx=FileContext(folder,route,{**config,'axis':axis},units,db,provider,f'{i}-{axis}')
+                    settings = effective(config,route) if 'preset' in config else config
+                    ctx=FileContext(folder,route,{**settings,'axis':axis},units,db,provider,f'{i}-{axis}')
                     if progress:
                         progress(len(runs), {'state': 'running'})
                     run=run_one(ctx,module,config['window'])
+                    if run['state']=='succeeded':
+                        run['quality'] = assess(run, snapshot)
                     if progress:
                         progress(len(runs), run)
                     runs.append(run)
@@ -211,7 +248,7 @@ def main():
     parser.add_argument('--k',type=int,default=8)
     parser.add_argument('--seed',type=int,default=42)
     parser.add_argument('--features',choices=('word','char'),default='char')
-    parser.add_argument('--prompt',choices=('basic','optimized'),default='optimized')
+    parser.add_argument('--prompt',choices=('basic','optimized','panorama'),default='optimized')
     parser.add_argument('--ablation',choices=('none','no_abstract','no_cluster','no_revision'),default='none')
     args=parser.parse_args()
     if not re.fullmatch('[A-Za-z0-9_-]{1,64}',args.group) or len(set(args.routes))!=len(args.routes):

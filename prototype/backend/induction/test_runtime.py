@@ -51,6 +51,13 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(result['C1']['patch'],{'remove':[]})
         self.assertTrue(list((self.root/'C1').glob('format_*.json')))
 
+    def test_progress_message_is_not_part_of_final_action(self):
+        def invoke(request):
+            return {'output': [dict(phase=phase, content=[dict(type='output_text', text=text)])
+                               for phase, text in [('commentary', '先读原文。'), ('final_answer', '{"tool":"read"}')]]}
+        with patch.object(Context, 'execute', lambda ctx: ctx.ask('agent_0','说明',{})):
+            self.assertEqual(execute(self.root, self.config, self.units, invoke)['C1']['tool'], 'read')
+
     def test_uncertain_charge_blocks_resend(self):
         calls=[]
         def invoke(req):

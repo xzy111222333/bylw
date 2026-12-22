@@ -13,7 +13,8 @@ const selected = computed(() => sessions.value.find(s => s.session_id === sid.va
 const holdout = computed(() => (props.group.snapshot.partition?.strata || [])
   .filter(s => props.module === 'all' || s.module === props.module).reduce((n,s) => n + s.holdout, 0))
 const mode = ref(holdout.value ? 'holdout' : 'external')
-const size = ref(Math.min(props.count, 20))
+const size = ref(Math.min(props.count, 5))
+const sample = ref(Math.min(holdout.value, 5))
 const input = ref('')
 const version = ref(1)
 const busy = ref(false)
@@ -29,7 +30,7 @@ const questions = computed(() => input.value.split(/\r?\n/).map(s => s.trim()).f
 const status = { fit:'唯一适配', ambiguous:'歧义', unfit:'无法归类', skip:'跳过' }
 const pct = n => n == null ? '—' : `${n}%`
 const source = s => ({ internal:'建类集内评', holdout:'固定留出', external:'独立新题' })[s.mode]
-const questionCount = computed(() => mode.value === 'external' ? questions.value.length : mode.value === 'holdout' ? holdout.value : size.value)
+const questionCount = computed(() => mode.value === 'external' ? questions.value.length : mode.value === 'holdout' ? sample.value : size.value)
 const post = (path, data) => props.api(root + path, { method:'POST', body:JSON.stringify(data) })
 watch(selected, s => emit('summary', s), { immediate:true })
 
@@ -49,7 +50,7 @@ if (props.group.persisted) run(async () => {
 function create() {
   run(async () => {
     const session = await post('', { axis:props.axis, module:props.module, version:version.value, mode:mode.value,
-      ...(mode.value === 'internal' ? { size:size.value } : mode.value === 'external' ? { questions:questions.value } : {}) })
+      ...(mode.value === 'internal' ? { size:size.value } : mode.value === 'external' ? { questions:questions.value } : { sample:sample.value }) })
     sessions.value.unshift(session)
     sid.value = session.session_id
     newRound.value = false
@@ -118,7 +119,8 @@ function exportTable() {
         <label v-if="holdout"><input v-model="mode" type="radio" value="holdout" /> 固定留出 · {{ holdout }} 题</label>
         <label><input v-model="mode" type="radio" value="external" /> 独立新题</label>
         <label><input v-model="mode" type="radio" value="internal" /> 建类集内评</label>
-        <InfoTip label="题源区别">固定留出使用本分区全部留出问题，不参与建类。内置库仅作历史语料内验证。独立新题由协调者核实来源，内评随机抽取建类问题。</InfoTip>
+        <InfoTip label="题源区别">同一分区按固定顺序抽取留出问题，设为上限可全评。独立新题由协调者核实来源，内评随机抽取建类问题。</InfoTip>
+        <label v-if="mode === 'holdout'">抽查 <input v-model.number="sample" type="number" min="1" :max="holdout" required /> / {{ holdout }} 题</label>
         <label v-if="mode === 'internal'">抽取 <input v-model.number="size" type="number" min="1" :max="Math.min(count,500)" required /> / {{ count }} 题</label>
       </div>
       <textarea v-if="mode === 'external'" v-model="input" required rows="5" placeholder="粘贴本模块未参与建类的脱敏问题，每行一题（最多 500 题）" aria-label="独立新题"></textarea>

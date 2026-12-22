@@ -6,7 +6,9 @@ import {
 import EChartBox from '../EChartBox.vue'
 import InfoTip from '../InfoTip.vue'
 import BlindReview from './BlindReview.vue'
-import { axisLabel, computeRunStats, downloadJson, isMixedCategory, moduleScopeLabel, routeMeta, runStateMeta } from '../../utils/induction'
+import ReferenceAlignment from './ReferenceAlignment.vue'
+import { axisLabel, computeRunStats, downloadJson, isMixedCategory, moduleScopeLabel, routeMeta, runStateMeta,
+  parseReference, referenceTemplate, structureAgreement } from '../../utils/induction'
 
 const props = defineProps({
   api: { type: Function, required: true },
@@ -39,7 +41,8 @@ const scopedRuns = computed(() => (activeGroup.value?.runs || [])
   .map(r => {
     const version = stage.value === 'latest' ? r.versions.length : 1
     const edition = r.versions[version - 1]
-    return { ...r, version, categories:edition.categories, memberships:edition.memberships }
+    return { ...r, version, versionId:edition.id, categories:edition.categories, memberships:edition.memberships,
+      quality:edition.quality ?? (version === 1 ? r.quality : null) }
   }))
 const candidates = computed(() => (activeGroup.value?.snapshot?.units || []).filter(u =>
   ['candidate', 'confirmed'].includes(u.status) && (selectedModule.value === 'all' || u.module === selectedModule.value)))
@@ -48,9 +51,60 @@ const reviewSource = computed(() => ({ internal:'内评', holdout:'留出', exte
 const partition = computed(() => activeGroup.value?.snapshot?.partition)
 const study = ref(null)
 const studyError = ref('')
+const labels = ref(null)
+const importError = ref('')
+const fileInput = ref(null)
+const dimensions = { coverage:'覆盖', evidence:'证据', purity:'无混杂', state:'无污染', granularity:'粒度', distinct:'区分' }
+const strength = r => r?.level ? `${r.stages?.join('+') || 'P0'} · ${r.level}` : '未记录'
+const units = computed(() => new Map((activeGroup.value?.snapshot?.units || []).map(u => [u.id,u])))
+watch(reviewKey, () => {
+  labels.value = null
+  importError.value = ''
+  round.value = null
+  if (subTab.value === 'study' && activeGroup.value?.isLocalImport) subTab.value = 'structure'
+})
+async function importReference(event) {
+  const file = event.target.files[0]
+  if (!file) return
+  event.target.value = ''
+  labels.value = null
+  importError.value = ''
+  const scope = reviewKey.value
+  try {
+    const text = await file.text()
+    if (scope === reviewKey.value) labels.value = parseReference(JSON.parse(text), candidates.value, selectedAxis.value, selectedModule.value)
+  } catch (err) {
+    if (scope === reviewKey.value) importError.value = err instanceof SyntaxError ? '参考文件不是有效 JSON' : err.message
+  }
+}
+function locate(row, item) {
+  emit('open-taxonomy', { groupId:activeGroup.value.id, runId:row.run_id, versionId:row.versionId,
+    categoryId:item?.categoryId, unitId:item?.unitId })
+}
 const variants = { none:'完整', no_abstract:'去抽象', no_cluster:'去聚类', no_revision:'去修订' }
 const decimal = n => n == null ? '—' : n.toFixed(2)
 const percent = n => n == null ? '—' : `${(100*n).toFixed(1)}%`
+function intervention(research) {
+  const m = research?.metrics
+  if (!m) return ''
+  return [
+    m.p1_count > 0 && `有效增强 ${m.p1_valid}/${m.p1_count} 条`,
+    m.constraints != null && `有效关系 ${m.constraints} 对，冲突 ${m.conflicts} 对`,
+    m.view_disputes != null && `视角分歧 ${m.view_disputes} 对，送判 ${m.view_pairs ?? 0} 对`,
+    m.ambiguous_count != null && `主题歧义 ${m.ambiguous_count} 项`,
+    m.noise_count != null && `噪声 ${m.noise_count} 项`,
+    m.focus_changed != null && `操作焦点变化 ${m.focus_changed} 项`,
+    m.constraints > 0 && m.p2_changed != null && `关系指导${m.p2_changed ? '改变' : '未改变'}划分`,
+    m.input_tokens != null && `输入 ${m.input_tokens} Token`,
+    m.output_tokens != null && `输出 ${m.output_tokens} Token`,
+    m.pairs != null && `关系 ${m.pairs} 对`,
+    m.satisfaction != null && `满足率 ${percent(m.satisfaction)}`,
+    m.chosen_k != null && `K ${m.chosen_k}`,
+    m.splits != null && `拆出 ${m.splits} 类`,
+    m.merges != null && `合并减少 ${m.merges} 类`,
+    m.moved != null && `移动 ${m.moved} 条`,
+  ].filter(Boolean).join(' · ')
+}
 watch([subTab, reviewKey, () => props.groups.length], async (_, previous, cleanup) => {
   if (subTab.value !== 'study') return
   let stale = false
@@ -89,11 +143,18 @@ watch([pairRuns, pairLeftId], ([list]) => {
 const comparisonRows = computed(() =>
   scopedRuns.value.map(r => {
     const s = computeRunStats(r)
+    const issues = r.quality?.items || []
+    const mixed = new Set(issues.filter(it => it.type === 'mixed').map(it => it.categoryId))
     const review = round.value?.version === r.version && round.value.reviewers.length
       ? round.value.rows.find(row => row.run_id === r.run_id) : null
     return {
       run_id: r.run_id,
       version: r.version,
+      versionId:r.versionId,
+      research:r.research,
+      quality:r.quality,
+      risks:issues.filter(it => it.review),
+      agreement:structureAgreement(r, labels.value),
       review,
       route: r.route,
       name: routeMeta(r.route).name,
@@ -105,7 +166,7 @@ const comparisonRows = computed(() =>
       ...s,
       coverage: candidates.value.length ? s.assignedUnits / candidates.value.length : null,
       uncoveredUnits: Math.max(0, candidates.value.length - s.assignedUnits),
-      mixedSingletons: r.categories.filter(c => c.members?.length === 1 && isMixedCategory(c)).length,
+      mixedSingletons: r.categories.filter(c => c.members?.length === 1 && (r.quality ? mixed.has(c.id) : isMixedCategory(c))).length,
     }
   })
 )
@@ -290,12 +351,13 @@ function openPairFor(runId) {
           <select v-model="selectedModule" class="select select-sm" aria-label="模块">
             <option v-for="m in availableModules" :key="m" :value="m">{{ moduleScopeLabel(m) }}</option>
           </select>
-          <select v-if="['structure','sidebyside'].includes(subTab)" v-model="stage" class="select select-sm" aria-label="版本">
+          <select v-if="['structure','sidebyside','alignment'].includes(subTab)" v-model="stage" class="select select-sm" aria-label="版本">
             <option value="latest">各路线最新版</option><option value="original">V1 自动手册</option>
           </select>
         </div>
         <div class="seg-tabs">
           <button type="button" class="seg-tab" :class="{ active: subTab === 'structure' }" @click="subTab = 'structure'">结构与成本</button>
+          <button type="button" class="seg-tab" :class="{ active: subTab === 'alignment' }" @click="subTab = 'alignment'">v1.0 对齐</button>
           <button type="button" class="seg-tab" :disabled="pairRuns.length < 2" :class="{ active: subTab === 'sidebyside' }" @click="subTab = 'sidebyside'">双路线对读</button>
           <button v-if="!activeGroup.isLocalImport" type="button" class="seg-tab" :class="{ active: subTab === 'study' }" @click="subTab = 'study'">重复与消融</button>
           <button type="button" class="seg-tab" :class="{ active: subTab === 'blind' }" @click="subTab = 'blind'">独立盲审</button>
@@ -304,6 +366,45 @@ function openPairFor(runId) {
 
       <!-- SUBTAB 1: STRUCTURE & COST -->
       <template v-if="subTab === 'structure'">
+        <section class="card card-pad study">
+          <div class="card-head">
+            <h3 class="card-title">自动筛查
+              <InfoTip label="筛查口径">依次为候选分配率、证据一致率、未提示混杂的成员占比、无状态污染的归属记录占比、无极端粒度的类别占比、无近重复的类别占比。混杂依据去重原文双字集中度、类名匹配及定义提示。</InfoTip>
+            </h3>
+            <div class="cb-left">
+              <input ref="fileInput" hidden type="file" accept=".json" @change="importReference" />
+              <button class="btn btn-sm" @click="downloadJson(referenceTemplate(candidates, selectedAxis, selectedModule), '独立标注模板.json')">标注模板</button>
+              <button class="btn btn-sm" @click="fileInput.click()">导入人工参考</button>
+              <InfoTip label="结构评价">独立标注模板中每个 category_id，确认后将 independent_human 设为 true。仅同一批原文全量归类时计算 ARI 和 B³ 精确率、召回率、F1。</InfoTip>
+              <button v-if="labels" class="btn btn-sm" @click="labels = null">清除参考 · {{ labels.size }}</button>
+            </div>
+          </div>
+          <div v-if="importError" class="alert-box alert-error" role="alert">{{ importError }}</div>
+          <div class="table-wrap"><table class="data-table">
+            <thead><tr><th>路线</th><th>介入 · 权限</th><th>优先复核</th>
+              <th v-for="(title,key) in dimensions" :key="key">{{ title }}</th>
+              <template v-if="labels"><th>ARI</th><th>B³ P / R / F1</th></template></tr></thead>
+            <tbody><tr v-for="row in comparisonRows" :key="row.run_id">
+              <td><button class="btn btn-sm" @click="locate(row)">{{ row.route }} · V{{ row.version }}</button></td>
+              <td>{{ strength(row.research) }}
+                <InfoTip v-if="intervention(row.research)" label="自动阶段实测">{{ intervention(row.research) }}</InfoTip>
+              </td>
+              <td>
+                <details v-if="row.risks.length"><summary>{{ row.risks.length }} 项 · {{ row.risks[0].label }}</summary>
+                  <button v-for="it in row.risks" :key="it.id" class="risk-link" @click="locate(row,it)">
+                    <b>{{ it.categoryId }} {{ it.label }}</b> · {{ it.detail }}
+                    <span v-if="units.has(it.unitId)">{{ it.unitId }} · {{ units.get(it.unitId).text }}</span>
+                  </button>
+                </details>
+                <span v-else>{{ row.quality?.score != null ? '无' : '—' }}</span>
+              </td>
+              <td v-for="(_,key) in dimensions" :key="key" class="num">{{ row.quality?.parts?.[key] ?? '—' }}</td>
+              <template v-if="labels"><td>{{ decimal(row.agreement?.ari) }}</td>
+                <td>{{ row.agreement ? [row.agreement.precision,row.agreement.recall,row.agreement.f1].map(decimal).join(' / ') : '无完整归属' }}</td>
+              </template>
+            </tr></tbody>
+          </table></div>
+        </section>
         <div class="eval-charts">
           <section class="card card-pad">
             <div class="card-head">
@@ -372,7 +473,7 @@ function openPairFor(runId) {
                   <td style="text-align:right">
                     <div class="row-ops">
                       <button v-if="pairRuns.length > 1 && pairRuns.some(p => p.run_id === r.run_id)" type="button" class="btn btn-sm" @click="openPairFor(r.run_id)"><Columns2 :size="12" /> 对读</button>
-                      <button type="button" class="btn btn-soft btn-sm" @click="emit('open-taxonomy', { groupId: activeGroup.id, runId: r.run_id })">
+                      <button type="button" class="btn btn-soft btn-sm" @click="locate(r)">
                         体系 <ArrowRight :size="12" />
                       </button>
                     </div>
@@ -384,6 +485,8 @@ function openPairFor(runId) {
         </section>
       </template>
 
+      <ReferenceAlignment v-else-if="subTab === 'alignment'" :key="reviewKey + stage" :api="api" :group-id="activeGroup.id"
+        :axis="selectedAxis" :module="selectedModule" :stage="stage" @open="emit('open-taxonomy', $event)" />
       <section v-else-if="subTab === 'study'" class="card card-pad study">
         <div class="card-head">
           <h3 class="card-title">V1 重复实验
@@ -398,8 +501,22 @@ function openPairFor(runId) {
             <span class="pill pill-blue">快照 {{ study.snapshot.slice(0,12) }}</span>
             <span v-if="partition" class="pill pill-slate">分区 {{ partition.fingerprint.slice(0,12) }} · 建类 {{ partition.build }} / 留出 {{ partition.holdout }}</span>
             <span v-else class="pill pill-slate">快速开发</span>
-            <span class="card-sub">{{ study.config.model }} · K {{ study.config.k }} · 种子 {{ study.config.seed }}</span>
+            <span class="card-sub">{{ study.config.model }} · {{ study.config.granularity === 'auto' ? '自动粒度' : '固定参数' }} · 种子 {{ study.config.seed }}</span>
           </div>
+          <template v-if="study.experiments?.length">
+            <h3 class="card-title">同系列方案对照</h3>
+            <div class="table-wrap"><table class="data-table">
+              <thead><tr><th>实验</th><th>路线</th><th>方案</th><th>介入 · 权限</th><th>轮次 / 种子</th><th>状态</th><th>筛查分</th><th>类别</th><th>分配覆盖</th><th>调用</th><th>秒</th></tr></thead>
+              <tbody><tr v-for="x in study.experiments" :key="x.group_id + ':' + x.run_id">
+                <td><button class="btn btn-sm" @click="emit('open-taxonomy',{groupId:x.group_id,runId:x.run_id,versionId:'v1'})">{{ x.name }} <ArrowRight :size="12" /></button></td>
+                <td>{{ x.route }}</td><td>{{ x.research?.variant || '—' }}</td><td>{{ strength(x.research) }}
+                  <InfoTip v-if="intervention(x.research)" label="自动阶段实测">{{ intervention(x.research) }}</InfoTip>
+                </td>
+                <td>{{ x.repeat }} / {{ x.seed }}</td><td>{{ runStateMeta(x.state).label }}</td><td>{{ x.score ?? '—' }}</td>
+                <td>{{ x.categoryCount ?? '—' }}</td><td>{{ x.assignedUnits ?? '—' }} / {{ x.totalUnits ?? '—' }}</td><td>{{ x.calls }}</td><td>{{ decimal(x.seconds) }}</td>
+              </tr></tbody>
+            </table></div>
+          </template>
           <div class="table-wrap"><table class="data-table">
             <thead><tr><th>路线</th><th>成功 / 尝试</th><th>平均类别数</th><th>平均分配覆盖</th><th>稳定性</th><th>有效配对</th><th>总调用</th><th>总耗时（秒）</th></tr></thead>
             <tbody><tr v-for="r in study.rows" :key="r.route+r.ablation">
@@ -487,6 +604,10 @@ function openPairFor(runId) {
 .ind-cmp { display: flex; flex-direction: column; gap: 14px; }
 .study { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; font-size:13px; overflow-wrap:anywhere; }
 .study summary { cursor:pointer; color:var(--primary); }
+.study .table-wrap { overflow-x:auto; }
+.risk-link { cursor:pointer; display:block; width:min(320px,70vw); white-space:normal; text-align:left; background:none; border:0; border-top:1px solid var(--border); padding:8px 0; color:var(--ink); }
+.risk-link span { display:block; color:var(--primary); margin-top:4px; }
+.risk-link:hover { text-decoration:underline; }
 .empty-ops { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
 
 .eval-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }

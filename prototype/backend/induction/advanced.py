@@ -14,6 +14,8 @@ _AGENT = (
     '先阅读证据，只用读过的原文，读完全部且有有效类别后才可 finish。证据不足可不分配。'
     '优先用read一次读完next_ids。允许一次patch提交多个有证据的新类。按 remaining_calls 预留提交补丁和 finish 的步数。'
     '本次调用无历史记忆，accepted_cards 是当前已保存的完整卡片。不要重复提交或逐个 inspect 已展示的卡片。'
+    '若 next_action 是 inspect，按 review_name 主动查询最有争议的边界。inspect 返回已读的类内弱匹配和类外近邻，'
+    '它们只是候选反例。若 next_action 是 review，对照原文核查纳排条件，确有冲突才 patch，否则 finish。'
     '如果 next_action 是 finish，直接返回 {"tool":"finish","brief":"完成原文和归属核对"}。'
     '若上一步被拒绝，请按 last_result 修改操作，不得重复无效调用。所有字段都直接写在顶层，不使用 arguments 包装。'
 )
@@ -62,6 +64,27 @@ def _signature(cards):
                       frozenset(c['members'])) for c in cards)
 
 
+def _challenge(card, units, owners, seen):
+    """Lexical contrasts prioritize evidence for inspection, never decide membership."""
+    terms = set(card['name'] + card['definition'] + card['include'])
+    inside, outside = [], []
+    for uid, unit in units.items():
+        if uid not in seen:
+            continue
+        text = set(unit['text'])
+        score = len(text & terms) / len(text | terms)
+        target = inside if owners.get(uid) == card['name'] else outside
+        target.append((score, uid))
+    low, weak = min(inside)
+    examples = [{'role': 'weak_member', 'unit': units[weak], 'similarity': low}]
+    high = 0
+    if outside:
+        high, near = max(outside)
+        examples.append({'role': 'possible_counterexample', 'unit': units[near],
+                         'owner': owners.get(near), 'similarity': high})
+    return {'card': card, 'examples': examples, 'margin': low - high}
+
+
 def _agent(ctx):
     units = {u['id']: u for u in ctx.units}
     limit = min(ctx.batch, 20)
@@ -69,17 +92,30 @@ def _agent(ctx):
     cards, changes, trace = [], [], []
     signatures = {_signature(cards)}
     stalled = 0
+    inspected = set()
+    review = None
     native = {'trace': trace, 'changes': changes, 'status': 'partial'}
     ctx.save('native', native)
     for step in range(ctx.steps):
         ctx.check()
         version = len(changes)
         unread = [uid for uid in units if uid not in seen]
-        unassigned = sorted(seen - _owners(cards).keys())
+        owners = _owners(cards)
+        unassigned = sorted(seen - owners.keys())
         next_action = 'patch' if unassigned else 'read' if unread else 'finish'
+        review_name = None
+        if not unread and cards and trace[-1]['action'].get('tool') not in ('read', 'search'):
+            if review is not None:
+                next_action = 'review'
+            elif ctx.steps - step >= 3 and not any(size == len(seen) for _, _, size in inspected):
+                challenge = min((_challenge(c, units, owners, seen) for c in cards),
+                                key=lambda item: item['margin'])
+                review_name = challenge['card']['name']
+                next_action = 'inspect'
         observation = {'version': version, 'remaining_calls': ctx.steps - step,
                        'limit': limit, 'unread_count': len(unread), 'next_ids': unread[:limit],
                        'next_action': next_action, 'accepted_cards': cards,
+                       'review_name': review_name, 'review_evidence': review,
                        'recent_tools': [event['action'].get('tool') for event in trace[-3:]],
                        'unassigned_seen': unassigned,
                        'unassigned_evidence': [units[i] for i in unassigned[:2*limit]],
@@ -116,7 +152,11 @@ def _agent(ctx):
                 card = next((c for c in cards if c['name'] == action['name']), None)
                 if card is None:
                     raise ValueError('类别不存在')
-                result = {'card': card}
+                result = _challenge(card, units, owners, seen)
+                key = (version, card['name'], len(seen))
+                progress = key not in inspected
+                inspected.add(key)
+                review = result if not unread else None
             elif tool == 'patch':
                 if type(action['version']) is not int or action['version'] != version:
                     raise ValueError('补丁版本冲突')
@@ -126,6 +166,7 @@ def _agent(ctx):
                     raise ValueError('重复版本或循环编辑')
                 signatures.add(signature)
                 changes.append(change)
+                review = None
                 cards = candidate
                 native['categories'] = cards
                 result = {'accepted_version': len(changes)}
@@ -143,6 +184,7 @@ def _agent(ctx):
         stalled = 0 if progress else stalled + 1
         if finished:
             native['status'] = 'complete'
+            native['uncovered'] = unassigned
         elif stalled >= 3:
             native['stop'] = 'stalled'
         ctx.save('native', native)

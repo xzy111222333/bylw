@@ -18,11 +18,34 @@ const searchQ = ref('')
 const axisFilter = ref('all')
 const stateFilter = ref('all')
 const expandedGroups = ref(new Map())
+const presetNames = {
+  custom: '自定义', quick: '快速建类', stages: '介入阶段对照', permissions: '后处理权限对照',
+  contribution: '分组贡献对照', routes: '九路线对照', uniform: '九路线 · 统一手册', ablation: '融合消融对照',
+}
+
+function settings(group) {
+  const c = group.config
+  const items = [c.model === 'offline' ? '本地运行' : c.model]
+  if (group.repeats > 1) items.push(`第 ${group.repeat} / ${group.repeats} 次`)
+  if (group.split) items.push(group.split === 'fixed' ? '固定分区' : '快速开发')
+  if (c.duplicates) items.push(c.duplicates === 'unique' ? '去重保频' : '保留重复')
+  if (c.sampling) items.push(c.sampling === 'diverse' ? '多样采样' : '顺序采样')
+  if (c.routes?.some(r => routeMeta(r).params?.includes('k') && !(r === 'D1' && c.ablation === 'no_cluster'))) {
+    items.push(c.granularity === 'auto' ? '自动粒度' : `K ${c.k}`)
+  }
+  if (c.seed != null) items.push(`种子 ${c.seed}`)
+  if (c.random_groups) items.push('随机分组')
+  return items.join(' · ')
+}
+
+function researchLabel({ stages, level, variant, unique }) {
+  return [variant, stages?.join('+'), level, unique != null ? `${unique} 个不同问题` : ''].filter(Boolean).join(' · ')
+}
 
 const filteredGroups = computed(() => {
   const q = searchQ.value.trim().toLowerCase()
   return props.groups.filter(g => {
-    if (q && !`${g.name} ${g.id}`.toLowerCase().includes(q)) return false
+    if (q && !`${g.name} ${g.id} ${presetNames[g.config?.preset] || ''}`.toLowerCase().includes(q)) return false
     return true
   })
 })
@@ -62,7 +85,7 @@ function onFileChange(e) {
       <div class="rb-left">
         <div class="search-wrap">
           <Search :size="13" class="search-ico" />
-          <input v-model="searchQ" class="input input-sm search-input" placeholder="搜索实验组名称或编号…" />
+          <input v-model="searchQ" class="input input-sm search-input" aria-label="搜索实验" placeholder="搜索实验、编号或方案…" />
         </div>
         <select v-model="axisFilter" class="select select-sm" aria-label="维度筛选">
           <option value="all">全部维度</option>
@@ -113,7 +136,8 @@ function onFileChange(e) {
             <span class="card-sub num">{{ g.id }} · {{ formatDateTime(g.created_at) }}</span>
           </div>
           <div class="gh-pills num">
-            <span class="pill pill-blue">{{ groupProgress(g).done }} / {{ groupProgress(g).total }} 完成</span>
+            <span v-if="presetNames[g.config?.preset]" class="pill pill-slate">{{ presetNames[g.config.preset] }}</span>
+            <span class="pill pill-blue">{{ groupProgress(g).done }} / {{ groupProgress(g).total }} 任务完成</span>
             <span class="pill pill-slate">{{ g.counts.candidates }} 候选问题</span>
             <span v-if="g.source === 'local-import'" class="pill pill-slate">导入</span>
             <span v-else class="pill" :class="runStateMeta(g.status).cls">{{ runStateMeta(g.status).label }}</span>
@@ -124,7 +148,7 @@ function onFileChange(e) {
 
         <div v-if="isExpanded(g, idx)" class="grp-body">
           <div v-if="g.config" class="cli-strip">
-            <span>{{ g.config.model === 'offline' ? '本地运行' : g.config.model }}<template v-if="g.config.routes.some(r => ['A1','A2','B1','D1'].includes(r))"> · K {{ g.config.k }} · 种子 {{ g.config.seed }}</template></span>
+            <span>{{ settings(g) }}</span>
             <button v-if="['queued','running'].includes(g.status)" class="btn btn-sm" @click="emit('cancel', g.id)">取消未完成任务</button>
           </div>
           <div v-if="g.error" class="alert-box alert-error">{{ g.error }}</div>
@@ -149,6 +173,7 @@ function onFileChange(e) {
                   <td>
                     <span class="pill pill-blue num">{{ r.route }}</span>
                     <span class="r-name" :title="r.method">{{ routeMeta(r.route).name }}</span>
+                    <div v-if="r.research" class="card-sub">{{ researchLabel(r.research) }}</div>
                   </td>
                   <td>{{ axisLabel(r.axis) }}</td>
                   <td>{{ moduleScopeLabel(r.module) }}</td>

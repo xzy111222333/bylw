@@ -89,8 +89,78 @@ class IngestTests(unittest.TestCase):
         data = load(self.csv([['批语'], ['未提交张某甲.docx'], ['扣2分。'], ['未提交（课堂题，不扣分）']]))
         self.assertNotIn('张某甲', str(data))
         self.assertEqual([(u['text'], u['status']) for u in data['units']],
-                         [('未提交[文件].docx', 'candidate'), ('扣2分', 'excluded'), ('未提交', 'candidate')])
+                         [('未提交[文件].docx', 'excluded'), ('扣2分', 'excluded'), ('未提交', 'excluded')])
         self.assertEqual([d['amount'] for d in data['deductions'].values()], [2.0, 0.0])
+
+    def test_administrative_clauses_do_not_hide_operations(self):
+        data = load(self.csv([['评语'], ['名单标记为待批，但附件压缩包中未找到该学生的提交文件，暂不评分。'],
+                              ['未交，-10'], ['未找到可批改的作业文件'], ['作业未提交（暂不评分）'],
+                              ['未提交，但未插入页码，暂不评分。'], ['未交但公式错误'],
+                              ['暂不评分：未设置标题。'], ['未提交完成后的新闻图文混排文档，扣10分'],
+                              ['未完成统计公式，文件无法打开'], ['未提交 未设置行距']]))
+        self.assertEqual([u['text'] for u in data['units'] if u['status'] != 'excluded'],
+                         ['未插入页码', '公式错误', '未设置标题', '未完成统计公式', '未设置行距'])
+        self.assertEqual(data['counts']['candidates'], 5)
+        self.assertEqual([u['text'] for u in data['units'] if u['deduction_group']],
+                         ['未交', '未提交完成后的新闻图文混排文档'])
+
+    def test_shared_deduction_offsets_and_distinct_repeated_evidence(self):
+        data = load(self.csv([['评语'], ['长文档.docx：页边距未全部设为2.54厘米、装订线未设为1厘米，'
+                                   '合计扣1.5分。标题缺失且标题缺失（扣1.5分）。'
+                                   '表格.xlsx：未提交，-10']]))
+        units = data['units']
+        self.assertEqual([u['text'] for u in units], ['页边距未全部设为2.54厘米', '装订线未设为1厘米',
+                                                      '标题缺失', '标题缺失', '未提交'])
+        self.assertEqual([u['module'] for u in units], ['Word', 'Word', 'Word', 'Word', 'Excel'])
+        self.assertLess(units[2]['start'], units[3]['start'])
+        self.assertEqual([u['deduction_group'] for u in units],
+                         ['D00001', 'D00001', 'D00002', 'D00002', 'D00003'])
+        for item in [*units, *data['deductions'].values()]:
+            self.assertEqual(data['records'][item['record_id']][item['start']:item['end']], item['text'])
+        for unit in units:
+            self.assertEqual(data['deductions'][unit['deduction_group']]['file_id'], unit['file_id'])
+
+    def test_actual_expected_values_examples_and_effects_stay_together(self):
+        problems = ['刊名为“同城物流周报”，要求为“同程物流周报”', 'Sheet2字段标题在第5行，应在第1行',
+                    '取整后工资有4处错误，如G5填了2500.2，应为2500', 'C2员工人数应使用COUNT统计，结果应为10',
+                    '目录与正文之间未插入下一页分节符，未独立分节', '页眉日期格式未按“年、月、日、星期”设置',
+                    '文档仍保留邮件合并域，未输出完整的合并结果', '原数据表的字段标题被删改']
+        data = load(self.csv([['评语'], ['；'.join(problems) + '。建议下次不要遗漏。']]))
+        self.assertEqual([u['text'] for u in data['units'] if u['status'] == 'candidate'], problems)
+        self.assertEqual(data['units'][-1]['status'], 'review')
+
+    def test_sheet_record_names_are_masked_before_spans_are_built(self):
+        data = load(self.csv([['评语'], ['Sheet2中张三的成绩应为70、90、56；应在李四下一行插入张三，成绩依次为70、90、56']]))
+        self.assertNotIn('张三', str(data))
+        self.assertNotIn('李四', str(data))
+        self.assertIn('下一行插入[已脱敏]', data['records']['R00001'])
+
+    def test_submission_contents_are_not_slide_content(self):
+        data = load(self.csv([['评语'], ['提交包内只有文物赏析，未交企业宣讲；第5页只有标题'],
+                             ['未找到毕业论文文件：压缩包内未找到该项作业的可批改文件'],
+                             ['该文件是排版要求，未找到排版后的毕业论文文件'], ['未交叉引用图编号']]))
+        self.assertEqual([u['text'] for u in data['units'] if u['status']=='candidate'],
+                         ['第5页只有标题', '未交叉引用图编号'])
+
+    def test_lock_file_status_and_named_list_examples(self):
+        data = load(self.csv([['评语'], ['该文件是Word临时锁定文件，未找到可打开的长文档正文文件'],
+                             ['成绩表漏了2条，如张三；工资错误，如G5填了200']]))
+        self.assertNotIn('张三', str(data))
+        self.assertEqual([u['text'] for u in data['units'] if u['status']=='candidate'],
+                         ['成绩表漏了2条，如[已脱敏]', '工资错误，如G5填了200'])
+
+    def test_shared_negation_and_numbering_effect(self):
+        issues = ['背景未同时应用于目录和正文', '章标题保留手工编号，叠加自动编号，出现重复',
+                  '“目录”标题应用标题样式，被收录进目录', '正文页码仍为i，未从1开始']
+        data = load(self.csv([['评语'], ['；'.join(issues) + '；多项缺漏']]))
+        self.assertEqual([u['text'] for u in data['units'] if u['status']=='candidate'], issues)
+
+    def test_continuation_and_numbered_scope_do_not_become_orphans(self):
+        issues = ['正文页码重复或重新起算：文档第7页为3，之后第9页又为1',
+                  '“产品推介”写成“商品推介”', '第3、4页引号不成对', '第5页标题缺失']
+        text = '，'.join(issues)
+        data = load(self.csv([['评语'], [text]]))
+        self.assertEqual([text[u['start']:u['end']] for u in data['units']], issues)
 
     def test_review_and_no_deduction_are_not_positive_labels(self):
         path = self.csv([['评语'], ['棒！'], ['六项作业均已提交，未发现需要扣分的问题。'],

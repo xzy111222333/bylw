@@ -12,26 +12,31 @@ const props = defineProps({
 })
 const emit = defineEmits(['close', 'select-category', 'merge-pair', 'align-unit'])
 const byId = computed(() => new Map(props.categories.map(c => [c.id, c])))
-watch(() => props.open, () => { filterType.value = 'all' })
-
 const filterType = ref('all')
+watch(() => props.open, open => {
+  if (open) filterType.value = props.items.some(it => it.review) ? 'review' : 'all'
+}, { immediate:true })
 
 const counts = computed(() => {
   const map = Object.fromEntries(tabs.map(t => [t.key, 0]))
   map.all = props.items.length
   for (const it of props.items) {
     if (map[it.type] != null) map[it.type] += 1
+    if (it.review) map.review++
   }
   return map
 })
 
 const filtered = computed(() => {
   if (filterType.value === 'all') return props.items
+  if (filterType.value === 'review') return props.items.filter(it => it.review)
   return props.items.filter(it => it.type === filterType.value)
 })
 
 const tabs = [
+  { key: 'review', label: '优先复核' },
   { key: 'all', label: '全部' },
+  { key: 'state', label: '状态污染' },
   { key: 'mixed', label: '混杂' },
   { key: 'overlap', label: '重复' },
   { key: 'broad', label: '过宽' },
@@ -53,7 +58,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
     <aside class="drawer-panel diag-drawer" role="dialog" aria-label="质量诊断清单">
       <div class="drawer-head">
         <div class="dd-head">
-          <h2>质量诊断 <InfoTip label="诊断依据">按成员、文字相似度及证据区间筛查，供人工复核。</InfoTip></h2>
+          <h2>质量诊断 <InfoTip label="诊断依据">按成员、文字相似度及证据区间筛查。优先复核最多列出 5 个不同类别的高风险项。</InfoTip></h2>
           <span v-if="routeLabel" class="pill pill-blue">{{ routeLabel }}</span>
           <span class="pill pill-slate num">{{ items.length }} 项</span>
         </div>
@@ -85,10 +90,14 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
           <article v-for="it in filtered" :key="it.id" class="dd-card">
             <div class="dd-top">
               <span class="pill" :class="it.cls">{{ it.label }}</span>
+              <span v-if="it.priority === 'high'" class="card-sub">高风险</span>
               <b class="dd-name">{{ it.categoryName }}</b>
               <span v-if="it.categoryId" class="card-sub num">{{ it.categoryId }}</span>
             </div>
             <div class="dd-detail">{{ it.detail }}</div>
+            <button v-if="units.has(it.unitId)" type="button" class="dd-unit" @click="emit('align-unit', it.unitId); emit('close')">
+              {{ units.get(it.unitId).record_id }} [{{ units.get(it.unitId).start }}, {{ units.get(it.unitId).end }}) · {{ units.get(it.unitId).text }}
+            </button>
             <details v-if="it.peerCategoryId" class="dd-detail" :open="filterType === 'overlap'">
               <summary>对照定义、边界与原文</summary>
               <div v-for="id in [it.categoryId, it.peerCategoryId]" :key="id" class="dd-peer">
@@ -134,7 +143,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
 <style scoped>
 .diag-drawer { width: min(560px, 95vw); }
-.dd-head { display: flex; align-items: center; gap: 8px; }
+.dd-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .dd-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
 .dd-chip {
   display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px;

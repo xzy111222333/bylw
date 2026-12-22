@@ -102,11 +102,14 @@ def _report(book, snapshot, runs):
                    ('调用次数', 12), ('耗时（秒）', 14), ('方法说明', 46), ('异常信息', 44)], 'D2')
     cards = _Table(book, '候选类别手册', _SCOPE + [('类别编号', 18), ('候选类别', 25), ('定义', 39), ('纳入条件', 36),
                    ('排除条件与边界', 36), ('单元数', 10), ('评语数', 10), ('支持原文示例', 42), ('示例单元', 26),
-                   ('复核提示', 28), ('审核状态', 16), ('教师意见', 34)], 'F2')
+                   ('复核提示', 28), ('审核状态', 16), ('教师意见', 34), ('整理领域', 24)], 'F2')
     evidence = _Table(book, '归属与证据', _SCOPE + [('类别编号', 18), ('候选类别', 25), ('归属证据', 42)] + _SOURCE, 'F2')
     review = _Table(book, '排除与待复核', _SCOPE + [('处理状态', 16), ('处理原因', 36)] + _SOURCE, 'E2', 'D88A26')
     scores = _Table(book, '扣分组', [('扣分组', 20), ('记录编号', 18), ('扣分原文', 42), ('组总扣分', 14),
                     ('关系', 20), ('关联单元数', 16), ('关联单元编号', 58), ('脱敏完整评语', 64)], 'C2', 'D88A26')
+    screening = _Table(book, '自动筛查', _SCOPE + [('介入',18),('权限',10),('不同问题',12),('自动分',10),
+        ('覆盖',10),('证据',10),('混杂筛查',12),('状态',10),('粒度',10),('区分',10),('优先核对',12),('划分指纹',68)], 'D2')
+    risks = _Table(book, '风险证据', _SCOPE + [('优先核对',12),('类别',18),('单元编号',24),('类型',17),('依据',68)], 'D2')
     candidates = {}
     grouped = defaultdict(list)
     for unit in snapshot['units']:
@@ -145,6 +148,14 @@ def _report(book, snapshot, runs):
             uid: u for uid, u in candidates.items() if u['module'] == run['module']}
         processed.update(units)
         categories = {c['id']: c for c in run['categories']}
+        audit = run.get('quality') or {}
+        info = run.get('research') or {}
+        findings = audit.get('items', [])
+        screening.add([*scope, '+'.join(info.get('stages', [])), info.get('level'), info.get('unique'), audit.get('score'),
+                       *[audit.get('parts',{}).get(k) for k in ('coverage','evidence','purity','state','granularity','distinct')],
+                       sum(bool(it.get('review')) for it in findings), info.get('partition_hash')])
+        for it in findings:
+            risks.add([*scope, '是' if it.get('review') else '', it.get('categoryId'), it.get('unitId'), it['label'], it['detail']])
         assigned = defaultdict(list)
         memberships = {m['unit_id']: m for m in run['memberships']}
         finished = run['state'] in ('succeeded', 'partial')
@@ -181,7 +192,7 @@ def _report(book, snapshot, runs):
             issues.update(flags)
             cards.add([*scope, cid, card['name'], card['definition'], card['include'], card['exclude'], len(support),
                        len({u['record_id'] for u in support}), example and example['text'], example and example['id'],
-                       '；'.join(flags), '待审核', None])
+                       '；'.join(flags), '待审核', None, info.get('metrics',{}).get('domains',{}).get(card['name'])])
         covered = sum(map(len, assigned.values()))
         coverage = covered / len(units) if finished and units else None
         largest = max(map(len, assigned.values())) / covered if finished and covered else None
@@ -203,7 +214,7 @@ def _report(book, snapshot, runs):
         choices = DataValidation(type='list', formula1='"待审核,保留,修订,合并,拆分,删除"')
         choices.add(f'N2:N{cards.count}')
         cards.sheet.data_validations.append(choices)
-    for table in (guide, stats, cards, evidence, review, scores):
+    for table in (guide, stats, cards, evidence, review, scores, screening, risks):
         table.finish()
     return summaries
 

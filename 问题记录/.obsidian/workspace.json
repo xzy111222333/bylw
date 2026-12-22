@@ -8,17 +8,17 @@
         "type": "tabs",
         "children": [
           {
-            "id": "1f6ffc693a4a158f",
+            "id": "207b3d4a9854c136",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "目的.md",
+                "file": "问题所在-目前好难搞.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "目的"
+              "title": "问题所在-目前好难搞"
             }
           }
         ]
@@ -185,11 +185,12 @@
       "bases:新建数据库": false
     }
   },
-  "active": "1f6ffc693a4a158f",
+  "active": "207b3d4a9854c136",
   "lastOpenFiles": [
-    "别人的流程.md",
-    "目的.md",
     "我要实现的效果.md",
+    "目的.md",
+    "方法的分类名称取不出来.md",
+    "别人的流程.md",
     "问题所在-目前好难搞.md",
     "欢迎.md"
   ]

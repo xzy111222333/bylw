@@ -82,6 +82,25 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(session.requests['agent_2']['accepted_cards'], [old])
         self.assertEqual(session.requests['agent_2']['next_action'], 'finish')
 
+    def test_inspection_surfaces_counterexample_before_revision(self):
+        old = card('字体', 'a')
+        session = Session(action('read', ids=['a', 'b']), edit(0, [], old),
+                          action('inspect', name='字体'), edit(1, [], card('颜色', 'b')), action('finish'))
+        self.assertEqual(run(session), [old, card('颜色', 'b')])
+        self.assertEqual(session.requests['agent_2']['review_name'], '字体')
+        review = session.requests['agent_3']['review_evidence']
+        self.assertEqual([item['unit'] for item in review['examples']], session.units)
+        self.assertIsNone(review['examples'][1]['owner'])
+        self.assertEqual(session.native['uncovered'], [])
+
+    def test_inspection_does_not_reveal_unread_counterexample(self):
+        session = Session(action('read', ids=['a']), edit(0, [], card('字体', 'a')),
+                          action('inspect', name='字体'), action('read', ids=['b']), action('finish'))
+        run(session)
+        examples = session.native['trace'][2]['result']['examples']
+        self.assertEqual([item['unit']['id'] for item in examples], ['a'])
+        self.assertEqual(session.native['uncovered'], ['b'])
+
     def test_repeat_and_illegal_tools_cannot_finish(self):
         old = card('格式', 'a', 'b')
         session = Session(action('read', ids=['a', 'b']), edit(0, [], old),

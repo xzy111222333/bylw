@@ -18,6 +18,8 @@ from werkzeug.exceptions import HTTPException
 from auth import require_teacher
 from lab_remote import HOST, MODEL, get_key, send
 from . import blind, study
+from .protocol import options as intervention_options, POST
+from .quality import assess
 from .partition import partition, restrict
 from .file import METHOD, process, scopes
 from .handbook import export
@@ -44,22 +46,26 @@ def _config(body, axis):
     routes = body.get('routes')
     if not isinstance(routes, list) or not routes or any(r not in ROUTES for r in routes) or len(set(routes)) != len(routes):
         abort(400, '请选择有效且不重复的路线')
-    naming = body.get('model_naming') is True
-    remote = naming or any(r[0] in 'CD' for r in routes)
+    try:
+        settings, remote = intervention_options(body)
+    except ValueError as error:
+        abort(400, str(error))
     if remote and body.get('consent') is not True:
         abort(400, '请启用云端建类')
     params = body.get('params', {})
     if not isinstance(params, dict):
         abort(400, '参数格式不正确')
-    config = dict(axis=axis, routes=routes, max_calls=None if remote else 0, local_cards=not naming, predicate_view=True,
+    config = dict(**settings, axis=axis, max_calls=None if remote else 0, local_cards=settings['post']=='native', predicate_view=True, repair_edits=True,
                   model=MODEL if remote else 'offline', input_bytes=120000, output_tokens=12000)
     for key, default, high in [('window', 48, 200), ('k', 8, 200), ('steps', 24, 100), ('batch', 15, 200), ('seed', 42, 2147483647)]:
         config[key] = _integer(params.get(key, default), int(key != 'seed'), high, key)
-    for key, options in [('lexical_features', ('char', 'word')), ('prompt', ('optimized', 'basic')),
+    for key, options in [('lexical_features', ('char', 'word')), ('prompt', ('optimized', 'basic', 'panorama')),
                          ('ablation', ('none', 'no_abstract', 'no_cluster', 'no_revision'))]:
         config[key] = params.get(key, options[0])
         if config[key] not in options:
             abort(400, f'{key} 参数不正确')
+    if settings['preset'] != 'custom':
+        config['ablation'] = 'none'
     config['features'] = config['lexical_features']
     return config
 
@@ -117,7 +123,12 @@ def _snapshot(source):
 
 
 def _summary(run, i):
+    details = run.get('research', {})
+    compact = {k:v for k,v in details.items() if k!='changes'}
+    if details:
+        compact['metrics'] = {k:v for k,v in details['metrics'].items() if k!='domains'}
     return dict(run_id=f'r{i}', categoryCount=len(run['categories']), totalUnits=len(run['memberships']),
+                research=compact or None, score=run.get('quality', {}).get('score'),
                 assignedUnits=sum(m['status'] == 'assigned' for m in run['memberships']),
                 **{k: run[k] for k in ('route','axis','module','method','state','error','calls','seconds')})
 
@@ -194,11 +205,23 @@ def induction_api(db_session, storage, source):
             run['run_id'] = f'r{i}'
             revisions = folder / f'revisions-{i}.json'
             run['revisions'] = read(revisions) if revisions.exists() else []
+            if run['state'] == 'succeeded':
+                if 'quality' not in run:
+                    run['quality'] = assess(run, data['snapshot'])
+                for rev in run['revisions']:
+                    if 'quality' not in rev:
+                        rev['quality'] = assess({**run, **rev}, data['snapshot'])
         if meta.get('partition_id'):
             data['snapshot']['partition'] = read(folder/'partition.json')
         return folder, {**meta, 'group_id':gid, 'snapshot':data['snapshot'], 'runs':data['runs']}
 
     blind.register(bp, owned)
+    from .alignment_web import register
+    register(bp, owned)
+
+    @bp.get('/model')
+    def model():
+        return jsonify(model=MODEL, remote_ready=bool(get_key()))
 
     @bp.post('/preview')
     def preview():
@@ -230,7 +253,7 @@ def induction_api(db_session, storage, source):
             if config['model'] != 'offline' and not key:
                 abort(409, '研究模型未配置')
             repeats = _integer(data.get('repeats', 1), 1, 5, '重复次数')
-            ablations = data.get('compare_ablations', False)
+            ablations = config['preset'] == 'ablation' or data.get('compare_ablations', False)
             if type(ablations) is not bool or (ablations and ('D1' not in config['routes'] or config['ablation'] != 'none')):
                 abort(400, '消融对照须选 D1 完整流程')
             sizes = [(a,m,len(u)) for a,m,u in scopes(snap, config['axis'])]
@@ -240,15 +263,24 @@ def induction_api(db_session, storage, source):
             name = str(data.get('name') or '建类实验')[:100]
             jobs = []
             for repeat, trial in study.trials(config, repeats, ablations):
+                trial['local_cards'] = trial['post'] == 'native'
+                if trial.get('reuse'):
+                    trial['reuse_id'] = base_id
+                if trial['post']=='native' and not (trial['p1'] or trial['p2']) and all(r[0] in 'AB' for r in trial['routes']):
+                    trial.update(model='offline', max_calls=0)
                 runs = []
                 for axis, module, size in sizes:
                     for route in trial['routes']:
                         runs.append(dict(run_id=f'r{len(runs)}', route=route, axis=axis, module=module, method=METHOD[route],
                                          state='queued', error='', calls=0, seconds=0, totalUnits=size))
                 gid = uuid4().hex
+                if not trial.get('reuse'):
+                    base_id = gid
                 folder = g.induction/gid
                 folder.mkdir()
                 label = name + (f' · 第 {repeat} 次' if repeats > 1 else '')
+                if trial.get('variant'):
+                    label += ' · ' + trial['variant']
                 if 'D1' in trial['routes']:
                     label += ' · ' + dict(none='D1 完整', no_abstract='去抽象', no_cluster='去聚类', no_revision='去修订')[trial['ablation']]
                 meta = dict(id=gid, name=label, created_at=_now(), status='queued', series=series, repeat=repeat,
@@ -263,6 +295,55 @@ def induction_api(db_session, storage, source):
                 _ACTIVE.add(folder)
                 _POOL.submit(_execute, folder, meta, snap, key)
         return jsonify(id=jobs[0][1]['id'], ids=[m['id'] for _,m in jobs]), 202
+
+    @bp.post('/groups/<gid>/derive')
+    def derive(gid):
+        body = request.get_json()
+        if not isinstance(body, dict) or body.get('post') not in ('name','manual','revise'):
+            abort(400, '请选择派生方式')
+        original, group = owned(gid)
+        run = next((r for r in group['runs'] if r['run_id']==body.get('run_id')), None)
+        if not run or run['state']!='succeeded':
+            abort(409, '请选择已完成的手册')
+        number = _integer(body.get('version'), 0, len(run['revisions']), '父版本')
+        edition = run['revisions'][number-1] if number else run
+        if not edition['categories'] or any(not c['members'] for c in edition['categories']):
+            abort(409, '包含空目录节点，请选用有原文成员的版本')
+        route, axis, module = run['route'], run['axis'], run['module']
+        config = _config(dict(routes=[route], consent=body.get('consent'), sampling=body.get('sampling','diverse')),axis)
+        if body.get('consent') is not True:
+            abort(400, '请启用云端建类')
+        key = get_key()
+        if not key:
+            abort(409, '研究模型未配置')
+        config.update(post=body['post'], model=MODEL, local_cards=False, max_calls=None,
+                      duplicates='raw', parent=dict(group_id=gid,run_id=run['run_id'],version=number),
+                      variant=POST[body['post']])
+        snap = group['snapshot']
+        snap.pop('partition',None)
+        if module!='all':
+            restrict(snap, [u for u in snap['units'] if u['module']==module])
+            for status, field in [('candidate','candidates'),('review','review'),('excluded','excluded')]:
+                snap['counts'][field] = sum(u['status']==status for u in snap['units'])
+        child_id = uuid4().hex
+        folder = g.induction/child_id
+        folder.mkdir()
+        write(folder/'source.json', dict(categories=edition['categories'], memberships=edition['memberships'],
+                                         research=run.get('research')))
+        if group.get('partition_id'):
+            for filename in ('partition.json','holdout.json'):
+                write(folder/filename, read(original/filename))
+        queued = dict(run_id='r0',route=route,axis=axis,module=module,method=POST[body['post']],
+                      state='queued',error='',calls=0,seconds=0,totalUnits=len(edition['memberships']))
+        meta = dict(id=child_id, name=group['name'][:80]+' · V'+str(number+1)+' '+POST[body['post']],
+                    created_at=_now(), status='queued', source='derived', series=child_id, repeats=1, repeat=1,
+                    axis=axis,module=module,counts=snap['counts'],config=config,runs=[queued],
+                    partition_id=group.get('partition_id'),split=group.get('split','all'))
+        with _LOCK:
+            write(folder/'index.json', meta)
+            _ACTIVE.add(folder)
+            _POOL.submit(_execute, folder, meta, snap, key)
+        return jsonify(id=child_id, ids=[child_id]), 202
 
     @bp.get('/groups')
     def history():
@@ -305,7 +386,10 @@ def induction_api(db_session, storage, source):
         for i, r in enumerate(meta['runs']):
             if r['run_id'] == rid and meta.get('config'):
                 scope = i // len(meta['config']['routes'])
-                path = folder/r['route']/f"{scope}-{r['axis']}"/'native.json'
+                artifact = request.args.get('artifact','native')
+                if artifact not in ('native','intervention','usage'):
+                    abort(400, '未知记录类型')
+                path = folder/r['route']/f"{scope}-{r['axis']}"/(artifact+'.json')
                 if path.exists():
                     return send_file(path, mimetype='application/json')
         abort(404, '没有原始发现文件')
@@ -316,6 +400,13 @@ def induction_api(db_session, storage, source):
         snap, runs = validate_import(payload)
         snap.pop('partition', None)
         snap.pop('holdout', None)
+        for run in runs:
+            run.pop('research', None)
+            run.pop('quality', None)
+            if run['state']=='succeeded':
+                run['quality'] = assess(run, snap)
+            for rev in run['revisions']:
+                rev['quality'] = assess({**run, **rev}, snap)
         gid = uuid4().hex
         folder = g.induction/gid
         try:
@@ -341,6 +432,7 @@ def induction_api(db_session, storage, source):
                 abort(409, '仅可修订已完成手册')
             validate_revision(run, data)
             data['created_at'] = _now()
+            data['quality'] = assess({**run, **data}, group['snapshot'])
             write(folder/f'revisions-{rid[1:]}.json', [*run['revisions'], data])
         return jsonify(version=data), 201
 

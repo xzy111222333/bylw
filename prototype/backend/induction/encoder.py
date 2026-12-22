@@ -59,7 +59,14 @@ def _encode(texts, output):
                 vectors[key], lengths[key] = vector, len(ids)
                 with NamedTemporaryFile(dir=folder, delete=False) as tmp:
                     np.savez(tmp, vector=vector, length=len(ids))
-                Path(tmp.name).replace(folder / (key + '.npz'))
+                # Immutable, content-addressed entries: a concurrent reader may hold the winner open.
+                source = Path(tmp.name)
+                try:
+                    (folder / (key + '.npz')).hardlink_to(source)
+                except FileExistsError:
+                    del vectors[key]  # read the winning vector below
+                finally:
+                    source.unlink()
     for key in distinct:
         if key not in vectors:
             with np.load(folder / (key + '.npz'), allow_pickle=False) as cached:
@@ -78,10 +85,7 @@ def _words(text):
 
 
 def _topics(payload):
-    from bertopic import BERTopic
     from bertopic.dimensionality import BaseDimensionalityReduction
-    from hdbscan import HDBSCAN
-    from sklearn.feature_extraction.text import CountVectorizer
     from umap import UMAP
     from importlib.metadata import version
 
@@ -95,14 +99,28 @@ def _topics(payload):
     info = dict(versions={name: version(name) for name in ('bertopic', 'hdbscan', 'umap-learn', 'jieba', 'scikit-learn')},
                 umap=reduction, hdbscan=density, vectorizer='CountVectorizer jieba HMM=False unigram lowercase=False',
                 representation='ClassTfidfTransformer', outlier_recovery=False)
-    vectorizer = CountVectorizer(tokenizer=_words, lowercase=False, token_pattern=None)
     # BERTopic 0.17.3 squeezes a single feature to a scalar in c-TF-IDF.
     if len({word for text in texts for word in _words(text)}) < 2:
         return dict(info, error='BERTopic c-TF-IDF requires at least two distinct tokens')
-    model = BERTopic(language='chinese', embedding_model=None,
-                     umap_model=UMAP(**reduction) if reduction else BaseDimensionalityReduction(),
-                     hdbscan_model=HDBSCAN(**density), vectorizer_model=vectorizer, calculate_probabilities=False)
-    labels, strengths = model.fit_transform(texts, embeddings=np.load(payload['matrix'], allow_pickle=False))
+    embeddings = np.load(payload['matrix'], allow_pickle=False)
+    if 'options' in payload:
+        # Reuse one manifold, so changing density does not change the projection.
+        if reduction:
+            embeddings = UMAP(**reduction).fit_transform(embeddings)
+        return {'candidates': [_topic_result(texts, embeddings, dict(info, hdbscan=dict(density, **option)),
+                                             BaseDimensionalityReduction()) for option in payload['options']]}
+    return _topic_result(texts, embeddings, info, UMAP(**reduction) if reduction else BaseDimensionalityReduction())
+
+
+def _topic_result(texts, embeddings, info, reducer):
+    from bertopic import BERTopic
+    from hdbscan import HDBSCAN
+    from sklearn.feature_extraction.text import CountVectorizer
+
+    vectorizer = CountVectorizer(tokenizer=_words, lowercase=False, token_pattern=None)
+    model = BERTopic(language='chinese', embedding_model=None, umap_model=reducer,
+                     hdbscan_model=HDBSCAN(**info['hdbscan']), vectorizer_model=vectorizer, calculate_probabilities=False)
+    labels, strengths = model.fit_transform(texts, embeddings=embeddings)
     info['labels'] = list(map(int, labels))
     info['strengths'] = None if strengths is None else strengths.tolist()
     info['terms'] = {str(k): [[word, float(weight)] for word, weight in values if word]

@@ -5,6 +5,7 @@ from statistics import mean
 
 from .corpus import digest
 from .runtime import read
+from .protocol import variants
 
 VARIANTS = ('none', 'no_abstract', 'no_cluster', 'no_revision')
 
@@ -12,19 +13,22 @@ VARIANTS = ('none', 'no_abstract', 'no_cluster', 'no_revision')
 def trials(config, repeats, ablations):
     for i in range(repeats):
         current = dict(config, seed=(config['seed'] + i) % (2**31))
-        yield i + 1, current
+        for trial in variants(current):
+            yield i + 1, trial
         if ablations:
             for variant in VARIANTS[1:]:
                 yield i + 1, dict(current, routes=['D1'], ablation=variant)
 
 
 def condition(config, route):
-    keys = ['predicate_view']
+    keys = ['predicate_view', 'duplicates', 'preset', 'variant', 'parent']
+    if route[0] in 'ABD':
+        keys.extend(('sampling','granularity','post','p1','p2','random_groups'))
     if route[0] in 'AB':
         keys.append('local_cards')
     else:
         keys.append('window')
-    if route[0] in 'CD' or not config['local_cards']:
+    if route[0] in 'CD' or not config['local_cards'] or config.get('p1') or config.get('p2'):
         keys.extend(('model', 'input_bytes', 'output_tokens'))
     if route in ('A1', 'A2', 'B1', 'D1'):
         keys.append('k')
@@ -36,7 +40,7 @@ def condition(config, route):
         keys.append('steps')
     if route == 'C1':
         keys.append('prompt')
-    return {k:config[k] for k in keys}
+    return {k:config[k] for k in keys if k in config}
 
 
 def _pairs(values):
@@ -55,7 +59,8 @@ def compare(folder, meta, axis, module, indexes):
     controls = {r['route']:condition(meta['config'], r['route']) for r in meta['runs']
                 if r['axis'] == axis and r['module'] == module}
     rows = defaultdict(list)
-    for item in indexes:
+    experiments = []
+    for item in sorted(indexes, key=lambda i:i['created_at']):
         if (not item.get('config') or item.get('partition_id') != meta.get('partition_id') or
                 item['status'] in ('queued', 'running') or item.get('error')):
             continue
@@ -64,6 +69,11 @@ def compare(folder, meta, axis, module, indexes):
         if reference['snapshot'] != manifest['snapshot'] or reference['code'] != manifest['code']:
             continue
         config = manifest['config']
+        if item.get('series') and item['series'] == meta.get('series'):
+            for r in item['runs']:
+                if (r['axis'], r['module']) == (axis, module):
+                    experiments.append(dict(r, group_id=item['id'], name=item['name'], repeat=item.get('repeat'),
+                                            seed=config['seed']))
         for index, run in enumerate(item['runs']):
             route = run['route']
             if run['axis'] != axis or run['module'] != module or route not in controls:
@@ -94,7 +104,8 @@ def compare(folder, meta, axis, module, indexes):
             calls=sum(a['calls'] for a in attempts), seconds=sum(a['seconds'] for a in attempts),
             stability=mean(scores) if scores else None, valid_pairs=len(scores), pairs=pairs))
     return dict(snapshot=reference['snapshot'], code=digest(reference['code']), config=reference['config'],
-                controls=controls, axis=axis, module=module, rows=summaries, contrasts=contrasts(rows))
+                controls=controls, axis=axis, module=module, rows=summaries, contrasts=contrasts(rows),
+                experiments=experiments)
 
 
 def contrasts(rows):

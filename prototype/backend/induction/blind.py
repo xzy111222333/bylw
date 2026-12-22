@@ -51,6 +51,10 @@ def questions(snapshot, module, options):
     if options.get('mode') == 'holdout':
         pool = [u for u in snapshot['holdout'] if module == 'all' or u['module'] == module]
         check(pool, '当前模块没有留出问题')
+        if 'sample' in options:
+            size = options['sample']
+            check(type(size) is int and 1 <= size <= len(pool), '抽查数超出留出范围')
+            pool = sorted(pool, key=lambda u:digest([snapshot['partition']['fingerprint'], u['id']]))[:size]
         return [dict(text=u['text'], module=u['module']) for u in pool]
     if options.get('mode') == 'internal':
         pool = [u for u in units if u['status'] in ('candidate', 'confirmed')

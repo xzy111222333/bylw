@@ -70,7 +70,8 @@ def _read_rows(rows, sheet, column, counts, identities, entries):
 
 _EXTENSION = r'(?:docx?|pptx?|xlsx?|docm|xlsm|pptm|wps|et|dps|pdf|zip|rar)'
 # Mask the whole file stem even if the student's name isn't listed in this sheet.
-_FILENAME = re.compile(rf'(?P<action>未提交|未找到|缺少|无法打开|未上传|缺交)?'
+_FILE_ACTIONS = ('未提交', '未交', '没交', '未找到', '缺少', '无法打开', '未上传', '缺交')
+_FILENAME = re.compile(rf'(?P<action>{"|".join(_FILE_ACTIONS)})?'
                        rf'[^\n，,；;。！？!?：:]{{1,255}}?\.(?P<ext>{_EXTENSION})(?![a-z0-9.])', re.I)
 _PERSONAL = re.compile(r'[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}|(?:\+?86[- ]?)?1[3-9]\d[- ]?\d{4}[- ]?\d{4}'
                        r'|[a-zA-Z]*\d{6,}[xX]?|\[S\d+\]|(?:学号|工号|电话|账号)\s*[:：]?\s*[a-zA-Z\d_.-]+'
@@ -86,6 +87,10 @@ def _masker(identities):
         text = _FILENAME.sub(r'\g<action>[文件].\g<ext>', text)
         if names:
             text = names.sub('[已脱敏]', text)
+        text = re.sub(r'(\d+条[，,]\s*如)[\u4e00-\u9fff]{2,4}(?=[，,。；;\s]|$)', r'\1[已脱敏]', text)
+        text = re.sub(r'(Sheet\d+中)[\u4e00-\u9fff]{2,4}(?=的成绩)', r'\1[已脱敏]', text, flags=re.I)
+        text = re.sub(r'在[\u4e00-\u9fff]{2,4}(下一行插入)[\u4e00-\u9fff]{2,4}(?=[，,]成绩)',
+                      r'在[已脱敏]\1[已脱敏]', text)
         return _PERSONAL.sub('[已脱敏]', text)
     return mask
 
@@ -107,7 +112,7 @@ _FILE = re.compile(rf'\[文件\]\.({_EXTENSION})[ \t]*(?:[：:]|(?=\n|$))'
 def _files(text, module):
     start, current = 0, module
     for marker in _FILE.finditer(text):
-        if marker[1] and not marker[0].endswith(('：', ':')) and text[start:marker.start()].strip():
+        if marker[1] and text[start:marker.start()].rstrip().endswith(_FILE_ACTIONS):
             continue
         if text[start:marker.start()].strip(' \r\n\t，,；;。！？!?'):
             yield start, marker.start(), current
@@ -123,40 +128,99 @@ _PRAISE = re.compile(r'(?:做得|完成得|表现|作业完成得|整体完成�
                      r'|(?:未发现|没有|无)(?:需要扣分的|明显|任何)?(?:错误|问题)|[^，,；;。]*?(?:均已提交|已提交|已完成|内容齐全)'
                      r'|已(?:交|完成|提交)第[\d～~—至、-]+页|good|great|excellent|ok', re.I)
 _SUMMARY = re.compile(r'(?:该项|本项|按)?(?:错误较多|[多少]量.{0,6}(?:错误|问题|缺漏)|多项.{0,6}(?:问题|错误)|选做|课堂题)')
-_SIGNAL = re.compile(r'未|没|不|错|误|漏|缺|少了|多了|多出|多保留|仍|为空|只有|仅有|写成|用了|跨行|断行|重复|应(?:为|用|使用|该|当|改|设|紧)|变成|偏[大小左右]|过[大小宽窄]|失败|丢失|无效|异常|混乱|超出')
+# Match entire administrative clauses, never a bare negative prefix such as “未”.
+_ADMIN = re.compile(
+    r'(?:(?:但|且|并且|所以|因此|故|本次|该生|尚|仍|已|作业|附件|文件|文档|压缩包|名单标记为|状态为|提交状态为|'
+    r'第[一二三四五六七八九十\d]+[题项份]|任务\d+|(?:Word|Excel|PPT)\d*|\[文件\]\.\w+)\s*)*'
+    r'(?:(?:暂时?|尚|先|暂缓|无法|未|不|无需|待|取消)?(?:不予|不)?(?:评分|给分|打分|计分|批改|评阅)|待批'
+    r'|(?:未(?:按时|按要求)?|没有|没|缺|漏|迟|补|已|未能)(?:提交|交|上传|上交|交齐)(?:成功|完整)?'
+    r'(?:[\w\- ]{0,24}(?:作业|文档|文件|附件|压缩包)|\[文件\]\.\w+|Word|Excel|PPT)?'
+    r'|(?:未完成|未做|没做)(?:作业|课堂练习(?:的\w+文档)?|本题)?'
+    r'|仅提交(?:作业要求|空白文件|原始素材)|提交内容为[^，,；;。]{1,20}'
+    r'|提交包(?:内|中)(?:只有|仅有|未见)[^，,；;。]{1,40}|未交(?!叉|互|替)[^，,；;。]{1,24}'
+    r'|(?:压缩包内|该文件是[^，,；;。]{1,20}[，,])?未找到[^，,；;。：:]{1,32}文件'
+    r'|(?:该文件是|仅有|仅提交)?(?:Word|Excel|PPT)?临时锁定文件|未找到可打开的(?:长文档|正文|作业)*文件'
+    r'|(?:中)?(?:未找到|找不到|缺少|没有)(?:可批改的|该学生的)?(?:提交|作业)?(?:文件|附件|压缩包|\[文件\]\.\w+)'
+    r'|(?:无法打开|打不开|损坏|为空包|为空|空白|交错|抄袭|雷同|疑似抄袭|缺席|缺勤|旷课|请假)(?:文件|附件|\[文件\]\.\w+)?)'
+    r'(?:了|的|[（(](?:课堂题|选做|缺交|未交|未提交|暂不评分)[）)])?', re.I)
+_SIGNAL = re.compile(r'未|没|不|错|误|漏|缺|少了|多了|多出|多保留|仍|为空|只有|仅有|写成|用了|跨行|断行|重复'
+                     r'|应(?:为|用|使用|该|当|改|设|紧|在|保留)|要求为|显示为|被(?:改|修改|删|收录)|另设了|叠加|单独占页|又为'
+                     r'|变成|偏[大小左右]|过[大小宽窄]|失败|丢失|无效|异常|混乱|超出')
 _UNCERTAIN = re.compile(r'可能|似乎|不确定|疑似|好像|待核|待确认|看不清|无法判断|[?？]|^(?:有点|有些|存在|有)?(?:问题|错误|不对|有误|不太对|不正确|错了)$')
-_EFFECT = re.compile(r'^(?:因而|导致|因[此为]|所以|从而|造成|致使|结果|影响|多出|少了|如|例如|应为|要求为|即|仍有|建议|可以|可加|但实际)')
+_EFFECT = re.compile(r'^(?:因而|导致|因[此为]|所以|从而|造成|致使|结果应|影响|多出|少了|如|例如|应为|应在|要求为|即|仍有|但实际|未取消|未独立分节|未输出|未填入|未更新生成)')
 _SCORE = re.compile(r'(?:合计|总共|一共|共计|累计|总计|共)?\s*(?:(?P<zero>不扣分)|扣(?:除|减)?\s*(?:分\s*[:：]?)?\s*[-－]?\s*(?P<points>\d+(?:\.\d+)?)\s*分?|扣分'
                     r'|(?<![\w.])[-－−]\s*(?P<negative>\d+(?:\.\d+)?)\s*分?)(?=[\s。；;，,！!）)]|$)')
 _PAIRS = {'（': '）', '(': ')', '“': '”', '《': '》', '「': '」', '"': '"'}
+_LINK = re.compile(r'并且|而且|同时|另外|但是|且|但|[ \t]+')
+_TRANSITION = re.compile(r'[ \t]*(?:但是|但|而且|并且|另外)[ \t]*')
+
+
+def _separate(left, right, sep):
+    if _ADMIN.fullmatch(left) or _ADMIN.fullmatch(right):
+        return True
+    if sep in '：:':
+        return False
+    if re.match(r'^(?:之后|随后|接着)第\d+页(?:又|再|却)?(?:为|标为|显示为)', right) and re.search(r'第\d+页', left):
+        return False
+    if sep == '同时' and left.endswith(('未', '没', '没有', '不')):
+        return False
+    if right.startswith(('被收录进', '未改为')) or (right in ('出现重复', '编号重复') and '编号' in left):
+        return False
+    if right.startswith('未从') and '页码' in left and right.endswith('开始'):
+        return False
+    if _PRAISE.fullmatch(left) or _PRAISE.fullmatch(right) or _SUMMARY.fullmatch(right):
+        return True
+    if right.startswith(('建议', '请', '希望')):
+        return True
+    return _SIGNAL.search(left) and _SIGNAL.search(right) and not _EFFECT.match(right)
 
 
 def _clauses(text, start, end):
-    stack = []
-    for i in range(start, end):
+    # Inspect only adjacent spans outside paired punctuation. Keep the accumulated
+    # left span for lists, examples and cause/effect chains that share a predicate.
+    stack, breaks = [], []
+    i = start
+    while i < end:
         char = text[i]
-        if stack and char == stack[-1]:
+        if char == '\n':
+            stack.clear()
+            breaks.append((i, i + 1))
+        elif stack and char == stack[-1]:
             stack.pop()
         elif char in _PAIRS:
             stack.append(_PAIRS[char])
-        elif char == '\n' or (not stack and char in '。；;！!，,、'):
-            if char in '，,、':
-                left = text[start:i].strip()
-                right = re.split('[。；;！!，,、\n]', text[i+1:end], 1)[0].strip()
-                if not (_PRAISE.fullmatch(left) or _PRAISE.fullmatch(right) or _SUMMARY.fullmatch(right)
-                        or (_SIGNAL.search(left) and _SIGNAL.search(right) and not _EFFECT.match(right))):
+        elif not stack:
+            if char in '。；;！!，,、：:':
+                # 第3、4页 is a single scope. Look past it when testing the preceding comma.
+                if char == '、' and i > start and text[i-1].isdigit() and re.match(r'\d+(?:、\d+)*[页章节行列题]', text[i+1:end]):
+                    i += 1
                     continue
-            yield start, i
-            start = i + 1
-            stack.clear()
+                transition = _TRANSITION.match(text, i + 1, end) if char in '，,、' else None
+                breaks.append((i, transition.end() if transition else i + 1))
+                if transition:
+                    i = transition.end() - 1
+            elif (link := _LINK.match(text, i, end)) and i > start and text[i-1] not in '，,；;。\n':
+                breaks.append((i, link.end()))
+                i = link.end() - 1
+        i += 1
+    breaks.append((end, end))
+    for (a, b), (next_a, _) in zip(breaks, breaks[1:]):
+        sep = text[a:b]
+        if sep in '。；;！!\n' or _separate(text[start:a].strip(), text[b:next_a].strip(), sep):
+            yield start, a
+            start = b
     yield start, end
 
 
 def _status(literal):
+    if _ADMIN.fullmatch(literal):
+        return 'excluded', '提交、批改状态或非操作事项'
     if _PRAISE.fullmatch(literal):
         return 'excluded', '表扬或无问题说明'
     if _SUMMARY.fullmatch(literal):
         return 'excluded', '概括或计分说明'
+    if re.fullmatch(r'(?:\.\w+[：:])?\[文件\]\.\w+不一致|多项.{0,8}缺漏|课堂要求仍需对照.*', literal):
+        return 'review', '缺少独立操作依据，需核对上下文'
     if _UNCERTAIN.search(literal) or not _SIGNAL.search(literal) or len(literal) < 2:
         return 'review', '表述不明确，需核对'
     if literal.startswith(('建议', '需要', '请', '希望')):
@@ -194,15 +258,16 @@ def _extract(snapshot, rid, text, module):
                             text=literal, start=pos, end=pos + len(literal), status=status,
                             reason=reason, deduction_group=None)
                 units.append(unit)
-                if status != 'excluded':
+                if status != 'excluded' or _ADMIN.fullmatch(literal):
                     pending.append(unit)
             if score:
                 gid = f'D{len(deductions)+1:05}'
-                deductions[gid] = dict(record_id=rid, text=score[0].strip(), amount=_amount(score))
+                literal = score[0].strip()
+                pos = text.index(literal, score.start(), score.end())
+                deductions[gid] = dict(record_id=rid, file_id=fid, text=literal, amount=_amount(score),
+                                       start=pos, end=pos + len(literal))
                 if not pending:
                     number += 1
-                    literal = score[0].strip()
-                    pos = text.index(literal, score.start(), score.end())
                     units.append(dict(id=f'{fid}-U{number}', record_id=rid, file_id=fid, module=current,
                                       text=literal, start=pos, end=pos + len(literal), status='excluded',
                                       reason='仅计分说明', deduction_group=gid))
@@ -210,6 +275,8 @@ def _extract(snapshot, rid, text, module):
                     unit['deduction_group'] = gid
                 pending.clear()
                 start = score.end()
+                if start < end and text[start] in '）)':
+                    start += 1
 
 
 def load(path: Path, *, sheets=None, column=None, module=None):
