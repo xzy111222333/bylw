@@ -6,7 +6,8 @@ import {
   Layers, Users, CheckCircle2, AlertTriangle, Calendar
 } from 'lucide-vue-next'
 import EChartBox from '../components/EChartBox.vue'
-import { aggregateNatureDonut, getCourseMeta } from '../utils/format'
+import InfoTip from '../components/InfoTip.vue'
+import { getCourseMeta } from '../utils/format'
 
 const props = defineProps({
   api: { type: Function, required: true },
@@ -64,7 +65,7 @@ const pptBatches = computed(() => kpis.value.ppt_batches ?? modBatches('PPT'))
 const analyzedRecords = computed(() => kpis.value.analyzed_records ?? kpis.value.comments ?? 0)
 const verifiedRecords = computed(() => kpis.value.verified_records ?? 0)
 const avgIssuesPerComment = computed(() => {
-  const c = Number(kpis.value.comments || 0)
+  const c = Number(analyzedRecords.value)
   const i = Number(kpis.value.issues || 0)
   return c ? (i / c).toFixed(1) : '0.0'
 })
@@ -79,7 +80,7 @@ const reviewCardMeta = computed(() => {
 const activeRanking = computed(() => data.value?.rankings?.[rankTab.value] || [])
 
 const donutColors = ['#2563eb', '#0ea5e9', '#14b8a6', '#f59e0b', '#f97316', '#8b5cf6']
-const compactDonut = computed(() => aggregateNatureDonut(data.value?.nature_donut || []))
+const compactDonut = computed(() => data.value?.nature_donut || [])
 const donutTotal = computed(() => compactDonut.value.reduce((s, x) => s + x.value, 0))
 
 const donutOption = computed(() => {
@@ -127,10 +128,10 @@ function jumpModule(mod) {
   emit('navigate', { page: 'diagnostics', params: { module: mod } })
 }
 function jumpKnowledge(item) {
-  emit('navigate', { page: 'diagnostics', params: { module: rankTab.value === 'ALL' ? '' : rankTab.value, knowledge: item.knowledge } })
+  emit('navigate', { page: 'diagnostics', params: { module: item.module, knowledge: item.knowledge_id } })
 }
 function jumpBatch(b) {
-  emit('navigate', { page: 'diagnostics', params: { class_id: b.class_id, assignment: b.assignment } })
+  emit('navigate', { page: 'diagnostics', params: { class_id: b.class_id, module: b.module, assignment: b.assignment } })
 }
 function modBarColor(m) {
   return m === 'Word' ? '#2563eb' : m === 'Excel' ? '#059669' : '#ea580c'
@@ -234,7 +235,7 @@ function modBarColor(m) {
             <div class="mod-meta num">{{ reviewCardMeta }}</div>
             <div class="mod-top-kp">
               <span>已核验：</span>
-              <b class="num" style="flex:none">{{ kpis.verified_rate ?? 0 }}%</b>
+              <b class="num" style="flex:none">{{ kpis.verified_rate == null ? '—' : kpis.verified_rate + '%' }}</b>
             </div>
           </button>
         </section>
@@ -243,10 +244,11 @@ function modBarColor(m) {
         <section class="card card-pad">
           <div class="card-head">
             <h2 class="card-title"><span class="title-dot"></span> 课程批改数据统计</h2>
+            <InfoTip label="统计口径">v{{ data.taxonomy_version }} 正式冻结稿。{{ data.coverage.note }} 仅明确问题计入事项，未定位知识点的事项不参与排行。</InfoTip>
           </div>
           <div class="kpi-tier-1">
             <div class="kpi-box">
-              <div class="kpi-label"><Users :size="13" /> 覆盖匿名学生</div>
+              <div class="kpi-label"><Users :size="13" /> 已分析学生</div>
               <div class="kpi-val-row">
                 <strong class="kpi-val num">{{ kpis.students ?? 0 }}</strong>
                 <span class="kpi-unit">人</span>
@@ -262,7 +264,7 @@ function modBarColor(m) {
               </div>
             </div>
             <div class="kpi-box">
-              <div class="kpi-label"><AlertTriangle :size="13" /> 预测问题事项</div>
+              <div class="kpi-label"><AlertTriangle :size="13" /> 明确问题</div>
               <div class="kpi-val-row">
                 <strong class="kpi-val num">{{ kpis.issues ?? 0 }}</strong>
                 <span class="kpi-unit">项</span>
@@ -272,7 +274,7 @@ function modBarColor(m) {
             <div class="kpi-box">
               <div class="kpi-label"><CheckCircle2 :size="13" /> 人工核验覆盖率</div>
               <div class="kpi-val-row">
-                <strong class="kpi-val num">{{ kpis.verified_rate ?? 0 }}%</strong>
+                <strong class="kpi-val num">{{ kpis.verified_rate == null ? '—' : kpis.verified_rate + '%' }}</strong>
                 <span class="pill pill-green num">{{ kpis.verified_items ?? 0 }} 项已确认</span>
               </div>
             </div>
@@ -300,8 +302,8 @@ function modBarColor(m) {
               <b class="num">{{ verifiedRecords }} <small>条</small></b>
             </div>
             <div class="kpi-mini">
-              <span>稳定身份学生</span>
-              <b class="num">{{ kpis.stable_analyzed_students ?? kpis.students ?? 0 }} <small>人</small></b>
+              <span>未定位知识点</span>
+              <b class="num">{{ kpis.unassigned_items }} <small>项</small></b>
             </div>
           </div>
         </section>
@@ -335,7 +337,7 @@ function modBarColor(m) {
             <div class="batch-bars">
               <button
                 v-for="b in (data.batch_density || []).slice(0, 6)"
-                :key="b.assignment"
+                :key="[b.module, b.class_id, b.assignment].join(':')"
                 type="button"
                 class="batch-row"
                 @click="jumpBatch(b)"
@@ -345,12 +347,12 @@ function modBarColor(m) {
                     <span class="pill" :class="b.module === 'Word' ? 'pill-blue' : b.module === 'Excel' ? 'pill-green' : 'pill-orange'">{{ b.module }}</span>
                     <b>{{ b.assignment }}</b>
                   </span>
-                  <span class="batch-nums num">{{ b.items }} 项 · 均 {{ b.avg_items }}/份</span>
+                  <span class="batch-nums num">{{ b.items }} 项 · 均 {{ b.avg_items ?? '—' }}/份</span>
                 </div>
                 <div class="bar-track">
                   <div
                     class="bar-fill"
-                    :style="{ width: `${Math.max(8, Math.round((b.items / maxBatchItems) * 100))}%`, background: modBarColor(b.module) }"
+                    :style="{ width: `${Math.round((b.items / maxBatchItems) * 100)}%`, background: modBarColor(b.module) }"
                   ></div>
                 </div>
               </button>
@@ -411,8 +413,8 @@ function modBarColor(m) {
                 <div class="rank-sub">{{ item.module }} · {{ item.group }}</div>
               </div>
               <div class="rank-stat num">
-                <strong>{{ item.students }}人</strong>
-                <span>{{ item.rate }}%</span>
+                <strong>{{ item.students }}/{{ item.total_students }}人</strong>
+                <span>{{ item.rate == null ? '—' : item.rate + '%' }} · {{ item.items }}项</span>
               </div>
             </button>
             <div v-if="!activeRanking.length" class="empty-box">暂无统计记录<button type="button" v-if="rankTab !== 'ALL'" class="link-btn" @click="rankTab = 'ALL'">查看全部模块</button><button type="button" v-else class="link-btn" @click="emit('navigate', { page: 'classes' })">查看作业</button></div>

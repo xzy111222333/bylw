@@ -342,12 +342,9 @@ function methodLabel(method) {
     'keyword-rules': '关键词规则（本地）',
     'tfidf-linear-svc': 'TF-IDF + Linear SVC（本地）',
     'tfidf-logistic-regression': 'TF-IDF + 逻辑回归（本地）',
-    'llm-direct': '大模型直连（远程 API）',
-    'llm-module': '课程知识约束大模型（远程 API）',
+    'llm-direct': '大模型直接抽取（云端）',
+    'llm-module': '课程知识约束大模型（云端）',
   }[method] || method
-}
-function methodCost(method) {
-  return method?.startsWith('llm-') ? '远程调用，按量计费' : '本地运行，零调用费'
 }
 function jobStatusLabel(status) {
   return { queued: '排队中', running: '运行中', completed: '已完成', failed: '失败' }[status] || status
@@ -362,7 +359,7 @@ async function startAnalysis() {
       method: 'POST',
       body: JSON.stringify({
         method: analysisMethod.value,
-        taxonomy_version: 'current',
+        taxonomy_version: '1.0',
         scope: analysisScope.value,
         consented: analysisConsented.value,
       }),
@@ -465,7 +462,7 @@ async function submitManual() {
   try {
     const res = await props.api('/workspace/comments', {
       method: 'POST',
-      body: JSON.stringify(manualForm.value),
+      body: JSON.stringify({ ...manualForm.value, auto_extract: true }),
     })
     showManualDrawer.value = false
     manualForm.value.comment = ''
@@ -906,7 +903,7 @@ function reviewPill(st) {
         <div v-else-if="selectedAssignment && assignmentTab === 'analysis'" class="detail-panel">
           <div class="card-head">
             <div>
-              <h3 class="card-title">分析任务</h3>
+              <h3 class="card-title">分析任务 <span class="pill pill-green">v1.0 正式冻结稿</span></h3>
               <div class="card-sub">{{ selectedAssignmentRecord?.name }} · {{ selectedAssignmentRecord?.module }}</div>
             </div>
             <button type="button" class="btn btn-sm" @click="loadJobs"><RefreshCw :size="13" /> 刷新任务</button>
@@ -916,7 +913,7 @@ function reviewPill(st) {
               <label class="f-lbl">分析方法</label>
               <select v-model="analysisMethod" class="select" style="width:100%">
                 <option v-for="m in ['keyword-rules','tfidf-linear-svc','tfidf-logistic-regression','llm-direct','llm-module']" :key="m" :value="m">
-                  {{ methodLabel(m) }} · {{ methodCost(m) }}
+                  {{ methodLabel(m) }}
                 </option>
               </select>
             </div>
@@ -931,7 +928,7 @@ function reviewPill(st) {
           </div>
           <label v-if="analysisMethod.startsWith('llm-')" class="auto-check" style="margin-top:10px">
             <input v-model="analysisConsented" type="checkbox" />
-            <span>我已确认将此作业批次的脱敏评语发送至远程大模型接口（按量计费）</span>
+            <span>云端分析脱敏评语</span>
           </label>
           <div style="margin-top:12px">
             <button type="button" class="btn btn-primary btn-sm" :disabled="analysisBusy || (analysisMethod.startsWith('llm-') && !analysisConsented)" @click="startAnalysis">
@@ -953,16 +950,16 @@ function reviewPill(st) {
               <tbody>
                 <tr v-for="j in jobs" :key="j.id">
                   <td class="num">{{ j.id }}</td>
-                  <td>{{ methodLabel(j.method) }}</td>
+                  <td>{{ methodLabel(j.method) }} · {{ j.taxonomy_version === '1.0' ? 'v1.0' : '历史版本' }}</td>
                   <td>
                     <span class="pill" :class="j.status === 'failed' ? 'pill-red' : j.status === 'completed' ? 'pill-green' : 'pill-blue'">
                       {{ jobStatusLabel(j.status) }}
                     </span>
                   </td>
-                  <td class="num">{{ j.processed ?? j.completed_count ?? 0 }} / {{ j.total ?? j.total_count ?? 0 }}</td>
+                  <td class="num">{{ j.success_count + j.failed_count }} / {{ j.total_count }}</td>
                   <td class="num card-sub">{{ formatDateTime(j.created_at) }}</td>
                   <td>
-                    <button v-if="j.status === 'failed'" type="button" class="btn btn-sm" @click="retryJob(j)">重试失败项</button>
+                    <button v-if="j.taxonomy_version === '1.0' && j.failed_count" type="button" class="btn btn-sm" @click="retryJob(j)">重试失败项</button>
                     <span v-else class="card-sub">—</span>
                   </td>
                 </tr>

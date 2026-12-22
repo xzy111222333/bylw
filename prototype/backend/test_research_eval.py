@@ -53,6 +53,23 @@ class ResearchEvaluationTests(unittest.TestCase):
         result=evaluate_comment(reference,prediction)
         self.assertEqual(result['deduction_linkage']['comparable'],1)
         self.assertEqual(result['deduction_linkage']['agreements'],0)
+    def test_group_names_are_local_but_membership_matters(self):
+        refs = [dict(item, deduction_group_id='shared') for item in self.items]
+        preds = [dict(item, deduction_group_id='G1') for item in self.items]
+        self.assertEqual(evaluate_comment(refs, preds)['deduction_linkage']['agreements'], 2)
+        preds[1]['deduction_group_id'] = 'G2'
+        self.assertEqual(evaluate_comment(refs, preds)['deduction_linkage']['agreements'], 0)
+
+    def test_predictions_without_reference_are_not_false_positives(self):
+        self.assertIsNone(evaluate_dataset({}, {'A': self.items})['issue_detection'])
+        result = evaluate_dataset({'A': self.items}, {'A': self.items, 'B': self.items})
+        self.assertEqual(result['issue_detection']['fp'], 0)
+        self.assertEqual(result['unreferenced_ids'], ['B'])
+
+    def test_true_negative_only_is_not_a_perfect_detection_score(self):
+        result = evaluate_dataset({'A': []}, {'A': []})
+        self.assertIsNone(result['issue_detection']['micro_f1'])
+
     def test_threshold_validation_fails_early(self):
         with self.assertRaises(ValueError):
             evaluate_comment([],[],threshold=0)

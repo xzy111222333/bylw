@@ -15,6 +15,9 @@ const workbook = computed(() => /\.xlsx$/i.test(file.value?.name))
 const moduleScope = ref('Word')
 const axis = ref('both')
 const limit = ref(0)
+const split = ref('all')
+const repeats = ref(1)
+const compareAblations = ref(false)
 const name = ref('')
 const routes = ref(['A1', 'A2'])
 const showAdvanced = ref(false)
@@ -50,7 +53,8 @@ const activeFields = computed(() => fields.map(field => {
 }).filter(field => field.ids.length))
 const remoteRequired = computed(() => routes.value.some(id => !routeMeta(id).localDiscovery))
 const remote = computed(() => remoteRequired.value || modelNaming.value)
-const subRuns = computed(() => (preview.value?.scopes.length ?? 0) * routes.value.length)
+const ablations = computed(() => routes.value.includes('D1') && params.ablation === 'none' && compareAblations.value)
+const subRuns = computed(() => (preview.value?.scopes.length ?? 0) * (routes.value.length + (ablations.value ? 3 : 0)) * repeats.value)
 const blocker = computed(() => {
   if (!routes.value.length) return '请至少选择一种方法。'
   for (const { key, label, min, max } of activeFields.value) {
@@ -65,13 +69,13 @@ function inRange(value, min, max) {
   return Number.isInteger(value) && value >= min && value <= max
 }
 
-watch([source, file, column, sheet, moduleScope, axis, limit], () => {
+watch([source, file, column, sheet, moduleScope, axis, limit, split], () => {
   sourceRevision++
   preview.value = null
   consent.value = false
   error.value = ''
 })
-watch([routes, params, modelNaming], () => { consent.value = false }, { deep: true })
+watch([routes, params, modelNaming, repeats, compareAblations], () => { consent.value = false }, { deep: true })
 
 function chooseFile(event) {
   const selected = event.target.files[0]
@@ -98,8 +102,8 @@ async function runPreview() {
   }
   body.set('module', moduleScope.value)
   body.set('axis', axis.value)
-  body.set('limit', limit.value)
-  body.set('split', 'all')
+  body.set('limit', split.value === 'all' ? limit.value : 0)
+  body.set('split', split.value)
   try {
     const result = await props.api('/induction/preview', { method: 'POST', body })
     if (revision !== sourceRevision) return
@@ -122,6 +126,8 @@ async function startBuild() {
     preview_id: preview.value.preview_id,
     name: name.value.trim() || `${moduleScope.value === 'all' ? '全模块' : moduleScope.value} · ${axisLabel(axis.value)}建类`,
     routes: routes.value,
+    repeats: repeats.value,
+    compare_ablations: ablations.value,
     model_naming: modelNaming.value,
     consent: remote.value && consent.value,
     params: config,
@@ -179,9 +185,19 @@ async function startBuild() {
                     <option value="behavior">错误表现</option>
                   </select>
                 </label>
-                <label><span class="f-lbl">取前 N 个候选单元（0 为全部）</span>
+                <div>
+                  <div class="f-lbl">数据分区 <InfoTip label="固定分区">按模块和作业批次分层，目标留出 20% 的记录。同一评语和规范化后相同的问题整组隔离，模块内重复问题只保留一次。内置库属历史语料内验证。</InfoTip></div>
+                  <select v-model="split" class="select" aria-label="数据分区">
+                    <option value="all">快速开发</option><option value="fixed">固定建类与留出集</option>
+                  </select>
+                </div>
+                <label v-if="split === 'all'"><span class="f-lbl">取前 N 个候选单元（0 为全部）</span>
                   <input v-model.number="limit" type="number" min="0" max="20000" required class="input" />
                 </label>
+                <div>
+                  <div class="f-lbl">重复次数 <InfoTip label="重复实验">每次独立建组，使用相同输入。本地随机种子逐次加一，远程模型不指定种子。</InfoTip></div>
+                  <select v-model="repeats" class="select" aria-label="重复次数"><option v-for="n in 5" :key="n" :value="n">{{ n }} 次</option></select>
+                </div>
               </div>
               <div class="run-bar">
                 <InfoTip label="预检范围">在本机解析、脱敏并拆分问题。预检不调用模型。</InfoTip>
@@ -229,6 +245,7 @@ async function startBuild() {
                 <input v-else v-model.number="params[field.key]" type="number" :min="field.min" :max="field.max" class="input input-sm" />
               </label>
             </div>
+            <label v-if="routes.includes('D1') && params.ablation === 'none'" class="consent-check"><input v-model="compareAblations" type="checkbox" /> D1 加跑去抽象、去聚类、去修订</label>
             <label v-if="routes.some(id => routeMeta(id).localDiscovery)" class="consent-check"><input v-model="modelNaming" type="checkbox" /> A、B 类使用模型命名</label>
           </div>
         </fieldset>
@@ -250,6 +267,15 @@ async function startBuild() {
           {{ moduleScopeLabel(scope.module) }} · {{ axisLabel(scope.axis) }} {{ scope.count }}
         </span>
       </div>
+      <details v-if="preview.partition">
+        <summary>建类 {{ preview.partition.build }} · 留出 {{ preview.partition.holdout }} · 去重 {{ preview.partition.duplicates }} · 跨区重复 {{ preview.partition.overlap.normalized_units }} · {{ preview.partition.fingerprint.slice(0, 12) }}</summary>
+        <div class="table-wrap"><table class="data-table">
+          <thead><tr><th>模块</th><th>批次</th><th>留出记录 / 总数</th><th>建类问题</th><th>留出问题</th></tr></thead>
+          <tbody><tr v-for="s in preview.partition.strata" :key="JSON.stringify([s.module,s.batch])">
+            <td>{{ s.module }}</td><td>{{ s.batch || '未标注' }}</td><td>{{ s.held_records }} / {{ s.records }}</td><td>{{ s.build }}</td><td>{{ s.holdout }}</td>
+          </tr></tbody>
+        </table></div>
+      </details>
       <div v-if="preview.units.length" class="samples">
         <div v-for="unit in preview.units" :key="unit.id"><b>{{ unit.module }}</b> {{ unit.text }}</div>
       </div>
@@ -258,8 +284,9 @@ async function startBuild() {
         <div v-if="remote" class="remote-info">
           <label v-if="!blocker" class="consent-check">
             <input v-model="consent" type="checkbox" :disabled="submitting" />
-            同意向 {{ preview.host }}（{{ preview.model }}）发送本次脱敏问题及建类中间结果
+            云端建类
           </label>
+          <InfoTip v-if="!blocker" label="建类模型">{{ preview.model }} · 发送脱敏问题及中间结果</InfoTip>
         </div>
         <span v-else class="safe-note">本地运行</span>
         <InfoTip label="预检详情">预览前 100 个候选单元。未抽取 {{ preview.counts.unsampled || 0 }} 项。{{ preview.warnings.join(' ') }}</InfoTip>
@@ -278,6 +305,7 @@ async function startBuild() {
 .create-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: 14px; align-items: start; }
 .create-grid.single { grid-template-columns: 1fr; }
 fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
+summary { cursor:pointer; color:var(--primary); }
 .card-head, .seg-tabs { flex-wrap: wrap; gap: 6px; }
 .input, .select, .module-tabs { width: 100%; min-width: 0; }
 .module-tabs .seg-tab { flex: 1; }
@@ -305,7 +333,7 @@ fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
 .adv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); align-items: end; gap: 10px; }
 .run-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--border); }
 .consent-check, .safe-note { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
-.remote-info { flex: 1 1 320px; display: grid; gap: 8px; }
+.remote-info { display: inline-flex; align-items: center; gap: 4px; }
 .consent-check { cursor: pointer; align-items: baseline; }
 .safe-note { color: #047857; }
 .notice { color: #92400e; margin: 0; }

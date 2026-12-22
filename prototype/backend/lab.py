@@ -11,6 +11,7 @@ from flask import Blueprint, jsonify, request
 from lab_data import EXAMPLES, specification
 from lab_remote import REMOTE, get_key, run_remote
 from local_pipelines import ENGINE_ERRORS, SUPPORTED_METHODS, run_local
+from standard import VERSION
 
 NAMES = {
     'keyword-rules': ('规则', '关键词与正则'),
@@ -42,7 +43,7 @@ def init_store(db):
         methods TEXT NOT NULL, count INTEGER NOT NULL, result TEXT NOT NULL)''')
 
 
-def execute(rows, task, methods, source, key):
+def execute(rows, task, methods, source, key, *, consent=False):
     spec = specification()
     started = perf_counter()
     created = datetime.now(timezone.utc).isoformat()
@@ -58,12 +59,13 @@ def execute(rows, task, methods, source, key):
                 retrieval = classify(rows, spec, ['prototype'])['prototype']
             except ENGINE_ERRORS as exc:
                 retrieval = {'error': str(exc)}
-        outcomes.append(run_remote(rows, task, spec, method, key, retrieval))
-    engines = ('lab','lab_data','local_pipelines','method_runner','lab_remote','semantic')
+        outcomes.append(run_remote(rows, task, spec, method, key, retrieval, source=source, consent=consent))
+    engines = ('lab','lab_data','local_pipelines','method_runner','lab_remote','semantic','standard')
     files = [Path(__file__).with_name(n+'.py') for n in engines]
     hashes = {p.name: sha256(p.read_bytes()).hexdigest() for p in files if p.exists()}
     return dict(id=uuid4().hex, created_at=created, task=task, methods=methods, source=source,
                 inputs=rows, spec=spec, score=None, status='development-only',
+                taxonomy_version=spec['version'], taxonomy_fingerprint=spec['fingerprint'],
                 results=sorted(outcomes, key=lambda x: methods.index(x['method'])),
                 code_sha256=hashes, spec_sha256=digest(spec), input_sha256=digest(rows),
                 wall_ms=round((perf_counter()-started)*1000, 2))
@@ -81,6 +83,8 @@ def lab_api(load_comments, db_session):
         spec = specification()
         return jsonify(methods=METHODS, examples=EXAMPLES, records=records(load_comments),
                        categories=spec['categories'], behaviors=spec['behaviors'], version=spec['version'],
+                       issue_dimensions=spec['issue_dimensions'], fingerprint=spec['fingerprint'],
+                       training_coverage=spec['training_coverage'], status=spec['status'],
                        history=history, remote_ready=bool(get_key()))
 
     @api.get('/runs/<rid>')
@@ -98,6 +102,8 @@ def lab_api(load_comments, db_session):
         if not isinstance(data, dict):
             return jsonify(error='需要 JSON 实验配置'), 400
         task, source, methods, ids = (data.get(k) for k in ('task','source','methods','ids'))
+        if data.get('taxonomy_version', VERSION) not in (VERSION, 'current'):
+            return jsonify(error='仅支持当前冻结分类'), 400
         if task not in ('single','full') or source not in ('synthetic','local','custom') or (source=='local' and task!='full'):
             return jsonify(error='请输入有效任务与数据来源'), 400
         if not isinstance(methods,list) or not methods or not all(isinstance(x,str) for x in methods) or len(methods)!=len(set(methods)):
@@ -112,8 +118,12 @@ def lab_api(load_comments, db_session):
             for idx_row, cr in enumerate(custom_rows, 1):
                 if not isinstance(cr, dict) or not isinstance(cr.get('text'), str) or not cr['text'].strip():
                     return jsonify(error='每条自由输入评语不能为空'), 400
-                mod = cr.get('module') if cr.get('module') in ('Word','Excel','PPT') else 'Word'
+                mod = cr.get('module')
+                if mod not in ('Word','Excel','PPT'):
+                    return jsonify(error='请选择课程模块'), 400
                 rows_to_run.append({'id': str(cr.get('id') or f'U{idx_row}'), 'module': mod, 'text': cr['text'].strip()})
+            if len({r['id'] for r in rows_to_run}) != len(rows_to_run):
+                return jsonify(error='样本编号不得重复'), 400
         else:
             if not isinstance(ids,list) or not ids or not all(isinstance(x,str) for x in ids) or len(ids)!=len(set(ids)) or len(ids)>5:
                 return jsonify(error='样本不得为空、重复或超过单批5条上限'), 400
@@ -125,14 +135,14 @@ def lab_api(load_comments, db_session):
         key = None
         if set(methods).intersection(REMOTE):
             if source not in ('synthetic', 'custom') or data.get('consent') is not True:
-                return jsonify(error='仅允许明确确认付费的预置合成样本或手动测试文本'), 403
+                return jsonify(error='云端抽取仅支持合成样例或手动输入，请检查来源与开关。'), 403
             key = get_key()
             if not key:
                 return jsonify(error='未配置研究用 GPT 凭据'), 409
         if not RUN_LOCK.acquire(blocking=False):
             return jsonify(error='已有方法正在运行，请稍后查看历史'), 409
         try:
-            result = execute(rows_to_run, task, methods, source, key)
+            result = execute(rows_to_run, task, methods, source, key, consent=data.get('consent') is True)
             body = json.dumps(result, ensure_ascii=False, allow_nan=False)
             with db_session() as db:
                 init_store(db)

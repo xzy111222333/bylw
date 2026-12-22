@@ -6,7 +6,7 @@ import {
 import EChartBox from '../EChartBox.vue'
 import InfoTip from '../InfoTip.vue'
 import BlindReview from './BlindReview.vue'
-import { axisLabel, computeRunStats, isMixedCategory, moduleScopeLabel, routeMeta, runStateMeta } from '../../utils/induction'
+import { axisLabel, computeRunStats, downloadJson, isMixedCategory, moduleScopeLabel, routeMeta, runStateMeta } from '../../utils/induction'
 
 const props = defineProps({
   api: { type: Function, required: true },
@@ -17,7 +17,7 @@ const emit = defineEmits(['select-group', 'open-taxonomy', 'go-create'])
 
 const selectedAxis = ref('knowledge')
 const selectedModule = ref('all')
-const subTab = ref('structure') // 'structure' | 'sidebyside' | 'blind'
+const subTab = ref('structure')
 const pairLeftId = ref('')
 const pairRightId = ref('')
 const diffOnly = ref(true)
@@ -44,6 +44,27 @@ const scopedRuns = computed(() => (activeGroup.value?.runs || [])
 const candidates = computed(() => (activeGroup.value?.snapshot?.units || []).filter(u =>
   ['candidate', 'confirmed'].includes(u.status) && (selectedModule.value === 'all' || u.module === selectedModule.value)))
 const reviewKey = computed(() => JSON.stringify([activeGroup.value?.id, selectedAxis.value, selectedModule.value]))
+const reviewSource = computed(() => ({ internal:'内评', holdout:'留出', external:'新题' })[round.value?.mode] || '')
+const partition = computed(() => activeGroup.value?.snapshot?.partition)
+const study = ref(null)
+const studyError = ref('')
+const variants = { none:'完整', no_abstract:'去抽象', no_cluster:'去聚类', no_revision:'去修订' }
+const decimal = n => n == null ? '—' : n.toFixed(2)
+const percent = n => n == null ? '—' : `${(100*n).toFixed(1)}%`
+watch([subTab, reviewKey, () => props.groups.length], async (_, previous, cleanup) => {
+  if (subTab.value !== 'study') return
+  let stale = false
+  cleanup(() => { stale = true })
+  study.value = null
+  studyError.value = ''
+  const query = new URLSearchParams({ axis:selectedAxis.value, module:selectedModule.value })
+  try {
+    const result = await props.api(`/induction/groups/${activeGroup.value.id}/study?${query}`)
+    if (!stale) study.value = result
+  } catch (err) {
+    if (!stale) studyError.value = err.message
+  }
+})
 
 const availableModules = computed(() =>
   Array.from(new Set((activeGroup.value?.runs || []).filter(r => r.axis === selectedAxis.value).map(r => r.module).filter(Boolean)))
@@ -242,7 +263,7 @@ function openPairFor(runId) {
           <div class="ek-val num">{{ comparisonRows.length }} <small>条</small></div>
         </div>
         <div class="card card-pad">
-          <div class="card-sub">{{ round?.mode === 'internal' ? '建类集内评' : '独立新题盲审' }}</div>
+          <div class="card-sub">{{ round?.mode === 'internal' ? '建类集内评' : `${reviewSource}盲审` }}</div>
           <div class="ek-val num">
             <template v-if="round">{{ round.reviewers.length }} / {{ round.issued }} <small>份</small></template>
             <span v-else class="ek-pending">未发起</span>
@@ -269,13 +290,14 @@ function openPairFor(runId) {
           <select v-model="selectedModule" class="select select-sm" aria-label="模块">
             <option v-for="m in availableModules" :key="m" :value="m">{{ moduleScopeLabel(m) }}</option>
           </select>
-          <select v-if="subTab !== 'blind'" v-model="stage" class="select select-sm" aria-label="版本">
+          <select v-if="['structure','sidebyside'].includes(subTab)" v-model="stage" class="select select-sm" aria-label="版本">
             <option value="latest">各路线最新版</option><option value="original">V1 自动手册</option>
           </select>
         </div>
         <div class="seg-tabs">
           <button type="button" class="seg-tab" :class="{ active: subTab === 'structure' }" @click="subTab = 'structure'">结构与成本</button>
           <button type="button" class="seg-tab" :disabled="pairRuns.length < 2" :class="{ active: subTab === 'sidebyside' }" @click="subTab = 'sidebyside'">双路线对读</button>
+          <button v-if="!activeGroup.isLocalImport" type="button" class="seg-tab" :class="{ active: subTab === 'study' }" @click="subTab = 'study'">重复与消融</button>
           <button type="button" class="seg-tab" :class="{ active: subTab === 'blind' }" @click="subTab = 'blind'">独立盲审</button>
         </div>
       </section>
@@ -323,7 +345,7 @@ function openPairFor(runId) {
                   <th>最大类占比</th>
                   <th>调用</th>
                   <th>耗时</th>
-                  <th>{{ round?.mode === 'internal' ? '内评' : '新题' }}有效覆盖</th>
+                  <th>{{ reviewSource || '盲审' }}有效覆盖</th>
                   <th style="text-align:right">操作</th>
                 </tr>
               </thead>
@@ -361,6 +383,52 @@ function openPairFor(runId) {
           </div>
         </section>
       </template>
+
+      <section v-else-if="subTab === 'study'" class="card card-pad study">
+        <div class="card-head">
+          <h3 class="card-title">V1 重复实验
+            <InfoTip label="匹配规则">匹配本账号相同快照、分区、代码、模块、维度及路线参数的已结束实验。允许种子不同。仅成功运行计入均值，成本含失败尝试。稳定性为每两次共同已归类单元的同类对 Jaccard 均值，剔除无同类对的组合。</InfoTip>
+          </h3>
+          <button v-if="study" class="btn btn-sm" @click="downloadJson({ ...study, partition }, '重复与消融.json')">导出参数与结果</button>
+        </div>
+        <div v-if="studyError" role="alert" class="alert-box alert-error">{{ studyError }}</div>
+        <div v-else-if="!study" role="status">正在匹配实验…</div>
+        <template v-else>
+          <div class="cb-left">
+            <span class="pill pill-blue">快照 {{ study.snapshot.slice(0,12) }}</span>
+            <span v-if="partition" class="pill pill-slate">分区 {{ partition.fingerprint.slice(0,12) }} · 建类 {{ partition.build }} / 留出 {{ partition.holdout }}</span>
+            <span v-else class="pill pill-slate">快速开发</span>
+            <span class="card-sub">{{ study.config.model }} · K {{ study.config.k }} · 种子 {{ study.config.seed }}</span>
+          </div>
+          <div class="table-wrap"><table class="data-table">
+            <thead><tr><th>路线</th><th>成功 / 尝试</th><th>平均类别数</th><th>平均分配覆盖</th><th>稳定性</th><th>有效配对</th><th>总调用</th><th>总耗时（秒）</th></tr></thead>
+            <tbody><tr v-for="r in study.rows" :key="r.route+r.ablation">
+              <td>{{ r.route }} {{ r.route === 'D1' ? variants[r.ablation] : '' }}</td><td>{{ r.succeeded }} / {{ r.attempts.length }}</td>
+              <td>{{ decimal(r.categories) }}</td><td>{{ percent(r.coverage) }}</td>
+              <td>{{ r.succeeded < 2 ? '待重复运行' : r.valid_pairs ? percent(r.stability) : '无同类对' }}</td>
+              <td>{{ r.valid_pairs }} / {{ r.pairs.length }}</td><td>{{ r.calls }}</td><td>{{ decimal(r.seconds) }}</td>
+            </tr></tbody>
+          </table></div>
+          <template v-if="study.contrasts.length">
+            <h3 class="card-title">D1 消融差值 <InfoTip label="对照口径">消融减完整流程，仅配对同种子的成功结果。先按种子求平均，再取差值均值。远程生成不锁定随机性。</InfoTip></h3>
+            <div class="table-wrap"><table class="data-table">
+              <thead><tr><th>配置</th><th>共同种子</th><th>类别数</th><th>分配覆盖（百分点）</th><th>调用</th><th>耗时（秒）</th></tr></thead>
+              <tbody><tr v-for="c in study.contrasts" :key="c.ablation">
+                <td>{{ variants[c.ablation] }}</td><td>{{ c.seeds.join('、') || '无配对' }}</td><td>{{ decimal(c.delta.categories) }}</td>
+                <td>{{ c.delta.coverage == null ? '—' : decimal(c.delta.coverage*100) }}</td><td>{{ decimal(c.delta.calls) }}</td><td>{{ decimal(c.delta.seconds) }}</td>
+              </tr></tbody>
+            </table></div>
+          </template>
+          <details><summary>运行明细</summary>
+            <div v-for="r in study.rows" :key="r.route+r.ablation">
+              <p v-for="a in r.attempts" :key="a.group_id" class="cb-left">
+                <button class="btn btn-sm" @click="emit('open-taxonomy', { groupId:a.group_id, runId:a.run_id })">{{ a.name }} · {{ r.route }}</button>
+                <span>{{ a.group_id.slice(0,12) }} · 种子 {{ a.seed }} · {{ runStateMeta(a.state).label }} {{ a.error }}</span>
+              </p>
+            </div>
+          </details>
+        </template>
+      </section>
 
       <!-- SUBTAB 2: SIDE-BY-SIDE 2-ROUTE COMPARISON -->
       <section v-else-if="subTab === 'sidebyside'" class="card card-pad">
@@ -417,6 +485,8 @@ function openPairFor(runId) {
 
 <style scoped>
 .ind-cmp { display: flex; flex-direction: column; gap: 14px; }
+.study { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; font-size:13px; overflow-wrap:anywhere; }
+.study summary { cursor:pointer; color:var(--primary); }
 .empty-ops { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
 
 .eval-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
@@ -425,6 +495,7 @@ function openPairFor(runId) {
 .ek-pending { font-size: 17px; font-weight: 700; color: var(--muted); }
 
 .cmp-bar { padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.cmp-bar .seg-tabs, .study .card-head { flex-wrap:wrap; gap:6px; }
 .cb-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
 .eval-charts { display: grid; grid-template-columns: 1.05fr 1fr; gap: 14px; }

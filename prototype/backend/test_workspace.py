@@ -115,7 +115,7 @@ class WorkspaceApiTests(unittest.TestCase):
 
         ok = self.client.post(
             f'/api/workspace/records/{rid}/manual-issues',
-            json={'evidence': quote, 'knowledge': '自定义补漏', 'behavior': '缺少或未完成'},
+            json={'evidence': quote, 'issue_status':'IS01','evidence_precision':'EP03','reason':'偏差未明确'},
         )
         self.assertEqual(ok.status_code, 201)
         mid = ok.get_json()['id']
@@ -128,17 +128,41 @@ class WorkspaceApiTests(unittest.TestCase):
         b2 = self.client.post(f'/api/workspace/bookmarks/{rid}', json={}).get_json()
         self.assertFalse(b2['bookmarked'])
 
-        # Taxonomy browser & edit override
         tx = self.client.get('/api/workspace/taxonomy').get_json()
-        self.assertEqual(len(tx['categories']), 117)
-        cid = tx['categories'][0]['id']
-        up = self.client.put(
-            f'/api/workspace/taxonomy/category/{cid}',
-            json={'version': tx['active_version'], 'name': '文字核对修订', 'definition': '测试定义', 'enabled': True},
-        )
-        self.assertEqual(up.status_code, 200)
-        tx2 = self.client.get('/api/workspace/taxonomy').get_json()
-        self.assertEqual(tx2['categories'][0]['name'], '文字核对修订')
+        self.assertEqual(tx['active_version'], '1.0')
+        self.assertEqual(tx['status_text'], '正式冻结稿')
+        self.assertEqual(len(tx['categories']), 79)
+        self.assertEqual(len(tx['behaviors']), 5)
+        old = tx['versions'][1]['version']
+        self.assertEqual(self.client.put('/api/workspace/taxonomy/active',json={'version':old}).status_code,409)
+        self.assertEqual(self.client.put('/api/workspace/taxonomy/category/KW020',json={'name':'修改'}).status_code,409)
+        historic = self.client.get('/api/workspace/taxonomy',query_string={'version':old}).get_json()
+        self.assertEqual(len(historic['categories']),117)
+        self.assertEqual(historic['active_version'],'1.0')
+
+    def test_free_text_projection_uses_original_evidence_not_model_guess(self):
+        from workspace_review import project_observation
+        raw = dict(knowledge='设置页码域', group='页码', behavior='编号不连续', evidence='偶数页未插入页码')
+        item = project_observation(raw, 'Word', 'old', '偶数页未插入页码，扣1分。')
+        self.assertEqual((item['knowledge_id'], item['optional_detail'], item['manifestation_id']),
+                         ('KW020', '显示或位置', 'IM01'))
+        self.assertEqual(item['source_behavior'], '编号不连续')
+        missing = project_observation(raw, 'Word', 'old', '原文无此描述')
+        self.assertIsNone(missing['knowledge_id'])
+        self.assertEqual(missing['issue_status'], 'IS05')
+
+    def test_source_mapping_preserves_split_and_unknowns(self):
+        from standard import normalize_item
+        def excel(detail):
+            return normalize_item(dict(knowledge_id='KE002', optional_detail=detail), 'Excel', '0.6')
+        self.assertIsNone(excel('')['knowledge_id'])
+        self.assertEqual(excel('边框')['knowledge_id'], 'KE003')
+        self.assertEqual(excel('文字外观')['knowledge_id'], 'KE002')
+        self.assertEqual(normalize_item({'knowledge_id':'KE002'}, 'Excel', '1.0')['knowledge_id'], 'KE002')
+        page = normalize_item(dict(knowledge_id='W021', behavior_id='B07'), 'Word')
+        self.assertEqual((page['knowledge_id'],page['optional_detail']), ('KW020','起算或连续性'))
+        self.assertEqual((page['manifestation_id'],page['evidence_precision']), (None,'EP03'))
+        self.assertIsNone(normalize_item(dict(knowledge_id='W001'), 'Word')['knowledge_id'])
 
     def test_auth_isolation_stable_identity_and_stale_analysis(self):
         guest = app.app.test_client()

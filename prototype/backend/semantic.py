@@ -30,7 +30,7 @@ PARAMS = {"max_seq_length": 128, "batch_size": 8, "max_steps": 12,
           "num_iterations": 4, "body_learning_rate": 2e-5,
           "sampling_strategy": "oversampling", "torch_threads": 2,
           "nearest_min_similarity": 0.5, "prototype_min_similarity": 0.35,
-          "setfit_min_probability": 0.35, "implementation": 1}
+          "setfit_min_probability": 0.35, "implementation": 2}
 
 
 def classify(parts, spec, methods):
@@ -87,7 +87,8 @@ def _worker(payload):
     fingerprint = _fingerprint(spec)
     meta = {"model": MODEL_ID, "revision": MODEL_REVISION, "spec_version": spec.get("version"),
             "fingerprint": fingerprint, "seed": spec.get("seed", 42), "device": "cpu",
-            "parameters": PARAMS, "training_rows": len(spec["train"])}
+            "parameters": PARAMS, "training_rows": len(spec["train"]),
+            "taxonomy_fingerprint": spec["fingerprint"], "training_coverage": spec["training_coverage"]}
     result = {}
     if not parts:
         return {name: {"ms": 0, "predictions": [], "meta": meta} for name in methods}
@@ -96,7 +97,8 @@ def _worker(payload):
     train = spec["train"]
     knowledge_ids = {row["id"] for row in categories}
     behavior_ids = {row["id"] for row in behaviors}
-    if any(row["knowledge_id"] not in knowledge_ids or row["manifestation_id"] not in behavior_ids for row in train):
+    if any(row["knowledge_id"] not in knowledge_ids or
+           (row["manifestation_id"] is not None and row["manifestation_id"] not in behavior_ids) for row in train):
         raise ValueError("Training labels must belong to the supplied category and behavior definitions")
     missing = [name for name in FILES if not (BASE / name).is_file()]
     if missing:
@@ -113,7 +115,7 @@ def _worker(payload):
 
     def allowed(part):
         module = part.get("module")
-        return [i for i, row in enumerate(categories) if not module or row["module"] == module]
+        return [i for i, row in enumerate(categories) if row["module"] == module]
 
     for method in methods:
         started = time.perf_counter()
@@ -146,7 +148,7 @@ def _worker(payload):
                 else:
                     if definition_vectors is None:
                         definition_vectors = encode(base, [f'{row["name"]}。{row["definition"]}' for row in categories])
-                        behavior_vectors = encode(base, [row["name"] for row in behaviors])
+                        behavior_vectors = encode(base, [f'{row["name"]}。{row["definition"]}' for row in behaviors])
                     similarities = vectors @ definition_vectors.T
                     behavior_similarities = vectors @ behavior_vectors.T
                     for part, scores, b_scores in zip(parts, similarities, behavior_similarities):
@@ -220,8 +222,9 @@ def _setfit_models(spec, fingerprint):
                                                head_params={"max_iter": 1000, "random_state": seed},
                                                local_files_only=True)
             model.model_body.max_seq_length = PARAMS["max_seq_length"]
-            dataset = Dataset.from_dict({"text": [row["text"] for row in spec["train"]],
-                                         "label": [row[key] for row in spec["train"]]})
+            labeled = [row for row in spec["train"] if row[key] is not None]
+            dataset = Dataset.from_dict({"text": [row["text"] for row in labeled],
+                                         "label": [row[key] for row in labeled]})
             args = TrainingArguments(output_dir=str(cache / (key + "-trainer")),
                                      batch_size=PARAMS["batch_size"],
                                      max_steps=PARAMS["max_steps"],

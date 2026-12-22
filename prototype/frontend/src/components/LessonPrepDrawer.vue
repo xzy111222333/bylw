@@ -24,25 +24,33 @@ const saving = ref(false)
 const savedId = ref('')
 const snapshots = ref([])
 const snapshotError = ref('')
-const caliberLabel = computed(() => props.caliber === 'verified_only' ? '仅已完成人工核验' : '当前采用结果预测，含未核验结果')
+const standard = ref(null)
+const versionLabel = computed(() => standard.value ? 'v' + standard.value.version + ' · ' + standard.value.status : '')
+const percent = value => value == null ? '—' : value + '%'
+const caliberLabel = computed(() => props.caliber === 'verified_only' ? '仅已核验' : '采用结果（含预测）')
+const scopeNote = '按模块内已分析且身份稳定的学生去重，事项按次计。'
 
 watch(() => props.open, async val => {
   if (!val) return
   savedId.value = ''
   snapshotError.value = ''
-  selectedKps.value = props.weakPoints.slice(0, 5).map(w => w.knowledge)
+  selectedKps.value = props.weakPoints.slice(0, 5).map(w => w.knowledge_id)
+  standard.value = null
+  bookmarks.value = []
+  selectedCases.value = []
+  loading.value = true
   try {
     const history = await props.api('/workspace/lesson-preps')
+    standard.value = { version: history.taxonomy_version, status: history.taxonomy_status, fingerprint: history.taxonomy_fingerprint }
     snapshots.value = history.items || []
   } catch (e) {
     snapshotError.value = e.message
     snapshots.value = []
   }
-  loading.value = true
   try {
     const res = await props.api('/workspace/bookmarks')
     bookmarks.value = res.items || []
-    selectedCases.value = bookmarks.value.slice(0, 5).map(b => b.record_id)
+
   } catch {
     bookmarks.value = []
   } finally {
@@ -61,7 +69,7 @@ function toggleCase(id) {
     : [...selectedCases.value, id]
 }
 
-const chosenWeak = computed(() => props.weakPoints.filter(w => selectedKps.value.includes(w.knowledge)))
+const chosenWeak = computed(() => props.weakPoints.filter(w => selectedKps.value.includes(w.knowledge_id)))
 const chosenCases = computed(() => bookmarks.value.filter(b => selectedCases.value.includes(b.record_id)))
 
 const markdownText = computed(() => {
@@ -70,21 +78,23 @@ const markdownText = computed(() => {
     '',
     `- **诊断范围**：${props.scopeLabel}`,
     `- **统计口径**：${caliberLabel.value}`,
+    '- **分类标准**：' + versionLabel.value,
+    '- ' + scopeNote,
     `- **生成时间**：${new Date().toLocaleString('zh-CN')}`,
     `- **备课说明**：${teacherNote.value}`,
     '',
     '## 一、下节课重点补讲知识点',
     '',
-    '| 序号 | 模块 | 薄弱知识点 | 出错学生数 | 已分析学生涉及比例 | 问题事项数 | 建议演示重点 |',
+    '| 序号 | 模块 | 薄弱知识点 | 涉及人数 / 模块人数 | 已分析学生涉及比例 | 问题事项数 | 建议演示重点 |',
     '| --- | --- | --- | ---: | ---: | ---: | --- |',
   ]
   chosenWeak.value.forEach((w, idx) => {
-    lines.push(`| ${idx + 1} | ${w.module} | ${w.knowledge} | ${w.students} 人 | ${w.rate}% | ${w.items} | 重点演示「${w.knowledge}」规范操作与核对方法 |`)
+    lines.push(`| ${idx + 1} | ${w.module} | ${w.knowledge} | ${w.students} / ${w.total_students} | ${percent(w.rate)} | ${w.items} | 重点演示「${w.knowledge}」规范操作与核对方法 |`)
   })
   if (!chosenWeak.value.length) {
     lines.push('| - | - | 暂未勾选知识点 | - | - | - | - |')
   }
-  lines.push('', '## 二、脱敏典型错误评语案例（供投屏讲评）', '')
+  lines.push('', '## 二、另选收藏案例（可能含未核验评语）', '')
   if (chosenCases.value.length) {
     chosenCases.value.forEach((c, idx) => {
       lines.push(`### 案例 ${idx + 1}：${c.record_id}（${c.module} · ${c.assignment} · 匿名学生 ${c.student}）`)
@@ -113,8 +123,8 @@ function exportMarkdown() {
 }
 
 function exportCsv() {
-  const header = ['序号', '模块', '薄弱知识点', '出错学生数', '已分析学生涉及比例(%)', '问题事项数']
-  const rows = chosenWeak.value.map((w, i) => [i + 1, w.module, w.knowledge, w.students, w.rate, w.items])
+  const header = ['分类标准', '口径', '模块', '知识点编号', '薄弱知识点', '涉及人数', '模块有效人数', '涉及比例(%)', '问题事项数']
+  const rows = chosenWeak.value.map(w => [versionLabel.value, caliberLabel.value, w.module, w.knowledge_id, w.knowledge, w.students, w.total_students, w.rate ?? '', w.items])
   const csv = [header, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n')
   downloadFile(csv, '薄弱知识点讲评清单.csv', 'text/csv;charset=utf-8')
 }
@@ -129,10 +139,14 @@ async function saveSnapshot() {
         course_id: props.courseId,
         scope_label: props.scopeLabel,
         caliber_label: caliberLabel.value,
-        verified_coverage_text: '当前快照保留生成时的统计范围和人工核验状态。',
+        verified_coverage_text: scopeNote,
         title: title.value,
         teacher_note: teacherNote.value,
         snapshot: {
+          taxonomy_version: standard.value.version,
+          taxonomy_fingerprint: standard.value.fingerprint,
+          caliber: props.caliber,
+          denominator_note: scopeNote,
           weak_points: chosenWeak.value,
           cases: chosenCases.value,
           generated_at: new Date().toISOString(),
@@ -155,12 +169,12 @@ function printSheet() {
   if (!win) return
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   const rowsHtml = chosenWeak.value.map((w, i) =>
-    `<tr><td>${i + 1}</td><td>${esc(w.module)}</td><td><b>${esc(w.knowledge)}</b></td><td>${w.students} 人</td><td>${w.rate}%</td></tr>`
+    `<tr><td>${i + 1}</td><td>${esc(w.module)}</td><td><b>${esc(w.knowledge)}</b></td><td>${w.students} / ${w.total_students}</td><td>${percent(w.rate)}</td><td>${w.items}</td></tr>`
   ).join('')
   const casesHtml = chosenCases.value.map((c, i) =>
     `<div style="border:1px solid #dbe4f0;border-radius:8px;padding:10px 12px;margin-bottom:10px;"><b>案例 ${i + 1} · ${esc(c.record_id)}（${esc(c.assignment)}）</b><pre style="white-space:pre-wrap;font-family:inherit;margin:6px 0 0;color:#334155;">${esc(c.text)}</pre></div>`
   ).join('')
-  win.document.write(`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>${esc(title.value)}</title><style>body{font-family:"Microsoft YaHei UI",sans-serif;padding:28px;color:#0f172a;line-height:1.6}table{width:100%;border-collapse:collapse;margin:12px 0 20px}th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left}th{background:#f1f5f9}</style></head><body><h2>${esc(title.value)}</h2><p style="color:#475569">范围：${esc(props.scopeLabel)} ｜ ${esc(caliberLabel.value)} ｜ ${esc(teacherNote.value)}</p><h3>一、重点补讲知识点</h3><table><thead><tr><th>#</th><th>模块</th><th>知识点</th><th>出错学生数</th><th>已分析学生涉及比例</th></tr></thead><tbody>${rowsHtml}</tbody></table><h3>二、脱敏典型评语案例</h3>${casesHtml || '<p>暂未勾选典型案例。</p>'}</body></html>`)
+  win.document.write(`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>${esc(title.value)}</title><style>body{font-family:"Microsoft YaHei UI",sans-serif;padding:28px;color:#0f172a;line-height:1.6}table{width:100%;border-collapse:collapse;margin:12px 0 20px}th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left}th{background:#f1f5f9}</style></head><body><h2>${esc(title.value)}</h2><p style="color:#475569">${esc(versionLabel.value)} ｜ 范围：${esc(props.scopeLabel)} ｜ ${scopeNote} ｜ ${esc(caliberLabel.value)} ｜ ${esc(teacherNote.value)}</p><h3>一、重点补讲知识点</h3><table><thead><tr><th>#</th><th>模块</th><th>知识点</th><th>涉及人数 / 模块人数</th><th>涉及比例</th><th>事项数</th></tr></thead><tbody>${rowsHtml}</tbody></table><h3>二、另选收藏案例（可能含未核验评语）</h3>${casesHtml || '<p>暂未勾选典型案例。</p>'}</body></html>`)
   win.document.close()
   win.focus()
   win.print()
@@ -176,7 +190,7 @@ function printSheet() {
           <div>
             <h2>生成下节课讲评备课单</h2>
             <div class="card-sub">当前范围：{{ scopeLabel }}</div>
-            <div class="card-sub">{{ caliberLabel }}</div>
+            <div class="card-sub">{{ caliberLabel }} · {{ versionLabel }}</div>
           </div>
         </div>
         <button class="btn btn-icon" @click="emit('close')" aria-label="关闭"><X :size="16" /></button>
@@ -196,12 +210,12 @@ function printSheet() {
             <strong>1. 补讲知识点（已选 {{ selectedKps.length }} 项）</strong>
           </div>
           <div class="check-list">
-            <button v-for="w in weakPoints.slice(0, 10)" :key="w.knowledge" type="button"
-              class="check-item" :class="{ active: selectedKps.includes(w.knowledge) }"
-              @click="toggleKp(w.knowledge)">
-              <component :is="selectedKps.includes(w.knowledge) ? CheckSquare : Square" :size="15" />
-              <span class="ci-name">{{ w.knowledge }}</span>
-              <span class="pill pill-blue num">{{ w.students }}人 · {{ w.rate }}%</span>
+            <button v-for="w in weakPoints" :key="w.knowledge_id" type="button"
+              class="check-item" :class="{ active: selectedKps.includes(w.knowledge_id) }"
+              @click="toggleKp(w.knowledge_id)">
+              <component :is="selectedKps.includes(w.knowledge_id) ? CheckSquare : Square" :size="15" />
+              <span class="ci-name">{{ w.module }} · {{ w.knowledge }}</span>
+              <span class="pill pill-blue num">{{ w.students }}/{{ w.total_students }}人 · {{ w.items }}项</span>
             </button>
             <div v-if="!weakPoints.length" class="card-sub">暂无薄弱知识点</div>
           </div>
@@ -249,6 +263,7 @@ function printSheet() {
                 <div class="snap-meta num">
                   <span><Clock :size="11" /> {{ formatDateTime(snapshot.created_at) }}</span>
                   <span>{{ snapshot.scope_label }}</span>
+                  <span>{{ snapshot.snapshot?.taxonomy_version ? 'v' + snapshot.snapshot.taxonomy_version : '版本未记录' }}</span>
                   <span>{{ (snapshot.snapshot?.weak_points || []).length }} 个知识点 · {{ (snapshot.snapshot?.cases || []).length }} 条案例</span>
                 </div>
               </summary>
@@ -259,7 +274,7 @@ function printSheet() {
                     v-for="point in snapshot.snapshot.weak_points"
                     :key="`${point.module}-${point.knowledge}`"
                     class="pill pill-blue num"
-                  >{{ point.module }} · {{ point.knowledge }}（{{ point.students }}人 / {{ point.rate }}%）</span>
+                  >{{ point.module }} · {{ point.knowledge }}（{{ point.students }}人 / {{ percent(point.rate) }}）</span>
                 </div>
                 <div v-if="(snapshot.snapshot?.cases || []).length" class="snap-quotes">
                   <blockquote v-for="record in snapshot.snapshot.cases" :key="record.record_id" class="snap-quote">
@@ -274,10 +289,10 @@ function printSheet() {
       <div class="drawer-foot">
         <span v-if="savedId && savedId !== '保存失败'" class="card-sub">已保存快照 {{ savedId }}</span>
         <span v-else-if="savedId === '保存失败'" class="card-sub" style="color:var(--red)">保存失败，请重试</span>
-        <button class="btn btn-soft" :disabled="saving" @click="saveSnapshot">{{ saving ? '保存中…' : '保存快照' }}</button>
-        <button class="btn" @click="exportCsv"><FileSpreadsheet :size="15" /> 导出清单 CSV</button>
-        <button class="btn" @click="printSheet"><Printer :size="15" /> 打印 / 存 PDF</button>
-        <button class="btn btn-primary" @click="exportMarkdown"><Download :size="15" /> 导出 Markdown 备课单</button>
+        <button class="btn btn-soft" :disabled="saving || !standard" @click="saveSnapshot">{{ saving ? '保存中…' : '保存快照' }}</button>
+        <button class="btn" :disabled="!standard || !chosenWeak.length" @click="exportCsv"><FileSpreadsheet :size="15" /> 导出清单 CSV</button>
+        <button class="btn" :disabled="!standard" @click="printSheet"><Printer :size="15" /> 打印 / 存 PDF</button>
+        <button class="btn btn-primary" :disabled="!standard" @click="exportMarkdown"><Download :size="15" /> 导出 Markdown 备课单</button>
       </div>
     </aside>
   </div>

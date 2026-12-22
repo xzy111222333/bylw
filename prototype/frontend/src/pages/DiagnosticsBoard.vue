@@ -7,8 +7,6 @@ import {
 } from 'lucide-vue-next'
 import EChartBox from '../components/EChartBox.vue'
 import {
-  aggregateTrendSeries,
-  formatDeductionTag,
   splitKnowledgeTags,
 } from '../utils/format'
 
@@ -31,8 +29,39 @@ const caseTab = ref('top_freq') // 'top_freq' | 'shared_deduction' | 'bookmarked
 const loading = ref(true)
 const error = ref('')
 const data = ref(null)
+const axis = ref('manifestation_id')
+const axes = { manifestation_id: '可观察表现', issue_status: '事项性质', evidence_precision: '证据精度', domain: '领域' }
+const selection = ref(null)
+const evidencePage = ref(1)
+const evidencePanel = ref(null)
+const percent = value => value == null ? '—' : value + '%'
+const deduction = value => value == null ? '未提扣分' : '扣 ' + value + ' 分'
+const heatRows = computed(() => (data.value?.weak_points || []).map(point => ({
+  point, cells: data.value.dimensions.manifestation_id.map(col => point.behaviors.find(b => b.id === col.id))
+})))
+const heatMax = computed(() => Math.max(1, ...heatRows.value.flatMap(row => row.point.behaviors.map(b => b.students))))
+let sequence = 0
+function changeScope() {
+  selection.value = null
+  selectedKp.value = ''
+  evidencePage.value = 1
+  pairIdx.value = 0
+  load()
+}
+async function inspect(dimension, value, name, kid = '', page = 1) {
+  if (kid) selectedKp.value = kid
+  selection.value = dimension ? { dimension, value, name } : null
+  evidencePage.value = page
+  await load()
+  evidencePanel.value?.scrollIntoView({ block: 'nearest' })
+}
+function paginate(page) {
+  const s = selection.value
+  inspect(s?.dimension, s?.value, s?.name, '', page)
+}
 
 async function load() {
+  const seq = ++sequence
   loading.value = true
   error.value = ''
   try {
@@ -42,17 +71,23 @@ async function load() {
     if (assignment.value) qs.set('assignment', assignment.value)
     qs.set('caliber', caliber.value)
     if (selectedKp.value) qs.set('knowledge', selectedKp.value)
-    data.value = await props.api(`/workspace/diagnostics?${qs.toString()}`)
-    if (data.value?.drilldown?.knowledge) {
-      selectedKp.value = data.value.drilldown.knowledge
+    if (selection.value) {
+      qs.set('dimension', selection.value.dimension)
+      qs.set('value', selection.value.value)
     }
+    qs.set('page', evidencePage.value)
+    const result = await props.api('/workspace/diagnostics?' + qs)
+    if (seq !== sequence) return
+    data.value = result
+    selectedKp.value = result.drilldown?.knowledge_id || ''
+    evidencePage.value = result.evidence.page
     if (pairIdx.value >= (data.value?.cross_class?.length || 0)) {
       pairIdx.value = 0
     }
   } catch (e) {
-    error.value = e.message || '加载教学诊断数据失败'
+    if (seq === sequence) error.value = e.message || '加载教学诊断数据失败'
   } finally {
-    loading.value = false
+    if (seq === sequence) loading.value = false
   }
 }
 
@@ -65,7 +100,11 @@ watch(() => props.initialParams, p => {
   if (p.module !== undefined && p.module !== moduleFilter.value) { moduleFilter.value = p.module || ''; changed = true }
   if (p.assignment !== undefined && p.assignment !== assignment.value) { assignment.value = p.assignment || ''; changed = true }
   if (p.knowledge !== undefined && p.knowledge !== selectedKp.value) { selectedKp.value = p.knowledge || ''; changed = true }
-  if (changed) load()
+  if (changed) {
+    selection.value = null
+    evidencePage.value = 1
+    load()
+  }
 }, { deep: true })
 
 function resetFilters() {
@@ -73,17 +112,24 @@ function resetFilters() {
   moduleFilter.value = ''
   assignment.value = ''
   caliber.value = 'predicted'
-  selectedKp.value = ''
-  load()
+  changeScope()
 }
 
-function selectKnowledge(name) {
-  if (!name) return
-  selectedKp.value = name
+function selectKnowledge(id) {
   rightChartTab.value = 'detail'
-  load()
+  inspect('', '', '', id)
 }
 
+const assignmentKey = computed(() => filteredAssignments.value.find(a => a.name === assignment.value && a.class_id === classId.value && a.module === moduleFilter.value)?.id || '')
+function selectBatch(id) {
+  const batch = filteredAssignments.value.find(a => a.id === id)
+  assignment.value = batch?.name || ''
+  if (batch) {
+    moduleFilter.value = batch.module
+    classId.value = batch.class_id
+  }
+  changeScope()
+}
 const filteredAssignments = computed(() => {
   const list = data.value?.options?.assignments || []
   return list.filter(a =>
@@ -110,7 +156,7 @@ const activeCases = computed(() => data.value?.typical_cases?.[caseTab.value] ||
 const coverageRate = computed(() => {
   const total = Number(summary.value.comments || 0)
   const inc = Number(coverage.value.included_records || 0)
-  if (!total) return 0
+  if (!total) return null
   return Math.min(100, Math.round((inc / total) * 1000) / 10)
 })
 
@@ -126,7 +172,7 @@ const weakBarOption = computed(() => {
         const p = params[0]
         const item = list[p.dataIndex]
         if (!item) return ''
-        return `<b>${item.knowledge}</b><br/>模块：${item.module} · ${item.group}<br/>出错学生：${item.students} / ${item.total_students} 人（${item.rate}%）<br/>问题事项：${item.items} 项`
+        return `<b>${item.knowledge}</b><br/>模块：${item.module} · ${item.group}<br/>出错学生：${item.students} / ${item.total_students} 人（${percent(item.rate)}）<br/>问题事项：${item.items} 项`
       },
     },
     grid: { left: 36, right: 14, top: 18, bottom: 54 },
@@ -152,7 +198,7 @@ const weakBarOption = computed(() => {
         value: isRate ? item.rate : item.students,
         itemStyle: {
           borderRadius: [5, 5, 0, 0],
-          color: item.knowledge === selectedKp.value ? '#1d4ed8' : '#3b82f6',
+          color: item.knowledge_id === selectedKp.value ? '#1d4ed8' : '#3b82f6',
         },
       })),
       label: {
@@ -169,7 +215,7 @@ const weakBarOption = computed(() => {
 function onWeakBarClick(params) {
   const list = (data.value?.weak_points || []).slice(0, 10)
   const item = list[params.dataIndex]
-  if (item) selectKnowledge(item.knowledge)
+  if (item) selectKnowledge(item.knowledge_id)
 }
 
 // Chart 2A: Drilldown Behavior Breakdown
@@ -181,7 +227,7 @@ const drilldownOption = computed(() => {
       axisPointer: { type: 'shadow' },
       formatter: params => {
         const b = behs[params[0].dataIndex]
-        return b ? `<div style="max-width:280px;white-space:normal"><b>${b.behavior}</b><br/>涉及学生：${b.students} 人（占该知识点 ${b.rate}%）</div>` : ''
+        return b ? `<div style="max-width:280px;white-space:normal"><b>${b.behavior}</b><br/>涉及学生：${b.students} 人（占该知识点 ${percent(b.rate)}）</div>` : ''
       },
     },
     grid: { left: 138, right: 44, top: 10, bottom: 20 },
@@ -217,9 +263,9 @@ const batchRateOption = computed(() => {
     xAxis: {
       type: 'category',
       boundaryGap: false,
-      data: bt.batches.map(n => n.length > 7 ? n.slice(0, 7) + '…' : n),
+      data: bt.batches,
       axisLine: { lineStyle: { color: '#dce6f2' } },
-      axisLabel: { color: '#475569', fontSize: 11, rotate: 20 },
+      axisLabel: { color: '#475569', fontSize: 11, width: 88, overflow: 'truncate', rotate: 20 },
     },
     yAxis: {
       type: 'value',
@@ -268,14 +314,14 @@ const crossClassOption = computed(() => {
     },
     series: [
       {
-        name: p.left_assignment,
+        name: p.left_class + ' · ' + p.left_assignment,
         type: 'bar',
         barMaxWidth: 15,
         itemStyle: { color: '#2563eb', borderRadius: [4, 4, 0, 0] },
         data: p.items.map(i => isRate ? i.left_rate : i.left_count),
       },
       {
-        name: p.right_assignment,
+        name: p.right_class + ' · ' + p.right_assignment,
         type: 'bar',
         barMaxWidth: 15,
         itemStyle: { color: '#14b8a6', borderRadius: [4, 4, 0, 0] },
@@ -288,7 +334,7 @@ const crossClassOption = computed(() => {
 // Chart 4: Aggregated Nature Multi-Line Trend (scrollable single-row legend, never overlaps axis)
 const natureTrendOption = computed(() => {
   const bt = data.value?.batch_trend || { batches: [], series: [] }
-  const aggregated = aggregateTrendSeries(bt.series || [], (bt.batches || []).length)
+  const aggregated = bt.series || []
   const colors = ['#2563eb', '#0ea5e9', '#14b8a6', '#f59e0b', '#8b5cf6']
   return {
     color: colors,
@@ -307,10 +353,10 @@ const natureTrendOption = computed(() => {
     grid: { left: 38, right: 14, top: 34, bottom: 44 },
     xAxis: {
       type: 'category',
-      data: (bt.batches || []).map(n => n.length > 6 ? n.slice(0, 6) + '…' : n),
+      data: bt.batches || [],
       axisLine: { lineStyle: { color: '#dce6f2' } },
       axisTick: { show: false },
-      axisLabel: { color: '#475569', fontSize: 10.5, rotate: 20 },
+      axisLabel: { color: '#475569', fontSize: 10.5, width: 88, overflow: 'truncate', rotate: 20 },
     },
     yAxis: {
       type: 'value',
@@ -351,14 +397,14 @@ function makeGauge(value, color) {
         fontSize: 17,
         fontWeight: 800,
         color: '#0f172a',
-        formatter: '{value}%',
+        formatter: value == null ? '—' : '{value}%',
       },
       data: [{ value: Number(value || 0) }],
     }],
   }
 }
 
-const verifyGaugeOption = computed(() => makeGauge(summary.value.verified_rate || 0, '#2563eb'))
+const verifyGaugeOption = computed(() => makeGauge(summary.value.verified_rate, '#2563eb'))
 const coverageGaugeOption = computed(() => makeGauge(coverageRate.value, '#14b8a6'))
 
 function caseTags(raw) {
@@ -382,33 +428,34 @@ async function toggleBookmark(recordId) {
     <section class="card filter-bar">
       <div class="filter-controls">
         <span class="filter-tag"><Filter :size="14" /> 诊断范围</span>
-        <select v-model="classId" class="select select-sm" @change="assignment = ''; load()">
+        <select :value="classId" class="select select-sm" aria-label="教学班" @change="classId = $event.target.value; assignment = ''; changeScope()">
           <option value="">全部教学班</option>
           <option v-for="c in data?.options?.classes || []" :key="c.id" :value="c.id">{{ c.name }}</option>
         </select>
-        <select v-model="moduleFilter" class="select select-sm" @change="assignment = ''; load()">
+        <select :value="moduleFilter" class="select select-sm" aria-label="模块" @change="moduleFilter = $event.target.value; assignment = ''; changeScope()">
           <option value="">全部模块</option>
           <option value="Word">Word</option>
           <option value="Excel">Excel</option>
           <option value="PPT">PPT</option>
         </select>
-        <select v-model="assignment" class="select select-sm" @change="load()">
+        <select :value="assignmentKey" class="select select-sm" aria-label="作业批次" @change="selectBatch($event.target.value)">
           <option value="">全部作业批次</option>
-          <option v-for="a in filteredAssignments" :key="a.id" :value="a.name">{{ a.name }}</option>
+          <option v-for="a in filteredAssignments" :key="a.id" :value="a.id">{{ a.module }} · {{ data.options.classes.find(c => c.id === a.class_id)?.name }} · {{ a.name }}</option>
         </select>
-        <select v-model="caliber" class="select select-sm" @change="load()">
+        <select :value="caliber" class="select select-sm" aria-label="统计口径" @change="caliber = $event.target.value; changeScope()">
           <option value="predicted">采用结果（含预测）</option>
           <option value="verified_only">仅已核验</option>
         </select>
         <div class="seg-tabs">
           <button type="button" class="seg-tab" :class="{ active: metricMode === 'students' }" @click="metricMode = 'students'">学生数</button>
-          <button type="button" class="seg-tab" :class="{ active: metricMode === 'rate' }" @click="metricMode = 'rate'">出错率%</button>
+          <button type="button" class="seg-tab" :class="{ active: metricMode === 'rate' }" @click="metricMode = 'rate'">涉及比例</button>
         </div>
         <button type="button" class="btn btn-sm" @click="resetFilters"><RotateCcw :size="13" /> 重置</button>
       </div>
       <button
         type="button"
         class="btn btn-primary btn-sm"
+        :disabled="loading || !!error"
         @click="emit('open-prep', { scopeLabel, weakPoints: data?.weak_points || [], caliber })"
       >
         <Sparkles :size="14" /> 生成下节课讲评单
@@ -428,7 +475,7 @@ async function toggleBookmark(recordId) {
         <div class="bi-row-2">
           <section class="card card-pad">
             <div class="card-head" style="margin-bottom:10px">
-              <h3 class="card-title"><span class="title-dot"></span> 当前筛选范围概览</h3>
+              <h3 class="card-title"><span class="title-dot"></span> 范围概览 <InfoTip label="人数口径">{{ coverage.denominator_note }}</InfoTip></h3>
               <span class="card-sub">{{ scopeLabel }}</span>
             </div>
             <div class="mini-kpi-3">
@@ -442,14 +489,14 @@ async function toggleBookmark(recordId) {
               <div class="mk-item">
                 <span class="mk-icon cyan"><Users :size="16" /></span>
                 <div>
-                  <div class="mk-lbl">涉及学生</div>
+                  <div class="mk-lbl">已分析学生</div>
                   <div class="mk-val num">{{ summary.students }} <small>人</small></div>
                 </div>
               </div>
               <div class="mk-item">
                 <span class="mk-icon amber"><AlertCircle :size="16" /></span>
                 <div>
-                  <div class="mk-lbl">当前口径问题事项</div>
+                  <div class="mk-lbl">明确问题</div>
                   <div class="mk-val num">{{ summary.issues }} <small>项</small></div>
                 </div>
               </div>
@@ -464,15 +511,15 @@ async function toggleBookmark(recordId) {
               <div class="mk-item">
                 <span class="mk-icon orange"><TrendingUp :size="16" /></span>
                 <div>
-                  <div class="mk-lbl">最高出错率</div>
-                  <div class="mk-val num">{{ summary.top_rate }}%</div>
+                  <div class="mk-lbl">最高涉及比例</div>
+                  <div class="mk-val num">{{ percent(summary.max_rate) }}</div>
                 </div>
               </div>
               <div class="mk-item">
                 <span class="mk-icon green"><CheckCircle2 :size="16" /></span>
                 <div>
                   <div class="mk-lbl">已人工核验</div>
-                  <div class="mk-val num">{{ summary.verified_rate }}%</div>
+                  <div class="mk-val num">{{ percent(summary.verified_rate) }}</div>
                 </div>
               </div>
               <div class="mk-item">
@@ -512,26 +559,72 @@ async function toggleBookmark(recordId) {
             <template v-if="rightChartTab === 'detail' && drilldown">
               <div class="drill-meta">
                 <span class="pill pill-blue">{{ drilldown.module }} · {{ drilldown.group }}</span>
-                <span class="card-sub num">涉及 <b>{{ drilldown.students }}</b> 人（{{ drilldown.rate }}%）· 共 {{ drilldown.items }} 项</span>
+                <span class="card-sub num">涉及 <b>{{ drilldown.students }}/{{ drilldown.total_students }}</b> 人（{{ percent(drilldown.rate) }}）· 共 {{ drilldown.items }} 项</span>
               </div>
               <EChartBox :option="drilldownOption" height="180px" />
               <div class="nature-strip">
-                <span v-for="b in (drilldown.behaviors || []).slice(0, 4)" :key="b.behavior" class="pill pill-slate num">
-                  {{ b.behavior }} · {{ b.students }} 人
-                </span>
+                <button v-for="d in drilldown.details" :key="d.name" class="pill pill-slate num" @click="inspect('detail', d.name, drilldown.knowledge + ' · ' + d.name)">
+                  {{ d.name }} · {{ d.students }}/{{ d.total_students }}人 · {{ d.items }}项
+                </button>
               </div>
             </template>
             <EChartBox v-else :option="batchRateOption" height="245px" />
           </section>
         </div>
 
-        <!-- Drilldown Evidence Strip -->
-        <section v-if="drilldown && drilldown.samples.length" class="card card-pad">
+        <section class="card card-pad">
+          <div class="card-head axis-head">
+            <h3 class="card-title"><span class="title-dot teal"></span>事项分析
+              <InfoTip label="事项统计">v{{ data.taxonomy_version }} 正式冻结稿。旧三模型事项按原文规则映射。性质含全部事项，其余仅统计明确问题。领域含未定位到知识点的问题；细节仅以细节明确者为分母。共享扣分按组计一次。</InfoTip>
+            </h3>
+            <div class="seg-tabs">
+              <button v-for="(name, key) in axes" :key="key" class="seg-tab" :class="{ active: axis === key }" @click="axis = key">{{ name }}</button>
+            </div>
+          </div>
+          <div class="axis-list">
+            <button v-for="row in data.dimensions[axis]" :key="row.id" class="axis-item" :class="{ chosen: selection?.dimension === axis && selection.value === row.id }" @click="inspect(axis, row.id, row.name)">
+              {{ row.name }} <b class="num">{{ row.students }}人 · {{ row.items }}项</b>
+            </button>
+            <div v-if="!data.dimensions[axis].length" class="empty-box">暂无对应事项<button class="link-btn" @click="axis === 'issue_status' ? resetFilters() : (axis = 'issue_status')">{{ axis === 'issue_status' ? '重置筛选' : '查看事项性质' }}</button></div>
+          </div>
+          <div class="axis-list totals num">
+            <span>已定位 {{ summary.operation_items }} 项</span><span>未定位 {{ summary.unassigned_items }} 项</span>
+            <span>已知扣分 {{ summary.deduction_total == null ? '未提' : summary.deduction_total + ' 分' }}</span>
+            <span>共享 {{ summary.shared_groups }} 组</span><span>未提分值 {{ summary.unpriced_groups }} 组</span>
+          </div>
+        </section>
+        <section v-if="heatRows.length" class="card card-pad">
           <div class="card-head">
-            <h3 class="card-title"><BookOpen :size="15" color="#2563eb" /> 「{{ drilldown.knowledge }}」评语原文</h3>
+            <h3 class="card-title"><span class="title-dot"></span>知识点 × 表现</h3>
+            <span class="card-sub">人数 / 事项 <InfoTip label="热力图口径">颜色越深，涉及学生越多。点击数字回查原文；横线表示没有对应事项。</InfoTip></span>
+          </div>
+          <div class="heat-scroll">
+            <table class="heat-table">
+              <thead><tr><th scope="col">模块 · 知识点</th><th v-for="col in data.dimensions.manifestation_id" :key="col.id" scope="col">{{ col.name }}</th></tr></thead>
+              <tbody><tr v-for="{point, cells} in heatRows" :key="point.knowledge_id">
+                <th scope="row"><button class="link-btn" @click="selectKnowledge(point.knowledge_id)">{{ point.module }} · {{ point.knowledge }}</button></th>
+                <td v-for="(cell, i) in cells" :key="i">
+                  <button v-if="cell" class="heat-cell num" :class="{ chosen: selection?.dimension === 'cell' && selectedKp === point.knowledge_id && selection.value === cell.id }"
+                    :style="{ backgroundColor: 'rgba(37, 99, 235,' + (.05 + .32 * cell.students / heatMax) + ')' }"
+                    :aria-label="point.knowledge + '，' + cell.behavior + '，' + cell.students + '人，' + cell.items + '项'"
+                    @click="inspect('cell', cell.id, point.knowledge + ' · ' + cell.behavior, point.knowledge_id)">{{ cell.students }} / {{ cell.items }}</button>
+                  <span v-else>—</span>
+                </td>
+              </tr></tbody>
+            </table>
+          </div>
+        </section>
+        <section v-if="data.evidence.total" ref="evidencePanel" class="card card-pad evidence-panel">
+          <div class="card-head axis-head">
+            <h3 class="card-title"><BookOpen :size="15" color="#2563eb" /> {{ selection?.name || drilldown?.knowledge }} · 评语原文（{{ data.evidence.total }} 项）</h3>
+            <div v-if="data.evidence.total > 6" class="axis-list">
+              <button class="btn btn-sm" :disabled="loading || evidencePage === 1" @click="paginate(evidencePage - 1)">上一页</button>
+              <span class="num">{{ evidencePage }}/{{ Math.ceil(data.evidence.total / 6) }}</span>
+              <button class="btn btn-sm" :disabled="loading || evidencePage * 6 >= data.evidence.total" @click="paginate(evidencePage + 1)">下一页</button>
+            </div>
           </div>
           <div class="sample-grid">
-            <article v-for="s in drilldown.samples.slice(0, 3)" :key="`${s.record_id}-${s.evidence}`" class="sample-card">
+            <article v-for="(s, i) in data.evidence.items" :key="s.record_id + ':' + i" class="sample-card">
               <div class="sample-top">
                 <span class="pill pill-blue">{{ s.record_id }}</span>
                 <button type="button" class="stu-link" @click="emit('open-student', s.student)">{{ s.student }}</button>
@@ -546,9 +639,13 @@ async function toggleBookmark(recordId) {
                   <Star :size="14" :fill="s.bookmarked ? '#f59e0b' : 'none'" />
                 </button>
               </div>
-              <div class="sample-quote"><mark class="ev-mark">{{ s.evidence }}</mark></div>
+              <div class="sample-quote"><mark class="ev-mark">{{ s.evidence || s.text }}</mark></div>
+              <details v-if="s.evidence && s.evidence !== s.text" class="card-sub"><summary>完整评语</summary>{{ s.text }}</details>
+              <div class="card-sub">{{ [s.module, s.knowledge || s.group, s.optional_detail, s.scope].filter(Boolean).join(' · ') }}</div>
+              <div class="card-sub">{{ [s.status_name, s.precision_name].filter(Boolean).join(' · ') }}</div>
+              <div v-if="s.issue_status === 'IS01'" class="card-sub">{{ s.deduction_kind === 'shared' ? '共享组 ' + s.deduction_group_id + ' · ' : '' }}{{ deduction(s.deduction_amount) }}</div>
               <div class="sample-foot">
-                <span class="sample-beh">{{ s.behavior }}</span>
+                <span class="sample-beh">{{ s.behavior || (s.issue_status === 'IS01' ? '表现不明' : '') }}</span>
                 <button type="button" class="link-mini" @click="emit('open-review', s.record_id)">
                   核验 <ExternalLink :size="11" />
                 </button>
@@ -571,7 +668,7 @@ async function toggleBookmark(recordId) {
                   :class="{ active: pairIdx === idx }"
                   @click="pairIdx = idx"
                 >
-                  {{ pair.left_assignment }} / {{ pair.right_assignment }}
+                  {{ pair.module }} · {{ pair.left_class }} / {{ pair.right_class }} · {{ pair.title }}
                 </button>
               </div>
             </div>
@@ -593,24 +690,24 @@ async function toggleBookmark(recordId) {
           <section class="card card-pad">
             <div class="card-head">
               <h3 class="card-title"><span class="title-dot teal"></span> 高频知识点涉及学生比例</h3>
-              <InfoTip label="学生比例口径">涉及该知识点的学生数 ÷ 已分析学生数。</InfoTip>
+              <InfoTip label="学生比例口径">{{ coverage.denominator_note }}</InfoTip>
             </div>
             <div class="cov-list">
               <button
                 v-for="c in data.coverage_bars"
-                :key="c.knowledge"
+                :key="c.knowledge_id"
                 type="button"
                 class="cov-row"
-                :class="{ active: c.knowledge === selectedKp }"
-                @click="selectKnowledge(c.knowledge)"
+                :class="{ active: c.knowledge_id === selectedKp }"
+                @click="selectKnowledge(c.knowledge_id)"
               >
-                <div class="cov-label" :title="c.knowledge">{{ c.knowledge }}</div>
+                <div class="cov-label" :title="c.knowledge">{{ c.module }} · {{ c.knowledge }}</div>
                 <div class="cov-track">
-                  <div class="cov-fill" :style="{ width: `${Math.min(100, Math.max(6, c.rate))}%` }"></div>
+                  <div class="cov-fill" :style="{ width: `${c.rate ?? 0}%` }"></div>
                 </div>
                 <div class="cov-stat num">
                   <b>{{ c.students }}/{{ c.total_students }}</b>
-                  <span>{{ c.rate }}%</span>
+                  <span>{{ percent(c.rate) }}</span>
                 </div>
               </button>
             </div>
@@ -642,7 +739,7 @@ async function toggleBookmark(recordId) {
                   <EChartBox :option="verifyGaugeOption" height="140px" />
                 </div>
               </div>
-              <div class="gauge-foot">持续核验高分歧评语可提高教学分析可信度</div>
+
             </section>
 
             <section class="card card-pad gauge-card">
@@ -661,7 +758,7 @@ async function toggleBookmark(recordId) {
                 </div>
               </div>
               <div class="gauge-foot" :title="coverage.denominator_note">
-                排除 {{ coverage.excluded_records }} 条未纳入记录{{ coverage.denominator_note ? ` · ${coverage.denominator_note}` : '' }}
+                未纳入 {{ coverage.excluded_records }} 条
               </div>
             </section>
           </div>
@@ -678,11 +775,12 @@ async function toggleBookmark(recordId) {
           </div>
           <div class="bf-main">
             <div class="bf-kp">{{ summary.top_knowledge || '暂无高发薄弱项' }}</div>
-            <div class="bf-sub num">已分析学生中涉及比例 <b>{{ summary.top_rate }}%</b> · 覆盖 {{ summary.students }} 名学生</div>
+            <div class="bf-sub num"><template v-if="data.weak_points.length">{{ data.weak_points[0].module }} · {{ data.weak_points[0].students }}/{{ data.weak_points[0].total_students }} 人 · <b>{{ percent(summary.top_rate) }}</b></template></div>
           </div>
           <button
             type="button"
             class="bf-btn"
+            :disabled="loading"
             @click="emit('open-prep', { scopeLabel, weakPoints: data.weak_points, caliber })"
           >
             <Sparkles :size="14" /> 一键生成课堂讲评备课单
@@ -697,7 +795,7 @@ async function toggleBookmark(recordId) {
           <div class="alert-list">
             <button
               v-for="st in data.repeat_students.slice(0, 6)"
-              :key="st.student"
+              :key="st.modules[0] + st.student"
               type="button"
               class="alert-row"
               @click="emit('open-student', st.student)"
@@ -739,7 +837,7 @@ async function toggleBookmark(recordId) {
                   <span v-if="caseTags(c.knowledge).more > 0" class="pill pill-blue num" :title="c.knowledge">
                     +{{ caseTags(c.knowledge).more }}
                   </span>
-                  <span v-if="c.deduction" class="pill pill-red num">{{ formatDeductionTag(c.deduction) }}</span>
+                  <span class="pill pill-red num">{{ deduction(c.deduction) }}</span>
                 </div>
                 <div class="ct-txt">{{ c.excerpt }}</div>
               </div>
@@ -766,6 +864,21 @@ async function toggleBookmark(recordId) {
 </template>
 
 <style scoped>
+.axis-head, .axis-head .seg-tabs { flex-wrap: wrap; }
+.axis-list { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; }
+.axis-item { border-radius: 7px; border: 1px solid var(--border); color: var(--ink-2); padding: 8px 10px; background: var(--surface-subtle); cursor: pointer; }
+.axis-item b { color: var(--primary); margin-left: 5px; }
+.totals { color: var(--ink-2); gap: 6px 16px; margin-top: 12px; }
+.heat-scroll { overflow: auto; max-height: 330px; }
+.heat-table { width: 100%; font-size: 12px; text-align: center; color: var(--ink-2); border-spacing: 3px; border-collapse: separate; }
+.heat-table th { min-width: 74px; background: white; padding: 5px; }
+.heat-table thead th { position: sticky; top: 0; z-index: 2; }
+.heat-table th:first-child { position: sticky; left: 0; text-align: left; min-width: 128px; max-width: 190px; }
+.heat-table thead th:first-child { z-index: 3; }
+.heat-cell { color: #0f172a; font-weight: 600; cursor: pointer; border: none; border-radius: 5px; min-height: 34px; width: 100%; }
+.heat-cell:hover, .axis-item:hover, .chosen { outline: 2px solid var(--primary); outline-offset: -2px; }
+.evidence-panel { scroll-margin-top: 145px; }
+.evidence-panel .sample-quote { max-height: 140px; overflow: auto; overflow-wrap: anywhere; }
 .diag-page { display: flex; flex-direction: column; gap: 14px; }
 .filter-bar {
   padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;

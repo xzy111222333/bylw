@@ -12,7 +12,8 @@ from statistics import median
 from flask import jsonify, request
 
 from .corpus import digest
-from .runtime import FIELDS
+from .partition import normalized
+from .runtime import FIELDS, read
 
 
 class InvalidReview(ValueError):
@@ -27,10 +28,6 @@ def check(condition, message):
 def text(value, limit, label):
     check(isinstance(value, str) and 0 < len(value.strip()) <= limit, f'{label}须为 1–{limit} 个字符')
     return value.strip()
-
-
-def normalized(value):
-    return re.sub(r'[\W_]+', '', unicodedata.normalize('NFKC', value).casefold())
 
 
 def code():
@@ -51,6 +48,10 @@ def store(folder):
 
 def questions(snapshot, module, options):
     units = snapshot['units']
+    if options.get('mode') == 'holdout':
+        pool = [u for u in snapshot['holdout'] if module == 'all' or u['module'] == module]
+        check(pool, '当前模块没有留出问题')
+        return [dict(text=u['text'], module=u['module']) for u in pool]
     if options.get('mode') == 'internal':
         pool = [u for u in units if u['status'] in ('candidate', 'confirmed')
                 and (module == 'all' or u['module'] == module)]
@@ -62,13 +63,14 @@ def questions(snapshot, module, options):
     supplied = options.get('questions')
     check(isinstance(supplied, list) and 1 <= len(supplied) <= 500, '请提供 1–500 道脱敏新题')
     seen = {normalized(u['text']) for u in units}
+    seen.update(normalized(u['text']) for u in snapshot.get('holdout', []))
     records = [normalized(r) for r in snapshot.get('records', {}).values()]
     result = []
     for i, item in enumerate(supplied, 1):
         value = text(item, 1000, f'第 {i} 题')
         key = normalized(value)
         check(key and key not in seen and not any(key in r for r in records),
-              f'第 {i} 题无有效内容、重复或出现在建类快照中')
+              f'第 {i} 题无有效内容、重复或已在分区中')
         seen.add(key)
         result.append(dict(text=value, module=module))
     return result
@@ -113,6 +115,7 @@ def freeze(group, options):
     secrets.SystemRandom().shuffle(manuals)
     return dict(session_id=code(), created_at=datetime.now(timezone.utc).isoformat(), axis=axis, module=module,
                 version=version, mode=options['mode'], snapshot=digest(group['snapshot']), planned=len(scope),
+                partition_id=group.get('partition_id'), question_hash=digest(items),
                 manuals=manuals, questions=items)
 
 
@@ -228,6 +231,15 @@ def register(bp, owned):
                                          db.execute('SELECT frozen FROM sessions ORDER BY rowid DESC')])
             options = request.get_json(silent=True)
             check(isinstance(options, dict), '评价配置无效')
+            if options.get('mode') == 'holdout':
+                check(group.get('partition_id'), '本组没有固定留出集')
+                check('questions' not in options and 'size' not in options, '留出题目由冻结分区确定')
+            if group.get('partition_id'):
+                manifest = group['snapshot']['partition']
+                pool = read(folder/'holdout.json')
+                check(group['partition_id'] == digest({k:v for k,v in manifest.items() if k != 'fingerprint'})
+                      and digest(pool) == manifest['holdout_hash'], '留出分区指纹不匹配')
+                group['snapshot']['holdout'] = pool
             session = freeze(group, options)
             db.execute('INSERT INTO sessions VALUES (?,?)', (session['session_id'], json.dumps(session, ensure_ascii=False)))
             return jsonify(summary(db, session)), 201

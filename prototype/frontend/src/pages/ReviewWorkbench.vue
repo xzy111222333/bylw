@@ -1,9 +1,11 @@
 <script setup>
 import InfoTip from '../components/InfoTip.vue'
+import ReviewFields from '../components/ReviewFields.vue'
+import ReviewDeductions from '../components/ReviewDeductions.vue'
 import { computed, onMounted, ref, watch } from 'vue'
 import {
   Search, Star, Check, Ban, Edit3, PlusCircle, Trash2, History,
-  UserCheck, AlertTriangle, CheckCircle2
+  UserCheck, CheckCircle2
 } from 'lucide-vue-next'
 import { formatDateTime } from '../utils/format'
 
@@ -19,9 +21,8 @@ const stateFilter = ref('')
 const searchQ = ref('')
 const page = ref(1)
 const queue = ref([])
-const queueTotal = ref(0)
 const queuePages = ref(1)
-const progress = ref({ verified: 0, total: 650, rate: 0 })
+const progress = ref({ verified: 0, total: 0, rate: 0 })
 const queueLoading = ref(false)
 
 const activeId = ref(props.initialRecordId || '')
@@ -36,13 +37,17 @@ const toast = ref('')
 
 // Inline edit state for a candidate item
 const editingItemId = ref('')
-const editForm = ref({ knowledge: '', group: '', behavior: '', reason: '' })
+const taxonomy = ref(null)
+const editForm = ref({})
+const activeMeta = computed(() => detail.value?.sources_meta?.[activeModel.value])
+const historyLabels = { added: '补录', revised: '修订', deleted: '移除', confirmed: '确认', excluded: '排除', pending: '待核验', deductions: '扣分组' }
 const saving = ref(false)
 
 // Text selection -> Add missed issue
 const selectedQuote = ref('')
 const showAddManual = ref(false)
-const manualIssueForm = ref({ knowledge: '', group_name: '人工补充', behavior: '', deduction: '', reason: '教师划词补充漏抽问题' })
+const manualIssueForm = ref({})
+const manualId = ref('')
 
 const reasonChips = ['原文证据明确', '分类边界准确', '模型重复抽取', '修正知识点归属', '并非错误/仅建议']
 
@@ -60,7 +65,6 @@ async function loadQueue(autoSelect = false) {
     if (searchQ.value.trim()) qs.set('q', searchQ.value.trim())
     const res = await props.api(`/workspace/review/queue?${qs.toString()}`)
     queue.value = res.items || []
-    queueTotal.value = res.total || 0
     queuePages.value = Math.max(1, res.pages || 1)
     progress.value = res.progress || progress.value
     if (autoSelect && !activeId.value && queue.value.length) {
@@ -73,8 +77,13 @@ async function loadQueue(autoSelect = false) {
   }
 }
 
-async function openRecord(id) {
+async function openRecord(id, source = '') {
   if (!id) return
+  if (id !== activeId.value) {
+    detail.value = null
+    showHistory.value = false
+    toast.value = ''
+  }
   activeId.value = id
   detailLoading.value = true
   editingItemId.value = ''
@@ -82,19 +91,27 @@ async function openRecord(id) {
   showAddManual.value = false
   error.value = ''
   try {
-    detail.value = await props.api(`/workspace/review/${encodeURIComponent(id)}`)
-    const sources = Object.keys(detail.value?.models || {})
-    activeModel.value = detail.value?.adopted_source || sources[0] || ''
+    const record = await props.api(`/workspace/review/${encodeURIComponent(id)}`)
+    if (activeId.value !== id) return
+    detail.value = record
+    const sources = Object.keys(record.models || {})
+    activeModel.value = sources.includes(source) ? source : record.adopted_source || sources[0] || ''
     const firstItems = detail.value?.models?.[activeModel.value] || []
     focusedItemId.value = firstItems[0]?.id || ''
   } catch (e) {
     error.value = e.message || '加载评语详情失败'
   } finally {
-    detailLoading.value = false
+    if (activeId.value === id) detailLoading.value = false
   }
 }
 
 onMounted(async () => {
+  try {
+    taxonomy.value = await props.api('/workspace/taxonomy')
+  } catch (e) {
+    error.value = e.message || '分类表加载失败'
+    return
+  }
   await loadQueue(!props.initialRecordId)
   if (props.initialRecordId) {
     await openRecord(props.initialRecordId)
@@ -143,95 +160,93 @@ const highlightedSpans = computed(() => {
 function onTextMouseUp() {
   const text = detail.value?.text || ''
   const sel = window.getSelection()?.toString()?.trim() || ''
-  if (sel && sel.length >= 2 && text.includes(sel)) {
+  if (sel && text.includes(sel)) {
     selectedQuote.value = sel
   } else if (!showAddManual.value) {
     selectedQuote.value = ''
   }
 }
 
+function fields(src = {}) {
+  return {
+    taxonomy_version: taxonomy.value.version,
+    knowledge_id: src.knowledge_id ?? null,
+    group: taxonomy.value.categories.some(c => c.module === detail.value.module && c.group === src.group) ? src.group : '',
+    optional_detail: src.optional_detail || '',
+    issue_status: src.issue_status || 'IS01',
+    manifestation_id: src.manifestation_id ?? null,
+    evidence_precision: src.evidence_precision ?? null,
+    scope: src.scope || '',
+    reason: src.reason || '',
+  }
+}
+
+function describe(src) {
+  const dimensions = taxonomy.value?.issue_dimensions
+  const name = (key, id) => dimensions?.[key]?.find(entry => entry.id === id)?.name
+  return [name('issue_status', src.issue_status), src.behavior || '表现未定',
+    name('evidence_precision', src.evidence_precision), src.optional_detail, src.scope].filter(Boolean).join(' · ')
+}
+
 function startEdit(it) {
   editingItemId.value = it.id
   focusedItemId.value = it.id
-  const src = it.decision || it
-  editForm.value = {
-    knowledge: src.knowledge || it.knowledge,
-    group: src.group || it.group,
-    behavior: src.behavior || it.behavior,
-    reason: src.reason || '依据原文逐字核验。',
-  }
+  editForm.value = fields(it.decision || it)
 }
 
-async function quickDecision(it, status, customPayload = null) {
-  if (!detail.value) return
+async function saveReview(path, method, data, message) {
+  if (!detail.value || saving.value) return
+  const { id, updated_at } = detail.value
+  const source = activeModel.value
   saving.value = true
-  error.value = ''
+  toast.value = error.value = ''
   try {
-    const src = customPayload || {
-      knowledge: it.decision?.knowledge || it.knowledge,
-      group: it.decision?.group || it.group,
-      behavior: it.decision?.behavior || it.behavior,
-      reason: status === 'confirmed' ? '原文证据明确，分类准确。' : '经核验原文，该候选为误报或重复项。',
-    }
-    await props.api(`/workspace/records/${encodeURIComponent(detail.value.id)}/decisions`, {
-      method: 'POST',
-      body: JSON.stringify({
-        model: activeModel.value,
-        item_id: it.id,
-        status,
-        knowledge: src.knowledge,
-        group: src.group,
-        behavior: src.behavior,
-        reason: src.reason,
-      }),
+    await props.api(`/workspace/records/${encodeURIComponent(id)}/${path}`, {
+      method, body: JSON.stringify({ ...data, updated_at, output_id: activeMeta.value?.output_id || '' }),
     })
-    editingItemId.value = ''
-    await Promise.all([openRecord(detail.value.id), loadQueue(false)])
-    toast.value = `已保存 ${sourceShort(activeModel.value)} · ${it.id}（${status === 'confirmed' ? '已确认' : '已排除'}）`
+    await Promise.all([id === activeId.value && openRecord(id, source), loadQueue(false)])
+    if (id === activeId.value) toast.value = message
     emit('data-changed')
   } catch (e) {
-    error.value = e.message || '保存核验判断失败'
+    error.value = e.message || '保存失败'
   } finally {
     saving.value = false
   }
 }
 
-async function submitManualIssue() {
-  if (!detail.value || !selectedQuote.value) return
-  saving.value = true
-  error.value = ''
-  try {
-    await props.api(`/workspace/records/${encodeURIComponent(detail.value.id)}/manual-issues`, {
-      method: 'POST',
-      body: JSON.stringify({
-        evidence: selectedQuote.value,
-        ...manualIssueForm.value,
-      }),
-    })
-    selectedQuote.value = ''
-    showAddManual.value = false
-    manualIssueForm.value = { knowledge: '', group_name: '人工补充', behavior: '', deduction: '', reason: '教师划词补充漏抽问题' }
-    toast.value = '已补充漏抽问题并关联原文证据。'
-    await Promise.all([openRecord(detail.value.id), loadQueue(false)])
-    emit('data-changed')
-  } catch (e) {
-    error.value = e.message || '补充问题失败'
-  } finally {
-    saving.value = false
+function quickDecision(it, status, customPayload = null) {
+  const src = customPayload || fields(it.decision || it)
+  if (!customPayload && status === 'confirmed' && (!src.manifestation_id || !src.evidence_precision)) {
+    startEdit(it)
+    return
   }
+  if (!customPayload) src.reason = status === 'confirmed' ? '原文证据明确，分类准确。' : '误报或重复项。'
+  saveReview('decisions', 'POST', { ...src, model: activeModel.value, item_id: it.id, status },
+    status === 'confirmed' ? '已确认事项。' : '已排除事项。')
 }
 
-async function deleteManualIssue(issueId) {
-  if (!detail.value) return
-  try {
-    await props.api(`/workspace/records/${encodeURIComponent(detail.value.id)}/manual-issues/${encodeURIComponent(issueId)}`, {
-      method: 'DELETE',
-    })
-    toast.value = '已移除该条人工补充项。'
-    await Promise.all([openRecord(detail.value.id), loadQueue(false)])
-  } catch (e) {
-    error.value = e.message
-  }
+function startManual(item) {
+  manualId.value = item?.id || ''
+  manualIssueForm.value = fields(item)
+  if (item) selectedQuote.value = item.evidence
+  showAddManual.value = true
+}
+
+function submitManualIssue() {
+  const path = manualId.value ? `manual-issues/${encodeURIComponent(manualId.value)}` : 'manual-issues'
+  saveReview(path, manualId.value ? 'PUT' : 'POST', { ...manualIssueForm.value, evidence: selectedQuote.value }, '已保存补录。')
+}
+
+function deleteManualIssue(issueId) {
+  saveReview(`manual-issues/${encodeURIComponent(issueId)}`, 'DELETE', {}, '已移除补录事项。')
+}
+
+function groupSummary(groups) {
+  return groups.map(g => `${g.item_ids.join('、')}：${g.amount == null ? '未提' : `${g.amount} 分`}`).join('；') || '无扣分组'
+}
+
+function saveGroups(groups) {
+  saveReview('deduction-groups', 'PUT', { groups, source: activeModel.value }, '已保存扣分组。')
 }
 
 async function adoptSource(source) {
@@ -240,8 +255,8 @@ async function adoptSource(source) {
     await props.api(`/workspace/records/${encodeURIComponent(detail.value.id)}/adopt`, {
       method: 'POST', body: JSON.stringify({ source }),
     })
-    await openRecord(detail.value.id)
-    toast.value = `已采用${detail.value.adopted_source_label || source}作为当前统计来源。`
+    await Promise.all([openRecord(detail.value.id), loadQueue(false)])
+    toast.value = '已采用该来源。'
     emit('data-changed')
   } catch (e) {
     error.value = e.message || '采用结果来源失败'
@@ -291,6 +306,7 @@ function sourceShort(key) {
     'tfidf-logistic-regression': '字符逻辑回归',
     'llm-direct': '大模型直连',
     'llm-module': '大模型模块约束',
+    manual: '补录',
     GPT: '旧GPT来源',
     Gemini: '旧Gemini来源',
     DeepSeek: '旧DeepSeek来源',
@@ -411,6 +427,9 @@ function sourceSummary(row) {
                 <Star :size="14" :fill="detail.bookmarked ? '#f59e0b' : 'none'" :color="detail.bookmarked ? '#d97706' : 'currentColor'" />
                 {{ detail.bookmarked ? '已收藏讲评案例' : '收藏为典型案例' }}
               </button>
+              <button v-if="detail.text && !showAddManual && !selectedQuote" type="button" class="btn btn-sm" @click="startManual()">
+                <PlusCircle :size="14" /> 补录事项
+              </button>
               <button type="button" class="btn btn-sm" @click="showHistory = !showHistory">
                 <History :size="14" /> 核验记录({{ detail.history?.length || 0 }})
               </button>
@@ -429,7 +448,7 @@ function sourceSummary(row) {
             </div>
           </div>
 
-          <div class="reading-canvas" @mouseup="onTextMouseUp">
+          <div class="reading-canvas" @mouseup="onTextMouseUp" @keyup="onTextMouseUp" @touchend="onTextMouseUp">
             <template v-for="(sp, idx) in highlightedSpans" :key="idx">
               <mark
                 v-if="sp.marked"
@@ -442,43 +461,49 @@ function sourceSummary(row) {
           </div>
 
           <!-- Text-Selection Capture Bar -->
-          <div v-if="selectedQuote" class="sel-capture">
+          <div v-if="selectedQuote || showAddManual" class="sel-capture">
             <div class="sel-quote-row">
-              <span>已划选原文证据：</span>
-              <mark class="ev-mark">{{ selectedQuote }}</mark>
-              <button v-if="!showAddManual" type="button" class="btn btn-primary btn-sm" @click="showAddManual = true">
+              <label v-if="showAddManual">原文证据 <input v-model.trim="selectedQuote" class="input input-sm" placeholder="划选或粘贴连续原文" /></label>
+              <mark v-else class="ev-mark">{{ selectedQuote }}</mark>
+              <button v-if="!showAddManual" type="button" class="btn btn-primary btn-sm" @click="startManual()">
                 <PlusCircle :size="13" /> 补录问题
               </button>
               <button type="button" class="btn btn-sm" @click="selectedQuote = ''; showAddManual = false">取消</button>
             </div>
 
             <div v-if="showAddManual" class="manual-form">
-              <div class="mf-grid">
-                <input v-model="manualIssueForm.knowledge" class="input input-sm" placeholder="知识点名称 *（如：正文自动目录）" />
-                <input v-model="manualIssueForm.group_name" class="input input-sm" placeholder="功能分组（如：目录与引用）" />
-              </div>
-              <input v-model="manualIssueForm.behavior" class="input input-sm" placeholder="具体错误表现 *（如：未更新目录页码）" />
-              <div class="mf-grid">
-                <input v-model="manualIssueForm.deduction" class="input input-sm" placeholder="扣分关联（可选，如：合计扣1分）" />
-                <input v-model="manualIssueForm.reason" class="input input-sm" placeholder="补充说明" />
-              </div>
+              <ReviewFields v-model="manualIssueForm" :taxonomy="taxonomy" :module="detail.module" />
               <div class="mf-foot">
-                <button type="button" class="btn btn-primary btn-sm" :disabled="saving" @click="submitManualIssue">
-                  保存人工补充问题
+                <button type="button" class="btn btn-primary btn-sm" :disabled="saving || !selectedQuote" @click="submitManualIssue">
+                  {{ manualId ? '保存修订' : '保存补录' }}
                 </button>
               </div>
             </div>
           </div>
+
+          <ReviewDeductions
+            v-if="activeMeta && !activeMeta.is_stale && (activeItems.length || detail.manual_issues.length)"
+            :key="`${detail.id}:${activeModel}:${detail.updated_at}`"
+            :groups="detail.deduction_groups[activeModel]" :items="[...activeItems, ...detail.manual_issues]"
+            :saving="saving" @save="saveGroups"
+          />
 
           <!-- Audit History Drawer/Panel -->
           <div v-if="showHistory" class="hist-panel">
             <div class="hist-head"><b>核验记录</b></div>
             <div v-if="!detail.history?.length" class="card-sub" style="padding:8px 0">尚无人工核验记录</div>
             <div v-for="(h, i) in detail.history" :key="i" class="hist-row">
-              <span class="pill" :class="h.status === 'confirmed' ? 'pill-green' : 'pill-red'">{{ h.status === 'confirmed' ? '确认' : '排除' }}</span>
-              <b>{{ sourceShort(h.model) }} · {{ h.item_id }}</b>
-              <span>{{ h.knowledge }} / {{ h.behavior }}</span>
-              <small>依据：{{ h.reason }} · {{ formatDateTime(h.created_at) }}</small>
+              <span class="pill pill-slate">{{ historyLabels[h.status] || h.status }}</span>
+              <b>{{ sourceShort(h.source_key) }} {{ h.item_id }} · {{ h.version }}</b>
+              <small v-if="h.output_id">{{ h.output_id }} · 原文 v{{ h.text_version }}</small>
+              <span v-if="h.groups">{{ groupSummary(h.groups) }}</span>
+              <span v-else>{{ h.knowledge || h.group_name }} · {{ h.fields?.issue_status ? describe(h.fields) : h.behavior }}</span>
+              <small>{{ h.reason }} · {{ h.operator_name }} · {{ formatDateTime(h.created_at) }}</small>
+              <details v-if="h.groups || h.previous?.issue_status">
+                <summary>修订前</summary>
+                <div v-if="h.groups">{{ groupSummary(h.previous) }}</div>
+                <div v-else>{{ h.previous.knowledge || h.previous.group }} · {{ describe(h.previous) }}</div>
+              </details>
             </div>
           </div>
         </template>
@@ -487,7 +512,7 @@ function sourceSummary(row) {
       <!-- Column 3: Structured Decision Cards & 3-Model Comparison -->
       <aside class="card rev-cards">
         <div class="rc-head">
-          <h3 class="card-title">结构化问题与三模型对照</h3>
+          <h3 class="card-title">事项核验 <span v-if="taxonomy" class="pill pill-slate">v{{ taxonomy.version }} 正式冻结稿</span></h3>
           <div v-if="detail" class="seg-tabs model-tabs">
             <button
               v-for="m in availableSources"
@@ -504,8 +529,10 @@ function sourceSummary(row) {
         </div>
 
         <div v-if="detail" class="rc-body">
-          <div v-if="!activeItems.length" class="empty-box" style="padding:24px">
-            {{ detail.sources_meta?.[activeModel]?.label || sourceShort(activeModel) }} 未抽取到问题
+          <div v-if="activeMeta?.taxonomy_version" class="card-sub">来源版本：{{ activeMeta.taxonomy_version }}<span v-if="activeMeta.projection"> · v1.0 原文规则映射</span></div>
+          <div v-if="activeMeta?.is_stale" class="empty-box">结果已过期 <button class="link-btn" @click="emit('manage')">管理评语</button></div>
+          <div v-else-if="!activeItems.length && !detail.manual_issues.length" class="empty-box">
+            暂无候选事项 <button class="link-btn" @click="emit('manage')">管理评语</button>
           </div>
 
           <article
@@ -521,24 +548,23 @@ function sourceSummary(row) {
           >
             <div class="ic-top">
               <span class="ev-idx">{{ idx + 1 }}</span>
-              <strong class="ic-kp">{{ it.decision?.knowledge || it.knowledge }}</strong>
-              <span class="pill pill-slate">{{ it.decision?.group || it.group }}</span>
+              <strong class="ic-kp">{{ (it.decision || it).knowledge_id ? (it.decision || it).knowledge : (it.decision || it).group || '领域未定' }}</strong>
+              <span v-if="(it.decision || it).knowledge_id" class="pill pill-slate">{{ (it.decision || it).group }}</span>
               <span v-if="it.decision?.status === 'confirmed'" class="pill pill-green" style="margin-left:auto">已确认</span>
               <span v-else-if="it.decision?.status === 'excluded'" class="pill pill-red" style="margin-left:auto">已排除</span>
               <span v-else class="pill pill-amber" style="margin-left:auto">待核验</span>
             </div>
 
-            <div class="ic-beh">{{ it.decision?.behavior || it.behavior }}</div>
+            <div class="ic-beh">{{ describe(it.decision || it) }}</div>
+            <details v-if="it.projection" class="card-sub"><summary>模型原判断</summary>{{ it.source_group }} · {{ it.source_knowledge }} · {{ it.source_behavior }}</details>
+            <div v-else-if="!it.knowledge_id && it.source_knowledge" class="card-sub">原分类：{{ it.source_knowledge }}</div>
             <div class="ic-ev">原文证据：“{{ it.evidence }}”</div>
             <div v-if="it.decision?.reason" class="ic-reason">核验依据：{{ it.decision.reason }}</div>
 
             <!-- Inline Edit Form -->
             <div v-if="editingItemId === it.id" class="ic-editor" @click.stop>
-              <input v-model="editForm.knowledge" class="input input-sm" placeholder="修正知识点" />
-              <input v-model="editForm.group" class="input input-sm" placeholder="功能分组" />
-              <input v-model="editForm.behavior" class="input input-sm" placeholder="修正错误表现" />
-              <input v-model="editForm.reason" class="input input-sm" placeholder="填写判断依据 *" />
-              <div class="chip-row">
+              <ReviewFields v-model="editForm" :taxonomy="taxonomy" :module="detail.module" />
+              <div v-if="editForm.manifestation_id" class="chip-row">
                 <button v-for="ch in reasonChips" :key="ch" type="button" class="chip-btn" @click="editForm.reason = ch">{{ ch }}</button>
               </div>
               <div class="ic-edit-btns">
@@ -553,7 +579,7 @@ function sourceSummary(row) {
             </div>
 
             <!-- Quick Action Strip -->
-            <div v-else class="ic-actions" @click.stop>
+            <div v-else-if="!activeMeta?.is_stale" class="ic-actions" @click.stop>
               <button type="button" class="btn btn-soft btn-sm" :disabled="saving" @click="quickDecision(it, 'confirmed')">
                 <Check :size="13" /> 确认
               </button>
@@ -572,13 +598,17 @@ function sourceSummary(row) {
             <article v-for="(mi, idx) in detail.manual_issues" :key="mi.id" class="issue-card manual">
               <div class="ic-top">
                 <span class="ev-idx" style="background:#2563eb">补{{ idx + 1 }}</span>
-                <strong class="ic-kp">{{ mi.knowledge }}</strong>
+                <strong class="ic-kp">{{ mi.knowledge_id ? mi.knowledge : mi.group || '领域未定' }}</strong>
                 <span class="pill pill-blue">人工补充</span>
-                <button type="button" class="btn btn-danger-soft btn-icon btn-sm" style="margin-left:auto" @click="deleteManualIssue(mi.id)">
+                <span v-if="mi.knowledge_id" class="pill pill-slate">{{ mi.group }}</span>
+                <button type="button" class="btn btn-sm" style="margin-left:auto" :disabled="saving" @click="startManual(mi)">修订</button>
+                <button type="button" class="btn btn-danger-soft btn-icon btn-sm" aria-label="移除补录事项" :disabled="saving" @click="deleteManualIssue(mi.id)">
                   <Trash2 :size="12" />
                 </button>
               </div>
-              <div class="ic-beh">{{ mi.behavior }}</div>
+              <div class="ic-beh">{{ describe(mi) }}</div>
+              <div v-if="!mi.knowledge_id && mi.source_knowledge" class="card-sub">原分类：{{ mi.source_knowledge }}</div>
+              <div class="ic-reason">{{ mi.reason }}</div>
               <div class="ic-ev">原文证据：“{{ mi.evidence }}”</div>
             </article>
           </div>
@@ -634,7 +664,6 @@ function sourceSummary(row) {
 .sel-capture { border: 1px solid #93c5fd; background: #f8fbff; border-radius: 8px; padding: 11px 13px; display: flex; flex-direction: column; gap: 10px; }
 .sel-quote-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; }
 .manual-form { display: flex; flex-direction: column; gap: 8px; }
-.mf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .mf-foot { display: flex; justify-content: flex-end; }
 
 .hist-panel { border-top: 1px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
@@ -645,7 +674,9 @@ function sourceSummary(row) {
 /* Column 3: Decision Cards */
 .rev-cards { display: flex; flex-direction: column; max-height: calc(100vh - 92px); position: sticky; top: 70px; overflow: hidden; }
 .rc-head { padding: 13px 14px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 9px; }
-.model-tabs { width: 100%; }
+.model-tabs { width: 100%; flex-wrap: wrap; }
+.ev-idx { user-select: none; }
+.hist-row details { cursor: pointer; }
 .model-tabs .seg-tab { flex: 1; text-align: center; font-size: 12px; }
 .rc-body { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
 
@@ -678,6 +709,6 @@ function sourceSummary(row) {
 @media (max-width: 860px) {
   .rev-grid { grid-template-columns: 1fr; }
   .rev-queue { position: static; max-height: 360px; }
-  .mf-grid { grid-template-columns: 1fr; }
+  .rev-reader, .rev-cards, .rev-queue { min-width: 0; overflow-wrap: anywhere; }
 }
 </style>

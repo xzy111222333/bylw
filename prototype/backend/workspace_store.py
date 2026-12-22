@@ -252,6 +252,21 @@ def init_workspace_schema(db) -> None:
         created_at TEXT NOT NULL
     )''')
     _add_column_if_missing(db, 'ws_manual_issues', 'teacher_id', f"TEXT NOT NULL DEFAULT '{DEMO_USER_ID}'")
+    _add_column_if_missing(db, 'ws_manual_issues', 'version', "TEXT NOT NULL DEFAULT 'workspace-v2'")
+    _add_column_if_missing(db, 'ws_item_decisions', 'output_id', "TEXT NOT NULL DEFAULT ''")
+    for table in ('ws_item_decisions', 'ws_manual_issues'):
+        _add_column_if_missing(db, table, 'fields_json', "TEXT NOT NULL DEFAULT '{}'")
+        _add_column_if_missing(db, table, 'text_version', 'INTEGER NOT NULL DEFAULT 1')
+
+    db.execute('''CREATE TABLE IF NOT EXISTS ws_deduction_revisions (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        teacher_id TEXT NOT NULL, record_id TEXT NOT NULL, source_key TEXT NOT NULL,
+        output_id TEXT NOT NULL, text_version INTEGER NOT NULL, version TEXT NOT NULL,
+        prev_json TEXT NOT NULL, groups_json TEXT NOT NULL, reason TEXT NOT NULL,
+        operator_name TEXT NOT NULL, created_at TEXT NOT NULL
+    )''')
+    db.execute('''CREATE INDEX IF NOT EXISTS idx_ws_deductions_rec
+                  ON ws_deduction_revisions(teacher_id, record_id, source_key, output_id, text_version, id DESC)''')
 
     db.execute('''CREATE TABLE IF NOT EXISTS ws_taxonomy_overrides (
         version TEXT NOT NULL,

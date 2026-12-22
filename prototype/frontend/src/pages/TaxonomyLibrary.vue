@@ -1,10 +1,7 @@
 <script setup>
 import InfoTip from '../components/InfoTip.vue'
-import { computed, onMounted, ref } from 'vue'
-import {
-  BookOpen, Upload, Search, CheckCircle2, AlertTriangle, Edit3, Save, X,
-  ChevronDown, ChevronRight, Layers, ExternalLink, ShieldCheck
-} from 'lucide-vue-next'
+import { computed, onMounted, ref, watch } from 'vue'
+import { BookOpen, Upload, Search, ChevronDown, ChevronRight, Layers, ExternalLink } from 'lucide-vue-next'
 
 const props = defineProps({
   api: { type: Function, required: true },
@@ -21,11 +18,20 @@ const searchQ = ref('')
 const collapsedGroups = ref(new Set())
 const selectedCatId = ref('')
 
-const editing = ref(false)
-const editForm = ref({ name: '', definition: '', include: '', exclude: '', status: '', enabled: true })
-const saving = ref(false)
 const uploading = ref(false)
-const showBehaviors = ref(true)
+const axis = ref('behaviors')
+const dimensions = computed(() => {
+  const spec = data.value
+  if (!spec) return []
+  const tabs = [['behaviors', '错误表现', spec.behaviors]]
+  if (spec.issue_dimensions) tabs.push(
+    ['status', '事项性质', spec.issue_dimensions.issue_status],
+    ['precision', '证据明确度', spec.issue_dimensions.evidence_precision],
+    ['boundaries', '易混边界', spec.boundaries],
+  )
+  return tabs
+})
+const entries = computed(() => dimensions.value.find(t => t[0] === axis.value)?.[2] || [])
 
 async function load(ver = '') {
   loading.value = true
@@ -33,11 +39,13 @@ async function load(ver = '') {
   try {
     const qs = ver ? `?version=${encodeURIComponent(ver)}` : ''
     data.value = await props.api(`/workspace/taxonomy${qs}`)
-    selectedVersion.value = data.value.active_version
-    if (!selectedCatId.value || !data.value.categories.some(c => c.id === selectedCatId.value)) {
-      selectedCatId.value = data.value.categories[0]?.id || ''
-    }
+    selectedVersion.value = data.value.selected_version
+    moduleTab.value = 'ALL'
+    searchQ.value = ''
+    axis.value = 'behaviors'
+    collapsedGroups.value.clear()
   } catch (e) {
+    selectedVersion.value = data.value?.selected_version || ''
     error.value = e.message || '加载课程知识点库失败'
   } finally {
     loading.value = false
@@ -46,19 +54,13 @@ async function load(ver = '') {
 
 onMounted(() => load())
 
-const catMap = computed(() => {
-  const m = new Map()
-  for (const c of data.value?.categories || []) m.set(c.id, c)
-  return m
-})
-
 const filteredCategories = computed(() => {
   const list = data.value?.categories || []
   const q = searchQ.value.trim().toLowerCase()
   return list.filter(c => {
     if (moduleTab.value !== 'ALL' && c.module !== moduleTab.value) return false
     if (!q) return true
-    return [c.id, c.name, c.group, c.definition, c.include, c.exclude]
+    return [c.id, c.name, c.group, c.definition, c.include, c.exclude, c.granularity, ...(c.optional_details || []), ...(c.sources || [])]
       .some(v => (v || '').toLowerCase().includes(q))
   })
 })
@@ -73,80 +75,17 @@ const groupedTree = computed(() => {
   return Array.from(tree.values())
 })
 
-const activeCat = computed(() => catMap.value.get(selectedCatId.value) || null)
-
-// Parse neighboring category IDs (e.g. W044, E009, P005) inside exclude text for instant jumping
-const excludeTokens = computed(() => {
-  const text = activeCat.value?.exclude || ''
-  if (!text) return []
-  const parts = []
-  const regex = /\b([WEP]\d{3})\b/g
-  let last = 0
-  let m
-  while ((m = regex.exec(text)) !== null) {
-    if (m.index > last) parts.push({ text: text.slice(last, m.index), id: null })
-    const id = m[1]
-    parts.push({ text: id, id: catMap.value.has(id) ? id : null })
-    last = m.index + id.length
-  }
-  if (last < text.length) parts.push({ text: text.slice(last), id: null })
-  return parts
+watch(filteredCategories, list => {
+  if (!list.some(c => c.id === selectedCatId.value)) selectedCatId.value = list[0]?.id || ''
+  if (searchQ.value) collapsedGroups.value.clear()
 })
+const activeCat = computed(() => filteredCategories.value.find(c => c.id === selectedCatId.value))
 
 function toggleGroup(key) {
   const next = new Set(collapsedGroups.value)
   if (next.has(key)) next.delete(key)
   else next.add(key)
   collapsedGroups.value = next
-}
-
-function pickCat(id) {
-  selectedCatId.value = id
-  editing.value = false
-}
-
-function startEdit() {
-  if (!activeCat.value) return
-  editing.value = true
-  editForm.value = {
-    name: activeCat.value.name,
-    definition: activeCat.value.definition,
-    include: activeCat.value.include,
-    exclude: activeCat.value.exclude,
-    status: activeCat.value.status,
-    enabled: activeCat.value.enabled,
-  }
-}
-
-async function saveEdit() {
-  if (!activeCat.value) return
-  saving.value = true
-  error.value = ''
-  try {
-    await props.api(`/workspace/taxonomy/category/${encodeURIComponent(activeCat.value.id)}`, {
-      method: 'PUT',
-      body: JSON.stringify({ version: selectedVersion.value, ...editForm.value }),
-    })
-    editing.value = false
-    notice.value = `已保存知识点 ${activeCat.value.id}（${editForm.value.name}）的修订。`
-    await load(selectedVersion.value)
-  } catch (e) {
-    error.value = e.message || '保存失败'
-  } finally {
-    saving.value = false
-  }
-}
-
-async function setActiveVersion() {
-  try {
-    await props.api('/workspace/taxonomy/active', {
-      method: 'PUT',
-      body: JSON.stringify({ version: selectedVersion.value }),
-    })
-    notice.value = `已将「${selectedVersion.value}」设为系统当前生效分类标准版本。`
-  } catch (e) {
-    error.value = e.message
-  }
 }
 
 async function onImportJson(e) {
@@ -180,19 +119,14 @@ function modPill(m) {
     <section class="card tax-bar">
       <div class="tb-left">
         <span class="tb-title"><BookOpen :size="16" color="#2563eb" /> 当前分类标准版本</span>
-        <InfoTip label="分类体系来源">从作业评语归纳知识点与错误表现，再与课程目标对照。参考 Hua 等（2026）。</InfoTip>
-        <select v-model="selectedVersion" class="select select-sm" @change="load(selectedVersion)">
+        <select v-model="selectedVersion" aria-label="查看分类版本" :disabled="loading" class="select select-sm" @change="load(selectedVersion)">
           <option v-for="v in data?.versions || []" :key="v.version" :value="v.version">{{ v.label }}</option>
         </select>
-        <span v-if="data" class="pill" :class="data.approved ? 'pill-green' : 'pill-amber'">
-          {{ data.approved ? '教师已批准冻结' : 'AI 协调草案 · 待审核' }}
-        </span>
-        <button type="button" class="btn btn-soft btn-sm" @click="setActiveVersion">
-          <ShieldCheck :size="13" /> 设为生效版本
-        </button>
+        <span v-if="data" class="pill" :class="data.fingerprint ? 'pill-green' : 'pill-slate'">{{ data.status_text }}</span>
+        <InfoTip label="版本与统计口径">v1.0 为当前生效标准。历史版本仅供查阅。人数按本课程可识别学生去重，次数按当前采纳来源的明确问题统计，含待核验项。</InfoTip>
       </div>
-      <label class="btn btn-primary btn-sm" style="cursor:pointer">
-        <Upload :size="14" /> {{ uploading ? '导入中…' : '导入已批准分类 JSON' }}
+      <label class="btn btn-sm" style="cursor:pointer">
+        <Upload :size="14" /> {{ uploading ? '导入中…' : '导入历史版本' }}
         <input type="file" accept=".json" @change="onImportJson" hidden />
       </label>
     </section>
@@ -226,7 +160,7 @@ function modPill(m) {
             <Search :size="13" class="search-ico" />
             <input v-model="searchQ" class="input input-sm search-input" placeholder="搜编号、名称、边界词（如 页码/IF）" />
           </div>
-          <div class="card-sub num">匹配 {{ filteredCategories.length }} / {{ data.categories.length }} 项知识点</div>
+          <div class="card-sub num">{{ groupedTree.length }} 个领域 · {{ filteredCategories.length }} 项知识点</div>
         </div>
 
         <div class="tt-list">
@@ -244,7 +178,7 @@ function modPill(m) {
                 type="button"
                 class="tt-item"
                 :class="{ active: selectedCatId === c.id, disabled: !c.enabled }"
-                @click="pickCat(c.id)"
+                @click="selectedCatId = c.id"
               >
                 <span class="ti-id num">{{ c.id }}</span>
                 <span class="ti-name">{{ c.name }}</span>
@@ -267,89 +201,21 @@ function modPill(m) {
                 <div class="td-crumbs">
                   <span class="pill" :class="modPill(activeCat.module)">{{ activeCat.module }}</span>
                   <span class="card-sub">{{ activeCat.group }}</span>
-                  <span class="pill" :class="activeCat.enabled ? 'pill-green' : 'pill-slate'">
-                    {{ activeCat.enabled ? activeCat.status : '已停用' }}
-                  </span>
-                  <span class="pill pill-blue num">当前评语库命中约 {{ activeCat.hit_students }} 名学生</span>
+                  <span v-if="data.fingerprint" class="pill pill-blue num">{{ activeCat.hit_students }} 人 · {{ activeCat.hit_count }} 次</span>
                 </div>
               </div>
             </div>
-            <button v-if="!editing" type="button" class="btn btn-sm" @click="startEdit">
-              <Edit3 :size="14" /> 编辑边界与定义
-            </button>
           </div>
-
-          <!-- Inline Edit Mode -->
-          <div v-if="editing" class="edit-panel">
-            <div class="ep-grid">
-              <div>
-                <label class="f-lbl">知识点名称 *</label>
-                <input v-model="editForm.name" class="input" style="width:100%" />
-              </div>
-              <div>
-                <label class="f-lbl">审核状态标签</label>
-                <input v-model="editForm.status" class="input" style="width:100%" />
-              </div>
-            </div>
-            <div>
-              <label class="f-lbl">标准定义 *</label>
-              <textarea v-model="editForm.definition" class="textarea" rows="2" style="width:100%"></textarea>
-            </div>
-            <div class="ep-grid">
-              <div>
-                <label class="f-lbl">包含情况（适用边界）</label>
-                <textarea v-model="editForm.include" class="textarea" rows="3" style="width:100%"></textarea>
-              </div>
-              <div>
-                <label class="f-lbl">排除与易混边界</label>
-                <textarea v-model="editForm.exclude" class="textarea" rows="3" style="width:100%"></textarea>
-              </div>
-            </div>
-            <label class="ep-check">
-              <input v-model="editForm.enabled" type="checkbox" />
-              <span>启用该知识点参与后续抽取与教学统计</span>
-            </label>
-            <div class="ep-actions">
-              <button type="button" class="btn" @click="editing = false"><X :size="14" /> 取消</button>
-              <button type="button" class="btn btn-primary" :disabled="saving" @click="saveEdit">
-                <Save :size="14" /> {{ saving ? '保存中…' : '保存修订' }}
-              </button>
+          <div class="b-card b-include">
+            <div class="b-head">判定规则</div>
+            <p>{{ activeCat.definition }}</p>
+            <div v-if="activeCat.optional_details?.length" class="td-crumbs details">
+              <span class="card-sub">可选细节</span>
+              <span v-for="d in activeCat.optional_details" :key="d" class="pill pill-blue">{{ d }}</span>
             </div>
           </div>
-
-          <!-- Read Mode: Standard Boundary Cards -->
-          <template v-else>
-            <div class="def-box">
-              <div class="box-lbl">知识点核心定义</div>
-              <p>{{ activeCat.definition || '暂无定义' }}</p>
-            </div>
-
-            <div class="boundary-grid">
-              <div class="b-card b-include">
-                <div class="b-head"><CheckCircle2 :size="15" color="#059669" /> 包含情况（适用范围）</div>
-                <p>{{ activeCat.include || '同核心定义' }}</p>
-              </div>
-              <div class="b-card b-exclude">
-                <div class="b-head"><AlertTriangle :size="15" color="#d97706" /> 排除与易混边界</div>
-                <p>
-                  <template v-if="excludeTokens.length">
-                    <template v-for="(tk, idx) in excludeTokens" :key="idx">
-                      <button v-if="tk.id" type="button" class="code-jump" @click="pickCat(tk.id)">
-                        {{ tk.id }} {{ catMap.get(tk.id)?.name }}
-                      </button>
-                      <span v-else>{{ tk.text }}</span>
-                    </template>
-                  </template>
-                  <span v-else>无特殊排除项</span>
-                </p>
-              </div>
-            </div>
-
-            <div v-if="activeCat.researcher_note" class="note-strip">
-              <b>备注：</b>{{ activeCat.researcher_note }}
-            </div>
-
-            <!-- Real Examples -->
+          <div v-if="activeCat.granularity || activeCat.exclude" class="note-strip">{{ activeCat.granularity || activeCat.exclude }}</div>
+          <template v-if="activeCat">
             <div v-if="activeCat.examples?.length" class="ex-sec">
               <div class="ex-head">
                 <Layers :size="14" color="#2563eb" />
@@ -361,7 +227,7 @@ function modPill(m) {
                     <span class="pill pill-blue num">{{ ex.record_id }}</span>
                     <span class="pill pill-slate">{{ ex.batch || activeCat.module }}</span>
                     <span v-if="ex.source_model" class="card-sub">线索来源：{{ ex.source_model }}</span>
-                    <button type="button" class="link-mini" @click="emit('open-review', ex.record_id)">
+                    <button v-if="data.can_review" type="button" class="link-mini" @click="emit('open-review', ex.record_id)">
                       进入核验台 <ExternalLink :size="11" />
                     </button>
                   </div>
@@ -376,22 +242,15 @@ function modPill(m) {
           </template>
         </div>
 
-        <!-- 7 Standard Error Manifestations Reference -->
-        <section class="card card-pad">
-          <div class="card-head" style="margin-bottom:8px">
-            <h3 class="card-title"><span class="title-dot cyan"></span> 统一错误表现维度（7 类可观察偏差）</h3>
-            <button type="button" class="btn btn-sm" @click="showBehaviors = !showBehaviors">
-              {{ showBehaviors ? '收起' : '展开' }}
-            </button>
+        <section v-if="entries.length" class="card card-pad">
+          <div class="seg-tabs dimension-tabs">
+            <button v-for="[key, label, rows] in dimensions" :key="key" type="button" class="seg-tab" :class="{active: axis === key}" @click="axis = key">{{ label }} {{ rows.length }}</button>
           </div>
-          <div v-if="showBehaviors" class="beh-grid">
-            <div v-for="b in data.behaviors" :key="b.id" class="beh-card">
-              <div class="beh-top">
-                <span class="pill pill-blue num">{{ b.id }}</span>
-                <b>{{ b.name }}</b>
-              </div>
-              <div class="beh-def">{{ b.definition }}</div>
-              <div v-if="b.include" class="beh-tip">可用：{{ b.include }}</div>
+          <div class="beh-grid">
+            <div v-for="b in entries" :key="b.id" class="beh-card">
+              <div class="beh-top"><span class="pill pill-blue num">{{ b.id }}</span><b>{{ b.name || b.title }}</b></div>
+              <div v-if="b.definition || b.include || b.rule" class="beh-def">{{ b.definition || b.include || b.rule }}</div>
+              <details v-if="b.evidence?.length" class="ex-ctx"><summary>原文证据</summary><p v-for="e in b.evidence" :key="e.record_id + ':' + e.start">{{ e.record_id }} · {{ e.quote }}</p></details>
             </div>
           </div>
         </section>
@@ -441,21 +300,14 @@ function modPill(m) {
 .td-name { margin: 0 0 6px; font-size: 18px; font-weight: 800; color: var(--ink); }
 .td-crumbs { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 
-.def-box { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; }
-.box-lbl { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
-.def-box p { margin: 0; font-size: 14px; color: var(--ink); line-height: 1.65; }
-
-.boundary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-.b-card { border-radius: 8px; padding: 12px 14px; border: 1px solid var(--border); }
+.tb-left, .tb-left select { min-width: 0; max-width: 100%; }
+.tb-left select { width: auto; max-width: min(200px, 100%); }
+.details { margin-top: 8px; }
+.dimension-tabs { flex-wrap: wrap; max-width: 100%; margin-bottom: 12px; }
+.b-card { border-radius: 8px; padding: 12px 14px; border: 1px solid var(--border); margin-bottom: 14px; }
 .b-include { border-left: 4px solid var(--green); background: #f6fef9; }
-.b-exclude { border-left: 4px solid var(--amber); background: #fffdf5; }
 .b-head { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
 .b-card p { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.65; }
-.code-jump {
-  display: inline-flex; align-items: center; border: 1px solid #fcd34d; background: #fef3c7;
-  color: #92400e; border-radius: 5px; padding: 0 6px; margin: 0 2px; font-size: 12px; font-weight: 600;
-}
-.code-jump:hover { background: #fde68a; }
 
 .note-strip { padding: 9px 12px; border-radius: 7px; background: #f8fafd; border: 1px solid var(--border); font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
 
@@ -470,11 +322,6 @@ function modPill(m) {
 .ex-ctx summary { cursor: pointer; color: var(--primary); }
 .ex-ctx pre { white-space: pre-wrap; font-family: inherit; background: var(--surface-subtle); padding: 9px 11px; border-radius: 6px; margin: 6px 0 0; color: var(--ink-2); line-height: 1.6; }
 
-.edit-panel { display: flex; flex-direction: column; gap: 12px; }
-.ep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.f-lbl { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); margin-bottom: 4px; }
-.ep-check { display: flex; align-items: center; gap: 7px; font-size: 13px; cursor: pointer; }
-.ep-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
 .beh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
 .beh-card { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; background: var(--surface-subtle); display: flex; flex-direction: column; gap: 5px; }
@@ -487,6 +334,7 @@ function modPill(m) {
   .tax-tree { position: static; max-height: 360px; }
 }
 @media (max-width: 680px) {
-  .boundary-grid, .ep-grid { grid-template-columns: 1fr; }
+  .td-title-row, .ex-top { flex-wrap: wrap; }
+  .beh-grid { grid-template-columns: minmax(0, 1fr); }
 }
 </style>

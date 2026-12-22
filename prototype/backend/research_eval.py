@@ -2,6 +2,10 @@ from __future__ import annotations
 
 from typing import Any
 
+from scipy.optimize import linear_sum_assignment
+
+LABEL_FIELDS = ('knowledge_id', 'manifestation_id', 'issue_status', 'evidence_precision', 'group')
+
 SCHEMA_VERSION = '1.0'
 BOUNDARY_IOU_THRESHOLD = 0.5
 
@@ -19,7 +23,7 @@ def validate_output(comment_id: str, source_text: str, output: dict[str, Any], a
         return {'valid': False, 'items': [], 'issues': issues}
 
     valid_items: list[dict[str, Any]] = []
-    seen: set[tuple[int, int, str | None, str | None]] = set()
+    seen = set()
     for index, item in enumerate(raw_items):
         if not isinstance(item, dict):
             issues.append({'index': index, 'code': 'item_type', 'message': '事项必须是对象。'})
@@ -31,15 +35,19 @@ def validate_output(comment_id: str, source_text: str, output: dict[str, Any], a
                 or start < 0 or end <= start or end > len(source_text)):
             issues.append({'index': index, 'code': 'span_bounds', 'message': '事项区间超出原文或区间无效。'})
             continue
-        if not isinstance(evidence, str) or source_text[start:end] != evidence:
+        if not isinstance(evidence, str) or not evidence.strip() or source_text[start:end] != evidence:
             issues.append({'index': index, 'code': 'span_evidence_mismatch', 'message': '证据文本必须与原文区间逐字一致。'})
             continue
         knowledge_id = item.get('knowledge_id')
-        if knowledge_id is not None and knowledge_id not in allowed_category_ids:
+        if knowledge_id is not None and (not isinstance(knowledge_id, str) or knowledge_id not in allowed_category_ids):
             issues.append({'index': index, 'code': 'unknown_knowledge_id', 'message': '知识点编号不在导入的分类标准中。'})
             continue
         manifestation_id = item.get('manifestation_id')
-        key = (start, end, knowledge_id, manifestation_id)
+        if any(item.get(k) is not None and (not isinstance(item[k], str) or not item[k].strip())
+               for k in (*LABEL_FIELDS, 'deduction_group_id')):
+            issues.append({'index': index, 'code': 'label_type', 'message': '标签和扣分组必须为非空字符串或 null。'})
+            continue
+        key = (start, end, *(item.get(k) for k in LABEL_FIELDS))
         if key in seen:
             issues.append({'index': index, 'code': 'duplicate_item', 'message': '存在完全重复的事项。'})
             continue
@@ -50,6 +58,9 @@ def validate_output(comment_id: str, source_text: str, output: dict[str, Any], a
             'evidence': evidence,
             'knowledge_id': knowledge_id,
             'manifestation_id': manifestation_id,
+            'issue_status': item.get('issue_status'),
+            'evidence_precision': item.get('evidence_precision'),
+            'group': item.get('group'),
             'deduction_group_id': item.get('deduction_group_id'),
             'attributes': item.get('attributes', {}),
         })
@@ -64,25 +75,14 @@ def _iou(left: dict[str, Any], right: dict[str, Any]) -> float:
 
 def _maximum_boundary_pairs(reference: list[dict[str, Any]], predicted: list[dict[str, Any]], threshold: float) -> list[tuple[int, int, float]]:
     """Maximum-cardinality one-to-one interval matching with deterministic tie order."""
-    adjacency: dict[int, list[tuple[int, float]]] = {}
-    for pred_i, pred in enumerate(predicted):
-        edges = [(ref_i, _iou(pred, ref)) for ref_i, ref in enumerate(reference)]
-        adjacency[pred_i] = sorted(((ri, score) for ri, score in edges if score >= threshold), key=lambda pair: (-pair[1], pair[0]))
-    matched_ref: dict[int, int] = {}
-
-    def augment(pred_i: int, seen_refs: set[int]) -> bool:
-        for ref_i, _score in adjacency[pred_i]:
-            if ref_i in seen_refs:
-                continue
-            seen_refs.add(ref_i)
-            if ref_i not in matched_ref or augment(matched_ref[ref_i], seen_refs):
-                matched_ref[ref_i] = pred_i
-                return True
-        return False
-
-    for pred_i in range(len(predicted)):
-        augment(pred_i, set())
-    return [(ri, pi, _iou(reference[ri], predicted[pi])) for ri, pi in sorted(matched_ref.items())]
+    if not reference or not predicted:
+        return []
+    # Maximize pair count first, total overlap second. Never use labels to match.
+    bonus = min(len(reference), len(predicted)) + 1
+    scores = [[_iou(ref, pred) for pred in predicted] for ref in reference]
+    weights = [[bonus + v if v >= threshold else 0 for v in row] for row in scores]
+    left, right = linear_sum_assignment(weights, maximize=True)
+    return [(ri, pi, scores[ri][pi]) for ri, pi in zip(left.tolist(), right.tolist()) if weights[ri][pi]]
 
 
 def _collect_label_values(reference: list[dict[str, Any]], predicted: list[dict[str, Any]], pairs: list[tuple[int, int, float]], field: str) -> dict[str, list[str]]:
@@ -152,14 +152,21 @@ def evaluate_comment(reference_items: list[dict[str, Any]], predicted_items: lis
     precision = tp / (tp + fp) if tp + fp else (1.0 if not fn else 0.0)
     recall = tp / (tp + fn) if tp + fn else (1.0 if not fp else 0.0)
     exact = sum(reference_items[ri]['start'] == predicted_items[pi]['start'] and reference_items[ri]['end'] == predicted_items[pi]['end'] for ri, pi, _ in pairs)
-    labels = {field: _summarize_label_values(_collect_label_values(reference_items, predicted_items, pairs, field)) for field in ('knowledge_id', 'manifestation_id')}
+    labels = {field: _summarize_label_values(_collect_label_values(reference_items, predicted_items, pairs, field)) for field in LABEL_FIELDS}
+    # Group names are local identifiers. Compare membership, including unmatched members.
+    ref_members, pred_members = {}, {}
+    aligned = {pi: ri for ri, pi, _ in pairs}
+    for ri, item in enumerate(reference_items):
+        ref_members.setdefault(item.get('deduction_group_id'), set()).add(ri)
+    for pi, item in enumerate(predicted_items):
+        pred_members.setdefault(item.get('deduction_group_id'), set()).add(aligned.get(pi, -1))
     comparable = agreements = 0
-    for ri, pi, _score in pairs:
-        reference_group = reference_items[ri].get('deduction_group_id')
-        predicted_group = predicted_items[pi].get('deduction_group_id')
-        if reference_group is not None or predicted_group is not None:
+    for ri, pi, _ in pairs:
+        a = reference_items[ri].get('deduction_group_id')
+        b = predicted_items[pi].get('deduction_group_id')
+        if a is not None or b is not None:
             comparable += 1
-            agreements += int(reference_group == predicted_group)
+            agreements += int(a is not None and b is not None and ref_members[a] == pred_members[b])
     return {
         'boundary_iou_threshold': threshold,
         'issue_detection': {'tp': tp, 'fp': fp, 'fn': fn, 'precision': precision, 'recall': recall, 'f1': 2 * precision * recall / (precision + recall) if precision + recall else 0.0},
@@ -171,14 +178,18 @@ def evaluate_comment(reference_items: list[dict[str, Any]], predicted_items: lis
 
 
 def evaluate_dataset(reference_by_comment: dict[str, list[dict[str, Any]]], prediction_by_comment: dict[str, list[dict[str, Any]]], *, threshold: float = BOUNDARY_IOU_THRESHOLD) -> dict[str, Any]:
-    comment_ids = sorted(set(reference_by_comment) | set(prediction_by_comment))
+    if not 0 < threshold <= 1:
+        raise ValueError('边界IoU阈值必须在(0, 1]范围内。')
+    if not reference_by_comment:
+        return {'status': 'technical-validation-only', 'comment_count': 0, 'issue_detection': None, 'labels': {}, 'per_comment': {}}
+    comment_ids = sorted(reference_by_comment)
     per_comment: dict[str, Any] = {}
-    aggregate_label_values = {field: _empty_values() for field in ('knowledge_id', 'manifestation_id')}
+    aggregate_label_values = {field: _empty_values() for field in LABEL_FIELDS}
     for comment_id in comment_ids:
         refs = reference_by_comment.get(comment_id, [])
         preds = prediction_by_comment.get(comment_id, [])
-        pairs = _maximum_boundary_pairs(refs, preds, threshold)
         per_comment[comment_id] = evaluate_comment(refs, preds, threshold=threshold)
+        pairs = [(p['reference_index'], p['prediction_index'], p['boundary_iou']) for p in per_comment[comment_id]['matched_pairs']]
         for field in aggregate_label_values:
             values = _collect_label_values(refs, preds, pairs, field)
             for key in aggregate_label_values[field]:
@@ -186,15 +197,21 @@ def evaluate_dataset(reference_by_comment: dict[str, list[dict[str, Any]]], pred
     tp = sum(item['issue_detection']['tp'] for item in per_comment.values())
     fp = sum(item['issue_detection']['fp'] for item in per_comment.values())
     fn = sum(item['issue_detection']['fn'] for item in per_comment.values())
+    comparable = sum(item['deduction_linkage']['comparable'] for item in per_comment.values())
+    agreements = sum(item['deduction_linkage']['agreements'] for item in per_comment.values())
     precision = tp / (tp + fp) if tp + fp else (1.0 if not fn else 0.0)
     recall = tp / (tp + fn) if tp + fn else (1.0 if not fp else 0.0)
     return {
-        'protocol_version': '1.0-draft',
+        'protocol_version': '1.0-development-iou-max-weight',
+        'unreferenced_ids': sorted(set(prediction_by_comment) - set(reference_by_comment)),
+        'deduction_linkage': {'comparable': comparable, 'agreements': agreements, 'agreement_rate': agreements / comparable if comparable else None},
         'boundary_iou_threshold': threshold,
         'comment_count': len(comment_ids),
-        'issue_detection': {'tp': tp, 'fp': fp, 'fn': fn, 'precision': precision, 'recall': recall, 'micro_f1': 2 * precision * recall / (precision + recall) if precision + recall else 0.0},
+        'issue_detection': {'tp': tp, 'fp': fp, 'fn': fn, 'precision': precision if tp + fp else None,
+                            'recall': recall if tp + fn else None,
+                            'micro_f1': 2 * tp / (2 * tp + fp + fn) if tp + fp + fn else None},
         'labels': {field: _summarize_label_values(values) for field, values in aggregate_label_values.items()},
         'per_comment': per_comment,
-        'status': 'technical-validation-only' if not reference_by_comment else 'requires-protocol-freeze-and-human-reference-audit',
+        'status': 'requires-protocol-freeze-and-human-reference-audit',
     }
 

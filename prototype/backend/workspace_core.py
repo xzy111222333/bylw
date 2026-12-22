@@ -22,8 +22,8 @@ from workspace_store import (
     mask_student_sid,
 )
 
-ROOT = Path(__file__).resolve().parents[2]
-DRAFT_TAXONOMY = ROOT / '研究过程记录' / '07_统一分类标准' / '分类标准草案.json'
+from standard import VERSION
+from workspace_review import project_items
 
 NAME_COL_HINTS = ('姓名', '学生姓名', 'name')
 SID_COL_HINTS = ('学号', '学生编号', '匿名编号', '学生id', 'student', 'id')
@@ -167,12 +167,6 @@ def resolve_or_create_student(
     return anon_code, anon_code, False
 
 
-def _attach_decisions(items: list[dict], decs: dict, source_key: str) -> list[dict]:
-    out = []
-    for it in items:
-        d = decs.get((source_key, it['id']))
-        out.append(dict(it, decision=d) if d else dict(it, decision=None))
-    return out
 
 
 def load_teacher_dataset(
@@ -246,50 +240,32 @@ def load_teacher_dataset(
 
         outputs_by_rec = defaultdict(list)
         for r in db.execute(
-            'SELECT * FROM ws_analysis_outputs WHERE teacher_id=? ORDER BY created_at DESC',
+            'SELECT * FROM ws_analysis_outputs WHERE teacher_id=? ORDER BY created_at DESC, rowid DESC',
             (teacher_id,),
         ).fetchall():
             outputs_by_rec[r['record_id']].append(dict(r))
 
+        snapshots = defaultdict(dict)
+        for row in db.execute('''SELECT * FROM ws_deduction_revisions WHERE id IN (
+                SELECT MAX(id) FROM ws_deduction_revisions WHERE teacher_id=?
+                GROUP BY record_id, source_key, output_id, text_version)''', (teacher_id,)):
+            snapshots[row['record_id']][row['source_key'], row['output_id'], row['text_version']] = row['groups_json']
+
         latest_dec = defaultdict(dict)
-        if teacher_id == DEMO_USER_ID:
-            try:
-                legacy_rows = db.execute(
-                    '''SELECT * FROM teaching_decisions WHERE id IN (
-                        SELECT MAX(id) FROM teaching_decisions
-                        GROUP BY record_id, model, item_id)'''
-                ).fetchall()
-                for r in legacy_rows:
-                    latest_dec[r['record_id']][(r['model'], r['item_id'])] = {
-                        'status': r['status'],
-                        'knowledge': r['knowledge'],
-                        'group': r['group'],
-                        'behavior': r['behavior'],
-                        'deduction_group': '',
-                        'reason': r['reason'],
-                        'operator_name': '教研示范教师',
-                        'created_at': r['created_at'],
-                    }
-            except Exception:
-                pass
+        if teacher_id == DEMO_USER_ID and db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='teaching_decisions'").fetchone():
+            for r in db.execute('''SELECT * FROM teaching_decisions WHERE id IN (
+                    SELECT MAX(id) FROM teaching_decisions GROUP BY record_id, model, item_id)'''):
+                latest_dec[r['record_id']][r['model'], r['item_id']] = dict(
+                    r, group_name=r['group'], operator_name='教研示范教师', legacy_demo=True)
 
         dec_rows = db.execute(
             '''SELECT * FROM ws_item_decisions WHERE id IN (
-                SELECT MAX(id) FROM ws_item_decisions WHERE teacher_id=?
+                SELECT MAX(id) FROM ws_item_decisions WHERE teacher_id=? AND source_key!='manual'
                 GROUP BY record_id, source_key, item_id)''',
             (teacher_id,),
         ).fetchall()
         for r in dec_rows:
-            latest_dec[r['record_id']][(r['source_key'], r['item_id'])] = {
-                'status': r['status'],
-                'knowledge': r['knowledge'],
-                'group': r['group_name'],
-                'behavior': r['behavior'],
-                'deduction_group': r['deduction_group'],
-                'reason': r['reason'],
-                'operator_name': r['operator_name'],
-                'created_at': r['created_at'],
-            }
+            latest_dec[r['record_id']][r['source_key'], r['item_id']] = dict(r)
 
         bookmarks = {
             r['record_id']: r['note']
@@ -336,7 +312,6 @@ def load_teacher_dataset(
             if cid not in class_id_set:
                 continue
             st = rec_states.get(rid)
-            decs = latest_dec.get(rid, {})
             text_val = st['edited_text'] if (st and st.get('edited_text') is not None) else rec['text']
             text_ver = int(st['text_version']) if st else 1
             is_empty = not bool((text_val or '').strip())
@@ -345,12 +320,14 @@ def load_teacher_dataset(
             sources_meta: dict[str, dict] = {}
             for m in MODELS:
                 base_stale = text_ver > 1
-                models_map[m] = _attach_decisions(rec['models'][m], decs, m)
+                models_map[m] = rec['models'][m]
                 sources_meta[m] = {
                     'key': m,
                     'label': source_label(m),
                     'method': m,
                     'is_stale': base_stale,
+                    'taxonomy_version': version,
+                    'projection': 'evidence-rule',
                     'groups': [],
                     'created_at': '',
                 }
@@ -358,10 +335,11 @@ def load_teacher_dataset(
             for out_row in outputs_by_rec.get(rid, []):
                 mkey = out_row['method']
                 if mkey in sources_meta and sources_meta[mkey].get('output_id'):
+                    sources_meta[mkey]['rerun'] = True
                     continue
                 parsed_items = json.loads(out_row['items_json'] or '[]')
                 parsed_groups = json.loads(out_row['groups_json'] or '[]')
-                models_map[mkey] = _attach_decisions(parsed_items, decs, mkey)
+                models_map[mkey] = parsed_items
                 sources_meta[mkey] = {
                     'key': mkey,
                     'label': source_label(mkey),
@@ -424,7 +402,6 @@ def load_teacher_dataset(
             continue
         rid = cr['id']
         st = rec_states.get(rid)
-        decs = latest_dec.get(rid, {})
         text_val = st['edited_text'] if (st and st.get('edited_text') is not None) else cr['comment']
         text_ver = int(st['text_version']) if st else int(cr['text_version'] or 1)
         is_empty = bool(cr['is_empty']) or not bool((text_val or '').strip())
@@ -434,10 +411,11 @@ def load_teacher_dataset(
         for out_row in outputs_by_rec.get(rid, []):
             mkey = out_row['method']
             if mkey in sources_meta:
+                sources_meta[mkey]['rerun'] = True
                 continue
             parsed_items = json.loads(out_row['items_json'] or '[]')
             parsed_groups = json.loads(out_row['groups_json'] or '[]')
-            models_map[mkey] = _attach_decisions(parsed_items, decs, mkey)
+            models_map[mkey] = parsed_items
             sources_meta[mkey] = {
                 'key': mkey,
                 'label': source_label(mkey),
@@ -450,21 +428,25 @@ def load_teacher_dataset(
             }
 
         # Honest migration: legacy custom comments stored rule output under GPT key; re-attribute to keyword-rules.
-        if not sources_meta and cr['models_json']:
+        if cr['models_json'] and cr['models_json'] != '{}':
             legacy_models = json.loads(cr['models_json'] or '{}')
             for mkey, raw_items in legacy_models.items():
-                if not raw_items:
+                if not raw_items and mkey != 'keyword-rules':
                     continue
                 actual_key = (
                     'keyword-rules'
                     if (mkey == 'GPT' and all(str(x.get('id', '')).startswith('L') for x in raw_items))
                     else mkey
                 )
-                models_map[actual_key] = _attach_decisions(raw_items, decs, actual_key)
+                if actual_key in sources_meta:
+                    sources_meta[actual_key]['rerun'] = True
+                    continue
+                models_map[actual_key] = raw_items
                 sources_meta[actual_key] = {
                     'key': actual_key,
                     'label': source_label(actual_key),
                     'method': actual_key,
+                    'taxonomy_version': 'workspace-v2',
                     'is_stale': text_ver > 1,
                     'groups': [],
                     'created_at': cr['created_at'],
@@ -537,6 +519,7 @@ def load_teacher_dataset(
         seen_assign[key] = ca
         assignments.append(ca)
     for r in records:
+        project_items(r, latest_dec.get(r['id'], {}), snapshots.get(r['id'], {}))
         key = (r['class_id'], r['assignment'])
         if key not in seen_assign:
             item = {
@@ -554,7 +537,8 @@ def load_teacher_dataset(
             assignments.append(item)
 
     return {
-        'version': version,
+        'version': VERSION,
+        'source_version': version,
         'courses': courses,
         'active_course_id': active_course_id,
         'classes': classes,
@@ -583,93 +567,44 @@ def record_review_state(rec: dict) -> str:
     if any(s == 'uncertain' for s in statuses):
         return 'uncertain'
     decided = sum(1 for s in statuses if s in ('confirmed', 'excluded'))
-    if rec.get('review_completed') and decided == len(items):
-        return 'verified'
-    if decided == len(items) and items:
+    if decided == len(items) and (items or manuals):
         return 'verified'
     if decided > 0 or manuals or any(s == 'deferred' for s in statuses):
         return 'partial'
     return 'pending'
 
 
-def effective_items(rec: dict, caliber: str = 'predicted') -> tuple[list[dict], bool]:
-    """Return (items, included_in_denominator) under strict statistical calibers."""
+def effective_items(rec: dict, caliber: str = 'predicted', *, include_nonissues=False) -> tuple[list[dict], bool]:
+    """Return projected items and eligibility, even when no eligible issue remains."""
     if rec.get('is_empty'):
         return [], False
-    if rec.get('analysis_status') in ('unanalyzed', 'failed', 'stale'):
+    verified = caliber in ('verified_only', 'confirmed')
+    if verified and record_review_state(rec) != 'verified':
         return [], False
-
-    if caliber in ('verified_only', 'confirmed'):
-        if record_review_state(rec) != 'verified':
+    if caliber.startswith('model:'):
+        src = caliber.split(':', 1)[1]
+    elif caliber in rec['models']:
+        src = caliber
+    else:
+        if rec.get('analysis_status') in ('unanalyzed', 'failed', 'stale'):
             return [], False
         src = rec.get('adopted_source', '')
-        out = []
-        for it in (rec['models'].get(src, []) if src else []):
-            dec = it.get('decision')
-            if dec and dec['status'] == 'confirmed':
-                out.append({
-                    'id': it['id'],
-                    'knowledge': dec['knowledge'],
-                    'group': dec['group'],
-                    'behavior': dec['behavior'],
-                    'evidence': it['evidence'],
-                    'deduction_group': dec.get('deduction_group') or it.get('deduction_group_id') or '',
-                    'status': 'confirmed',
-                    'source': src,
-                })
-        for mi in rec.get('manual_issues', []):
-            out.append({
-                'id': mi['id'],
-                'knowledge': mi['knowledge'],
-                'group': mi['group_name'],
-                'behavior': mi['behavior'],
-                'evidence': mi['evidence'],
-                'deduction_group': mi.get('deduction') or '',
-                'status': 'confirmed',
-                'source': 'manual',
-            })
-        return out, True
-
-    src = rec.get('adopted_source', '')
-    if caliber.startswith('model:'):
-        req = caliber.split(':', 1)[1]
-        if req not in rec['models'] or rec['sources_meta'].get(req, {}).get('is_stale'):
-            return [], False
-        src = req
-    elif caliber in rec['models']:
-        if rec['sources_meta'].get(caliber, {}).get('is_stale'):
-            return [], False
-        src = caliber
-
-    if not src or src not in rec['models']:
+    if not src or src not in rec['models'] or rec['sources_meta'].get(src, {}).get('is_stale'):
         return [], False
-
+    links = {i: group for group in rec.get('deduction_groups', {}).get(src, []) for i in group['item_ids']}
     out = []
-    for it in rec['models'].get(src, []):
-        dec = it.get('decision')
-        if dec and dec['status'] == 'excluded':
-            continue
-        out.append({
-            'id': it['id'],
-            'knowledge': dec['knowledge'] if dec else it['knowledge'],
-            'group': dec['group'] if dec else it['group'],
-            'behavior': dec['behavior'] if dec else it['behavior'],
-            'evidence': it['evidence'],
-            'deduction_group': (dec.get('deduction_group') if dec else '') or it.get('deduction_group_id') or '',
-            'status': dec['status'] if dec else 'pending',
-            'source': src,
-        })
-    for mi in rec.get('manual_issues', []):
-        out.append({
-            'id': mi['id'],
-            'knowledge': mi['knowledge'],
-            'group': mi['group_name'],
-            'behavior': mi['behavior'],
-            'evidence': mi['evidence'],
-            'deduction_group': mi.get('deduction') or '',
-            'status': 'confirmed',
-            'source': 'manual',
-        })
+    for source, items in ((src, rec['models'][src]), ('manual', rec.get('manual_issues', []))):
+        for item in items:
+            fields = item.get('decision') or item
+            status = 'confirmed' if source == 'manual' else fields.get('status', 'pending')
+            if status == 'excluded' or (verified and status != 'confirmed'):
+                continue
+            if not include_nonissues and fields['issue_status'] != 'IS01':
+                continue
+            group = links.get(item['id'], {})
+            out.append(dict(fields, id=item['id'], source=source, status=status,
+                            deduction_group_id=group.get('id'), deduction_group=group.get('id') or '',
+                            deduction_amount=group.get('amount'), deduction_kind=group.get('kind')))
     return out, True
 
 

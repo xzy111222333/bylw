@@ -76,6 +76,11 @@ class BlindTests(unittest.TestCase):
         self.assertEqual(session['planned'], 3)
         self.assertTrue(all(row['coverage'] is None for row in session['rows']))
 
+    def test_legacy_snapshot_cannot_supply_holdout(self):
+        self.group['snapshot']['holdout'] = [dict(text='自填题',module='Word')]
+        options = dict(mode='holdout', axis='knowledge', module='Word')
+        self.assertEqual(self.client.post(self.root,json=options).status_code,400)
+
     def test_external_revision_and_no_reused_questions(self):
         self.group['runs'][0]['revisions'] = [dict(categories=[dict(id='x',name='新版')])]
         for items in ([], ['未设 页码！'], ['新题', '新题。']):

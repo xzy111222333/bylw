@@ -8,6 +8,7 @@ class PrototypeApiTests(unittest.TestCase):
         import app as module
         module.DB_FILE=Path(self.temp.name)/'test.db'; module.TAXONOMY_DIR=Path(self.temp.name)/'taxonomies'
         self.client=app.test_client()
+        self.client.post('/api/auth/login',json={'username':'teacher','password':'teacher123'})
     def tearDown(self):
         import app as module
         module.DB_FILE=self.old_db; module.TAXONOMY_DIR=self.old_tax; self.temp.cleanup()
@@ -25,13 +26,10 @@ class PrototypeApiTests(unittest.TestCase):
         self.assertEqual(len(self.client.get('/api/experiments').get_json()['items']),1)
     def test_complete_preflight_reports_local_executor_and_scoring_blocker_separately(self):
         import app as module
-        taxonomy_dir=Path(self.temp.name)/'taxonomies'
-        taxonomy_dir.mkdir(parents=True,exist_ok=True)
-        (taxonomy_dir/'v1.json').write_text(json.dumps({'version':'v1','approved':True,'categories':[{'id':'C1'}]}),encoding='utf-8')
         old_reference_status=module.get_reference_status
         module.get_reference_status=lambda:{'available':True,'rows':12,'message':'人工参考判断已导入。'}
         try:
-            response=self.client.post('/api/experiments',json={'name':'执行器边界测试','taxonomy_version':'v1','methods':['tfidf-linear-svc'],'split_strategy':'fixed_test','random_seed':42})
+            response=self.client.post('/api/experiments',json={'name':'执行器边界测试','taxonomy_version':'1.0','methods':['tfidf-linear-svc'],'split_strategy':'fixed_test','random_seed':42})
         finally:
             module.get_reference_status=old_reference_status
         self.assertEqual(response.status_code,201)
@@ -44,22 +42,20 @@ class PrototypeApiTests(unittest.TestCase):
         self.assertIn('score_blockers',result['preflight'])
     def test_local_method_run_is_saved_without_formal_score(self):
         import app as module
-        taxonomy_dir=Path(self.temp.name)/'taxonomies'; taxonomy_dir.mkdir(parents=True,exist_ok=True)
-        (taxonomy_dir/'v1.json').write_text(json.dumps({'version':'v1','approved':True,'categories':[{'id':'K_PAGE'},{'id':'K_ALIGN'}]}),encoding='utf-8')
         old_reference_status=module.get_reference_status
         module.get_reference_status=lambda:{'available':False,'rows':0,'message':'尚无人工参考。'}
         try:
-            created=self.client.post('/api/experiments',json={'name':'本地方法运行','taxonomy_version':'v1','methods':['tfidf-linear-svc'],'split_strategy':'fixed_test','random_seed':31})
+            created=self.client.post('/api/experiments',json={'name':'本地方法运行','taxonomy_version':'1.0','methods':['tfidf-linear-svc'],'split_strategy':'fixed_test','random_seed':31})
         finally:
             module.get_reference_status=old_reference_status
         self.assertEqual(created.status_code,201)
         experiment_id=created.get_json()['id']
         payload={
             'training_samples':[
-                {'id':'T1','text':'页码没有设置','label':'K_PAGE'},
-                {'id':'T2','text':'文档缺少页码','label':'K_PAGE'},
-                {'id':'T3','text':'标题没有居中','label':'K_ALIGN'},
-                {'id':'T4','text':'标题位置偏左','label':'K_ALIGN'},
+                {'id':'T1','text':'页码没有设置','label':'KW020'},
+                {'id':'T2','text':'文档缺少页码','label':'KW020'},
+                {'id':'T3','text':'标题字号错误','label':'KW003'},
+                {'id':'T4','text':'字体大小不合适','label':'KW003'},
             ],
             'prediction_samples':[{'id':'P1','text':'未插入页码'}],
             'repeats':2,
@@ -70,6 +66,11 @@ class PrototypeApiTests(unittest.TestCase):
         self.assertEqual(result['status'],'predictions-generated-no-reference-scoring')
         self.assertIsNone(result['score'])
         self.assertEqual(len(self.client.get('/api/experiments/'+experiment_id+'/runs').get_json()['items']),1)
+        other = app.test_client()
+        other.post('/api/auth/register',json={'username':'second_teacher','password':'secret123','display_name':'第二位教师'})
+        self.assertEqual(other.get('/api/experiments').get_json()['items'], [])
+        self.assertEqual(other.get('/api/experiments/'+experiment_id+'/runs').status_code,404)
+        self.assertEqual(other.post('/api/experiments/'+experiment_id+'/run',json=payload).status_code,404)
 
     def test_run_rejects_methods_without_local_executor(self):
         response=self.client.post('/api/experiments/unknown/run',json={})

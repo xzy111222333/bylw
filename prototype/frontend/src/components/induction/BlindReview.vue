@@ -10,7 +10,9 @@ const emit = defineEmits(['summary'])
 const sessions = ref([])
 const sid = ref('')
 const selected = computed(() => sessions.value.find(s => s.session_id === sid.value))
-const mode = ref('external')
+const holdout = computed(() => (props.group.snapshot.partition?.strata || [])
+  .filter(s => props.module === 'all' || s.module === props.module).reduce((n,s) => n + s.holdout, 0))
+const mode = ref(holdout.value ? 'holdout' : 'external')
 const size = ref(Math.min(props.count, 20))
 const input = ref('')
 const version = ref(1)
@@ -26,7 +28,8 @@ const root = `/induction/groups/${encodeURIComponent(props.group.id)}/blind`
 const questions = computed(() => input.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean))
 const status = { fit:'唯一适配', ambiguous:'歧义', unfit:'无法归类', skip:'跳过' }
 const pct = n => n == null ? '—' : `${n}%`
-const source = s => s.mode === 'internal' ? '建类集内评' : '独立新题'
+const source = s => ({ internal:'建类集内评', holdout:'固定留出', external:'独立新题' })[s.mode]
+const questionCount = computed(() => mode.value === 'external' ? questions.value.length : mode.value === 'holdout' ? holdout.value : size.value)
 const post = (path, data) => props.api(root + path, { method:'POST', body:JSON.stringify(data) })
 watch(selected, s => emit('summary', s), { immediate:true })
 
@@ -46,7 +49,7 @@ if (props.group.persisted) run(async () => {
 function create() {
   run(async () => {
     const session = await post('', { axis:props.axis, module:props.module, version:version.value, mode:mode.value,
-      ...(mode.value === 'internal' ? { size:size.value } : { questions:questions.value }) })
+      ...(mode.value === 'internal' ? { size:size.value } : mode.value === 'external' ? { questions:questions.value } : {}) })
     sessions.value.unshift(session)
     sid.value = session.session_id
     newRound.value = false
@@ -80,9 +83,9 @@ function submit(event) {
   })
 }
 function exportTable() {
-  const { mode, size, axis, module, version, rows, reviewers } = selected.value
+  const { mode, size, axis, module, version, rows, reviewers, partition_id, question_hash } = selected.value
   const anonymous = rows.map(({ run_id, route, calls, seconds, ...metrics }, i) => ({ manual:i+1, ...metrics }))
-  downloadJson({ mode, size, axis, module, version, reviewers:reviewers.length, rows:anonymous }, '匿名盲审统计.json')
+  downloadJson({ mode, size, axis, module, version, partition_id, question_hash, reviewers:reviewers.length, rows:anonymous }, '匿名盲审统计.json')
 }
 </script>
 
@@ -112,15 +115,16 @@ function exportTable() {
         <span class="card-sub">{{ participating.map(r => r.route).join('、') || '此版本无完整手册' }}</span>
       </div>
       <div class="line">
+        <label v-if="holdout"><input v-model="mode" type="radio" value="holdout" /> 固定留出 · {{ holdout }} 题</label>
         <label><input v-model="mode" type="radio" value="external" /> 独立新题</label>
         <label><input v-model="mode" type="radio" value="internal" /> 建类集内评</label>
-        <InfoTip label="题源区别">独立新题需来自未参与建类、修订的材料，系统检查文字重合，来源由协调者核实。内评从原候选中随机抽样，不代表泛化效果。</InfoTip>
+        <InfoTip label="题源区别">固定留出使用本分区全部留出问题，不参与建类。内置库仅作历史语料内验证。独立新题由协调者核实来源，内评随机抽取建类问题。</InfoTip>
         <label v-if="mode === 'internal'">抽取 <input v-model.number="size" type="number" min="1" :max="Math.min(count,500)" required /> / {{ count }} 题</label>
       </div>
       <textarea v-if="mode === 'external'" v-model="input" required rows="5" placeholder="粘贴本模块未参与建类的脱敏问题，每行一题（最多 500 题）" aria-label="独立新题"></textarea>
       <div class="line">
-        <button type="submit" class="btn btn-primary btn-sm" :disabled="busy || !participating.length || (mode === 'external' ? !questions.length : !count)">冻结手册与题目</button>
-        <span class="card-sub">每人 {{ (mode === 'external' ? questions.length : size) * participating.length }} 条判断</span>
+        <button type="submit" class="btn btn-primary btn-sm" :disabled="busy || !participating.length || !questionCount">冻结手册与题目</button>
+        <span class="card-sub">每人 {{ questionCount * participating.length }} 条判断</span>
       </div>
     </form>
     <template v-else>

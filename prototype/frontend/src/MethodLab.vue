@@ -178,9 +178,9 @@ function showJson(event, data) {
         <div class="launch">
           <label v-if="selectedRemote.length" class="consent">
             <input id="lab-consent" v-model="consent" type="checkbox">
-            <span>我同意将所选合成输入与课程定义发送给外部服务并承担费用。<br>{{ selectedRemote.length }} 种外部方法 × {{ ids.length }} 条输入，实际费用未知，以服务商账单为准。</span>
+            <span>云端抽取 · {{ selectedRemote.length }} 种方法 × {{ ids.length }} 条</span>
           </label>
-          <span v-else><ShieldCheck :size="20" /> 仅在本地分析，不调用付费接口</span>
+          <span v-else><ShieldCheck :size="20" /> 本地分析</span>
           <button id="lab-run" :disabled="!canRun" @click="displayRun()"><Play :size="18" />运行实验</button>
         </div>
       </fieldset>

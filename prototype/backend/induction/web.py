@@ -17,7 +17,8 @@ from werkzeug.exceptions import HTTPException
 
 from auth import require_teacher
 from lab_remote import HOST, MODEL, get_key, send
-from . import blind
+from . import blind, study
+from .partition import partition, restrict
 from .file import METHOD, process, scopes
 from .handbook import export
 from .ingest import load
@@ -46,7 +47,7 @@ def _config(body, axis):
     naming = body.get('model_naming') is True
     remote = naming or any(r[0] in 'CD' for r in routes)
     if remote and body.get('consent') is not True:
-        abort(400, '未确认外发，未执行')
+        abort(400, '请启用云端建类')
     params = body.get('params', {})
     if not isinstance(params, dict):
         abort(400, '参数格式不正确')
@@ -68,8 +69,10 @@ def _snapshot(source):
     axis = request.form.get('axis', 'both')
     if module not in ('all', 'Word', 'Excel', 'PPT') or axis not in ('both', 'knowledge', 'behavior'):
         abort(400, '未知模块或维度')
-    if request.form.get('split', 'all') != 'all':
-        abort(400, '当前输入未冻结分区')
+    split = request.form.get('split', 'all')
+    if split not in ('all', 'fixed'):
+        abort(400, '未知分区')
+    manifest, holdout = None, []
     try:
         limit = _integer(int(request.form.get('limit') or 0), 0, 20000, '抽样上限')
         upload = request.files.get('file')
@@ -91,16 +94,15 @@ def _snapshot(source):
                             module=None if module == 'all' else module)
     except (ValueError, csv.Error, BadZipFile, KeyError, ParseError, OSError) as exc:
         abort(400, f'无法读取评语：{exc}')
-    if module != 'all':
-        snap['units'] = [u for u in snap['units'] if u['module'] == module]
-        ids = {u['record_id'] for u in snap['units']}
-        for key in ('records', 'meta'):
-            snap[key] = {rid: v for rid, v in snap[key].items() if rid in ids}
-        linked = {u['deduction_group'] for u in snap['units']}
-        snap['deductions'] = {k: v for k, v in snap['deductions'].items() if k in linked}
-        snap['counts'].update(records=len(ids), files=len({u['file_id'] for u in snap['units']}),
-                              units=len(snap['units']), deductions=len(snap['deductions']),
-                              duplicates=len(ids)-len(set(snap['records'].values())))
+    if split == 'fixed':
+        if limit:
+            abort(400, '固定分区不支持截取前 N 项')
+        try:
+            manifest, holdout = partition(snap, module)
+        except ValueError as exc:
+            abort(400, str(exc))
+    elif module != 'all':
+        restrict(snap, [u for u in snap['units'] if u['module'] == module])
     candidates = [u for u in snap['units'] if u['status'] == 'candidate']
     if limit and len(candidates) > limit:
         for unit in candidates[limit:]:
@@ -109,7 +111,9 @@ def _snapshot(source):
         snap['counts']['unsampled'] = len(candidates)-limit
     for status, key in [('candidate', 'candidates'), ('review', 'review'), ('excluded', 'excluded')]:
         snap['counts'][key] = sum(u['status'] == status for u in snap['units'])
-    return snap, dict(axis=axis, module=module, limit=limit, source='upload' if upload is not None else 'library')
+    info = dict(axis=axis, module=module, limit=limit, split=split, source='upload' if upload is not None else 'library',
+                partition_id=manifest['fingerprint'] if manifest else None)
+    return snap, info, manifest, holdout
 
 
 def _summary(run, i):
@@ -190,19 +194,22 @@ def induction_api(db_session, storage, source):
             run['run_id'] = f'r{i}'
             revisions = folder / f'revisions-{i}.json'
             run['revisions'] = read(revisions) if revisions.exists() else []
+        if meta.get('partition_id'):
+            data['snapshot']['partition'] = read(folder/'partition.json')
         return folder, {**meta, 'group_id':gid, 'snapshot':data['snapshot'], 'runs':data['runs']}
 
     blind.register(bp, owned)
 
     @bp.post('/preview')
     def preview():
-        snap, info = _snapshot(source())
+        snap, info, manifest, holdout = _snapshot(source())
         token = uuid4().hex
         for path in g.induction.glob('preview-*.json'):
             if path.exists() and time.time() - path.stat().st_mtime > 3600:
                 path.unlink(missing_ok=True)
-        write(g.induction/f'preview-{token}.json', dict(snapshot=snap, info=info))
-        return jsonify(preview_id=token, counts=snap['counts'], warnings=snap['warnings'],
+        write(g.induction/f'preview-{token}.json', dict(snapshot=snap, info=info, partition=manifest, holdout=holdout))
+        report = {k:manifest[k] for k in ('fingerprint','strata','build','holdout','duplicates','overlap')} if manifest else None
+        return jsonify(preview_id=token, counts=snap['counts'], warnings=snap['warnings'], partition=report,
                        units=[u for u in snap['units'] if u['status']=='candidate'][:100],
                        scopes=[dict(axis=a,module=m,count=len(u)) for a,m,u in scopes(snap, info['axis'])],
                        model=MODEL, host=HOST, remote_ready=bool(get_key()))
@@ -222,23 +229,40 @@ def induction_api(db_session, storage, source):
             key = get_key() if config['model'] != 'offline' else None
             if config['model'] != 'offline' and not key:
                 abort(409, '研究模型未配置')
-            runs = []
-            for i, (axis, module, units) in enumerate(scopes(snap, config['axis'])):
-                for route in config['routes']:
-                    runs.append(dict(run_id=f'r{len(runs)}', route=route, axis=axis, module=module, method=METHOD[route],
-                                     state='queued', error='', calls=0, seconds=0, totalUnits=len(units)))
-            if not runs:
+            repeats = _integer(data.get('repeats', 1), 1, 5, '重复次数')
+            ablations = data.get('compare_ablations', False)
+            if type(ablations) is not bool or (ablations and ('D1' not in config['routes'] or config['ablation'] != 'none')):
+                abort(400, '消融对照须选 D1 完整流程')
+            sizes = [(a,m,len(u)) for a,m,u in scopes(snap, config['axis'])]
+            if not sizes:
                 abort(400, '当前范围没有候选问题')
-            gid = uuid4().hex
-            folder = g.induction/gid
-            folder.mkdir()
-            meta = dict(id=gid, name=str(data.get('name') or '建类实验')[:100], created_at=_now(), status='queued',
-                        counts=snap['counts'], config=config, runs=runs, **info)
-            write(folder/'index.json', meta)
+            series = uuid4().hex
+            name = str(data.get('name') or '建类实验')[:100]
+            jobs = []
+            for repeat, trial in study.trials(config, repeats, ablations):
+                runs = []
+                for axis, module, size in sizes:
+                    for route in trial['routes']:
+                        runs.append(dict(run_id=f'r{len(runs)}', route=route, axis=axis, module=module, method=METHOD[route],
+                                         state='queued', error='', calls=0, seconds=0, totalUnits=size))
+                gid = uuid4().hex
+                folder = g.induction/gid
+                folder.mkdir()
+                label = name + (f' · 第 {repeat} 次' if repeats > 1 else '')
+                if 'D1' in trial['routes']:
+                    label += ' · ' + dict(none='D1 完整', no_abstract='去抽象', no_cluster='去聚类', no_revision='去修订')[trial['ablation']]
+                meta = dict(id=gid, name=label, created_at=_now(), status='queued', series=series, repeat=repeat,
+                            repeats=repeats, compare_ablations=ablations, counts=snap['counts'], config=trial, runs=runs, **info)
+                if info.get('partition_id'):
+                    write(folder/'partition.json', preview['partition'])
+                    write(folder/'holdout.json', preview['holdout'])
+                write(folder/'index.json', meta)
+                jobs.append((folder, meta))
             path.unlink()
-            _ACTIVE.add(folder)
-            _POOL.submit(_execute, folder, meta, snap, key)
-        return jsonify(id=gid), 202
+            for folder, meta in jobs:
+                _ACTIVE.add(folder)
+                _POOL.submit(_execute, folder, meta, snap, key)
+        return jsonify(id=jobs[0][1]['id'], ids=[m['id'] for _,m in jobs]), 202
 
     @bp.get('/groups')
     def history():
@@ -249,6 +273,16 @@ def induction_api(db_session, storage, source):
     @bp.get('/groups/<gid>')
     def detail(gid):
         return jsonify(owned(gid)[1])
+
+    @bp.get('/groups/<gid>/study')
+    def comparisons(gid):
+        folder = locate(gid)
+        meta = _index(folder)
+        if not meta.get('config') or meta['status'] in ('queued', 'running') or meta.get('error'):
+            abort(409, '请选择已结束的本机实验')
+        with _LOCK:
+            indexes = [_index(p.parent) for p in g.induction.glob('*/index.json')]
+        return jsonify(study.compare(folder, meta, request.args.get('axis'), request.args.get('module'), indexes))
 
     @bp.post('/groups/<gid>/cancel')
     def cancel(gid):
@@ -280,6 +314,8 @@ def induction_api(db_session, storage, source):
     def import_group():
         payload = request.get_json()
         snap, runs = validate_import(payload)
+        snap.pop('partition', None)
+        snap.pop('holdout', None)
         gid = uuid4().hex
         folder = g.induction/gid
         try:
