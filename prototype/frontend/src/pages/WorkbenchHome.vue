@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import {
-  FileText, Table2, Presentation, ClipboardCheck, Upload, Sparkles,
+  FileText, Table2, Presentation, ClipboardCheck, Upload, ClipboardList,
   BarChart3, GitCompare, BookOpen, FlaskConical, ArrowRight, ChevronRight,
   Layers, Users, CheckCircle2, AlertTriangle, Calendar
 } from 'lucide-vue-next'
@@ -113,7 +113,7 @@ const maxBatchItems = computed(() => {
 const quickTools = [
   { label: '导入表格', icon: Upload, tone: 't-blue', action: () => emit('open-import') },
   { label: '抽取核验', icon: ClipboardCheck, tone: 't-violet', action: () => emit('navigate', { page: 'review' }) },
-  { label: '讲评备课单', icon: Sparkles, tone: 't-amber', action: () => emit('open-prep', { scopeLabel: `${data.value?.course_name || '当前课程'} · 全部模块`, weakPoints: data.value?.rankings?.ALL || [] }) },
+  { label: '讲评备课单', icon: ClipboardList, tone: 't-amber', action: () => emit('open-prep', { scopeLabel: `${data.value?.course_name || '当前课程'} · 全部模块`, weakPoints: data.value?.rankings?.ALL || [] }) },
   { label: '跨班对比', icon: GitCompare, tone: 't-cyan', action: () => emit('navigate', { page: 'diagnostics' }) },
   { label: '知识点库', icon: BookOpen, tone: 't-green', action: () => emit('navigate', { page: 'taxonomy' }) },
   { label: '方法实验台', icon: FlaskConical, tone: 't-orange', action: () => emit('navigate', { page: 'lab' }) },
@@ -174,7 +174,7 @@ function modBarColor(m) {
               <Upload :size="15" /> 导入评语表格
             </button>
             <button class="btn btn-soft" :disabled="emptyWorkspace" @click="emit('open-prep', { scopeLabel: `${data.course_name || '当前课程'} · 全部模块`, weakPoints: data.rankings?.ALL || [] })">
-              <Sparkles :size="15" /> 生成讲评备课单
+              <ClipboardList :size="15" /> 生成讲评备课单
             </button>
             <button class="btn" @click="emit('navigate', { page: 'diagnostics' })">
               <BarChart3 :size="15" /> 进入诊断看板

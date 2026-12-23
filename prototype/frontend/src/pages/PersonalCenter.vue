@@ -3,11 +3,12 @@ import { computed, onMounted, ref, watch } from 'vue'
 import {
   BookOpen, Calendar, Clock, Plus, Edit3, CheckCircle2, Archive, ArrowLeft,
   FileText, Download, Printer, ShieldCheck, KeyRound, UserRound, LogOut,
-  Search, Layers, Sparkles, Check, X
+  Search, Layers, ClipboardList, Check, X
 } from 'lucide-vue-next'
 import {
   formatDateTime, getCourseMeta, saveCourseMeta, getUserPrefs, saveUserPrefs
 } from '../utils/format'
+import { buildLessonPrepMarkdown, printLessonPrep } from '../utils/lessonPrep'
 
 const props = defineProps({
   api: { type: Function, required: true },
@@ -183,37 +184,24 @@ const filteredPreps = computed(() => {
   )
 })
 
-function buildSnapshotMarkdown(snap) {
-  const pts = snap.snapshot?.weak_points || []
-  const cases = snap.snapshot?.cases || []
-  const lines = [
-    `# ${snap.title}`,
-    '',
-    `- **诊断范围**：${snap.scope_label || '当前范围'}`,
-    `- **统计口径**：${snap.caliber_label || '模型预测'}`,
-    `- **存档时间**：${formatDateTime(snap.created_at)}`,
-    snap.teacher_note ? `- **备课说明**：${snap.teacher_note}` : '',
-    '',
-    '## 一、重点补讲知识点',
-    '',
-    '| 序号 | 模块 | 知识点 | 涉及学生 | 涉及比例 |',
-    '| --- | --- | --- | ---: | ---: |',
-  ].filter(Boolean)
-  pts.forEach((p, idx) => {
-    lines.push(`| ${idx + 1} | ${p.module || '—'} | ${p.knowledge} | ${p.students} 人 | ${p.rate}% |`)
-  })
-  if (!pts.length) lines.push('| - | - | 无记录 | - | - |')
-  if (cases.length) {
-    lines.push('', '## 二、脱敏典型案例', '')
-    cases.forEach((c, idx) => {
-      lines.push(`### 案例 ${idx + 1}：${c.record_id || ''}`, `> ${String(c.text || '').replace(/\n/g, '\n> ')}`, '')
-    })
+function snapshotToPayload(snap) {
+  return {
+    title: snap.title,
+    scopeLabel: snap.scope_label || '当前范围',
+    caliberLabel: snap.caliber_label || '模型预测',
+    versionLabel: snap.snapshot?.taxonomy_version ? `v${snap.snapshot.taxonomy_version}` : '',
+    scopeNote: snap.snapshot?.denominator_note || '',
+    teacherNote: snap.teacher_note || '',
+    generatedAt: snap.created_at,
+    items: snap.snapshot?.weak_points || [],
+    cases: snap.snapshot?.cases || [],
+    repeatStudents: snap.snapshot?.repeat_students || [],
+    script: snap.snapshot?.script || null,
   }
-  return lines.join('\n')
 }
 
 function downloadPrepMarkdown(snap) {
-  const blob = new Blob(['\uFEFF' + buildSnapshotMarkdown(snap)], { type: 'text/markdown;charset=utf-8' })
+  const blob = new Blob(['\uFEFF' + buildLessonPrepMarkdown(snapshotToPayload(snap))], { type: 'text/markdown;charset=utf-8' })
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
@@ -223,21 +211,7 @@ function downloadPrepMarkdown(snap) {
 }
 
 function printPrepSnapshot(snap) {
-  const win = window.open('', '_blank', 'width=900,height=720')
-  if (!win) return
-  const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-  const pts = snap.snapshot?.weak_points || []
-  const cases = snap.snapshot?.cases || []
-  const rowsHtml = pts.map((w, i) =>
-    `<tr><td>${i + 1}</td><td>${esc(w.module)}</td><td><b>${esc(w.knowledge)}</b></td><td>${w.students} 人</td><td>${w.rate}%</td></tr>`
-  ).join('')
-  const casesHtml = cases.map((c, i) =>
-    `<div style="border:1px solid #dbe4f0;border-radius:8px;padding:10px 12px;margin-bottom:10px;"><b>案例 ${i + 1} · ${esc(c.record_id)}</b><pre style="white-space:pre-wrap;font-family:inherit;margin:6px 0 0;color:#334155;">${esc(c.text)}</pre></div>`
-  ).join('')
-  win.document.write(`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>${esc(snap.title)}</title><style>body{font-family:"Microsoft YaHei UI",sans-serif;padding:28px;color:#0f172a;line-height:1.6}table{width:100%;border-collapse:collapse;margin:12px 0 20px}th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left}th{background:#f1f5f9}</style></head><body><h2>${esc(snap.title)}</h2><p style="color:#475569">${esc(snap.scope_label)} ｜ ${esc(snap.caliber_label)} ｜ ${esc(formatDateTime(snap.created_at))}</p><p>${esc(snap.teacher_note)}</p><h3>一、重点补讲知识点</h3><table><thead><tr><th>#</th><th>模块</th><th>知识点</th><th>涉及学生</th><th>涉及比例</th></tr></thead><tbody>${rowsHtml || '<tr><td colspan="5">暂无记录</td></tr>'}</tbody></table><h3>二、脱敏典型评语案例</h3>${casesHtml || '<p>暂无收藏案例。</p>'}</body></html>`)
-  win.document.close()
-  win.focus()
-  win.print()
+  printLessonPrep(snapshotToPayload(snap))
 }
 
 // ==================== PROFILE & PASSWORD ====================
@@ -495,7 +469,7 @@ onMounted(() => {
       <section class="card card-pad">
         <div class="card-head">
           <div>
-            <h2 class="card-title"><Sparkles :size="16" color="#2563eb" /> 已保存讲评备课单档案</h2>
+            <h2 class="card-title"><ClipboardList :size="16" color="#2563eb" /> 已保存讲评备课单档案</h2>
           </div>
           <div class="prep-toolbar">
             <div class="seg-tabs">

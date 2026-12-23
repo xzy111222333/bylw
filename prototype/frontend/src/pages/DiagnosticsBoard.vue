@@ -2,7 +2,7 @@
 import InfoTip from '../components/InfoTip.vue'
 import { computed, onMounted, ref, watch } from 'vue'
 import {
-  Filter, RotateCcw, Sparkles, Star, Users, FileText, AlertCircle,
+  Filter, RotateCcw, ClipboardList, Star, Users, FileText, AlertCircle,
   CheckCircle2, ExternalLink, TrendingUp, BookOpen, GitCompare
 } from 'lucide-vue-next'
 import EChartBox from '../components/EChartBox.vue'
@@ -456,9 +456,9 @@ async function toggleBookmark(recordId) {
         type="button"
         class="btn btn-primary btn-sm"
         :disabled="loading || !!error"
-        @click="emit('open-prep', { scopeLabel, weakPoints: data?.weak_points || [], caliber })"
+        @click="emit('open-prep', { scopeLabel, weakPoints: data?.weak_points || [], caliber, filters: { class_id: classId, module: moduleFilter, assignment } })"
       >
-        <Sparkles :size="14" /> 生成下节课讲评单
+        <ClipboardList :size="14" /> 生成下节课讲评单
       </button>
     </section>
 
@@ -779,11 +779,11 @@ async function toggleBookmark(recordId) {
           </div>
           <button
             type="button"
-            class="bf-btn"
+            class="btn btn-primary bf-btn"
             :disabled="loading"
-            @click="emit('open-prep', { scopeLabel, weakPoints: data.weak_points, caliber })"
+            @click="emit('open-prep', { scopeLabel, weakPoints: data.weak_points, caliber, filters: { class_id: classId, module: moduleFilter, assignment } })"
           >
-            <Sparkles :size="14" /> 一键生成课堂讲评备课单
+            <ClipboardList :size="14" /> 生成课堂讲评备课单
           </button>
         </section>
 
@@ -955,22 +955,17 @@ async function toggleBookmark(recordId) {
 
 /* Right Rail */
 .blue-focus-card {
-  border-radius: var(--radius); padding: 16px 18px; color: #fff;
-  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22);
+  border-radius: var(--radius); padding: 16px 18px; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--border);
+  border-top: 3px solid var(--primary); box-shadow: var(--shadow-sm);
   display: flex; flex-direction: column; gap: 10px;
 }
 .bf-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
-.bf-badge { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); }
-.bf-scope { font-size: 11.5px; opacity: 0.88; }
-.bf-kp { font-size: 19px; font-weight: 800; line-height: 1.3; }
-.bf-sub { font-size: 12.5px; opacity: 0.92; margin-top: 3px; }
-.bf-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  height: 34px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.16); color: #fff; font-size: 12.5px; font-weight: 600;
-}
-.bf-btn:hover { background: rgba(255, 255, 255, 0.26); }
+.bf-badge { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--primary-soft); color: var(--primary); }
+.bf-scope { font-size: 11.5px; color: var(--muted); }
+.bf-kp { font-size: 19px; font-weight: 800; line-height: 1.3; color: var(--ink); }
+.bf-sub { font-size: 12.5px; color: var(--ink-2); margin-top: 3px; }
+.bf-btn { width: 100%; height: 36px; font-size: 13px; font-weight: 600; }
 
 .alert-list { display: flex; flex-direction: column; gap: 6px; }
 .alert-row {
