@@ -26,6 +26,22 @@ excel3-查找-排序-筛选-周四.xlsx
 周四-word3_全班批改.xlsx
 周四_长文档排版_全班批改.xlsx
 
+# 本地演示数据库包含教师账户、测试导入和人工修订记录
+prototype/data/*.db
+prototype/data/*.db-shm
+prototype/data/*.db-wal
+
+# 学生标识映射和独立评审者填写的答案，不进入公开仓库
+**/04_学生关联.csv
+双人独立试标_v0.5_答卷/
+独立模拟答卷_仅两份/
+研究过程记录/**/独立试标_*_*.json
+
+# Word documents are private history until explicitly staged for publication
+开题报告与文献综述有关草稿/
+
+# Browser verification captures contain demo records and are local artifacts
+研究过程记录/07_研究系统原型规划/assets/verification-*/
 # 模型调用流式日志、单条原答缓存与运行锁
 研究过程记录/**/events_*.jsonl
 研究过程记录/**/stream_events_*.jsonl

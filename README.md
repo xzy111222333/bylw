@@ -138,6 +138,30 @@ Set-Location ..\..
 
 修改后选择相关模块检查，避免为了状态确认重跑全库或外部模型。
 
+## 本地启动与公开仓库边界
+
+本地网页使用浏览器访问 `http://127.0.0.1:5173/`，Flask API 监听 `http://127.0.0.1:5000/`。从项目根目录执行 `\.venv\Scripts\python.exe prototype\run-local.py`，停止时按 Ctrl+C。启动器只绑定回环地址，适合本机预览。
+
+演示账户为 `teacher`，默认密码 `teacher123`，仅供本机演示。不要部署到公网或复用在云服务器。公开仓库只放代码、必要的脱敏研究材料和运行文档。不要提交 `prototype/data/*.db`、学生原始作业、关联映射、已填写独立答卷、凭据或 `.env` 文件。公开仓库不是数据库备份。
+
+浏览器 E2E 只允许连接隔离 API 和空白 SQLite 数据库。先在项目根目录启动测试 API，再启动 Vite，最后执行 E2E。
+
+```powershell
+$testDb = Join-Path $env:TEMP 'jyt-e2e-research.db'
+$env:HOST = '127.0.0.1'
+$env:PORT = '5190'
+$env:PROTOTYPE_WEB_PORT = '5190'
+$env:PROTOTYPE_DB_FILE = $testDb
+$env:VITE_API_BASE = 'http://127.0.0.1:5190/api'
+Start-Process -PassThru -NoNewWindow -FilePath '.\.venv\Scripts\python.exe' -ArgumentList 'prototype\backend\app.py'
+$env:TEST_API_PORT = '5190'
+$env:TEST_WEB_URL = 'http://127.0.0.1:5173/'
+Set-Location .\prototype\frontend
+npm run test:e2e
+```
+
+测试用隔离数据库副本和独立账户，测试写入不会落到正式本地数据库。数据库路径必须是绝对路径，且不能指向 `prototype/data/research.db`。检查完成后停止单独启动的进程。
+
 ```powershell
 # 从项目根目录运行相关后端测试，替换为本次修改涉及的模块
 $env:PYTHONPATH = "prototype/backend"

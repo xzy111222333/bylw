@@ -27,6 +27,11 @@ async function main() {
 
     const testApiPort = process.env.TEST_API_PORT
     const apiBase = process.env.VITE_API_BASE || 'http://127.0.0.1:5000/api'
+    const testDb = process.env.PROTOTYPE_DB_FILE || ''
+    const localDb = path.resolve(process.cwd(), '..', 'data', 'research.db')
+    if (!testApiPort || !testDb || !path.isAbsolute(testDb) || path.resolve(testDb) === localDb) {
+      throw new Error('E2E 测试必须通过 TEST_API_PORT 和绝对路径 PROTOTYPE_DB_FILE 指定隔离环境。')
+    }
     if (testApiPort) {
       await page.route(`${apiBase}/**`, route => {
         const url = new URL(route.request().url())
@@ -101,7 +106,7 @@ async function main() {
 
     // Page 4: 抽取核验台
     await page.locator('.sidebar-nav').getByRole('button', { name: '抽取核验台' }).click()
-    await page.getByText('智能待审队列').waitFor()
+    await page.getByText(/需关注 \d+ 条/).waitFor()
     await page.locator('.issue-card').first().waitFor()
     await page.locator('.issue-card .ic-actions button', { hasText: '确认' }).first().click()
     const editor = page.locator('.ic-editor')
