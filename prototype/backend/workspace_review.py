@@ -99,7 +99,7 @@ def project_items(rec, decisions, snapshots):
             if meta.get('projection') == 'evidence-rule':
                 item = project_observation(raw, module, origin, rec['text'])
             else:
-                item = normalize_item(raw, module, origin)
+                item = normalize_item(raw, raw.get('module') or module, origin)
             item['decision'] = None
             decision = decisions.get((source, item['id']))
             if decision and matches_run(decision, meta, rec['text_version']):

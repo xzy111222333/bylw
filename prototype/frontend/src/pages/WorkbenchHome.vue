@@ -69,13 +69,8 @@ const avgIssuesPerComment = computed(() => {
   const i = Number(kpis.value.issues || 0)
   return c ? (i / c).toFixed(1) : '0.0'
 })
-const pendingReviewRecords = computed(() => Math.max(0, Number(kpis.value.comments || 0) - Number(verifiedRecords.value || 0)))
-const reviewCardMeta = computed(() => {
-  if (kpis.value.high_disagree_count != null && kpis.value.bookmarked_count != null) {
-    return `${kpis.value.high_disagree_count} 条高分歧 · ${kpis.value.bookmarked_count} 条收藏`
-  }
-  return `${pendingReviewRecords.value} 条待核验 · ${analyzedRecords.value} 条已分析`
-})
+const pendingReviewRecords = computed(() => Number(kpis.value.attention_records || 0))
+const reviewCardMeta = computed(() => `${pendingReviewRecords.value} 条需处理 · ${analyzedRecords.value} 条已分析`)
 
 const activeRanking = computed(() => data.value?.rankings?.[rankTab.value] || [])
 
@@ -231,11 +226,11 @@ function modBarColor(m) {
               <span class="mod-icon"><ClipboardCheck :size="19" /></span>
               <span class="mod-arrow"><ChevronRight :size="16" /></span>
             </div>
-            <div class="mod-name">待核验评语</div>
+            <div class="mod-name">异常核验</div>
             <div class="mod-meta num">{{ reviewCardMeta }}</div>
             <div class="mod-top-kp">
-              <span>已核验：</span>
-              <b class="num" style="flex:none">{{ kpis.verified_rate == null ? '—' : kpis.verified_rate + '%' }}</b>
+              <span>人工已核验：</span>
+              <b class="num" style="flex:none">{{ verifiedRecords }} 条</b>
             </div>
           </button>
         </section>

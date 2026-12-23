@@ -23,6 +23,7 @@ from workspace_exec import (
 from workspace_store import init_workspace_schema
 
 from standard import VERSION, draft, release
+from review_attention import attention
 ALLOWED_MODULES = {'Word', 'Excel', 'PPT'}
 
 
@@ -325,6 +326,7 @@ def workspace_api(load_comments, comments_path, db_session, taxonomy_dir_fn, get
         course = next((c for c in data['courses'] if c['id'] == data['active_course_id']), None)
         result = aggregate(records, 'predicted')
         stats = result['stats']
+        stats['attention_records'] = sum(bool(attention(rec)) for rec in records)
         queue = {'pending': [], 'failed': []}
         for rec in records:
             status = rec['analysis_status']
@@ -749,7 +751,10 @@ def workspace_api(load_comments, comments_path, db_session, taxonomy_dir_fn, get
                     if state and int(state['text_version']) != version:
                         raise ValueError('评语已修改，请重新分析。')
                     oid = save_output(db, rid, job_id, method, version, items, groups, meta, now)
-                    if not state or not state['adopted_source'] or state['adopted_source'] == method:
+                    has_manual_work = bool(rec.get('manual_issues') or rec.get('review_completed') or any(
+                        item.get('decision') for source_items in rec['models'].values() for item in source_items))
+                    if (not state or not state['adopted_source'] or state['adopted_source'] == method
+                            or method == 'llm-review' and not has_manual_work):
                         save_state(db, rid, adopted_source=method, review_completed=0,
                                    review_completed_by='', review_completed_at='')
                     db.execute(
@@ -890,15 +895,19 @@ def workspace_api(load_comments, comments_path, db_session, taxonomy_dir_fn, get
             if module and r['module']!=module: continue
             if request.args.get('state','').strip() and state!=request.args['state'].strip(): continue
             if q and not any(q in str(v or '').casefold() for v in (r['id'],r['student'],r['assignment'],r['text'])): continue
-            counts={k:len(v) for k,v in r['models'].items()}; items.append({'id':r['id'],'student':r['student'],'module':r['module'],'assignment':r['assignment'],'review_state':state,'analysis_status':r['analysis_status'],'adopted_source':r['adopted_source'],'adopted_source_label':r['adopted_source_label'],'disagreement':sum(counts.values())-min(counts.values()) if counts else 0,'bookmarked':r['bookmarked'],'counts':counts,'manual_count':len(r['manual_issues']),'excerpt':r['text'][:52]})
+            flags = attention(r)
+            if request.args.get('scope', 'attention') == 'attention' and not flags:
+                continue
+            counts={k:len(v) for k,v in r['models'].items()}; items.append({'id':r['id'],'student':r['student'],'module':r['module'],'assignment':r['assignment'],'review_state':state,'analysis_status':r['analysis_status'],'adopted_source':r['adopted_source'],'adopted_source_label':r['adopted_source_label'],'count_gap':max(counts.values())-min(counts.values()) if counts else 0,'bookmarked':r['bookmarked'],'counts':counts,'manual_count':len(r['manual_issues']),'excerpt':r['text'][:52]})
             items[-1]['shared_deduction'] = any(group['kind']=='shared' for group in r['deduction_groups'].get(r['adopted_source'], [])) or has_shared_deduction(r['text'])
+            items[-1]['attention'] = flags
         sort = request.args.get('sort')
         if sort == 'id':
             items.sort(key=lambda x:x['id'])
         elif sort == 'deduction':
             items.sort(key=lambda x:(not x['shared_deduction'],x['id']))
         else:
-            items.sort(key=lambda x:(-x['disagreement'],x['review_state']=='verified',x['id']))
+            items.sort(key=lambda x:(-len(x['attention']),x['id']))
         page=max(1,int(request.args.get('page',1))); size=min(80,max(1,int(request.args.get('page_size',30)))); total=len(items); start=(page-1)*size
         verified=sum(record_review_state(r)=='verified' for r in data['records']); return jsonify(items=items[start:start+size],total=total,page=page,page_size=size,pages=(total+size-1)//size,progress={'verified':verified,'total':len(data['records']),'rate':round(verified*100/max(1,len(data['records'])),1)})
 
@@ -910,7 +919,7 @@ def workspace_api(load_comments, comments_path, db_session, taxonomy_dir_fn, get
             hist=review.history(db, teacher_id(), record_id)
             revisions=[dict(r) for r in db.execute('SELECT * FROM ws_comment_revisions WHERE teacher_id=? AND record_id=? ORDER BY created_at DESC',(teacher_id(),record_id)).fetchall()]
         shared = any(group['kind']=='shared' for group in rec['deduction_groups'].get(rec['adopted_source'], []))
-        return jsonify(dict(rec,review_state=record_review_state(rec),history=hist,revisions=revisions,shared_deduction=shared or has_shared_deduction(rec['text'])))
+        return jsonify(dict(rec,attention=attention(rec),review_state=record_review_state(rec),history=hist,revisions=revisions,shared_deduction=shared or has_shared_deduction(rec['text'])))
 
     @api.post('/records/<record_id>/decisions')
     def save_decision(record_id):

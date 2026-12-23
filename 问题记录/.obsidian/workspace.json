@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "问题所在-目前好难搞.md",
+                "file": "别人的流程.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "问题所在-目前好难搞"
+              "title": "别人的流程"
             }
           }
         ]
@@ -187,11 +187,11 @@
   },
   "active": "207b3d4a9854c136",
   "lastOpenFiles": [
+    "方法的分类名称取不出来.md",
+    "问题所在-目前好难搞.md",
     "我要实现的效果.md",
     "目的.md",
-    "方法的分类名称取不出来.md",
     "别人的流程.md",
-    "问题所在-目前好难搞.md",
     "欢迎.md"
   ]
 }

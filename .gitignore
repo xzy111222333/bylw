@@ -8,6 +8,10 @@ prototype/frontend/node_modules/
 prototype/frontend/dist/
 prototype/data/semantic/
 prototype/data/induction/
+prototype/data/automatic-review/*
+!prototype/data/automatic-review/report.json
+prototype/data/local-*.log
+~$*
 
 # 原始学生作业与未脱敏批改表（含个人信息，见 00_文件导引.md）
 周四-word3-样式-目录(word)/

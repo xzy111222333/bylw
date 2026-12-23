@@ -26,6 +26,9 @@ class WorkspaceApiTests(unittest.TestCase):
         hd = home.get_json()
         self.assertEqual(hd['kpis']['comments'], 650)
         self.assertEqual(hd['kpis']['students'], 172)
+        self.assertIn('attention_records', hd['kpis'])
+        queue = self.client.get('/api/workspace/review/queue?page_size=1').get_json()
+        self.assertEqual(hd['kpis']['attention_records'], queue['total'])
         self.assertEqual(len(hd['module_cards']), 3)
         self.assertGreater(len(hd['rankings']['ALL']), 5)
 
@@ -100,8 +103,17 @@ class WorkspaceApiTests(unittest.TestCase):
         self.assertEqual(self.client.delete(f"/api/workspace/comments/{rows[0]['id']}").status_code, 200)
 
     def test_review_queue_manual_issue_bookmarks_and_taxonomy(self):
-        q = self.client.get('/api/workspace/review/queue').get_json()
+        q = self.client.get('/api/workspace/review/queue?scope=all').get_json()
         self.assertGreater(q['total'], 0)
+        flagged = self.client.get('/api/workspace/review/queue').get_json()
+        self.assertTrue(all(row['attention'] for row in flagged['items']))
+        self.assertLessEqual(flagged['total'], q['total'])
+        for row in q['items']:
+            self.assertEqual(row['count_gap'], max(row['counts'].values()) - min(row['counts'].values()))
+        equal = self.client.get('/api/workspace/review/queue?scope=all&q=R0273').get_json()['items']
+        self.assertEqual(equal[0]['count_gap'], 0)
+        pending = self.client.get('/api/workspace/review/queue?state=pending').get_json()
+        self.assertTrue(all(row['review_state'] == 'pending' for row in pending['items']))
         rid = q['items'][0]['id']
         det = self.client.get(f'/api/workspace/review/{rid}').get_json()
         quote = det['text'][:6]

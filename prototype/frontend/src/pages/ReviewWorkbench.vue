@@ -15,15 +15,17 @@ const props = defineProps({
 })
 const emit = defineEmits(['open-student', 'data-changed', 'manage'])
 
-const sortBy = ref('disagreement')
+const sortBy = ref('attention')
+const queueScope = ref('attention')
 const moduleFilter = ref('')
 const stateFilter = ref('')
 const searchQ = ref('')
 const page = ref(1)
 const queue = ref([])
 const queuePages = ref(1)
+const queueTotal = ref(0)
 const progress = ref({ verified: 0, total: 0, rate: 0 })
-const queueLoading = ref(false)
+const queueLoading = ref(true)
 
 const activeId = ref(props.initialRecordId || '')
 const detail = ref(null)
@@ -57,6 +59,7 @@ async function loadQueue(autoSelect = false) {
   try {
     const qs = new URLSearchParams({
       sort: sortBy.value,
+      scope: queueScope.value,
       page: String(page.value),
       page_size: '25',
     })
@@ -66,6 +69,7 @@ async function loadQueue(autoSelect = false) {
     const res = await props.api(`/workspace/review/queue?${qs.toString()}`)
     queue.value = res.items || []
     queuePages.value = Math.max(1, res.pages || 1)
+    queueTotal.value = res.total || 0
     progress.value = res.progress || progress.value
     if (autoSelect && !activeId.value && queue.value.length) {
       await openRecord(queue.value[0].id)
@@ -132,7 +136,10 @@ watch(availableSources, sources => {
 const highlightedSpans = computed(() => {
   const text = detail.value?.text || ''
   if (!text) return []
-  const items = activeItems.value
+  const items = activeItems.value.filter(it =>
+    focusedItemId.value === it.id || (activeModel.value === detail.value?.adopted_source &&
+      detail.value?.attention?.some(flag => flag.item_ids?.includes(it.id)))
+  )
   const manuals = detail.value?.manual_issues || []
   const ranges = []
   const addRange = (id, quote, label, isManual = false) => {
@@ -313,8 +320,8 @@ function sourceShort(key) {
   }[key] || key
 }
 function sourceSummary(row) {
-  const entries = Object.entries(row?.counts || {}).filter(([, count]) => Number(count) > 0)
-  return entries.length ? entries.map(([key, count]) => `${sourceShort(key)} ${count}项`).join(' · ') : '暂无分析结果'
+  const source = row?.adopted_source
+  return source ? `采用 ${sourceShort(source)} · ${row.counts?.[source] || 0}项` : '尚未采用分析结果'
 }
 </script>
 
@@ -334,22 +341,24 @@ function sourceSummary(row) {
       <aside class="card rev-queue">
         <div class="rq-prog">
           <div class="rq-prog-top">
-            <b>智能待审队列</b>
-            <span class="num">已核验 {{ progress.verified }} / {{ progress.total }}（{{ progress.rate }}%）</span>
+            <b>异常核验</b>
+            <InfoTip label="异常依据">仅检查采用结果的原文证据、知识点缺失、重复事项及扣分关联。普通未核验记录不进入异常列表。规则检查不能保证语义正确。</InfoTip>
           </div>
-          <div class="prog-track">
-            <div class="prog-fill" :style="{ width: `${Math.min(100, progress.rate)}%` }"></div>
-          </div>
+          <div class="card-sub num">{{ queueLoading ? '加载中…' : `${queueScope === 'attention' ? '需关注' : '记录'} ${queueTotal} 条` }}</div>
         </div>
 
         <div class="rq-filters">
+          <select v-model="queueScope" class="select select-sm" aria-label="核验范围" @change="page = 1; activeId = ''; detail = null; loadQueue(true)">
+            <option value="attention">系统发现的异常</option>
+            <option value="all">全部记录</option>
+          </select>
           <div class="search-wrap">
             <Search :size="13" class="search-ico" />
             <input v-model="searchQ" class="input input-sm search-input" placeholder="搜索编号/学生/关键词" @keyup.enter="page = 1; loadQueue(false)" />
           </div>
           <div class="rq-selects">
             <select v-model="sortBy" class="select select-sm" @change="page = 1; loadQueue(false)">
-              <option value="disagreement">分歧最大优先</option>
+              <option value="attention">异常数量优先</option>
               <option value="deduction">共享扣分优先</option>
               <option value="id">按记录编号</option>
             </select>
@@ -382,10 +391,11 @@ function sourceSummary(row) {
               <span class="sd" :class="stateDot(q.review_state)"></span>
               <b class="num">{{ q.id }}</b>
               <span class="pill" :class="modPill(q.module)">{{ q.module }}</span>
-              <span v-if="q.disagreement >= 4" class="pill pill-red num">分歧 {{ q.disagreement }}</span>
+              <span v-if="q.attention?.length" class="pill pill-orange num">{{ q.attention.length }} 项提示</span>
               <Star v-if="q.bookmarked" :size="12" color="#d97706" fill="#f59e0b" style="margin-left:auto" />
             </div>
             <div class="rq-excerpt">{{ q.excerpt }}</div>
+            <div v-if="q.attention?.length" class="card-sub">{{ [...new Set(q.attention.map(a => a.label))].join(' · ') }}</div>
             <div class="rq-meta num">
               <span>{{ sourceSummary(q) }}</span>
               <span v-if="q.shared_deduction" class="shared-tag">共享扣分</span>
@@ -406,7 +416,7 @@ function sourceSummary(row) {
         <div v-else-if="!detail && !queueLoading" class="empty-box">
           <template v-if="queue.length">未选择评语<button type="button"  class="link-btn" @click="openRecord(queue[0].id)">核验第一条</button></template>
           <template v-else-if="searchQ || moduleFilter || stateFilter">没有匹配的评语<button type="button"  class="link-btn" @click="searchQ = ''; moduleFilter = ''; stateFilter = ''; page = 1; loadQueue(true)">清除筛选</button></template>
-          <template v-else>暂无待审评语<button type="button"  class="link-btn" @click="emit('manage')">管理评语</button></template>
+          <template v-else>{{ queueScope === 'attention' ? '未发现需要关注的异常' : '暂无评语记录' }}<button type="button" class="link-btn" @click="queueScope = 'all'; loadQueue(true)">查看全部记录</button></template>
         </div>
         <template v-else>
           <div class="rr-head">
@@ -546,13 +556,15 @@ function sourceSummary(row) {
             }"
             @click="focusedItemId = it.id"
           >
+            <div v-for="flag in (detail.attention || []).filter(a => activeModel === detail.adopted_source && a.item_ids.includes(it.id))" :key="flag.code" class="alert-box alert-error">{{ flag.label }}</div>
             <div class="ic-top">
               <span class="ev-idx">{{ idx + 1 }}</span>
               <strong class="ic-kp">{{ (it.decision || it).knowledge_id ? (it.decision || it).knowledge : (it.decision || it).group || '领域未定' }}</strong>
               <span v-if="(it.decision || it).knowledge_id" class="pill pill-slate">{{ (it.decision || it).group }}</span>
               <span v-if="it.decision?.status === 'confirmed'" class="pill pill-green" style="margin-left:auto">已确认</span>
               <span v-else-if="it.decision?.status === 'excluded'" class="pill pill-red" style="margin-left:auto">已排除</span>
-              <span v-else class="pill pill-amber" style="margin-left:auto">待核验</span>
+              <span v-else-if="activeModel === detail.adopted_source && detail.attention?.some(flag => flag.item_ids?.includes(it.id))" class="pill pill-amber" style="margin-left:auto">需关注</span>
+              <span v-else class="pill pill-slate" style="margin-left:auto">自动结果</span>
             </div>
 
             <div class="ic-beh">{{ describe(it.decision || it) }}</div>

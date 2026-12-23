@@ -1,0 +1,162 @@
+{
+  "counts": {
+    "selected": 14,
+    "published": 14,
+    "protected": 0,
+    "failed": 0,
+    "total": 651,
+    "adopted": 649,
+    "attention_records": 4
+  },
+  "errors": [],
+  "remaining": [
+    {
+      "id": "R0177",
+      "findings": [
+        {
+          "code": "knowledge",
+          "label": "明确问题尚未定位知识点",
+          "item_ids": [
+            "I6"
+          ]
+        },
+        {
+          "code": "uncertain",
+          "label": "事项证据不足",
+          "item_ids": [
+            "I8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R0261",
+      "findings": [
+        {
+          "code": "knowledge",
+          "label": "明确问题尚未定位知识点",
+          "item_ids": [
+            "I3"
+          ]
+        },
+        {
+          "code": "knowledge",
+          "label": "明确问题尚未定位知识点",
+          "item_ids": [
+            "I15"
+          ]
+        },
+        {
+          "code": "knowledge",
+          "label": "明确问题尚未定位知识点",
+          "item_ids": [
+            "I17"
+          ]
+        },
+        {
+          "code": "knowledge",
+          "label": "明确问题尚未定位知识点",
+          "item_ids": [
+            "I20"
+          ]
+        },
+        {
+          "code": "knowledge",
+          "label": "明确问题尚未定位知识点",
+          "item_ids": [
+            "I23"
+          ]
+        },
+        {
+          "code": "knowledge",
+          "label": "明确问题尚未定位知识点",
+          "item_ids": [
+            "I26"
+          ]
+        },
+        {
+          "code": "knowledge",
+          "label": "明确问题尚未定位知识点",
+          "item_ids": [
+            "I31"
+          ]
+        },
+        {
+          "code": "knowledge",
+          "label": "明确问题尚未定位知识点",
+          "item_ids": [
+            "I32"
+          ]
+        },
+        {
+          "code": "knowledge",
+          "label": "明确问题尚未定位知识点",
+          "item_ids": [
+            "I36"
+          ]
+        },
+        {
+          "code": "knowledge",
+          "label": "明确问题尚未定位知识点",
+          "item_ids": [
+            "I38"
+          ]
+        },
+        {
+          "code": "knowledge",
+          "label": "明确问题尚未定位知识点",
+          "item_ids": [
+            "I41"
+          ]
+        },
+        {
+          "code": "duplicate",
+          "label": "同一证据存在重复事项",
+          "item_ids": [
+            "I6",
+            "I7",
+            "I8",
+            "I9",
+            "I10",
+            "I11",
+            "I12",
+            "I13"
+          ]
+        },
+        {
+          "code": "duplicate",
+          "label": "同一证据存在重复事项",
+          "item_ids": [
+            "I18",
+            "I33"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R0404",
+      "findings": [
+        {
+          "code": "semantic_review",
+          "label": "同一文件中，I4被明确列为补贴后工资的错误示例，但其实际值与应有值均为3600，对I4是否存在数值错误的认定相互矛盾，影响该项扣分。",
+          "item_ids": [
+            "R0404-I2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R0631",
+      "findings": [
+        {
+          "code": "duplicate",
+          "label": "同一证据存在重复事项",
+          "item_ids": [
+            "R0631-I5",
+            "R0631-I6"
+          ]
+        }
+      ]
+    }
+  ]
+}

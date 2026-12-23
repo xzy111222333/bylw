@@ -39,6 +39,15 @@ ANALYSIS_METHODS = [
         'description': '先用规则拆句与扣分组，再以字符级 TF-IDF + Logistic Regression 分类。',
     },
     {
+        'id': 'llm-review',
+        'name': 'GPT-6.3 Astra · 两遍自动复核',
+        'family': '大语言模型 API',
+        'remote': True,
+        'available': bool(get_key()),
+        'cost_note': '每段抽取与复核各调用一次付费 API，无效结构最多显式修复一次，费用按实际 Token 计费',
+        'description': '按文件边界抽取完整评语，再检查遗漏、重复、知识点与扣分关联，保留请求响应及证据位置。',
+    },
+    {
         'id': 'llm-direct',
         'name': '大语言模型 · 直接抽取',
         'family': '大语言模型 API',
@@ -65,6 +74,7 @@ SOURCE_LABELS = {
     'keyword-rules': '关键词规则预测',
     'tfidf-linear-svc': 'TF-IDF 线性SVM预测',
     'tfidf-logistic-regression': 'TF-IDF 逻辑回归预测',
+    'llm-review': 'GPT-6.3 Astra 自动复核预测',
     'llm-direct': '大模型直接抽取预测',
     'llm-module': '大模型模块约束预测',
 }
@@ -111,6 +121,10 @@ def execute_single_record(record: dict, method: str, taxonomy_version: str = VER
             raise RuntimeError(res.get('error') or '本地分类器执行失败')
         normalized = res['outputs'][0]
         meta.update(res['meta'])
+    elif method == 'llm-review':
+        from automatic_review import review_record
+        normalized, review_meta = review_record(record)
+        meta.update(review_meta)
     elif method in ('llm-direct', 'llm-module'):
         key = get_key()
         if not key:

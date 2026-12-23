@@ -240,7 +240,10 @@ def load_teacher_dataset(
 
         outputs_by_rec = defaultdict(list)
         for r in db.execute(
-            'SELECT * FROM ws_analysis_outputs WHERE teacher_id=? ORDER BY created_at DESC, rowid DESC',
+            '''SELECT id, record_id, method, taxonomy_version, text_version,
+                      items_json, groups_json, is_stale, created_at
+               FROM ws_analysis_outputs WHERE teacher_id=?
+               ORDER BY created_at DESC, rowid DESC''',
             (teacher_id,),
         ).fetchall():
             outputs_by_rec[r['record_id']].append(dict(r))
