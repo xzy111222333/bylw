@@ -198,9 +198,10 @@ const activeCatUnits = computed(() => {
 const uniqueRecordCount = computed(() => new Set(activeCatUnits.value.map(u => u.record_id).filter(Boolean)).size)
 const visibleUnits = computed(() => expandedEvidence.value ? activeCatUnits.value : activeCatUnits.value.slice(0, 3))
 
+const actionableDiagnostics = computed(() => diagnostics.value.filter(d => d.type !== 'singleton'))
 const activeCatDiagnostics = computed(() => {
   if (!activeCat.value) return []
-  return diagnostics.value.filter(d => d.categoryId === activeCat.value.id || d.peerCategoryId === activeCat.value.id)
+  return actionableDiagnostics.value.filter(d => d.categoryId === activeCat.value.id || d.peerCategoryId === activeCat.value.id)
 })
 
 // Sync defaults cleanly on group/run change
@@ -554,17 +555,16 @@ function toggleNode(key) {
         </div>
 
         <div class="tb-right">
-          <button v-if="activeGroup.persisted" type="button" class="btn btn-sm" :disabled="artifactBusy" @click="loadArtifact(true)">
-            <Download :size="13" /> 原版 Excel
-          </button>
-          <button v-if="activeGroup.persisted && activeGroup.source !== 'local-import' && activeRun" type="button" class="btn btn-sm" :disabled="artifactBusy" @click="loadArtifact(false)">原始发现</button>
-          <button v-if="activeRun?.state === 'succeeded' && activeRun.research?.post && ['name','manual','revise'].includes(activeRun.research.post)" type="button" class="btn btn-sm" :disabled="artifactBusy" @click="loadArtifact(false,'intervention')">证据与修订</button>
-          <button type="button" class="btn btn-sm" @click="exportCurrentRun">
-            <Download :size="13" /> 导出当前
-          </button>
-          <button type="button" class="btn btn-sm" @click="exportFullGroup">
-            <Download :size="13" /> 导出整组
-          </button>
+          <details class="export-menu">
+            <summary class="btn btn-sm"><Download :size="13" /> 导出与档案</summary>
+            <div class="card export-pop" @click="$event.currentTarget.parentElement?.removeAttribute('open')">
+              <button v-if="activeGroup.persisted" type="button" class="exp-item" :disabled="artifactBusy" @click="loadArtifact(true)">导出原版 Excel</button>
+              <button type="button" class="exp-item" @click="exportCurrentRun">导出当前路线 JSON</button>
+              <button type="button" class="exp-item" @click="exportFullGroup">导出整组手册 JSON</button>
+              <button v-if="activeGroup.persisted && activeGroup.source !== 'local-import' && activeRun" type="button" class="exp-item" :disabled="artifactBusy" @click="loadArtifact(false)">查看原始发现</button>
+              <button v-if="activeRun?.state === 'succeeded' && activeRun.research?.post && ['name','manual','revise'].includes(activeRun.research.post)" type="button" class="exp-item" :disabled="artifactBusy" @click="loadArtifact(false,'intervention')">查看证据与修订</button>
+            </div>
+          </details>
           <label class="btn btn-soft btn-sm" style="cursor:pointer">
             <Upload :size="13" /> 导入手册
             <input type="file" accept=".json" hidden @change="onFileChange" />
@@ -596,7 +596,7 @@ function toggleNode(key) {
             <span class="rs-code num">{{ r.route }}</span>
             <span class="rs-name">{{ routeMeta(r.route).name }}</span>
             <span v-if="r.research?.variant || r.research?.level">{{ r.research.variant || r.research.level }}</span>
-            <span v-if="scopedRuns.length > 1" class="num">{{ r.run_id }}</span>
+            <span v-if="scopedRuns.filter(x => x.route === r.route).length > 1" class="num">{{ r.run_id }}</span>
             <span class="rs-cnt num">{{ (r.versions?.[r.versions.length - 1]?.categories || r.categories || []).length }}</span>
           </button>
         </div>
@@ -610,7 +610,7 @@ function toggleNode(key) {
       />
 
       <details v-if="priorityItems.length" class="card priority-panel">
-        <summary>优先复核 · {{ priorityItems.length }} 项<span v-if="activeRunView.quality?.score != null">自动评分 {{ activeRunView.quality.score }}</span></summary>
+        <summary>优先复核 · {{ priorityItems.length }} 项</summary>
         <button v-for="item in priorityItems" :key="item.id" type="button" class="tt-item" @click="inspect(item)">
           <span class="pill pill-amber">{{ item.label }}</span>
           <b>{{ item.categoryName || item.unitId }}</b>
@@ -724,7 +724,7 @@ function toggleNode(key) {
         <section ref="detailPane" class="tax-detail">
           <div v-if="!activeCat || showUncoveredView" class="card card-pad">
             <span class="card-sub">{{ activeRun.error || runStateMeta(activeRun.state).label }}</span>
-            <button type="button" class="btn btn-sm" @click="diagOpen = true">质量诊断 {{ diagnostics.length }}</button>
+            <button type="button" class="btn btn-sm" @click="diagOpen = true">数据核查 {{ actionableDiagnostics.length }}</button>
           </div>
           <!-- Uncovered / Noise View -->
           <div v-if="showUncoveredView" class="card card-pad">
@@ -769,8 +769,8 @@ function toggleNode(key) {
 
               <div class="td-actions">
                 <button type="button" class="btn btn-sm" @click="diagOpen = true">
-                  <AlertTriangle :size="13" :color="diagnostics.length ? '#d97706' : '#64748b'" />
-                  质量诊断 <span class="num">{{ diagnostics.length }}</span>
+                  <AlertTriangle :size="13" :color="actionableDiagnostics.length ? '#d97706' : '#64748b'" />
+                  数据核查 <span class="num">{{ actionableDiagnostics.length }}</span>
                 </button>
                 <button v-if="!editing" type="button" class="btn btn-sm" @click="openEdit('edit')">
                   <Edit3 :size="13" /> 修订
@@ -863,7 +863,7 @@ function toggleNode(key) {
               <div v-if="activeCatDiagnostics.length" class="diag-strip">
                 <AlertTriangle :size="14" color="#d97706" />
                 <span>{{ activeCatDiagnostics[0].detail }}（{{ activeCatDiagnostics.length }} 项）</span>
-                <button type="button" class="link-mini" @click="diagOpen = true">查看诊断</button>
+                <button type="button" class="link-mini" @click="diagOpen = true">查看核查</button>
               </div>
 
               <!-- Supporting Evidence List -->
@@ -1013,6 +1013,20 @@ function toggleNode(key) {
 
 .tax-bar { padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .tb-left, .tb-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.export-menu { position: relative; }
+.export-menu summary { list-style: none; cursor: pointer; }
+.export-menu summary::-webkit-details-marker { display: none; }
+.export-pop {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 30;
+  min-width: 170px; padding: 5px; display: flex; flex-direction: column; gap: 2px;
+  box-shadow: var(--shadow-md);
+}
+.exp-item {
+  width: 100%; border: none; background: transparent; border-radius: 6px;
+  padding: 7px 10px; text-align: left; font-size: 12.5px; color: var(--ink-2); cursor: pointer;
+}
+.exp-item:hover:not(:disabled) { background: var(--primary-soft); color: var(--primary); }
+.exp-item:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .route-strip { padding: 8px 12px; }
 .rs-items { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }

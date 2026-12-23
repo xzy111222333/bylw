@@ -98,7 +98,7 @@ function exportTable() {
       </h3>
       <div v-if="sessions.length" class="line">
         <select v-model="sid" aria-label="盲审轮次" class="select select-sm" :disabled="busy" @change="newRound = false; error = notice = ''">
-          <option v-for="(s,i) in sessions" :key="s.session_id" :value="s.session_id">第 {{ sessions.length-i }} 轮 · V{{ s.version }} · {{ source(s) }} · {{ s.size }} 题</option>
+          <option v-for="(s,i) in sessions" :key="s.session_id" :value="s.session_id">第 {{ sessions.length-i }} 轮 · {{ s.version === 1 ? '初始自动版' : `修订 ${s.version}` }} · {{ source(s) }} · {{ s.size }} 题</option>
         </select>
         <button class="btn btn-sm" :disabled="busy" @click="newRound = !newRound; error = notice = ''">{{ newRound ? '返回本轮' : '新建盲审' }}</button>
       </div>
@@ -110,7 +110,7 @@ function exportTable() {
     <form v-else-if="!selected || newRound" @submit.prevent="create">
       <div class="line">
         <select v-model="version" class="select select-sm" aria-label="冻结版本">
-          <option v-for="n in editions" :key="n" :value="n">V{{ n }} {{ n === 1 ? '自动手册' : '修订手册' }}</option>
+          <option v-for="n in editions" :key="n" :value="n">{{ n === 1 ? '初始自动版' : `修订 ${n}` }}</option>
         </select>
         <span class="pill pill-blue">参评 {{ participating.length }} / {{ runs.length }} 条路线</span>
         <span class="card-sub">{{ participating.map(r => r.route).join('、') || '此版本无完整手册' }}</span>

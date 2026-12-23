@@ -155,9 +155,11 @@ async function main() {
       await page.screenshot({ path: path.join(outputDir, 'ui-v2-build-runs.png'), fullPage: true })
 
       await page.getByRole('button', { name: '评价与对比', exact: true }).click()
-      await page.getByText('多路线结构与成本对照表').waitFor()
+      await page.getByText('v1.0 参考对齐评分').waitFor()
       await page.waitForTimeout(400)
       await page.screenshot({ path: path.join(outputDir, 'ui-v2-build-compare.png'), fullPage: true })
+      await page.getByRole('button', { name: '成本与结构', exact: true }).click()
+      await page.getByText('多路线结构与成本对照表').waitFor()
     }
 
     // Page 6B: 多方法实验台 - 应用已有体系 (Free-text Compare + Eval Board)

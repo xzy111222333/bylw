@@ -674,6 +674,7 @@ onBeforeUnmount(() => {
         :active-group-id="activeInductionGroupId"
         @import-file="handleImportHandbook"
         @open-taxonomy="handleOpenTaxonomy"
+        @open-compare="async id => { if (await selectInduction(id)) buildTab = 'compare' }"
         @go-create="buildTab = 'create'"
       />
       <InductionTaxonomy

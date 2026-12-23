@@ -12,39 +12,48 @@ const props = defineProps({
 })
 const emit = defineEmits(['close', 'select-category', 'merge-pair', 'align-unit'])
 const byId = computed(() => new Map(props.categories.map(c => [c.id, c])))
-const filterType = ref('all')
+const filterType = ref('alerts')
+
+const tabs = [
+  { key: 'alerts', label: '需核查' },
+  { key: 'review', label: '优先复核' },
+  { key: 'state', label: '状态污染' },
+  { key: 'mixed', label: '混杂' },
+  { key: 'overlap', label: '重复' },
+  { key: 'broad', label: '过宽' },
+  { key: 'fine', label: '过细' },
+  { key: 'uncovered', label: '遗漏' },
+  { key: 'evidence_gap', label: '缺证' },
+  { key: 'singleton', label: '单例（参考）' },
+  { key: 'all', label: '全部' },
+]
+
 watch(() => props.open, open => {
-  if (open) filterType.value = props.items.some(it => it.review) ? 'review' : 'all'
-}, { immediate:true })
+  if (!open) return
+  if (props.items.some(it => it.review)) filterType.value = 'review'
+  else if (props.items.some(it => it.type !== 'singleton')) filterType.value = 'alerts'
+  else filterType.value = 'singleton'
+}, { immediate: true })
 
 const counts = computed(() => {
   const map = Object.fromEntries(tabs.map(t => [t.key, 0]))
   map.all = props.items.length
   for (const it of props.items) {
     if (map[it.type] != null) map[it.type] += 1
-    if (it.review) map.review++
+    if (it.type !== 'singleton') map.alerts += 1
+    if (it.review) map.review += 1
   }
   return map
 })
 
+const visibleTabs = computed(() => tabs.filter(t => ['alerts', 'all'].includes(t.key) || counts.value[t.key] > 0))
+
 const filtered = computed(() => {
   if (filterType.value === 'all') return props.items
+  if (filterType.value === 'alerts') return props.items.filter(it => it.type !== 'singleton')
   if (filterType.value === 'review') return props.items.filter(it => it.review)
   return props.items.filter(it => it.type === filterType.value)
 })
-
-const tabs = [
-  { key: 'review', label: '优先复核' },
-  { key: 'all', label: '全部' },
-  { key: 'state', label: '状态污染' },
-  { key: 'mixed', label: '混杂' },
-  { key: 'overlap', label: '重复' },
-  { key: 'broad', label: '过宽' },
-  { key: 'singleton', label: '单例' },
-  { key: 'fine', label: '过细' },
-  { key: 'uncovered', label: '遗漏' },
-  { key: 'evidence_gap', label: '缺证' },
-]
 
 function onKeydown(e) {
   if (e.key === 'Escape' && props.open) emit('close')
@@ -55,12 +64,15 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
 <template>
   <div v-if="open" class="drawer-backdrop" @click.self="emit('close')">
-    <aside class="drawer-panel diag-drawer" role="dialog" aria-label="质量诊断清单">
+    <aside class="drawer-panel diag-drawer" role="dialog" aria-label="数据核查清单">
       <div class="drawer-head">
         <div class="dd-head">
-          <h2>质量诊断 <InfoTip label="诊断依据">按成员、文字相似度及证据区间筛查。优先复核最多列出 5 个不同类别的高风险项。</InfoTip></h2>
+          <h2>
+            数据核查
+            <InfoTip label="核查说明">用于排查混杂、重复、状态污染及证据错位，不计入 v1.0 评分。单例仅表示当前样本中仅 1 条证据支持，不代表分类错误。</InfoTip>
+          </h2>
           <span v-if="routeLabel" class="pill pill-blue">{{ routeLabel }}</span>
-          <span class="pill pill-slate num">{{ items.length }} 项</span>
+          <span class="pill pill-slate num">需核查 {{ counts.alerts }} 项</span>
         </div>
         <button type="button" class="btn btn-icon btn-sm" aria-label="关闭" @click="emit('close')">
           <X :size="15" />
@@ -70,7 +82,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
       <div class="drawer-body">
         <div class="dd-filters">
           <button
-            v-for="t in tabs"
+            v-for="t in visibleTabs"
             :key="t.key"
             type="button"
             class="dd-chip"
@@ -82,8 +94,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
         </div>
 
         <div v-if="!filtered.length" class="empty-box">
-          当前筛选下无复核项
-          <button v-if="filterType !== 'all'" type="button" class="link-btn" @click="filterType = 'all'">查看全部</button>
+          当前筛选下无异常项
+          <button v-if="filterType !== 'all' && counts.all > 0" type="button" class="link-btn" @click="filterType = 'all'">查看全部</button>
         </div>
 
         <div v-else class="dd-list">
@@ -152,12 +164,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 .dd-chip:hover { border-color: #93c5fd; color: var(--primary); }
 .dd-chip.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); font-weight: 600; }
 .dd-list { display: flex; flex-direction: column; gap: 9px; }
-.dd-card { border: 1px solid var(--border); border-radius: 8px; padding: 11px 13px; background: #fff; display: flex; flex-direction: column; gap: 7px; }
+.dd-card { border: 1px solid var(--border); border-radius: 8px; padding: 11px 13px; background: #fff; display: flex; flex-direction: column; gap: 7px; overflow-wrap: anywhere; }
 .dd-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .dd-name { font-size: 13.5px; color: var(--ink); }
 .dd-detail { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
 .dd-ops { display: flex; flex-wrap: wrap; gap: 7px; }
-.dd-card { overflow-wrap: anywhere; }
 .dd-peer { margin-top: 6px; padding: 8px; background: var(--primary-soft); border-radius: 6px; }
 summary { cursor: pointer; }
 .dd-unit { display: block; padding: 5px 0; color: var(--primary); text-align: left; border: none; background: none; cursor: pointer; }

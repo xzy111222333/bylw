@@ -380,12 +380,12 @@ export function normalizeHandbookPayload(raw, sourceLabel = '本地导入手册'
       versions: [
         {
           id: 'v1',
-          label: 'V1 自动手册',
+          label: '初始自动版',
           quality: r.quality,
           created_at: raw.created_at || new Date().toISOString(),
           categories: categories.map(c => ({ ...c, members: [...c.members] })),
           memberships: memberships.map(m => ({ ...m })),
-          note: '算法自动生成原始版本',
+          note: '算法自动生成初始版本',
         },
         ...(r.revisions?.length ? r.revisions : r.versions?.slice(1) || []),
       ],
