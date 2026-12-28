@@ -103,14 +103,16 @@ class AgentTests(unittest.TestCase):
 
     def test_repeat_and_illegal_tools_cannot_finish(self):
         old = card('格式', 'a', 'b')
-        session = Session(action('read', ids=['a', 'b']), edit(0, [], old),
-                          edit(1, ['格式'], card('格式', 'b', 'a')),
-                          edit(1, ['格式'], dict(old, parent='格式')), action('shell'), action('finish'))
+        # 仍有未读原文时 finish 不成立，反复的重复补丁与非法工具只能耗到停滞上限。
+        session = Session(action('read', ids=['a']), edit(0, [], card('格式', 'a')),
+                          edit(1, ['格式'], card('格式', 'a')),
+                          edit(1, ['格式'], dict(old, parent='格式')),
+                          action('shell'), action('shell'), action('shell'))
         with self.assertRaises(RuntimeError):
             run(session)
         self.assertEqual(session.native['stop'], 'stalled')
-        self.assertEqual(session.native['categories'], [old])
-        self.assertNotIn('agent_5', session.requests)
+        self.assertEqual(session.native['categories'], [card('格式', 'a')])
+        self.assertNotIn('agent_7', session.requests)
 
     def test_early_finish_exhausts_budget(self):
         session = Session(action('read', ids=['a']), edit(0, [], card('字体', 'a')), action('finish'))

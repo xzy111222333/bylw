@@ -85,24 +85,59 @@ def _panorama(ctx):
 
 def _summarize(ctx, batch, index):
     stage = f'c2_summary_{index}'
-    result = ctx.ask(stage, _SAFE + (
+    instruction = _SAFE + (
         '逐条提取与任务相关的简短摘要，保留操作对象、范围、程度、否定及不确定性；不推断原因，'
         '无明确问题也要注明。每个原文ID恰好一次，quote 是该条支持摘要的非空连续逐字原文。'
         '只返回 {"summaries":[{"id":"原文ID","summary":"摘要","quote":"原文"}]}。'
-    ), {'units': batch})
+    )
+    data = {'units': batch}
+    result = ctx.ask(stage, instruction, data)
     source = {u['id']: u for u in batch}
-    rows = result.get('summaries')
-    if not isinstance(rows, list):
-        raise ValueError('摘要列表缺失')
-    by_id = {}
-    for row in rows:
-        if (not isinstance(row, dict) or set(row) != {'id', 'summary', 'quote'}
-                or not all(_text(v) for v in row.values()) or row['id'] not in source
-                or row['id'] in by_id or row['quote'] not in source[row['id']]['text']):
-            raise ValueError('摘要ID重复、越界或引文失真')
-        by_id[row['id']] = row
-    if source.keys() != by_id.keys():
-        raise ValueError('摘要遗漏原文')
+
+    def check(value):
+        rows = value.get('summaries')
+        if not isinstance(rows, list):
+            raise ValueError('摘要列表缺失')
+        by_id = {}
+        for row in rows:
+            if (not isinstance(row, dict) or set(row) != {'id', 'summary', 'quote'}
+                    or not all(_text(v) for v in row.values()) or row['id'] not in source
+                    or row['id'] in by_id or row['quote'] not in source[row['id']]['text']):
+                raise ValueError('摘要ID重复、越界或引文失真')
+            by_id[row['id']] = row
+        if source.keys() != by_id.keys():
+            raise ValueError('摘要遗漏原文')
+        return by_id
+
+    try:
+        by_id = check(result)
+    except ValueError as error:
+        if not getattr(ctx, 'config', {}).get('repair_cards'):
+            raise
+        result = ctx.ask(stage + '_repair',
+                         instruction + '\n上次输出无效：' + str(error) +
+                         '。请逐条核对ID，quote 必须逐字复制对应原文的连续片段，每个ID恰好一次。',
+                         {**data, 'rejected': result, 'error': str(error)})
+        try:
+            by_id = check(result)
+        except ValueError:
+            # 最后一次兜底：只修正引文，用原始单元全文作为逐字证据；不编造摘要或ID。
+            rows = result.get('summaries')
+            if not isinstance(rows, list):
+                raise
+            seen, fixed = set(), []
+            for row in rows:
+                if not isinstance(row, dict) or row.get('id') not in source or row['id'] in seen:
+                    continue
+                summary = row.get('summary')
+                if not isinstance(summary, str) or not summary.strip():
+                    continue
+                quote = row.get('quote')
+                if not isinstance(quote, str) or quote not in source[row['id']]['text']:
+                    quote = source[row['id']]['text']
+                fixed.append(dict(id=row['id'], summary=summary, quote=quote))
+                seen.add(row['id'])
+            by_id = check({'summaries': fixed})
     summaries = [{**by_id[uid], 'module': u['module']} for uid, u in source.items()]
     ctx.save(stage, {'units': batch, 'summaries': summaries, 'semantic_review': '摘要忠实性待审'})
     return summaries

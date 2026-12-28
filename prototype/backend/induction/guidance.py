@@ -25,14 +25,45 @@ def phrases(ctx, units):
         if behavior:
             for item in items:
                 item['predicate'] = surface(item['text'], ctx.axis)
-        result = ctx.ask(f'p1_{start}', instruction, {'units': items}).get('phrases')
-        if not isinstance(result, list) or len(result) != len(batch):
-            raise ValueError('P1 短语数量与原文不符')
-        for unit, row in zip(batch, result):
-            if (not isinstance(row, dict) or set(row) != {'id', 'phrase'} or row['id'] != unit['id']
-                    or not isinstance(row['phrase'], str) or len(row['phrase']) > 100):
+        stage = f'p1_{start}'
+        result = ctx.ask(stage, instruction, {'units': items}).get('phrases')
+
+        def check(value):
+            if not isinstance(value, list) or len(value) != len(batch):
+                raise ValueError('P1 短语数量与原文不符')
+            # 按原文编号对齐，模型偶发乱序不影响结果；编号必须与输入集合完全一致。
+            by_id = {}
+            for row in value:
+                if (not isinstance(row, dict) or set(row) != {'id', 'phrase'}
+                        or not isinstance(row['phrase'], str) or len(row['phrase']) > 100
+                        or row['id'] in by_id):
+                    raise ValueError('P1 短语或原文编号不合法')
+                by_id[row['id']] = row['phrase'].strip()
+            if by_id.keys() != {u['id'] for u in batch}:
                 raise ValueError('P1 短语或原文编号不合法')
-            rows.append(dict(id=unit['id'], phrase=row['phrase'].strip()))
+            return by_id
+
+        try:
+            by_id = check(result)
+        except ValueError as error:
+            if not getattr(ctx, 'config', {}).get('repair_cards'):
+                raise
+            result = ctx.ask(stage + '_repair',
+                             instruction + '\n上次输出无效：' + str(error) +
+                             '。请逐条核对输入ID，每个ID恰好一次，不得改写或替换编号。',
+                             {'units': items, 'rejected': result, 'error': str(error)}).get('phrases')
+            try:
+                by_id = check(result)
+            except ValueError:
+                # 二次修复仍有缺失：缺项按“无可用短语”处理，绝不借用其他 ID 的短语。
+                if not isinstance(result, list):
+                    raise
+                by_id = {row['id']: row['phrase'].strip() for row in result
+                         if isinstance(row, dict) and set(row) == {'id', 'phrase'}
+                         and isinstance(row['phrase'], str) and len(row['phrase']) <= 100}
+                by_id = {u['id']: by_id.get(u['id'], '') for u in batch}
+        for unit in batch:
+            rows.append(dict(id=unit['id'], phrase=by_id[unit['id']]))
             ctx.metrics['p1_valid'] += bool(rows[-1]['phrase'])
         ctx.metrics['p1_count'] = len(rows)
     return rows

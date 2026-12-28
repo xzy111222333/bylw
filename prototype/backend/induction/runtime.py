@@ -109,6 +109,11 @@ class Context:
         text = ''.join(p['text'] for item in response.get('output', []) if item.get('phase') != 'commentary'
                        for p in item.get('content', []) if p.get('type') == 'output_text')
         text = re.sub(r'^```(?:json)?\s*|\s*```$','',text.strip())
+        # 网关偶发注入的转义包裹（如 <escape>…</escape>）不是响应内容，只剥除对象外的前后缀。
+        if not text.startswith('{') and '{' in text:
+            text = text[text.index('{'):]
+        if not text.endswith('}') and '}' in text:
+            text = text[:text.rindex('}') + 1]
         try:
             obj = json.loads(text)
         except json.JSONDecodeError as error:
@@ -145,7 +150,17 @@ class Context:
 
     def induce(self,stage,instruction,data,units):
         cards = self.ask(stage,instruction+'\n'+CARD,data).get('categories')
-        self.validate(cards,units)
+        try:
+            self.validate(cards,units)
+        except ValueError as error:
+            if not self.config.get('repair_cards'):
+                raise
+            repaired = self.ask(stage+'_repair',
+                                instruction + '\n上次输出无效：' + str(error) +
+                                '。请逐条核对成员ID，每个ID最多归一类且仅用输入ID，返回完整修正后的类别卡。\n' + CARD,
+                                {'units': data.get('units', data), 'rejected': cards, 'error': str(error)}).get('categories')
+            self.validate(repaired, units)
+            cards = repaired
         return cards
 
     def explain(self,groups,hints):

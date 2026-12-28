@@ -153,7 +153,6 @@ def _plan_adjustments(cards, owners, aliases, edits):
     cards = cards.copy()
     changes = []
     available = set(aliases)
-    n = len(cards)
     for edit in edits:
         if (not isinstance(edit, dict) or set(edit) != {'members','to','reason'} or not _text(edit['reason'])
                 or not _ids(edit['members'], available)):
@@ -166,7 +165,11 @@ def _plan_adjustments(cards, owners, aliases, edits):
         if isinstance(target, dict) and set(target) == set(FIELDS):
             cards.append(dict(target, members=[]))
             dest, kind = len(cards)-1, 'split'
-        elif type(target) is int and 0 <= target < n and target != source:
+        elif type(target) is int and 0 <= target < len(cards):
+            if target == source:
+                # 模型把“已在目标组”重述为一次移动；按无操作处理，不打断整批修订。
+                available.difference_update(edit['members'])
+                continue
             dest, kind = target, 'move'
         else:
             raise ValueError('调整目标不合法')

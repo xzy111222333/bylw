@@ -75,7 +75,7 @@ def send(body, key):
     # A fixed TLS connection never forwards credentials across redirects.
     headers = {'Authorization': 'Bearer '+key, 'Content-Type': 'application/json',
                'x-openai-actor-authorization': 'local-image-extension', 'Accept': 'text/event-stream'}
-    conn = http.client.HTTPSConnection(HOST, timeout=90)
+    conn = http.client.HTTPSConnection(HOST, timeout=300)
     try:
         conn.request('POST', '/v1/responses', json.dumps(body, ensure_ascii=False).encode(), headers)
         response = conn.getresponse()

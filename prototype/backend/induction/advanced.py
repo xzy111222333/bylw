@@ -167,13 +167,13 @@ def _agent(ctx):
         if finished:
             native['status'] = 'complete'
             native['uncovered'] = unassigned
-        elif stalled >= 3:
+        elif stalled >= 5:
             native['stop'] = 'stalled'
         ctx.save('native', native)
         if finished:
             return cards
-        if stalled >= 3:
-            raise RuntimeError('C4 连续三步无有效进展，仅保留部分结果')
+        if stalled >= 5:
+            raise RuntimeError('C4 连续五步无有效进展，仅保留部分结果')
     native['stop'] = 'step_limit'
     ctx.save('native', native)
     raise RuntimeError('C4 工具步数耗尽，仅保留部分结果')
