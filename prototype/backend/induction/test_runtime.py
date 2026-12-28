@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from .corpus import prepare, select, synthetic
-from .runtime import execute, Context, read
+from .runtime import execute, Context, read, configure_cache
 
 
 class RuntimeTests(unittest.TestCase):
@@ -69,6 +69,22 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(len(calls),1)
         self.assertEqual(result['C1']['calls'][0]['state'],'outcome_unknown')
         self.assertEqual(result['C1']['state'],'partial')
+
+    def test_shared_cache_reuses_identical_request_across_groups(self):
+        calls = []
+        def invoke(req):
+            calls.append(req)
+            return {'output': [{'content': [{'type': 'output_text', 'text': json.dumps({'n': 7})}]}]}
+        cache = self.root/'shared-cache.db'
+        configure_cache(cache)
+        self.addCleanup(lambda: configure_cache(None))
+        with patch.object(Context, 'execute', lambda ctx: ctx.ask('same', '说明', {})):
+            first = execute(self.root/'g1', self.config, self.units, invoke)
+            second = execute(self.root/'g2', self.config, self.units, invoke)
+        self.assertEqual(first['C1']['n'], 7)
+        self.assertEqual(second['C1']['n'], 7)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(second['C1']['cache_hits'], 1)
 
     def test_recover_checkpoint_and_preserve_budget(self):
         calls=[]

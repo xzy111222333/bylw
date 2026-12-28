@@ -1,7 +1,9 @@
 """Authenticated web adapter for the file runner. Never enqueue a browser-supplied snapshot."""
 import csv
+import json
 import logging
 import re
+import sqlite3
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -24,7 +26,8 @@ from .partition import partition, restrict
 from .file import METHOD, process, scopes
 from .handbook import export
 from .ingest import load
-from .runtime import ROUTES, read, write
+from .prompts import registry as prompt_registry
+from .runtime import ROUTES, configure_cache, read, write
 from .versions import validate_import, validate_revision
 
 _POOL = ThreadPoolExecutor(max_workers=1, thread_name_prefix='induction')
@@ -128,7 +131,7 @@ def _summary(run, i):
     if details:
         compact['metrics'] = {k:v for k,v in details['metrics'].items() if k!='domains'}
     return dict(run_id=f'r{i}', categoryCount=len(run['categories']), totalUnits=len(run['memberships']),
-                research=compact or None, score=run.get('quality', {}).get('score'),
+                research=compact or None,
                 assignedUnits=sum(m['status'] == 'assigned' for m in run['memberships']),
                 **{k: run[k] for k in ('route','axis','module','method','state','error','calls','seconds')})
 
@@ -142,6 +145,7 @@ def _execute(folder, meta, snapshot, key):
         meta['status'] = 'running'
         write(folder/'index.json', meta)
     try:
+        configure_cache(folder.parent/'response-cache.db')
         provider = (lambda body: send(body, key)) if key else None
         _, runs = process(folder, snapshot, meta['config'], provider, progress)
         states = {r['state'] for r in runs}
@@ -222,6 +226,42 @@ def induction_api(db_session, storage, source):
     @bp.get('/model')
     def model():
         return jsonify(model=MODEL, remote_ready=bool(get_key()))
+
+    @bp.get('/prompts')
+    def prompts():
+        return jsonify(prompts=prompt_registry())
+
+    @bp.get('/groups/<gid>/calls')
+    def calls(gid):
+        folder = locate(gid)
+        route = request.args.get('route')
+        if not route:
+            abort(400, '缺少路线')
+        db_path = folder/'calls.db'
+        if not db_path.exists():
+            return jsonify(calls=[])
+        with sqlite3.connect(db_path) as db:
+            rows = db.execute('SELECT stage,state,seconds,request,raw FROM calls WHERE route=? ORDER BY rowid', (route,)).fetchall()
+        items = []
+        for stage, state, seconds, raw_request, raw_response in rows:
+            request_body = {}
+            try:
+                request_body = json.loads(raw_request or '{}')
+            except (TypeError, ValueError):
+                pass
+            content = ''
+            try:
+                input_items = request_body.get('input') or []
+                content = input_items[0].get('content', '') if input_items else ''
+            except (AttributeError, IndexError):
+                content = ''
+            usage = None
+            try:
+                usage = json.loads(raw_response or '{}').get('usage')
+            except (TypeError, ValueError):
+                pass
+            items.append(dict(stage=stage, state=state, seconds=seconds, prompt=content, usage=usage))
+        return jsonify(calls=items)
 
     @bp.post('/preview')
     def preview():

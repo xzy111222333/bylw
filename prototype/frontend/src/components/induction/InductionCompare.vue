@@ -28,6 +28,10 @@ const diffOnly = ref(true)
 const round = ref(null)
 const stage = ref('latest')
 const alignmentSummary = shallowRef(null)
+const promptRoute = ref('')
+const promptCalls = shallowRef([])
+const promptBusy = ref(false)
+const promptError = ref('')
 
 const activeGroup = computed(() =>
   props.groups.find(g => g.id === props.activeGroupId) || props.groups[0] || null
@@ -268,6 +272,98 @@ const runtimeOption = computed(() => {
   }
 })
 
+// ECharts 3: 效果 vs 大模型调用成本
+const costEffectOption = computed(() => {
+  const rows = alignmentSummary.value?.rows || []
+  if (!rows.length) return null
+  const meta = new Map(comparisonRows.value.map(r => [r.route, r]))
+  const families = [
+    { key: 'A', label: 'A 词汇统计', color: '#64748b' },
+    { key: 'B', label: 'B 语义聚类', color: '#0ea5e9' },
+    { key: 'C', label: 'C 大模型自主', color: '#7c3aed' },
+    { key: 'D', label: 'D 混合融合', color: '#14b8a6' },
+  ]
+  const series = families.map(family => ({
+    name: family.label,
+    type: 'scatter',
+    symbolSize: value => Math.min(34, 14 + (value?.[4] || 0)),
+    itemStyle: { color: family.color, opacity: 0.85 },
+    label: {
+      show: true,
+      position: 'top',
+      fontSize: 11,
+      color: '#334155',
+      formatter: params => params.data.route,
+    },
+    data: rows
+      .filter(row => row.route?.startsWith(family.key) && row.b3_f1 != null)
+      .map(row => ({
+        value: [row.calls || 0, row.b3_f1, row.seconds || 0, row.pair_f1, meta.get(row.route)?.categoryCount || 0],
+        route: row.route,
+        name: row.name,
+        seconds: row.seconds || 0,
+        pairF1: row.pair_f1,
+        categories: meta.get(row.route)?.categoryCount || 0,
+      })),
+  })).filter(series => series.data.length)
+  return {
+    tooltip: {
+      trigger: 'item',
+      formatter: params => {
+        const d = params.data
+        return [
+          `<b>${d.route} · ${d.name}</b>`,
+          `B³ F1：${d.value[1] == null ? '—' : d.value[1] + '%'}`,
+          `成对 F1：${d.pairF1 == null ? '—' : d.pairF1 + '%'}`,
+          `调用：${d.value[0]} 次 · 耗时：${Number(d.seconds).toFixed(1)} s`,
+          `类别数：${d.categories}`,
+        ].join('<br/>')
+      },
+    },
+    legend: { bottom: 0, textStyle: { fontSize: 11, color: '#64748b' }, itemWidth: 10, itemHeight: 10 },
+    grid: { left: 52, right: 32, top: 18, bottom: 42 },
+    xAxis: {
+      type: 'value',
+      name: '调用次数',
+      nameTextStyle: { color: '#94a3b8', fontSize: 11 },
+      min: 0,
+      splitLine: { lineStyle: { color: '#eef3f9', type: 'dashed' } },
+      axisLabel: { color: '#64748b', fontSize: 11 },
+    },
+    yAxis: {
+      type: 'value',
+      name: 'B³ F1 (%)',
+      nameTextStyle: { color: '#94a3b8', fontSize: 11 },
+      min: 0,
+      max: 100,
+      splitLine: { lineStyle: { color: '#eef3f9', type: 'dashed' } },
+      axisLabel: { color: '#64748b', fontSize: 11, formatter: '{value}%' },
+    },
+    series,
+  }
+})
+
+async function openPrompts(row) {
+  promptRoute.value = `${row.route} · ${row.name}`
+  promptCalls.value = []
+  promptError.value = ''
+  promptBusy.value = true
+  try {
+    const result = await props.api(`/induction/groups/${activeGroup.value.id}/calls?route=${encodeURIComponent(row.route)}`)
+    promptCalls.value = result.calls || []
+  } catch (err) {
+    promptError.value = err.message
+  } finally {
+    promptBusy.value = false
+  }
+}
+
+function closePrompts() {
+  promptRoute.value = ''
+  promptCalls.value = []
+  promptError.value = ''
+}
+
 // Side-by-side 2-route unit diff
 const leftRun = computed(() => scopedRuns.value.find(r => r.run_id === pairLeftId.value) || null)
 const rightRun = computed(() => scopedRuns.value.find(r => r.run_id === pairRightId.value) || null)
@@ -431,6 +527,16 @@ function openPairFor(runId) {
           </section>
         </div>
 
+        <section v-if="costEffectOption" class="card card-pad">
+          <div class="card-head">
+            <h3 class="card-title">
+              <span class="title-dot"></span> 效果 vs 大模型成本
+              <InfoTip label="读图">横轴为调用次数，纵轴为 v1.0 结构得分（B³ F1），气泡大小表示类别数；越靠左上表示用更少调用得到更高结构分。</InfoTip>
+            </h3>
+          </div>
+          <EChartBox :option="costEffectOption" height="320px" />
+        </section>
+
         <section class="card card-pad">
           <div class="card-head">
             <h3 class="card-title">
@@ -483,6 +589,7 @@ function openPairFor(runId) {
                   <td style="text-align:right">
                     <div class="row-ops">
                       <button v-if="pairRuns.length > 1 && pairRuns.some(p => p.run_id === r.run_id)" type="button" class="btn btn-sm" @click="openPairFor(r.run_id)"><Columns2 :size="12" /> 对读</button>
+                      <button type="button" class="btn btn-soft btn-sm" @click="openPrompts(r)">提示词</button>
                       <button type="button" class="btn btn-soft btn-sm" @click="locate(r)">
                         体系 <ArrowRight :size="12" />
                       </button>
@@ -494,6 +601,28 @@ function openPairFor(runId) {
           </div>
         </section>
       </template>
+
+      <div v-if="promptRoute" class="prompt-modal" role="dialog" aria-label="提示词与调用过程">
+        <div class="card card-pad prompt-panel">
+          <div class="card-head">
+            <h3 class="card-title">提示词与调用过程 · {{ promptRoute }}</h3>
+            <button type="button" class="btn btn-sm" @click="closePrompts">关闭</button>
+          </div>
+          <div v-if="promptBusy" class="empty-box">正在读取调用记录…</div>
+          <div v-else-if="promptError" class="alert-box alert-error">{{ promptError }}</div>
+          <div v-else-if="!promptCalls.length" class="empty-box">该路线没有大模型调用（纯本地方法）。</div>
+          <div v-else class="prompt-list">
+            <details v-for="(call, idx) in promptCalls" :key="call.stage + idx" class="prompt-item">
+              <summary>
+                <b>{{ call.stage }}</b>
+                <span class="pill pill-slate">{{ call.state }}</span>
+                <span class="prompt-meta">{{ Number(call.seconds || 0).toFixed(1) }} s</span>
+              </summary>
+              <pre class="prompt-text">{{ call.prompt }}</pre>
+            </details>
+          </div>
+        </div>
+      </div>
 
       <!-- SUBTAB 3: REPEAT & ABLATION STUDY -->
       <section v-else-if="subTab === 'study'" class="card card-pad study">
@@ -657,6 +786,13 @@ function openPairFor(runId) {
 .row-ops { display: inline-flex; align-items: center; gap: 6px; }
 .pair-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .diff-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-2); cursor: pointer; }
+.prompt-modal { position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, .45); display: flex; align-items: center; justify-content: center; padding: 24px; }
+.prompt-panel { width: min(900px, 100%); max-height: 82vh; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
+.prompt-list { display: flex; flex-direction: column; gap: 8px; }
+.prompt-item { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+.prompt-item summary { cursor: pointer; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.prompt-meta { color: var(--muted); font-size: 12px; }
+.prompt-text { margin: 8px 0 0; padding: 10px; background: #f8fafc; border-radius: 6px; white-space: pre-wrap; word-break: break-word; font-size: 12px; line-height: 1.55; max-height: 320px; overflow: auto; }
 
 @media (max-width: 1024px) {
   .eval-charts { grid-template-columns: 1fr; }

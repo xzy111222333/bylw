@@ -4,14 +4,27 @@ import os
 import re
 import sqlite3
 import time
+from contextlib import closing
 from pathlib import Path
 from .corpus import digest
+from .prompts import AXES, CARD
+
+_CACHE_DB = None
+
+
+def configure_cache(path):
+    """跨实验组复用完全相同请求的响应，避免换组/换种子重复计费。"""
+    global _CACHE_DB
+    _CACHE_DB = Path(path) if path else None
+    if _CACHE_DB:
+        _CACHE_DB.parent.mkdir(parents=True, exist_ok=True)
+        with closing(sqlite3.connect(_CACHE_DB)) as db:
+            with db:
+                db.execute('CREATE TABLE IF NOT EXISTS responses(hash TEXT PRIMARY KEY, model TEXT, request TEXT, raw TEXT, seconds REAL, created_at REAL)')
 
 ROUTES = ('A1','A2','B1','B2','C1','C2','C3','C4','D1')
 FIELDS = ('name', 'definition', 'include', 'exclude')
-AXES = {'knowledge':'归纳教师可以单独讲解的课程操作知识点。按可复用的操作步骤和判据归类，同一作业、同一对象的不同操作不得捆绑；相同操作仅题材、具体取值或对象实例不同不拆类。只给实际值与期望值时只能归纳结果核对，不得据此推断具体函数、公式、工具或实现步骤。',
-        'behavior':'跨软件归纳可观察的偏差机制。先去掉软件、对象与工具名称，再比较应有和实际结果的差异。用可跨任务复用的上位偏差命名，具体对象只做例证；不按操作知识点拆类，不推断原因。'}
-CARD = '只返回 {"categories":[{"name":"中文名","definition":"定义","include":"纳入条件","exclude":"排除条件及与邻类区别","members":["原文ID"]}]}。仅用输入ID，每类至少一个成员，每ID最多归一类，尽量覆盖全部，有疑问可留空不分配。'
+# AXES 与 CARD 统一来自 prompts.py，保留模块级导入以兼容现有调用。
 
 
 def write(path, data):
@@ -34,6 +47,7 @@ class Context:
         self.folder = root / route
         self.folder.mkdir(exist_ok=True)
         self.config, self.db, self.provider = config, db, provider
+        self.cache_hits = 0
         for key in ('axis','k','batch','seed','steps','prompt','ablation','features'):
             setattr(self,key,config[key])
 
@@ -63,19 +77,31 @@ class Context:
                 raise Stopped(f'{stage}: 请求已变化或上次计费未知，拒绝重发')
             response = json.loads(row[2])
         else:
-            if not self.provider:
-                raise Stopped('本地执行到此，完整手册需要显式启用 GPT')
-            with self.db:
-                self.db.execute('BEGIN IMMEDIATE')
-                if self.config['max_calls'] is not None and self.db.execute('SELECT count(*) FROM calls').fetchone()[0]>=self.config['max_calls']:
-                    raise Stopped('实验组调用预算耗尽')
-                self.db.execute('INSERT INTO calls(route,stage,hash,request,state) VALUES(?,?,?,?,?)',
-                                (self.route,stage,fingerprint,json.dumps(request,ensure_ascii=False),'outcome_unknown'))
-            started = time.monotonic()
-            response = self.provider(request)
-            with self.db:
-                self.db.execute('UPDATE calls SET raw=?,state=?,seconds=? WHERE route=? AND stage=?',
-                                (json.dumps(response,ensure_ascii=False),'completed',time.monotonic()-started,self.route,stage))
+            cached = _cached_response(fingerprint)
+            if cached is not None:
+                response, seconds = cached
+                with self.db:
+                    self.db.execute('BEGIN IMMEDIATE')
+                    self.db.execute('INSERT INTO calls(route,stage,hash,request,state,raw,seconds) VALUES(?,?,?,?,?,?,?)',
+                                    (self.route,stage,fingerprint,json.dumps(request,ensure_ascii=False),
+                                     'completed',json.dumps(response,ensure_ascii=False),seconds))
+                self.cache_hits += 1
+            else:
+                if not self.provider:
+                    raise Stopped('本地执行到此，完整手册需要显式启用 GPT')
+                with self.db:
+                    self.db.execute('BEGIN IMMEDIATE')
+                    if self.config['max_calls'] is not None and self.db.execute('SELECT count(*) FROM calls').fetchone()[0]>=self.config['max_calls']:
+                        raise Stopped('实验组调用预算耗尽')
+                    self.db.execute('INSERT INTO calls(route,stage,hash,request,state) VALUES(?,?,?,?,?)',
+                                    (self.route,stage,fingerprint,json.dumps(request,ensure_ascii=False),'outcome_unknown'))
+                started = time.monotonic()
+                response = self.provider(request)
+                seconds = time.monotonic()-started
+                _store_response(fingerprint, request, response, seconds)
+                with self.db:
+                    self.db.execute('UPDATE calls SET raw=?,state=?,seconds=? WHERE route=? AND stage=?',
+                                    (json.dumps(response,ensure_ascii=False),'completed',seconds,self.route,stage))
         self.check()
         if response.get('status','completed')!='completed':
             raise ValueError(f'{stage}: 模型未完整返回')
@@ -169,6 +195,33 @@ class Context:
         return dict(categories=len(cards),assigned=len(owners),uncovered=len(self.units)-len(owners))
 
 
+def _cached_response(fingerprint):
+    if not _CACHE_DB or not _CACHE_DB.exists():
+        return None
+    try:
+        with closing(sqlite3.connect(_CACHE_DB)) as db:
+            row = db.execute('SELECT raw,seconds FROM responses WHERE hash=?',(fingerprint,)).fetchone()
+        if row:
+            return json.loads(row[0]), row[1] or 0.0
+    except (sqlite3.Error, ValueError, TypeError):
+        return None
+    return None
+
+
+def _store_response(fingerprint, request, response, seconds):
+    if not _CACHE_DB:
+        return
+    try:
+        with closing(sqlite3.connect(_CACHE_DB, timeout=30)) as db:
+            with db:
+                db.execute('INSERT OR REPLACE INTO responses(hash,model,request,raw,seconds,created_at) VALUES(?,?,?,?,?,?)',
+                           (fingerprint, request.get('model'), json.dumps(request,ensure_ascii=False),
+                            json.dumps(response,ensure_ascii=False), seconds, time.time()))
+    except (sqlite3.Error, TypeError):
+        # 缓存只是省费用，不应让主流程失败。
+        pass
+
+
 def execute(root,config,units,provider=None):
     root.mkdir(parents=True,exist_ok=True)
     lock = root/'running.lock'
@@ -207,6 +260,8 @@ def execute(root,config,units,provider=None):
                 result['seconds']=round(time.monotonic()-start,3)
                 calls = db.execute('SELECT stage,state,raw,seconds FROM calls WHERE route=?',(route,)).fetchall()
                 result['calls']=[dict(stage=s,state=t,usage=json.loads(raw).get('usage') if raw else None,seconds=sec) for s,t,raw,sec in calls]
+                if getattr(ctx,'cache_hits',0):
+                    result['cache_hits']=ctx.cache_hits
                 ctx.save('status',result)
                 results[route]=result
                 print(route,result['state'],result.get('error',''),len(calls),flush=True)

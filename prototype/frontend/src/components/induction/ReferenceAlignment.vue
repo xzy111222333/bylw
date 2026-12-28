@@ -128,6 +128,21 @@ const scoreChartOption = computed(() => {
 watch([data, unique, busy, error], () => {
   const top = rankedResults.value[0] || null
   const m = top ? metricOf(top) : null
+  const rows = rankedResults.value.map(row => {
+    const rowMetric = metricOf(row) || {}
+    return {
+      route: row.route,
+      name: routeMeta(row.route).name,
+      b3_f1: rowMetric.b3_f1 ?? null,
+      pair_f1: rowMetric.pair_f1 ?? null,
+      pair_precision: rowMetric.pair_precision ?? null,
+      pair_recall: rowMetric.pair_recall ?? null,
+      ari: rowMetric.ari ?? null,
+      ami: rowMetric.ami ?? null,
+      calls: row.calls ?? 0,
+      seconds: row.seconds ?? 0,
+    }
+  })
   emit('summary', {
     loading: busy.value,
     error: error.value,
@@ -138,6 +153,7 @@ watch([data, unique, busy, error], () => {
     outside: top?.metrics?.outside || 0,
     uncertain: data.value?.uncertain || 0,
     routeCount: rankedResults.value.length,
+    rows,
     topRoute: top ? {
       route: top.route,
       name: routeMeta(top.route).name,
@@ -265,7 +281,7 @@ function open(e) {
                 <th v-if="rankedResults.length > 1" style="width:68px">排名</th>
                 <th>路线</th>
                 <th>
-                  B³ F1
+                  B³ F1（综合结构）
                   <InfoTip label="B³ F1">逐题评估所在类别纯度与同类召回的调和平均，衡量整体分组准确度，越高越好。</InfoTip>
                 </th>
                 <th>
@@ -273,11 +289,11 @@ function open(e) {
                   <InfoTip label="ARI">调整兰德指数，扣除随机分组影响后的整体一致性，范围 [-1, 1]，越接近 1 越好。</InfoTip>
                 </th>
                 <th>
-                  成对 F1
+                  成对 F1（防乱合/防拆碎）
                   <InfoTip label="成对 F1">应合保持与成对精确率的调和平均，同时惩罚错并和过细拆分。</InfoTip>
                 </th>
                 <th>
-                  应合 / 应分
+                  应合 / 应分（同类/异类保持）
                   <InfoTip label="应合与应分">应合保持：v1.0 同类问题仍在一起的比例；应分保持：v1.0 异类问题仍分开的比例。</InfoTip>
                 </th>
                 <th>

@@ -4,7 +4,7 @@ import re
 import uuid
 from pathlib import Path
 from .corpus import prepare, select, synthetic, MODULES, ROOT, digest
-from .runtime import execute, write, read, AXES, ROUTES
+from .runtime import execute, write, read, AXES, ROUTES, configure_cache
 
 BASE = ROOT/'prototype/data/induction'
 
@@ -65,6 +65,7 @@ def main():
         def provider(body):
             return send(body,key)
     root=BASE/'groups'/args.group
+    configure_cache(root.parent/'response-cache.db')
     print(root,len(units),config['model'],flush=True)
     result=execute(root,config,units,provider)
     return int(any(r['state']!='succeeded' for r in result.values()))

@@ -8,10 +8,7 @@ from .partition import normalized
 from .runtime import Context, FIELDS
 
 
-_MANUAL = ('面向教师撰写可迁移的分类手册。名称用简短的操作概念或表现，不用原句、编号、词频或文件名。'
-           '定义交代对象、动作和判定依据；纳入给出可观察的必要线索；排除给出相邻反例和区别。'
-           '勿臆测原因或课程要求，证据混杂要如实标明。')
-_FIELDS = '"name":"名称","definition":"定义","include":"纳入条件","exclude":"排除条件"'
+from .prompts import MANUAL as _MANUAL, FIELDS_JSON as _FIELDS
 
 
 def _tokens(text):

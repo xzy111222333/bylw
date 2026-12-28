@@ -7,14 +7,14 @@ from sklearn.metrics import silhouette_score
 from sklearn.metrics.pairwise import cosine_distances
 
 from .local_cards import surface
+from .prompts import P1_INSTRUCTION, P2_CRITERIA
 
 
 def phrases(ctx, units):
     behavior = ctx.axis == 'behavior'
     task = ('提炼偏差谓词和错误表现，弱化软件对象。' if behavior else
             '提炼操作对象、属性和操作意图，弱化题号、具体数值与错误措辞。')
-    instruction = (task + '每项独立生成一个简短任务短语，不分组、不推断原文没有的事实。'
-                   '证据不足时返回空串。按输入顺序逐项返回 {"phrases":[{"id":"原编号","phrase":"短语"}]}。')
+    instruction = task + P1_INSTRUCTION
     rows = []
     ctx.metrics.update(p1_count=0, p1_valid=0)
     size = min(64, ctx.config.get('batch', 15))
@@ -151,8 +151,7 @@ def _disputed(candidates, sample, distances, priority=None):
 def _judge(ctx, units, pairs):
     criteria = ('两条评语是否描述同一种偏差表现，不因软件对象不同而拆分。' if ctx.axis == 'behavior' else
                 '两条评语能否用同一项操作演示和纠正策略教学，不因参数值或题号不同而拆分。')
-    instruction = (criteria + '逐对判断 same、different 或 unsure，不给出分类方案。按顺序返回'
-                   ' {"relations":[{"pair":0,"relation":"same","reason":"简述原文依据"}]}。')
+    instruction = criteria + P2_CRITERIA
     judgments = []
     for start in range(0, len(pairs), 12):
         ctx.check()
