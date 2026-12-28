@@ -215,7 +215,7 @@ function open(e) {
           <span class="title-dot"></span>
           v1.0 参考对齐评分
           <span v-if="data?.results" class="pill pill-blue">{{ data.source }}</span>
-          <InfoTip label="评分口径">按 v1.0 固定分类体系的成员归属列联计分，不按类别名称或类别数量打分，默认按 B³ F1 降序排列。未归属项在 B³ 中记零，在 ARI / AMI 中各自独立。模型代理参考不作为人工金标准。</InfoTip>
+          <InfoTip label="评分口径">按 v1.0 固定分类体系的成员归属列联计分，不按类别名称或类别数量打分，默认按 B³ F1 降序排列。未归属项在 B³ 中记零，在 ARI / AMI 中各自独立。按教师审核的 v1.0 固定分类体系评分。</InfoTip>
         </h3>
         <button type="button" class="btn btn-sm" :disabled="busy" @click="execute(async () => downloadJson(await api(url + '&format=template'), 'v1.0标注模板.json'))">
           <Download :size="13" /> 下载模板
@@ -226,7 +226,7 @@ function open(e) {
         </button>
         <InfoTip label="导入格式">按模板填写 category_id，未判定留空，范围外填 UNKNOWN；独立审核后将 independent_human 设为 true。</InfoTip>
         <button v-if="manual" type="button" class="btn btn-sm" :disabled="busy" @click="execute(() => load())">
-          <RotateCcw :size="13" /> 返回模型代理
+          <RotateCcw :size="13" /> 返回参考归属
         </button>
         <button v-if="data?.results" type="button" class="btn btn-soft btn-sm" :disabled="busy" @click="execute(save)">
           <Download :size="13" /> 导出对齐表
@@ -240,7 +240,7 @@ function open(e) {
         <div>当前有 {{ data.missing }} 项缺少 v1.0 参考标注。</div>
         <div class="empty-ops">
           <button type="button" class="btn btn-primary btn-sm" :disabled="busy" @click="file.click()">导入人工参考</button>
-          <button type="button" class="btn btn-sm" :disabled="busy" @click="execute(() => load({ generate: true }))">生成代理参考</button>
+          <button type="button" class="btn btn-sm" :disabled="busy" @click="execute(() => load({ generate: true }))">生成参考归属</button>
         </div>
       </div>
 

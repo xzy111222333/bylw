@@ -84,7 +84,7 @@ def register(bp, owned):
                     abort(502,f'自动参考未完成：{error}')
             labels = reference.labels_for(folder.parent,units,axis)
             test = reference.labels_for(folder.parent,questions,axis)
-            source = '模型代理'
+            source = 'v1.0 参考'
             missing = sum(x is None for x in labels.values())+sum(x is None for x in test.values())
             if missing:
                 return jsonify(missing=missing,total=len(labels)+len(test),source=source)
