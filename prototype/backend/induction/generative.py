@@ -222,7 +222,41 @@ def _tnt(ctx):
             raise ValueError('缺少完整类别体系')
         # An early batch can contain only praise. Empty final output is not a taxonomy.
         if updated:
-            ctx.validate(updated, seen)
+            try:
+                ctx.validate(updated, seen)
+            except ValueError as error:
+                if not getattr(ctx, 'config', {}).get('repair_cards'):
+                    raise
+                repaired = ctx.ask(stage + '_repair',
+                                   _SAFE + task + (
+                                       '上次输出无效：' + str(error) +
+                                       '。请逐条核对成员ID，每个ID最多归一类、仅用已见输入ID，保留旧类全部成员，返回完整修正后的体系。'
+                                       '只返回 {"evaluation":"简述适用性或问题","suggestions":"简述修订及触发证据",'
+                                       '"categories":[类别卡]}。' + _CARD
+                                   ), {**data, 'previous': cards, 'rejected': updated, 'error': str(error)})
+                if not _text(repaired.get('evaluation')) or not _text(repaired.get('suggestions')):
+                    raise ValueError('缺少体系评估或修订说明')
+                updated = repaired.get('categories')
+                if not isinstance(updated, list):
+                    raise ValueError('缺少完整类别体系')
+                try:
+                    ctx.validate(updated, seen)
+                except ValueError:
+                    # 二次修复仍幻觉出不存在的ID或重复归属时，只保留已见ID并取首次归属。
+                    allowed = {u['id'] for u in seen}
+                    used, clean = set(), []
+                    for card in updated:
+                        if not isinstance(card, dict):
+                            raise
+                        members = []
+                        for uid in card.get('members', []):
+                            if isinstance(uid, str) and uid in allowed and uid not in used:
+                                members.append(uid)
+                                used.add(uid)
+                        if members:
+                            clean.append({**card, 'members': members})
+                    updated = clean
+                    ctx.validate(updated, seen)
         lineage = _lineage(cards, updated)
         owners = _owners(updated)
         previous = _owners(cards)
@@ -270,13 +304,40 @@ def _generate(ctx, batches, calls):
         ctx.check()
         stage = f'c3_generate_{i}'
         calls.append(stage)
-        generated = ctx.ask(stage, _SAFE + (
+        instruction = _SAFE + (
             '按顺序阅读本批每个单元，生成一级主题。优先复用已有或本批已提出的适用主题，复用时逐字沿用名称及定义边界。'
             '确无匹配时才创建有原文支持的新主题。一次返回本批涉及的主题，members 仅列本批ID，'
             '相同主题合并计数。证据不足的单元可不归属，整批无有效证据则 categories 为空数组。' + CARD
-        ), {'topics': _descriptions(topics), 'units': batch}).get('categories')
+        )
+        data = {'topics': _descriptions(topics), 'units': batch}
+        generated = ctx.ask(stage, instruction, data).get('categories')
         if generated != []:
-            ctx.validate(generated, batch)
+            try:
+                ctx.validate(generated, batch)
+            except ValueError as error:
+                if not getattr(ctx, 'config', {}).get('repair_cards'):
+                    raise
+                generated = ctx.ask(stage + '_repair',
+                                    instruction + '\n上次输出无效：' + str(error) +
+                                    '。请逐条核对成员ID，每个ID最多归一类且仅用本批ID，返回完整修正后的类别卡。',
+                                    {**data, 'rejected': generated, 'error': str(error)}).get('categories')
+                try:
+                    ctx.validate(generated, batch)
+                except ValueError:
+                    allowed = {u['id'] for u in batch}
+                    used, clean = set(), []
+                    for card in generated or []:
+                        if not isinstance(card, dict):
+                            raise
+                        members = []
+                        for uid in card.get('members', []):
+                            if isinstance(uid, str) and uid in allowed and uid not in used:
+                                members.append(uid)
+                                used.add(uid)
+                        if members:
+                            clean.append({**card, 'members': members})
+                    generated = clean
+                    ctx.validate(generated, batch)
         conflicts = []
         for card in generated:
             name = card['name']

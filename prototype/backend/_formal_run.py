@@ -33,8 +33,8 @@ def build_snapshot(module, sample=0):
     return copy.deepcopy(snapshot)
 
 
-def config_for(preset, seed=42, module='Word', axis='knowledge'):
-    settings, remote = options(dict(preset=preset, routes=['B1'], consent=True))
+def config_for(preset, seed=42, module='Word', axis='knowledge', routes=None):
+    settings, remote = options(dict(preset=preset, routes=routes or ['B1'], consent=True))
     config = dict(**settings, axis=axis, max_calls=None, local_cards=settings['post'] == 'native',
                   predicate_view=True, repair_edits=True, repair_cards=True,
                   model=MODEL if remote else 'offline', input_bytes=120000, output_tokens=12000,
@@ -52,9 +52,10 @@ def main():
     module = sys.argv[4] if len(sys.argv) > 4 else 'Word'
     axis = sys.argv[5] if len(sys.argv) > 5 else 'knowledge'
     sample = int(sys.argv[6]) if len(sys.argv) > 6 else 0
+    routes = sys.argv[7].split(',') if len(sys.argv) > 7 else None
     folder = OUT / name
     snapshot = build_snapshot(module, sample)
-    config = config_for(preset, seed, module, axis)
+    config = config_for(preset, seed, module, axis, routes)
     key = get_key()
     if not key:
         raise SystemExit('未配置研究 GPT')

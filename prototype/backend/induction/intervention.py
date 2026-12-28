@@ -95,9 +95,29 @@ def _express(ctx, cards, packs, post):
     result = []
     for start in range(0, len(packs), 10):
         batch = packs[start:start+10]
+        stage = f'p3_{post}_{start}'
         data = dict(groups=batch, used_names=[c['name'] for c in result])
-        rows = _response(ctx, f'p3_{post}_{start}', instruction, data, 'cards')
-        updates = _indexed(rows, batch, fields)
+        rows = _response(ctx, stage, instruction, data, 'cards')
+        try:
+            updates = _indexed(rows, batch, fields)
+        except ValueError as error:
+            if not ctx.config.get('repair_edits'):
+                raise
+            rows = _response(ctx, stage + '_repair',
+                             instruction + '上次输出无效：' + str(error) + '。请按输入组号逐组返回，不增不减。',
+                             dict(data, rejected=rows, error=str(error)), 'cards')
+            updates = _indexed(rows, batch, fields)
+        names = [c['name'] for c in result] + [updates[p['group']]['name'] for p in batch]
+        if len(names) != len(set(names)):
+            if not ctx.config.get('repair_edits'):
+                raise ValueError('重名类别')
+            rows = _response(ctx, stage + '_repair',
+                             instruction + '上次命名与已有或其他组重名，必须改用互不相同的名称。',
+                             dict(data, rejected=rows, error='重名类别'), 'cards')
+            updates = _indexed(rows, batch, fields)
+            names = [c['name'] for c in result] + [updates[p['group']]['name'] for p in batch]
+            if len(names) != len(set(names)):
+                raise ValueError('重名类别')
         result.extend(dict(cards[p['group']], **updates[p['group']]) for p in batch)
     Context.validate(result, ctx.units)
     return result
@@ -244,10 +264,21 @@ def _domains(ctx, cards):
     catalog = _catalog(cards)
     for start in range(0, len(catalog), 32):
         batch = catalog[start:start+32]
-        rows = _response(ctx, f'p3_domains_{start}', '仅整理上位领域，将同一教学领域的类别置于同一简短领域名下。'
-                         '勿改变任何类别或成员。每组一次，只返回 {"domains":[{"group":0,"domain":"上位领域"}]}。',
-                         dict(categories=batch, previous=domains.copy()), 'domains')
-        for i, row in _indexed(rows, batch, ('domain',)).items():
+        data = dict(categories=batch, previous=domains.copy())
+        stage = f'p3_domains_{start}'
+        instruction = ('仅整理上位领域，将同一教学领域的类别置于同一简短领域名下。'
+                       '勿改变任何类别或成员。每组一次，只返回 {"domains":[{"group":0,"domain":"上位领域"}]}。')
+        rows = _response(ctx, stage, instruction, data, 'domains')
+        try:
+            indexed = _indexed(rows, batch, ('domain',))
+        except ValueError as error:
+            if not ctx.config.get('repair_edits'):
+                raise
+            rows = _response(ctx, stage + '_repair',
+                             instruction + '上次输出无效：' + str(error) + '。请按输入组号逐组返回，不增不减。',
+                             dict(data, rejected=rows, error=str(error)), 'domains')
+            indexed = _indexed(rows, batch, ('domain',))
+        for i, row in indexed.items():
             domains[cards[i]['name']] = row['domain']
     return domains
 
